@@ -243,14 +243,14 @@ A grid fills in [declaration order](./grid-diagrams.md#dominant-direction).
 To move a cell later in that order, remove it with `null` and redeclare the
 same ID in the same step.
 
-<AnimationExample name="grid-restore" width={477} height={160} backgroundColor="#fff" alt="Grid cells slide into new slots as one cell leaves and two enter." />
+<AnimationExample name="grid-restore" width={478} height={161} backgroundColor="#fff" alt="Grid cells slide into new slots as one cell leaves and two enter." />
 
 ### Add or remove a row or column
 
 Insert or remove a complete row or column in a filled grid. Keep the other
 cells in the same relative order. The row or column grows or shrinks as a group.
 
-<AnimationExample name="grid-ci" width={569} height={230} backgroundColor="#fff" alt="A column opens between two existing columns. A second column shrinks away." />
+<AnimationExample name="grid-ci" width={569} height={231} backgroundColor="#fff" alt="A column opens between two existing columns. A second column shrinks away." />
 
 ### Replace a cell in place
 
