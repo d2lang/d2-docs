@@ -172,9 +172,12 @@ milliseconds, then starts again. Use `true` to loop one icon at the default spee
 
 ### Color and custom icons
 
-`circle` is the only built-in `icon.shape` for connections. Set `style.stroke` to
-color the circle and its wire. For other shapes, set `icon` to an image with its
-own colors.
+Set `icon.shape` to `circle` (the default), `square`, `triangle`, or `diamond`.
+Each uses the connection's `style.stroke` color.
+
+<AnimationExample name="build-events" width={544} height={210} alt="Git sends commits as diamonds to a CI runner. The runner sends squares to the image registry and triangles to build alerts." />
+
+To send custom artwork with its own colors, set `icon` to an image.
 
 <AnimationExample name="monitor-events" width={406} height={336} alt="A service monitor sends green heartbeat dots to a status page, blue log squares to a log store, and amber warning triangles to the on-call service." />
 
@@ -255,6 +258,14 @@ In a grid with at least two cells, replace one plain rectangle with a new ID
 in the same slot. Keep its size and style, and leave its neighbors in place.
 Use centered, single-line labels. The label rolls inside the outline.
 Equal-length monospace labels can keep a shared prefix in place.
+
+A new cell is appended after the surviving cells. For example, in a two-column
+grid, declare the fixed cell first and the cell you plan to replace second.
+The replacement then lands in the second slot. If you replace the first cell,
+its neighbor moves into that slot and the new cell grows in the second slot.
+A lone cell also shrinks away and its replacement grows into place. If the new
+label would resize the box, give the old cell and its replacement the same
+explicit width.
 
 <AnimationExample name="grid-consumers" width={754} height={295} backgroundColor="#fff" alt="The end of a label rolls to a new value inside a fixed cell." />
 
