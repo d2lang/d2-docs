@@ -12,6 +12,7 @@ Officially developed and maintained by the creators of D2.
 - [Vim plugin](/tour/vim/)
 - [Obsidian plugin](/tour/obsidian/)
 - [MCP server](/tour/mcp/)
+- [GitHub Actions](/tour/install/#github-actions)
 
 ## Community
 

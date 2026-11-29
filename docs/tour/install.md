@@ -59,6 +59,39 @@ use `& "$env:LOCALAPPDATA\Programs\D2\d2.exe" --version`.
 
 For native ARM64, extract the `-windows-arm64.tar.gz` archive and run `d2.exe` from its `bin` directory.
 
+## GitHub Actions
+
+The official `d2lang/setup-d2` action installs the native D2 CLI on Linux, macOS, and
+Windows runners. Later steps in the same job can run `d2` directly.
+
+Save this workflow as `.github/workflows/render-d2.yml` to check that an `architecture.d2`
+file in your repository root renders to SVG on pull requests.
+
+```yaml
+name: Check D2 diagram
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: d2lang/setup-d2@v1
+        with:
+          version: latest
+      - run: d2 architecture.d2 architecture.svg
+```
+
+The `@v1` ref selects the action version. Use `version: latest` or omit `version` to
+install the latest stable D2 CLI release. To keep the same D2 version across runs,
+set an exact version such as `v0.10.0`. For inputs, outputs, and runner requirements,
+see the [setup-d2 repository](https://github.com/d2lang/setup-d2).
+
 ## Install from source
 
 Building D2 v0.10.0 from source requires Go 1.27.4 or newer.
