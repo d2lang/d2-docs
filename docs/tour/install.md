@@ -83,13 +83,14 @@ jobs:
           persist-credentials: false
       - uses: d2lang/setup-d2@v1
         with:
-          version: v0.10.0
+          version: latest
       - run: d2 architecture.d2 architecture.svg
 ```
 
-The `@v1` ref selects the action version. The `version` input selects the D2 CLI
-version and defaults to the latest stable D2 release. For inputs, outputs, and runner
-requirements, see the [setup-d2 repository](https://github.com/d2lang/setup-d2).
+The `@v1` ref selects the action version. Use `version: latest` or omit `version` to
+install the latest stable D2 CLI release. To keep the same D2 version across runs,
+set an exact version such as `v0.10.0`. For inputs, outputs, and runner requirements,
+see the [setup-d2 repository](https://github.com/d2lang/setup-d2).
 
 ## Install from source
 
