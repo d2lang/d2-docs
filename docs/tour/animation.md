@@ -62,14 +62,15 @@ d2 --animate-duration=300 input.d2 output.gif
 ### Playback progress
 
 On D2's development branch, setting a positive `animate-interval` in the source or on
-the CLI shows a thin line along the bottom of an animated SVG, GIF, MP4, or WebM. It fills
-from left to right over the whole animation, including the time each board is held.
-Short marks show where the next boards begin. They’re visible from the start,
-even ahead of the moving line.
-At export size, the line is about 1% of the shorter side, from 2 to 6 pixels.
-The line sits at least 8 pixels below the diagram’s usual padding.
+the CLI shows a faint progress track along the bottom of an animated SVG, GIF, MP4,
+or WebM. The full track is visible from the first frame. It fills from left to
+right over the whole animation, including the time each board is held. Narrow
+gaps mark board changes where there’s room to draw them.
 
-<AnimationExample name="playback-progress" width={622} height={94} alt="The progress line crosses the first mark when copying starts and the second when verification starts." />
+At export size, the track is about 1% of the shorter side (2 to 6 pixels) and
+sits at least 8 pixels below the diagram’s usual padding.
+
+<AnimationExample name="playback-progress" width={622} height={94} alt="Three sections of a progress track fill in order as a backup is queued, files are copied, and the archive is verified." />
 
 D2 inverts the footer’s background color as the animation plays. For example,
 a navy footer (`#101B2D`) gets a pale line (`#EFE4D2`).
@@ -78,9 +79,10 @@ or white, whichever has higher contrast. A mid-gray background
 (`#808080`) gets a black line. A transparent SVG uses the theme’s canvas color
 as its reference.
 
-Set `vars.d2-config.animate-progress-color: "#E35B42"` to use your own color, or
-`vars.d2-config.animate-progress: false` to hide the line. The equivalent CLI flags
-are `--animate-progress-color="#E35B42"` and `--animate-progress=false`.
+Set `vars.d2-config.animate-progress-color: "#E35B42"` to choose the fill color.
+The unplayed track keeps its faint background-derived color. Set
+`vars.d2-config.animate-progress: false` to hide the track and fill. The equivalent
+CLI flags are `--animate-progress-color="#E35B42"` and `--animate-progress=false`.
 
 If a GIF, MP4, or WebM uses its built-in one-second interval, pass `--animate-progress`
 to show the line.
