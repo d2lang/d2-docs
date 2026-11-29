@@ -32,6 +32,7 @@ issue and we're happy to include your's!
 - Python D2 diagram builder, a maintained fork of py-d2: [https://github.com/h0rv/d2-python](https://github.com/h0rv/d2-python)
 - Clojure D2 transpiler: [https://github.com/judepayne/dictim](https://github.com/judepayne/dictim)
 - JavaScript D2 diagram builder: [https://github.com/Kreshnik/d2lang-js](https://github.com/Kreshnik/d2lang-js)
+- Symfony bundle for D2 diagram rendering in PHP applications: [https://github.com/aymericcucherousset/d2-symfony](https://github.com/aymericcucherousset/d2-symfony)
 - CIL (C#, Visual Basic, F#, C++ CLR) to D2: [https://github.com/HugoVG/AppDiagram](https://github.com/HugoVG/AppDiagram)
 - D2 Snippets (for text editors): [https://github.com/Paracelsus-Rose/D2-Language-Code-Snippets](https://github.com/Paracelsus-Rose/D2-Language-Code-Snippets)
 - MongoDB to D2: [https://github.com/novuhq/mongo-to-D2](https://github.com/novuhq/mongo-to-D2)
