@@ -52,3 +52,19 @@ by default. Set `icon` on the connection to send your own image.
 </CodeBlock>
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/icons-image.svg2')}}></div>
+
+You can also configure `shape: image` with `shape` options (`src`,
+`fit: contain|cover|fill|none|scale-down`, and `position: center` or anchors such as
+`top-center` / `center-right`) and round the image with `icon.style.border-radius`:
+
+```d2
+preview: {
+  shape: image {
+    src: ./preview.png
+    fit: cover
+    position: top-center
+  }
+  width: 240
+  height: 160
+}
+```

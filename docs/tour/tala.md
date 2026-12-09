@@ -2,7 +2,7 @@
 
 **[🔗 Gallery](/examples/tala)**
 
-A novel layout engine developed by Terrastruct, designed specifically for software
+D2's built-in layout and edge-routing engine designed specifically for software
 architecture diagrams.
 
 ## Pros
@@ -15,11 +15,40 @@ architecture diagrams.
 - First-class consideration for containers.
 - `direction` can be set per-container.
 - `near` can be specified to be to another shape.
-- `sql_table` connections point to exact row.
+- `sql-table` connections point to the exact row.
 - Dynamic label positioning to avoid obstructions.
 - Connections for grid cells use TALA's routing engine instead of always straight lines.
+- Supports layered hierarchies via `shape: hierarchy` (at the root or on individual
+  containers) and opt-in non-orthogonal routing via `shape: hierarchy { orthogonal: false }`,
+  with an automatic layered fast path for dense directed graphs.
+
+## Hierarchies
+
+Set `shape: hierarchy` on the diagram or on a container to request a layered TALA layout
+(defaulting to `direction: down` when omitted). Pass `orthogonal: false` (default `true`)
+to route hierarchy edges directly with straight lines and smooth cubic Bézier detours while
+keeping outer container connections orthogonal:
+
+```d2
+vars.d2-config.layout-engine: tala
+
+pipeline: {
+  shape: hierarchy {
+    orthogonal: false
+  }
+  direction: right
+  ingest -> transform -> serve
+  ingest -> audit -> serve
+}
+```
+
+## Seeds
+
+TALA evaluates deterministic seeds (`[1,2,3]` by default) and picks the best complete
+layout. Override seeds with `--tala-seeds` on the CLI or `vars.d2-config.data.tala-seeds`
+in D2 source.
 
 ## Cons
 
-- Has randomness. A small change to a label can cascade into an
-  entirely different layout.
+- Because TALA searches across layouts, a small change to a label or structure can change
+  the overall arrangement (use `top`/`left` or `--tala-seeds` to pin a layout).

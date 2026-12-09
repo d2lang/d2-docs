@@ -25,6 +25,14 @@ have a tooltip.
 <div
 className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tooltip.svg2')}}></div>
 
+Tooltips also work on connections in SVG exports:
+
+```d2
+x -> y: {
+  tooltip: HTTPS / TLS 1.3
+}
+```
+
 When you export to a static format like PNG, D2 will
 1. Change all the icons to be numbered.
 2. Add an appendix, where each line corresponds to the number.

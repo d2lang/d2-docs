@@ -1,0 +1,50 @@
+vars: {
+  d2-config: {
+    layout-engine: tala
+    animate-interval: 1500ms
+    animate-duration: 900ms
+    animate-progress: false
+  }
+}
+
+direction: right
+
+client: Client
+api: API
+worker: Worker
+
+client <-> api: HTTPS {
+  source-arrowhead.label: req
+}
+api -> worker: job
+
+steps: {
+  deliver: {
+    (client <-> api)[0]: {
+      source-arrowhead.label: ""
+      target-arrowhead.label: req
+    }
+  }
+
+  handoff: {
+    (client <-> api)[0]: {
+      target-arrowhead.label: ""
+      source-arrowhead: {
+        label: "200 OK"
+        style: {
+          fill: "#059669"
+          font-color: "#FFFFFF"
+          bold: true
+        }
+      }
+    }
+    (api -> worker)[0].target-arrowhead: {
+      label: job-7
+      style: {
+        fill: "#7C3AED"
+        font-color: "#FFFFFF"
+        bold: true
+      }
+    }
+  }
+}

@@ -4,9 +4,9 @@ pagination_next: tour/exports
 
 # CLI manual
 
-This is the CLI manual for D2 v0.10.0. Run `man d2` to see the manual for your installed version.
+This is the CLI manual for D2 v0.11.0. Run `man d2` to see the manual for your installed version.
 
-To connect an AI client, see [MCP server](/tour/mcp/).
+To connect an AI client, see [MCP server & AI tools](/tour/mcp/).
 
 ```text
 NAME
@@ -14,17 +14,22 @@ NAME
 
 SYNOPSIS
      d2 [--watch false] [--theme theme] [--salt string] file.d2
-	[file.svg | file.png | file.pdf | file.pptx | file.gif | file.txt]
+	[file.svg |
+	file.png | file.pdf | file.pptx | file.gif | file.mp4 |
+	file.webm | file.txt]
      d2 layout [name]
      d2 fmt [--check] [--diff] file.d2 | file.md | - ...
      d2 play file.d2
-     d2 validate file.d2
+     d2 validate [--warn rule] [--max-warnings count] [--json] file.d2 | -
+     d2 storyboard file.d2 [board.png]
+     d2 lint --motion file.d2
      d2 lsp [--stdio]
      d2 mcp [--root dir] [--no-ui] [--timeout seconds]
+     d2 serve [-h, --host localhost] [-p, --port 0]
 
 DESCRIPTION
      d2 compiles and renders file.d2 to file.svg | file.png | file.pdf |
-     file.pptx | file.gif | file.txt.
+     file.pptx | file.gif | file.mp4 | file.webm | file.txt.
 
      It defaults to file.svg if no output path is passed.
 
@@ -51,10 +56,10 @@ OPTIONS
 		 $HOST to specify the listening address.
 
      -h, --host localhost
-		 Host listening address when used with watch.
+		 Host listening address when used with watch or serve.
 
      -p, --port 0
-		 Port listening address when used with watch.
+		 Port listening address when used with watch or serve.
 
      -t, --theme theme
 		 Set the diagram theme by ID or name. For example, 300 and
@@ -119,41 +124,122 @@ OPTIONS
      --pad 100	 Pixels padded around the rendered diagram.
 
      --animate-interval 0
-		 Set the time each board is displayed in an animated SVG or
-		 GIF. The flag takes milliseconds.  Set the same interval in
-		 D2 source with vars: {d2-config: {animate-interval: 800ms}}.
-		 The source value accepts integer milliseconds or a duration
-		 such as 1.5s.	The flag takes precedence over
-		 D2_ANIMATE_INTERVAL, which takes precedence over the file.
-		 Zero selects ordinary SVG export or the default GIF interval
-		 of 1000ms..
+		 Set the minimum time each board is displayed in an animated
+		 SVG, GIF, MP4, or WebM. The flag takes milliseconds.  Set the
+		 same interval in D2 source with vars: {d2-config:
+		 {animate-interval: 800ms}}.  A positive interval plays the
+		 exported boards in order, including linked layers.  The
+		 source value accepts integer milliseconds or a duration such
+		 as 1.5s.  The flag takes precedence over D2_ANIMATE_INTERVAL,
+		 which takes precedence over the entry file.  When a
+		 standalone diagram is imported as a board, the entry diagram
+		 controls playback for the combined export.  Zero selects
+		 ordinary SVG export.  Video exports and multiboard GIFs
+		 default to 1000ms per board. GIFs allow time for icon
+		 departures and derive a single-board loop from the
+		 animation..
 
      --animate-duration 0
 		 Set the transition duration for changes to numeric
-		 properties, colors, and grid layouts between steps.  Changes
-		 can be authored directly or through variables.  Direct
-		 numeric changes include opacity, stroke-width, stroke-dash,
-		 border-radius, font-size, width, and height.  Compatible
-		 gradients have the same kind, direction, and number of stops.
-		 Each stop interpolates its color and position.  In grids,
-		 cells with the same ID move to their new positions.  New
-		 cells grow in and removed cells shrink away.  D2 also
-		 animates complete row or column changes, replacements in a
-		 fixed slot, and cells that expand or collapse a nested grid.
-		 In TALA steps, connections can draw toward arriving nodes,
-		 containers can form around their contents, and services can
-		 move between containers.  Appended SQL rows can drop into
-		 place and sequence messages can trace from sender to
-		 receiver.  The flag takes milliseconds. The file also accepts
-		 durations, for example vars: {d2-config: {animate-interval:
-		 800ms; animate-duration: 300ms}}.  All interpolated values
-		 change together for 300ms, then hold their values for the
-		 remaining 500ms.  A longer transition extends the step to its
-		 duration.  The duration defaults to zero, which disables
-		 interpolation, and accepts values up to ten minutes.  The
-		 flag takes precedence over D2_ANIMATE_DURATION, which takes
-		 precedence over the file.  Static exports show the authored
-		 values..
+		 properties, colors, and grid layouts across steps and
+		 scenarios.  For linked layers, a positive duration zooms
+		 through the enclosing shape on entry or return.  A move
+		 between sibling layers passes through their shared parent
+		 within the same duration.  In a standalone SVG, following a
+		 board link pauses the automatic tour.	A scenario inherits
+		 its parent. During playback, it can animate from the parent
+		 or from the preceding visible sibling scenario. An
+		 intervening layer or nested board breaks that comparison. A
+		 tour of scenarios cuts back to the opening board when the
+		 loop repeats.	Changes can be authored directly or through
+		 variables.  Direct numeric changes include opacity, stroke-
+		 width, stroke-dash, border-radius, font-size, left, top,
+		 width, and height.  Pinned positions, shape dimensions, grid
+		 moves, and fades to or from zero opacity use cubic ease-in-
+		 out.  Compatible gradients have the same kind, direction, and
+		 number of stops.  Each stop interpolates its color and
+		 position.  In grids, cells with the same ID move to their new
+		 positions.  New cells ease into view as they grow. Removed
+		 cells ease out as they shrink.  D2 also animates complete row
+		 or column changes, replacements in a fixed slot, and cells
+		 that expand or collapse a nested grid.  Individual nodes can
+		 also grow in or shrink away when surviving shapes and
+		 connections keep their positions and appearance.  In TALA
+		 steps and scenarios, connections can draw toward arriving
+		 nodes, containers can form around their contents, and
+		 services can move between containers.	Appended SQL rows can
+		 drop into place and sequence messages can trace from sender
+		 to receiver.  If text leaves one arrowhead label and appears
+		 at the opposite end of the same connection, the label travels
+		 along the wire during the transition.	The flag takes
+		 milliseconds. The file also accepts durations, for example
+		 vars: {d2-config: {animate-interval: 800ms; animate-duration:
+		 300ms}}.  All interpolated values change together for 300ms,
+		 then hold their values for the remaining 500ms.  A longer
+		 transition extends the board to its duration.	The duration
+		 defaults to zero, which disables interpolation, and accepts
+		 values up to ten minutes.  The flag takes precedence over
+		 D2_ANIMATE_DURATION, which takes precedence over the file.
+		 Static exports show the authored values..
+
+     --animate-progress
+		 Show elapsed playback time as a thin line at the bottom of an
+		 animated SVG, GIF, MP4, or WebM.  The full track is visible
+		 from the first frame, with gaps at board changes.  The line
+		 stays fixed during camera moves and uses the RGB inverse of
+		 its background.  If the inverse has less than 3:1 contrast,
+		 D2 uses whichever of black or white has higher contrast.  The
+		 unplayed track shows that color at 24% opacity.  Its height
+		 is 1% of the shorter canvas dimension, rounded to the nearest
+		 pixel and limited to two through six pixels (one on a single-
+		 row canvas).  The line sits at least eight pixels below the
+		 diagram's padded area.  An explicit --video-size includes
+		 this space within the requested dimensions.  The line appears
+		 by default when the effective --animate-interval or source
+		 interval is positive.	Set --animate-progress=false to hide
+		 it.  GIF and video exports using their built-in interval show
+		 the line only when explicitly enabled.  Set the default with
+		 D2_ANIMATE_PROGRESS or vars.d2-config.animate-progress.  The
+		 flag takes precedence over the environment, which takes
+		 precedence over the file.
+
+     --animate-progress-color color
+		 Override the color of the elapsed portion of the progress
+		 line in animated SVG, GIF, MP4, and WebM exports.  Use an
+		 opaque named color or a three- or six-digit hex color.  The
+		 explicit color applies to both light and dark themes.	Set
+		 the color with D2_ANIMATE_PROGRESS_COLOR or
+		 vars.d2-config.animate-progress-color.  The flag takes
+		 precedence over the environment, which takes precedence over
+		 the file.
+
+     --video-duration duration
+		 Set the total length of an MP4 or WebM export, for example
+		 --video-duration=10s.	By default, a video plays the selected
+		 boards once.  A shorter duration trims the tour and a longer
+		 duration repeats it.  For a single board, independent effects
+		 animate throughout the clip.  Motion is sampled at 60 frames
+		 per second.  Still frames retain their playback duration.
+		 Durations round up to the next 1/60 second.  Encoding
+		 requires ffmpeg version 5.1 or newer on PATH with libx264 for
+		 MP4 or libvpx-vp9 for WebM.
+
+     --video-size WIDTHxHEIGHT
+		 Render into an exact canvas, preserving the diagram's aspect
+		 ratio and centering it.  For example, use 1920x1080,
+		 3840x2160 or 1080x1920.  The default uses the diagram
+		 dimensions and scale.	An explicit video size overrides the
+		 diagram's scale.  Choose either a video size or a positive
+		 --scale on the command line.  Each dimension must be even and
+		 at least 48 pixels.  Both formats use the same canvas limits.
+		 The coded width is at most 4096 pixels and the height at most
+		 2304, subject to the H.264 Level 5.2 macroblock limit at 60
+		 fps.
+
+     --video-quality low|medium|high|best
+		 Select the encoding quality for MP4 or WebM.  The default is
+		 high.	Lower settings reduce file size.  Higher settings
+		 preserve finer detail.
 
      --browser true
 		 Browser executable that watch opens. Setting to 0 opens no
@@ -247,20 +333,18 @@ OPTIONS
 		 untrusted diagrams.
 
      --force-appendix false
-		 Add a numbered appendix for tooltips and links to SVG
-		 exports, including each frame of an animated SVG.  PNG
-		 exports include an appendix by default.  Set the SVG
-		 preference in the diagram with vars: {d2-config:
-		 {force-appendix: true}}.  An explicit flag or
-		 D2_FORCE_APPENDIX environment variable overrides the
-		 diagram..
+		 Add a numbered appendix for tooltips and links to SVG and
+		 video exports and to storyboard panels.  Ordinary PNG exports
+		 include an appendix by default.  Set this preference in the
+		 diagram with vars: {d2-config: {force-appendix: true}}.  An
+		 explicit flag or D2_FORCE_APPENDIX environment variable
+		 overrides the diagram..
 
-     --target	 Target board to render. Pass an empty string to target root
-		 board. If target ends with '*', it will be rendered with all
-		 of its scenarios, steps, and layers. Otherwise, only the
-		 target board will be rendered. E.g. --target='' to render
-		 root board only or --target='layers.x.*' to render layer 'x'
-		 with all of its children.
+     --target	 Target board to render. Pass '' for the root board alone or
+		 '*' for all boards.  A plain target such as 'steps.s1'
+		 renders only that board, skipping its incoming transition.
+		 Use 'steps.s1.*' to include its children and play its
+		 incoming transition in an animated export.
 
      -d, --debug
 		 Print debug logs.
@@ -270,12 +354,23 @@ OPTIONS
 		 compilations. This should be disabled if images might change.
 
      --timeout 120
-		 The maximum number of seconds that D2 runs for before timing
-		 out and exiting. When rendering a large diagram, it is
-		 recommended to increase this value.
+		 Set the maximum render time in seconds.  Video exports have
+		 no default timeout..
 
      --check false
 		 With fmt, exit with status 1 if an input needs formatting.
+
+     --warn rule
+		 With validate, enable an optional warning.  Choose unmatched-
+		 glob or overwritten-style. Repeat to enable both.
+
+     --max-warnings count
+		 With validate, fail when the number of warnings exceeds this
+		 nonnegative limit.  By default warnings alone do not fail
+		 validation.
+
+     --json	 With validate, write a versioned JSON diagnostic report to
+		 standard output.
 
      --diff false
 		 With fmt, print a unified diff instead of writing formatted
@@ -295,8 +390,8 @@ OPTIONS
 
      --stdout-format string
 		 Set the output format when writing to stdout. Supported
-		 formats are: png, svg, ascii, txt, pdf, pptx, gif. Only used
-		 when output is set to stdout (-).
+		 formats are: png, svg, ascii, txt, pdf, pptx, gif, mp4, webm.
+		 Only used when output is set to stdout (-).
 
      --no-xml-tag false
 		 Omit XML tag (<?xml ...?>) from output SVG files. Useful when
@@ -304,6 +399,18 @@ OPTIONS
 
      --omit-version false
 		 omit D2 version from generated image.
+
+     --title string
+		 Accessible title emitted as the root SVG <title> element with
+		 role="img" and aria-labelledby.  Set with D2_TITLE or
+		 vars.d2-config.title.	The flag takes precedence over the
+		 environment, which takes precedence over the file.
+
+     --description string
+		 Accessible description emitted as the root SVG <desc> element
+		 with role="img" and aria-labelledby.  Set with D2_DESCRIPTION
+		 or vars.d2-config.description.  The flag takes precedence
+		 over the environment, which takes precedence over the file.
 
      --ascii-mode extended
 		 ASCII rendering mode for text outputs. Options: 'standard'
@@ -328,26 +435,69 @@ SUBCOMMANDS
 		 Opens the file in playground, an online web viewer
 		 (https://play.d2lang.com)
 
-     validate file.d2
-		 Validates file.d2
+     validate file.d2 | -
+		 Compile the input and report source warnings on standard
+		 error.  Pass - to read from standard input.  Use --warn to
+		 enable optional warnings, --max-warnings 0 to fail on any
+		 warning, or --json for structured diagnostics.
+
+     storyboard file.d2 [board.png]
+		 Render one PNG contact sheet with board names and playback
+		 timestamps.  The sheet includes every drawable board and uses
+		 remaining panels for intermediate motion.  All panels use a
+		 shared viewport, as in animated SVG playback.	The sheet
+		 holds up to 64 panels and fits frames to a fixed panel size
+		 regardless of the source export scale.  It uses the diagram's
+		 animation timing and accepts the same layout and timing
+		 overrides as GIF export.  The default interval is 1000
+		 milliseconds.	The default output for film.d2 is
+		 film.storyboard.png.  Pass - to read source or write the PNG
+		 on standard output.
+
+     lint --motion file.d2
+		 Check the playback timeline for crowded transitions, short-
+		 lived labels, hidden caption targets, and possible shape ID
+		 replacements.	Print findings with file, line, column, board,
+		 and rule.  The command exits with status 1 when it finds a
+		 warning and 0 when the input passes.
 
      lsp [--stdio]
 		 Runs the D2 language server on standard input and output for
-		 editors.
+		 editors.  Editors receive compile errors and default source
+		 warnings.  Each warning includes a rule code and a source
+		 range.
 
      mcp	 Run a Model Context Protocol server on standard input and
 		 standard output.  AI clients can read the D2 language guide,
-		 check diagrams for errors, and render PNG, SVG or text.  The
-		 server denies local file access by default.  Use --root dir
-		 or D2_MCP_ROOT to allow .d2 source files and local images
-		 beneath that directory.  Diagram paths and their symbolic
-		 link targets must end in .d2.	Use --no-ui or D2_MCP_NO_UI to
-		 disable the inline diagram viewer.  Set the per-call time
-		 limit with --timeout seconds or D2_MCP_TIMEOUT.  The default
-		 is 60 seconds and the accepted range is 1 through 600.  When
-		 a call reaches its deadline, the server asks the renderer to
-		 stop.	If the renderer finishes successfully, the server
-		 returns the completed diagram.
+		 check diagrams for errors and default source warnings, render
+		 PNG, SVG or text, and review animations with the storyboard
+		 and lint_motion tools.  The server denies local file access
+		 by default.  Use --root dir or D2_MCP_ROOT to allow .d2
+		 source files and local images beneath that directory.
+		 Diagram paths and their symbolic link targets must end in
+		 .d2.  Use --no-ui or D2_MCP_NO_UI to disable the inline
+		 diagram viewer.  Set the per-call time limit with --timeout
+		 seconds or D2_MCP_TIMEOUT.  The default is 60 seconds and the
+		 accepted range is 1 through 600.  When a call reaches its
+		 deadline, the server asks the renderer to stop.  If the
+		 renderer finishes successfully, the server returns the
+		 completed diagram.
+
+     serve	 Runs an HTTP server responding to /healthz and /render/*
+		 requests (for example /render/svg, /render/png, /render/txt,
+		 /render/ascii, /render/gif, /render/pdf, and /render/pptx).
+		 Send raw D2 source in a POST request body, or pass URL-
+		 encoded compressed D2 source via GET with ?script=<urlenc>.
+		 Render options can be overridden per request via query
+		 parameters (such as layout, theme, dark-theme, sketch, pad,
+		 center, scale, target, bundle, force-appendix,
+		 animate-interval, animate-duration, animate-progress,
+		 animate-progress-color, title, description, ascii, and
+		 ascii-mode).  Local-file reads and host system-font fallback
+		 remain disabled by default unless --allow-local-files or
+		 D2_ALLOW_LOCAL_FILES is explicitly enabled, and --timeout
+		 controls the per-request render deadline (1 to 600 seconds,
+		 default 120).
 
 ENVIRONMENT VARIABLES
      Many flags can also be set with environment variables.
@@ -414,6 +564,12 @@ ENVIRONMENT VARIABLES
      D2_ANIMATE_DURATION
 	     See --animate-duration flag.
 
+     D2_ANIMATE_PROGRESS
+	     See --animate-progress flag.
+
+     D2_ANIMATE_PROGRESS_COLOR
+	     See --animate-progress-color flag.
+
      D2_TIMEOUT
 	     See --timeout flag.
 
@@ -443,6 +599,12 @@ ENVIRONMENT VARIABLES
 
      OMIT_VERSION
 	     See --omit-version
+
+     D2_TITLE
+	     See --title flag.
+
+     D2_DESCRIPTION
+	     See --description flag.
 
 AUTHORS
      D2 contributors

@@ -12,7 +12,8 @@ import SequenceDiagramsLifeline from '@site/static/d2/sequence-diagrams-lifeline
 
 # Sequence Diagrams
 
-Sequence diagrams are created by setting `shape: sequence_diagram` on an object.
+Sequence diagrams are created by setting `shape: sequence-diagram` on an object (the legacy
+`shape: sequence_diagram` spelling still renders with v1 rules and a deprecation warning).
 
 <CodeBlock className="language-d2">
     {SequenceDiagrams1}
@@ -39,7 +40,7 @@ For example:
 
 Outside of a sequence diagram, there would be multiple instances of `alice` and `bob`,
 since they have different container scopes. But when nested under `shape:
-sequence_diagram`, they refer to the same `alice` and `bob`.
+sequence-diagram`, they refer to the same `alice` and `bob`.
 
 ### Ordering
 
@@ -51,7 +52,7 @@ This includes actors. You don't have to explicitly define actors (except when th
 appear in a group), but if you want to define a specific order, you should.
 
 ```d2
-shape: sequence_diagram
+shape: sequence-diagram
 # Remember that semicolons allow multiple objects to be defined in one line
 # Actors will appear from left-to-right as a, b, c, d...
 a; b; c; d
@@ -103,7 +104,7 @@ A group in D2 is also known elsewhere as a "fragment", "edge group", and "frame"
 :::
 
 We saw an example of this in an earlier example when explaining scoping rules. More
-formally, a group is a container within a `sequence_diagram` shape which is not connected
+formally, a group is a container within a `sequence-diagram` shape which is not connected
 to anything but has connections or objects inside.
 
 <CodeBlock className="language-d2">
@@ -158,6 +159,33 @@ Lifeline edges (those lines going from top-down) inherit the actor's `stroke` an
 </CodeBlock>
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-lifeline.svg2')}}></div>
+
+### Options and branched groups
+
+Configure sequence diagrams with `shape` options (`numbered: true` numbers messages in
+timeline order; `mirrored: true` repeats participant headers at the bottom) and divide
+frames into named alternatives with `shape: edge-group { branched: true }`:
+
+```d2
+checkout: {
+  shape: sequence-diagram {
+    numbered: true
+    mirrored: true
+  }
+  buyer -> api: Pay
+  outcome: {
+    shape: edge-group {
+      branched: true
+    }
+    approved: {
+      api -> buyer: 200 OK
+    }
+    declined: {
+      api -> buyer: 402 Declined
+    }
+  }
+}
+```
 
 ## Glossary
 

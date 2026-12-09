@@ -7,7 +7,7 @@ import Tables3 from '@site/static/d2/tables-3.d2';
 
 ## Basics
 
-You can easily diagram entity-relationship diagrams (ERDs) in D2 by using the `sql_table` shape. Here's a minimal example:
+You can easily diagram entity-relationship diagrams (ERDs) in D2 by using the `sql-table` shape (underscore spelling `sql_table` is also accepted). Here's a minimal example:
 
 <CodeBlock className="language-d2">
     {Tables1}
@@ -23,17 +23,25 @@ shorten:
 
 | constraint  | short |
 | ----------- | ----- |
-| primary_key | PK    |
-| foreign_key | FK    |
+| primary-key | PK    |
+| foreign-key | FK    |
 | unique      | UNQ   |
 
 But you can set any constraint you'd like. It just won't be shortened if unrecognized.
 
 :::info
-You can also specify multiple constraints with an array.
+You can specify multiple constraints with an array (`x: int { constraint: [primary-key; unique] }`),
+or declare a composite primary key on the table with `shape.primary-key`:
 
 ```d2
-x: int { constraint: [primary_key; unique] }
+memberships: {
+  shape: sql-table {
+    primary-key: [tenant_id; user_id]
+  }
+  tenant_id: uuid
+  user_id: uuid
+  role: text
+}
 ```
 :::
 
@@ -42,7 +50,7 @@ If you'd like to use a reserved keyword, wrap it in quotes.
 
 ```d2
 my_table: {
-  shape: sql_table
+  shape: sql-table
   "label": string
 }
 ```
@@ -65,7 +73,7 @@ connections point to the exact row.
 
 ## Example
 
-Like all other shapes, you can nest `sql_tables` into containers and define edges
+Like all other shapes, you can nest `sql-table`s into containers and define edges
 to them from other shapes. Here's an example:
 
 <CodeBlock className="language-d2">
