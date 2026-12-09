@@ -248,6 +248,13 @@ carry that glob as well.
 ## Changing defaults
 
 One common use case of globs is to change the default styling of a theme.
+A shape or connection can override a glob's default with a class or by setting
+the property directly. See [Overriding classes](./classes.md#overriding-classes)
+for an example and a note about earlier versions.
+
+This precedence determines which value appears after a glob matches. Filters
+are evaluated before classes are applied. To select shapes that use a specific
+class, match the class name with `&class`.
 
 <CodeBlock className="language-d2">
     {Defaults}

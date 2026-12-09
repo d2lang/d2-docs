@@ -35,8 +35,29 @@ a -> b
 
 ## Overriding classes
 
-If your object defines an attribute that the class also has defined, the object's
-attribute overrides the class attribute.
+D2 resolves each property separately. A value written directly on a shape or
+connection takes precedence over the value from its class. The class takes
+precedence over a value supplied by a [glob](./globs.md). This ordering holds
+even when the glob appears last.
+
+```d2
+classes.warning.style.fill: orange
+
+normal
+slow: {class: warning}
+offline: {class: warning; style.fill: red}
+
+*.style.fill: lightblue
+```
+
+Here, `normal` gets the light blue default, `slow` gets the orange class fill,
+and `offline` keeps its explicit red fill. In D2 v0.11.0 and earlier, a glob
+could override a class or a value written directly on a shape.
+
+The same rule applies across steps. For example, if a connection starts with
+an explicit `style.opacity: 0`, reveal it with `(a -> b)[0].style.opacity: 1`.
+To reveal many connections with a glob, use a glob for their initial opacity
+as well.
 
 <CodeBlock className="language-d2">
     {StyleClasses2}
