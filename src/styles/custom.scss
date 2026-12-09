@@ -1,7 +1,7 @@
-@import "./fonts.scss";
-@import "./navbar.scss";
-@import "./search.scss";
-@import "./sidebar.scss";
+@use "./fonts.scss";
+@use "./navbar.scss";
+@use "./search.scss";
+@use "./sidebar.scss";
 
 :root {
   --ifm-color-primary: var(--blue-600);
