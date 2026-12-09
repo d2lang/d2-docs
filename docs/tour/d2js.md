@@ -53,7 +53,7 @@ Save this as `index.html` to display the SVG without a bundler.
 <title>D2.js example</title>
 <img id="diagram" alt="Client connects to server">
 <script type="module">
-  import { D2 } from "https://esm.sh/@d2lang/d2@0.2.0";
+  import { D2 } from "https://esm.sh/@d2lang/d2";
 
   const d2 = new D2();
   try {
@@ -84,7 +84,10 @@ const { diagram, renderOptions } = await d2.compile(source);
 const svg = await d2.render(diagram, renderOptions);
 ```
 
-Use `await d2.format(source)` to [format D2](/tour/auto-formatter/) in an editor.
+Use `await d2.validate(source)` to check D2 source and virtual imports without running
+layout, `await d2.format(source)` to [format D2](/tour/auto-formatter/) in an editor, and
+`title` / `description` in `renderSVG()` or `render()` options to emit accessible SVG
+metadata.
 To share it in the Playground, put the result of `await d2.encode(source)` in the
 URL’s `script` parameter. See the [D2.js reference](https://github.com/d2lang/d2/tree/master/d2js/js#readme)
 for examples and options.

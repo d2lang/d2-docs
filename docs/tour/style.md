@@ -82,7 +82,7 @@ CSS color name, hex code, or a subset of CSS gradient strings.
 
 <br/>
 
-For `sql_table`s and `class`es, `stroke` is applied as `fill` to the body (since `fill` is
+For `sql-table`s and `class`es, `stroke` is applied as `fill` to the body (since `fill` is
 already used to control header's `fill`).
 
 <div style={{width: "600px", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-table-stroke.svg2')}}></div>
@@ -99,7 +99,7 @@ CSS color name, hex code, or a subset of CSS gradient strings.
 
 <br/>
 
-For `sql_table`s and `class`es, `fill` is applied to the header.
+For `sql-table`s and `class`es, `fill` is applied to the header.
 
 <div style={{width: "600px", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-table-fill.svg2')}}></div>
 
@@ -126,9 +126,20 @@ Available patterns:
 
 <div style={{width: "400px", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-fill-pattern.svg2')}}></div>
 
+For `dots` and `lines`, you can customize the pattern color with `style.fill-pattern.color`
+or a map under `style.fill-pattern`:
+
+```d2
+x.style.fill-pattern: dots {
+  color: white
+}
+```
+
 ## Stroke Width
 
-Integer between `1` and `15`.
+Number between `0` and `15` (decimal values such as `1.5` are supported). Leaf shapes and
+connections default to `1.5`, and containers default to `1` at `30%` border opacity
+(preserving C4, sequence diagrams, and double-bordered themes).
 
 <CodeBlock className="language-d2">
     {StylesStrokeWidth}
@@ -148,7 +159,10 @@ Integer between `0` and `10`.
 
 ## Border Radius
 
-Integer between `0` and `20`.
+Integer between `0` and `20`. By default, leaf rectangles use `6`, containers use `10`, and
+orthogonal connection bends use `8`, while `sql-table`, `class`, and sharp themes
+(`Terminal`, `Terminal Grayscale`, and `Origami`) stay at `0`. Set `style.border-radius: 0`
+to opt out on any shape.
 
 <CodeBlock className="language-d2">
     {StylesBorderRadius}
@@ -158,8 +172,8 @@ Integer between `0` and `20`.
 
 :::info
 `border-radius` works on connections too, which controls how rounded the corners are. This
-only applies to layout engines that use corners (e.g. ELK), and of course, only has effect
-on connections whose routes have corners.
+applies to layout engines that use orthogonal corners (e.g. TALA and ELK), and of course,
+only has effect on connections whose routes have corners.
 :::
 
 Specifying a very high value creates a "pill" effect.
@@ -212,7 +226,8 @@ Specifying a very high value creates a "pill" effect.
 
 ## Font
 
-Currently the only option is to specify `mono`. More coming soon.
+Set `mono` for monospace, or `default` to reset a monospaced theme or override back to the
+diagram's regular font.
 
 <CodeBlock className="language-d2">
     {StylesFont}
@@ -242,7 +257,7 @@ CSS color name, hex code, or a subset of CSS gradient strings.
 
 <br/>
 
-For `sql_table`s and `class`es, `font-color` is applied to the header text only (theme
+For `sql-table`s and `class`es, `font-color` is applied to the header text only (theme
 controls other colors in the body).
 
 <div style={{width: "600px", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-table-color.svg2')}}></div>

@@ -116,10 +116,17 @@ To override the default arrowhead shape or give a label next to arrowheads, defi
 - `cross`
 :::
 
-:::info
-It's recommended the arrowhead labels be kept short. They do not go through
-autolayout for optimal positioning like regular labels do, so long arrowhead labels are
-more likely to collide with surrounding objects.
+:::info Endpoint labels
+Endpoint labels (`source-arrowhead.label` / `target-arrowhead.label`) render as upright
+theme-aware pills that honor `style.*` (`fill`, `stroke`, `stroke-width`, `border-radius`,
+`font-color`, `font-size`, `bold`, `italic`, `underline`, `font`, `opacity`, and
+`text-transform`; set `style.fill: transparent` for bare text). On straight horizontal
+connections, they default below the wire and flip to the clear side when a connection
+caption is nearby.
+
+Keep arrowhead labels short for readability; TALA reserves space for them during layout, and
+you can [animate endpoint labels along connections](./animation.md#travel-endpoint-labels)
+between steps.
 :::
 
 :::caution

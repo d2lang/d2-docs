@@ -12,6 +12,7 @@ On the CLI, you may export `.d2` into
 * [MP4](#mp4)
 * [ASCII](#ascii)
 * [Stdout](#stdout)
+* [HTTP server](#http-server)
 
 ## SVG
 
@@ -42,6 +43,25 @@ encoding of "my-shape").
 `d2-1234567890`) used for clip paths, gradients, and other SVG elements to prevent
 conflicts when multiple diagrams are on the same page.
 :::
+
+### Accessible metadata
+
+Set `vars.d2-config.title` and `vars.d2-config.description` (or `--title` / `--description`
+and `D2_TITLE` / `D2_DESCRIPTION`) to emit `role="img"`, `aria-labelledby`, and
+diagram-scoped `<title>` / `<desc>` elements on static and animated SVGs.
+
+```d2
+vars: {
+  d2-config: {
+    title: Payment Pipeline
+    description: Checkout API writes ledger entries and fans out events through an outbox queue.
+  }
+}
+
+api -> ledger -> outbox
+```
+
+Flags take precedence over environment variables, which take precedence over `vars.d2-config`.
 
 ## PNG
 
@@ -80,7 +100,7 @@ with composition (e.g. diagram with multiple Layers, Scenarios, Steps).
 
 ## WebM
 
-Run `d2 in.d2 out.webm` on D2’s development branch to export a VP9 video.
+Run `d2 in.d2 out.webm` to export a VP9 video.
 Install FFmpeg 5.1 or newer with the `libvpx-vp9` encoder and make sure
 `ffmpeg` is on your `PATH`.
 
@@ -119,7 +139,7 @@ manually.
 
 ## MP4
 
-On D2's development branch, use a `.mp4` output filename to play the boards once
+Use a `.mp4` output filename to play the boards once
 as an H.264 video. Install FFmpeg 5.1 or newer with the `libx264` encoder and make
 sure `ffmpeg` is on your `PATH`.
 
@@ -204,5 +224,21 @@ For image, document, or text output, select the format the same way. For example
 echo "x -> y" | d2 --stdout-format=png - - > example.png
 ```
 
-Supported formats are `svg`, `png`, `pdf`, `pptx`, `gif`, and `ascii` (`txt` also works).
-The development branch also supports `--stdout-format=webm` and `--stdout-format=mp4`.
+Supported formats are `svg`, `png`, `pdf`, `pptx`, `gif`, `mp4`, `webm`, and `ascii` (`txt` also works).
+
+## HTTP server
+
+Run `d2 serve` to start a built-in HTTP render daemon without external dependencies.
+
+```shell
+d2 serve --host localhost --port 8080
+curl -X POST --data-binary @in.d2 "http://localhost:8080/render/svg?layout=tala&theme=0" -o out.svg
+```
+
+Endpoints include `/healthz` and `/render/*` (`svg`, `png`, `txt`, `ascii`, `gif`, `pdf`,
+and `pptx`). Send raw D2 source in a `POST` body or compressed source via `GET ?script=...`,
+and override render options with query parameters (`layout`, `theme`, `dark-theme`, `sketch`,
+`pad`, `center`, `scale`, `target`, `bundle`, `force-appendix`, `animate-interval`,
+`animate-duration`, `animate-progress`, `animate-progress-color`, `title`, `description`,
+`ascii`, and `ascii-mode`). Local file reads remain disabled unless `--allow-local-files` is
+explicitly enabled; see the [CLI manual](./man.md) for all flags.

@@ -118,12 +118,14 @@ Notice that in the below example, globs only apply to the scope they are specifi
 :::info
 Notice how `machine B` was not captured. Similar to the exception with `* -> *` omitting
 self-connections, recursive globs in connections also make an exception for practical
-diagramming: it only applies to non-container (AKA leaf) shapes.
+diagramming: it only applies to non-container (AKA leaf) shapes. Recursive `**` globs also
+skip reserved subtrees and ignore inapplicable implicit fields.
 :::
 
 ## Filters
 
-Use `&` to filter what globs target. You may use any reserved keyword to filter on.
+Use `&` to filter what globs target. You may use any reserved keyword—including shape
+options such as `&shape.orthogonal: false` or `&shape.numbered: true`—to filter on.
 
 <CodeBlock className="language-d2">
     {GlobsFilter}

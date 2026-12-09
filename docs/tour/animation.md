@@ -61,7 +61,7 @@ d2 --animate-duration=300 input.d2 output.gif
 
 ### Playback progress
 
-On D2's development branch, setting a positive `animate-interval` in the source or on
+Setting a positive `animate-interval` in the source or on
 the CLI shows a faint progress track along the bottom of an animated SVG, GIF, MP4,
 or WebM. The full track is visible from the first frame. It fills from left to
 right over the whole animation, including the time each board is held. Narrow
@@ -187,6 +187,17 @@ To send custom artwork with its own colors, set `icon` to an image.
 
 To run the example, save <a href="/bespoke-d2/log-square.svg" download="log-square.svg">log-square.svg</a> and
 <a href="/bespoke-d2/alert-triangle.svg" download="alert-triangle.svg">alert-triangle.svg</a> beside the D2 file.
+
+## Travel endpoint labels
+
+Move the same text from `source-arrowhead` to `target-arrowhead` (or the reverse) in the
+next step and D2 carries the pill along the connection. Clearing a resting label at a node
+while a new label appears on an adjacent connection hands it off directly across the shared
+node, keeping shapes and routes steady across steps. Style endpoint pills with
+`source-arrowhead.style.*` or `target-arrowhead.style.*` (or set `style.fill: transparent`
+for bare text).
+
+<AnimationExample name="endpoint-labels" width={588} height={75} alt="A req pill glides from Client to API, then hands off a purple job-7 pill to Worker as a green 200 OK pill returns to Client." open />
 
 ## Change a gradient
 

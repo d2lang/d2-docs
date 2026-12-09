@@ -47,6 +47,8 @@ These are mentioned in other parts of the doc and aggregated here:
 - `width` and `height` on containers are supported by TALA and ELK. These keywords work on
   non-containers in all layout engines.
 - `top` and `left` to lock positions only work in TALA.
+- `shape: hierarchy` (and `shape: hierarchy { orthogonal: false }`) for layered scopes and
+  non-orthogonal hierarchy routing works in TALA.
 - Connections from ancestors to descendants (e.g. a container to its child) do not work in
   Dagre.
 

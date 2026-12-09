@@ -50,7 +50,9 @@ Keys are case-insensitive, so `postgresql` and `postgreSQL` will reference the s
 <div className="embedSVG overflow" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/shapes-3.svg2')}}></div>
 
 There are other values that `shape` can take, but they're special types that are covered
-in the next section.
+in the next section (including `sql-table`, `class`, `sequence-diagram`, `image`, and
+TALA's [`shape: hierarchy`](./tala.md#hierarchies)). `package` shapes place `top-left` and
+`top-center` labels inside the top tab when they fit.
 :::
 
 ## 1:1 Ratio shapes

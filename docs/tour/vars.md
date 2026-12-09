@@ -75,10 +75,10 @@ d2 --layout=elk --theme=4 --dark-theme=200 --pad=0 --sketch --center input.d2
 <div style={{width: 400}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/vars-config.svg2')}}></div>
 
 :::info Precedence
-For top-level settings such as `theme-id` and `pad`, flags and environment variables take precedence.
+For top-level settings such as `theme` (`theme-id` also works) and `pad`, flags and environment variables take precedence.
 
 In other words, if you call `D2_PAD=2 d2 --theme=1 input.d2`, it doesn't matter what
-`theme-id` and `pad` are set to in `input.d2`'s `d2-config`; it will use the options from
+`theme` and `pad` are set to in `input.d2`'s `d2-config`; it will use the options from
 the command.
 :::
 
@@ -87,11 +87,11 @@ the command.
 and text decorations between layers and scenarios. See the [animation configuration](./animation.md#configuration).
 Use `animate-progress` and `animate-progress-color` to control the
 [playback progress line](./animation.md#playback-progress).
+Use `title` and `description` to emit [accessible SVG metadata](./exports.md#accessible-metadata).
 
 ### Output scale and SVG appendix
 
-On D2's development branch (`master`), you can set `scale` and `force-appendix`
-in the diagram. These source options are available in D2 v0.10.0 and later.
+You can set `scale` and `force-appendix` in the diagram (available in D2 v0.10.0 and later).
 
 ```d2
 vars: {
