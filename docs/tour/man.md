@@ -4,7 +4,7 @@ pagination_next: tour/exports
 
 # CLI manual
 
-This is the CLI manual for D2 v0.11.0. Run `man d2` to see the manual for your installed version.
+This is the CLI manual for D2 v0.11.0, which still includes Dagre. See [the layout migration guide](/tour/dagre/) for the next release. Run `man d2` to see the manual for your installed version.
 
 To connect an AI client, see [MCP server & AI tools](/tour/mcp/).
 

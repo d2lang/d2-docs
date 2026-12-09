@@ -18,8 +18,7 @@ The examples system works by:
 
 3. **Generating SVGs**: For each D2 file, the script generates SVG outputs using the D2 CLI with different layout engines
 
-4. **Creating documentation pages**: The script generates three markdown files in `docs/examples/`:
-   - `dagre.md`
+4. **Creating documentation pages**: The script generates two markdown files in `docs/examples/`:
    - `elk.md`
    - `tala.md`
 
@@ -27,10 +26,11 @@ The examples system works by:
 
 Examples can be targeted to specific layout engines by suffixing the filename:
 
-- `example-name` - Generates for all three layout engines
-- `example-name-dagre` - Only generates for Dagre layout
+- `example-name` - Generates for both supported layout engines
 - `example-name-elk` - Only generates for ELK layout
 - `example-name-tala` - Only generates for TALA layout
+
+The historical Dagre gallery and its existing SVGs are retained when regenerating examples.
 
 ## Generated files
 

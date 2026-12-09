@@ -1,57 +1,20 @@
 ---
-pagination_next: tour/elk
+sidebar_label: Migrating from Dagre
 ---
 
-# Dagre
+# Migrating from Dagre
 
-**[🔗 Gallery](/examples/dagre)**
+Dagre is the default layout in D2 v0.11.0. The next release uses [TALA](/tour/tala/)
+by default and removes built-in Dagre support. Layout geometry can change even when
+the shapes and connections in your source are unchanged.
 
-Dagre is D2's default layout engine.
+1. On v0.11.0, render a representative diagram with `d2 --layout=tala input.d2 preview.svg`.
+   Try [ELK](/tour/elk/) with `--layout=elk` if you prefer a layered layout.
+2. Remove `--layout=dagre`, `D2_LAYOUT=dagre`, or `layout-engine: dagre`. Select
+   `tala` explicitly to use the same engine on v0.11.0 and the new release.
+3. Remove `--dagre-nodesep`, `--dagre-edgesep`, and their `vars.d2-config.data` keys
+   `dagre-nodesep` and `dagre-edgesep`. ELK has its own [spacing options](/tour/elk/).
+4. Rebuild checked-in images and review their spacing, connections, and labels.
 
-## Reference
-
-[https://github.com/dagrejs/dagre](https://github.com/dagrejs/dagre)
-
-## Spacing
-
-You can set Dagre spacing in `vars.d2-config.data` (available in D2 v0.10.0 and later).
-
-```d2
-vars: {
-  d2-config: {
-    data: {
-      dagre-nodesep: 120
-      dagre-edgesep: 40
-    }
-  }
-}
-
-gateway -> api
-gateway -> worker
-```
-
-`dagre-nodesep` controls the spacing between nodes in the same rank (default 60
-pixels). `dagre-edgesep` controls the spacing between edges (default 20 pixels).
-Both take nonnegative whole numbers. Each value in the diagram takes precedence
-over its corresponding CLI flag, `--dagre-nodesep` or `--dagre-edgesep`.
-
-## Pros
-
-- Very fast.
-- Battle tested (thanks to MermaidJS, which exclusively uses Dagre for its flowcharts).
-- Generally good results.
-- Theory behind algorithms are the papers that power Graphviz.
-- Renders hierarchical layouts well.
-
-## Cons
-
-- Unmaintained. Development stopped in 2018.
-- Makes some inexplicable edge routing decisions occasionally
-  ([https://github.com/dagrejs/dagre/issues/256](https://github.com/dagrejs/dagre/issues/256)).
-- Layout algorithm is strictly hierarchical, even if underlying diagram is not
-  hierarchical.
-- Container child to another container (or another container child) is not natively
-  supported by dagre. D2 has added a shim to make it work, but there's some core algorithm
-  considerations that are missed due to the shim.
-- Multi-segment edge routes are curved, instead of orthogonal. Can result in unaesthetic
-  squiggly lines.
+To reproduce an old Dagre rendering, keep the original D2 version and fonts.
+The [Dagre gallery](/examples/dagre/) preserves examples from before the change.
