@@ -54,6 +54,11 @@ Here, `normal` gets the light blue default, `slow` gets the orange class fill,
 and `offline` keeps its explicit red fill. In D2 v0.11.0 and earlier, a glob
 could override a class or a value written directly on a shape.
 
+The same rule applies across steps. For example, if a connection starts with
+an explicit `style.opacity: 0`, reveal it with `(a -> b)[0].style.opacity: 1`.
+To reveal many connections with a glob, use a glob for their initial opacity
+as well.
+
 <CodeBlock className="language-d2">
     {StyleClasses2}
 </CodeBlock>
