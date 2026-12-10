@@ -44,12 +44,11 @@ pipeline: {
 
 ## Seeds
 
-TALA automatically picks a search size. Flat flowcharts can finish with a layered
-layout. For the general search, graphs with at least 24 nodes or edges start from
-one seed, and smaller graphs try three. Larger graphs also skip optional full
-placements for spacing and alternate ranks. To compare specific starts and
-enable the extended placement search, use `--tala-seeds=1,2,3` on the CLI or
-`vars.d2-config.data.tala-seeds` in D2 source.
+TALA compares three deterministic starting seeds by default, 1, 2 and 3, and
+selects the best complete layout. Use `--tala-seeds` on the CLI or
+`vars.d2-config.data.tala-seeds` in D2 source to choose a different list.
+Diagram settings take precedence over the CLI flag and the `D2_TALA_SEEDS`
+environment variable.
 
 ## Cons
 
