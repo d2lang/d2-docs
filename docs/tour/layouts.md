@@ -26,7 +26,8 @@ Select one with `d2 --layout=elk input.d2`, the `D2_LAYOUT` environment variable
 
 :::info Changing the default
 D2 v0.11.0 defaults to Dagre. The next release defaults to TALA and removes the built-in
-Dagre engine. You can preview the new default on v0.11.0 with `d2 --layout=tala input.d2`.
+Dagre engine. To see how your diagram changes, compare the output of
+`d2 input.d2` on v0.11.0 and on the new release. TALA on v0.11.0 uses an earlier layout search.
 If you already selected ELK, your diagram will keep using ELK. See the
 [Dagre migration guide](/tour/dagre/) for old files and CI configurations.
 :::
