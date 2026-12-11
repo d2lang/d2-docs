@@ -114,7 +114,7 @@ To export the same diagram at its natural size without the SVG appendix, run
 
 :::info `data`
 `data` holds key-value pairs that applications embedding D2 can read. Starting in v0.10.0,
-you can also set [ELK layout options](./elk.md#algorithms) here.
+you can also set [TALA seeds](./tala.md#seeds) and [ELK layout options](./elk.md#algorithms) here.
 These values take precedence over the corresponding CLI flags. This example sets the space
 between adjacent ELK layers to 100 pixels.
 

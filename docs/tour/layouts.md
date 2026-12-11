@@ -16,18 +16,20 @@ other layout engines support.
 
 ## Layout engines
 
-- [TALA](/tour/tala/) is D2's native layout engine for software architecture diagrams.
-  It supports orthogonal routing, nested directions, and fixed positions.
+- [TALA](/tour/tala/) is D2's native layout engine for software architecture diagrams
+  (default starting in v0.12.0). It supports orthogonal routing, nested directions, and
+  fixed positions.
 - [ELK](/tour/elk/) provides layered and other layouts with configurable spacing and ordering.
 
-Run `d2 layout` to list the engines in your installation and `d2 layout elk` for ELK's options.
+Run `d2 layout` to list the engines in your installation, and `d2 layout tala` or
+`d2 layout elk` for engine-specific options.
 Select one with `d2 --layout=elk input.d2`, the `D2_LAYOUT` environment variable, or
 `vars.d2-config.layout-engine` in the diagram.
 
 :::info Changing the default
-D2 v0.11.0 defaults to Dagre. The next release defaults to TALA and removes the built-in
-Dagre engine. To see how your diagram changes, compare the output of
-`d2 input.d2` on v0.11.0 and on the new release. TALA on v0.11.0 uses an earlier layout search.
+D2 v0.11.0 and earlier default to Dagre. Starting in D2 v0.12.0, TALA is the default and
+the built-in Dagre engine has been removed. To preview how your diagram changes, compare
+`d2 input.d2` on v0.11.0 with `d2 --layout=tala input.d2` (or with D2 v0.12.0).
 If you already selected ELK, your diagram will keep using ELK. See the
 [Dagre migration guide](/tour/dagre/) for old files and CI configurations.
 :::
@@ -38,12 +40,9 @@ Layout engines support different positioning and routing features.
 
 - `near` set to another object. `near` can be set to constants for all layout engines, but
   only TALA can use it to set to objects.
-- `width` and `height` on containers are supported by TALA and ELK. These keywords work on
-  non-containers in all layout engines.
 - `top` and `left` to lock positions only work in TALA.
 - `shape: hierarchy` (and `shape: hierarchy { orthogonal: false }`) for layered scopes and
   non-orthogonal hierarchy routing works in TALA.
-- Connections between an ancestor and its descendant work in both TALA and ELK.
 
 ## Direction
 
@@ -74,9 +73,8 @@ className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img
 ### Directions per container (TALA only)
 
 :::info
-Directions can only be set at a global level for all the layout engines except TALA. This
-is a limitation of their algorithms, which are hierarchical and only work in one
-direction. We are investigating ways to hack it to work.
+ELK only supports setting `direction` at the global level, while TALA supports setting
+directions per container.
 :::
 
 ```d2

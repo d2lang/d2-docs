@@ -74,12 +74,12 @@ hierarchical? Rarely, and laying it out that way changes the semantics.
 - Semantic: Turing test -- can you tell the layout was the work of an algorithm vs your
   coworker?
 
-Dagre was D2’s original default layout engine. Though it is among the best open-source layout engines (used by
+Dagre was D2's original default layout engine. Though it is among the best open-source layout engines (used by
 MermaidJS, perhaps the most popular text-to-diagram tool currently), it still leaves much
 to be desired. Dagre is unfortunately unmaintained, and only produces hierarchical
 layouts. Even if it were to be revived, the research papers it's based off of will not
 evolve out of hierarchical layouts. It also doesn't support containers, which is a
-non-starter for software architecture diagrams (D2 has shimmed support for it [2]).
+non-starter for software architecture diagrams (D2 shimmed support for it [2]).
 
 ### Plan
 
