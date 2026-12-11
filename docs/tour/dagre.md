@@ -14,9 +14,9 @@ across the CLI, Go library, D2.js, `d2 serve`, and language server.
 ## Migration steps
 
 1. On v0.11.0, save a representative diagram with `d2 --layout=dagre input.d2 before.svg`.
-2. Remove `--layout=dagre`, `D2_LAYOUT=dagre`, and `vars.d2-config.layout-engine: dagre`
-   (including imported config files). Select `tala` or `elk` explicitly if you need the
-   same engine on both v0.11.0 and v0.12.0.
+2. Remove `--layout=dagre` and `D2_LAYOUT=dagre`, and update `vars.d2-config.layout-engine: dagre`
+   (including imported config files). Running `d2 fmt` automatically replaces
+   `vars.d2-config.layout-engine: dagre` with `tala`, or select `elk` explicitly if needed.
 3. Remove `--dagre-nodesep`, `--dagre-edgesep`, and their `vars.d2-config.data` keys
    `dagre-nodesep` and `dagre-edgesep`.
 4. Render with TALA (`d2 input.d2 after.svg` on v0.12.0, or `d2 --layout=tala input.d2 after.svg`
