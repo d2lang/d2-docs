@@ -1,8 +1,12 @@
+---
+pagination_next: tour/elk
+---
+
 # TALA
 
 **[🔗 Gallery](/examples/tala)**
 
-D2's built-in layout and edge-routing engine designed specifically for software
+D2's built-in default layout and edge-routing engine, designed specifically for software
 architecture diagrams.
 
 ## Pros
@@ -44,9 +48,12 @@ pipeline: {
 
 ## Seeds
 
-TALA evaluates deterministic seeds (`[1,2,3]` by default) and picks the best complete
-layout. Override seeds with `--tala-seeds` on the CLI or `vars.d2-config.data.tala-seeds`
-in D2 source.
+TALA compares three deterministic starting seeds by default, 1, 2 and 3, and
+selects the best complete layout. Use `--tala-seeds` on the CLI,
+`D2_TALA_SEEDS` in the environment, or
+`vars.d2-config.data.tala-seeds` in D2 source to choose a different list.
+Diagram settings take precedence over `--tala-seeds`, which takes precedence
+over `D2_TALA_SEEDS`.
 
 ## Cons
 
