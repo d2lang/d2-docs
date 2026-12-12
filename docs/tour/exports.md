@@ -198,8 +198,7 @@ d2 --ascii-mode standard in.d2 out.txt
 
 ### Notes
 
-- ASCII supports TALA and ELK. Select an engine explicitly when you need matching
-  output across versions. D2 v0.11.0 uses ELK when the selected engine is Dagre.
+- ASCII supports TALA and ELK.
 - Some shapes are supported, like Person, but some shapes are hard to represent cleanly in
   ASCII. It's best to avoid using these shapes when the output is ASCII, but if it can't
   be avoided, in these cases, an icon on the top-left corner represents what the shape is

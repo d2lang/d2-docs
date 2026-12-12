@@ -30,8 +30,6 @@ Examples can be targeted to specific layout engines by suffixing the filename:
 - `example-name-elk` - Only generates for ELK layout
 - `example-name-tala` - Only generates for TALA layout
 
-The historical Dagre gallery and its existing SVGs are retained when regenerating examples.
-
 ## Generated files
 
 - SVG files are saved to `static/img/examples/`

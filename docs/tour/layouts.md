@@ -16,23 +16,14 @@ other layout engines support.
 
 ## Layout engines
 
-- [TALA](/tour/tala/) is D2's native layout engine for software architecture diagrams
-  (default starting in v0.12.0). It supports orthogonal routing, nested directions, and
-  fixed positions.
+- [TALA](/tour/tala/) is D2's native default layout engine for software architecture
+  diagrams. It supports orthogonal routing, nested directions, and fixed positions.
 - [ELK](/tour/elk/) provides layered and other layouts with configurable spacing and ordering.
 
 Run `d2 layout` to list the engines in your installation, and `d2 layout tala` or
 `d2 layout elk` for engine-specific options.
 Select one with `d2 --layout=elk input.d2`, the `D2_LAYOUT` environment variable, or
 `vars.d2-config.layout-engine` in the diagram.
-
-:::info Changing the default
-D2 v0.11.0 and earlier default to Dagre. Starting in D2 v0.12.0, TALA is the default and
-the built-in Dagre engine has been removed. To preview how your diagram changes, compare
-`d2 input.d2` on v0.11.0 with `d2 --layout=tala input.d2` (or with D2 v0.12.0).
-If you already selected ELK, your diagram will keep using ELK. See the
-[Dagre migration guide](/tour/dagre/) for old files and CI configurations.
-:::
 
 ### Layout-specific functionality
 

@@ -51,10 +51,7 @@ main() {
     base_name=$(basename "$d2_file" .d2)
 
     # Check if the test name ends with a specific layout engine
-    if echo "$base_name" | grep -q "\-dagre$"; then
-      # Dagre examples and their rendered assets are archived.
-      continue
-    elif echo "$base_name" | grep -q "\-elk$"; then
+    if echo "$base_name" | grep -q "\-elk$"; then
       # Only generate for ELK
       layouts="elk"
     elif echo "$base_name" | grep -q "\-tala$"; then
@@ -85,7 +82,7 @@ main() {
 
   # If no args provided, replace the examples directory with temp directory contents
   if [ $# -eq 0 ]; then
-    find ./static/img/examples -type f ! -name '*-dagre.svg2' -delete
+    rm -rf ./static/img/examples/*
     cp "$temp_output_dir"/* ./static/img/examples/
   fi
 
@@ -116,9 +113,7 @@ generate_examples_pages() {
   # Categorize examples while preserving order
   for base_name in $all_examples; do
     # Check if the test name ends with a specific layout engine
-    if echo "$base_name" | grep -q "\-dagre$"; then
-      continue
-    elif echo "$base_name" | grep -q "\-elk$"; then
+    if echo "$base_name" | grep -q "\-elk$"; then
       # Only for ELK (layout-specific)
       elk_examples="$elk_examples $base_name"
     elif echo "$base_name" | grep -q "\-tala$"; then

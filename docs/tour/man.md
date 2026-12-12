@@ -4,7 +4,7 @@ pagination_next: tour/exports
 
 # CLI manual
 
-This is the CLI manual for D2 v0.11.0, which still includes Dagre. See [the layout migration guide](/tour/dagre/) for D2 v0.12.0. Run `man d2` to see the manual for your installed version.
+This is the CLI manual for D2 v0.12.0. Run `man d2` to see the manual for your installed version.
 
 To connect an AI client, see [MCP server & AI tools](/tour/mcp/).
 
@@ -245,19 +245,16 @@ OPTIONS
 		 Browser executable that watch opens. Setting to 0 opens no
 		 browser.
 
-     -l, --layout dagre
-		 Set the diagram layout engine to the passed string. For a
-		 list of available options, run layout.
+     -l, --layout engine
+		 Select the layout engine. The default is TALA. Use
+		 --layout=elk to select ELK. Run d2 layout to list the engines
+		 in this build.
 
-     --dagre-nodesep pixels
-		 Set the spacing between nodes in a Dagre rank.
-
-     --dagre-edgesep pixels
-		 Set the spacing between edges in a Dagre layout.  Both Dagre
-		 settings accept nonnegative whole pixels.  Values in the
-		 diagram take precedence over the corresponding flags, for
-		 example vars: {d2-config: {data: {dagre-nodesep: 200;
-		 dagre-edgesep: 30}}}.
+     --tala-seeds seeds
+		 Comma-separated integer seeds for TALA layout search.	The
+		 default is 1,2,3.  Diagram settings in
+		 vars.d2-config.data.tala-seeds take precedence over this flag
+		 and D2_TALA_SEEDS.
 
      --elk-algorithm algorithm
 		 Select the ELK layout algorithm. The default is layered.
@@ -507,6 +504,9 @@ ENVIRONMENT VARIABLES
 
      D2_LAYOUT
 	     See -l[ayout] flag.
+
+     D2_TALA_SEEDS
+	     See --tala-seeds flag.
 
      D2_THEME
 	     See -t[heme] flag.

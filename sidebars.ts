@@ -64,7 +64,7 @@ const sidebars: SidebarsConfig = {
           type: "category",
           label: "Layout engines",
           link: { type: "doc", id: "tour/tala" },
-          items: ["tour/tala", "tour/elk", "tour/dagre"],
+          items: ["tour/tala", "tour/elk"],
         },
       ],
     },
