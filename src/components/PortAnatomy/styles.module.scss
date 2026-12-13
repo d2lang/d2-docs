@@ -1,0 +1,55 @@
+.figure {
+  margin: 1rem 0 0.75rem;
+
+  > p:empty {
+    display: none;
+  }
+
+  > p {
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+  }
+}
+
+.controls {
+  display: flex;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+
+  button {
+    flex: 1;
+    background: none;
+    color: inherit;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    padding: 0.6rem 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+
+    &:hover,
+    &[aria-pressed="true"] {
+      color: var(--ifm-color-primary);
+      border-bottom-color: currentColor;
+    }
+  }
+}
+
+.viewport {
+  margin: auto;
+  overflow: clip;
+  border-radius: 6px;
+
+  &:focus-within {
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: 2px;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: zoom-in;
+  }
+}

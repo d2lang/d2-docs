@@ -1,0 +1,10 @@
+direction: right
+orders: Orders {
+  submit: POST /orders {shape: port}
+  created: order.created {shape: port {marker: tab}}
+
+  submit -> Validate -> created
+}
+Web -> orders.submit
+Mobile -> orders.submit
+orders.created -> Fulfillment

@@ -51,6 +51,9 @@ gcloud: {
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-3.svg2')}}></div>
 
+A container can expose [ports](./ports.md) so that other shapes can connect
+to its inputs and outputs even when you hide the details inside.
+
 ## Reference parent
 
 Sometimes you want to reference something outside of the container from within. The

@@ -1,0 +1,11 @@
+direction: right
+mixer: Mixer {
+  mic: Mic {shape: port {side: left}}
+  aux: Aux {shape: port {side: top; marker: none}}
+  live: Live {shape: port {side: right; marker: tab}}
+  cue: "" {shape: port {side: bottom; marker: square}}
+}
+Booth -> mixer.mic
+Laptop -> mixer.aux
+mixer.live -> Stream
+mixer.cue -> Headphones

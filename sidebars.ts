@@ -24,6 +24,7 @@ const sidebars: SidebarsConfig = {
         "tour/shapes",
         "tour/connections",
         "tour/containers",
+        "tour/ports",
       ],
     },
     {
