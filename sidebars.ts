@@ -24,7 +24,6 @@ const sidebars: SidebarsConfig = {
         "tour/shapes",
         "tour/connections",
         "tour/containers",
-        "tour/ports",
       ],
     },
     {
@@ -34,6 +33,7 @@ const sidebars: SidebarsConfig = {
       items: [
         "tour/text",
         "tour/icons",
+        "tour/ports",
         "tour/sql-tables",
         "tour/uml-classes",
         "tour/sequence-diagrams",
