@@ -1,0 +1,64 @@
+.preview {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+
+  img {
+    display: block;
+    margin: 0;
+    width: 100%;
+    height: auto;
+  }
+}
+
+:global(html):has(.viewer[open]) {
+  overflow: hidden;
+}
+
+.viewer {
+  margin: auto;
+  padding: 0;
+  max-width: 96vw;
+  max-height: 96dvh;
+  border: none;
+  border-radius: 6px;
+  cursor: zoom-out;
+
+  &::backdrop {
+    background: rgb(0 8 28 / 75%);
+  }
+
+  button {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    width: 2rem;
+    height: 2rem;
+    background: white;
+    color: #122540;
+    border: 1px solid #abbad0;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  div {
+    max-width: 96vw;
+    max-height: 96dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  img {
+    display: block;
+    margin: 0;
+    width: clamp(64rem, min(96vw, 180dvh), 2442px);
+    max-width: none;
+    height: auto;
+  }
+}

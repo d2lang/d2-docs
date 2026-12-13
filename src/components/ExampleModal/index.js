@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import CodeBlock from "@theme/CodeBlock";
-import pako from "pako";
+import playgroundURL from "@site/src/playground.cjs";
 import ExternalLink from "@site/static/icons/externallink.svg";
 import "./styles.css";
 
@@ -53,29 +53,6 @@ const ExampleModal = ({ isOpen, onClose, title, svgContent, code, layout }) => {
     }
   };
 
-  const getPlaygroundURL = () => {
-    const playgroundURL = new URL("https://play.d2lang.com");
-    playgroundURL.searchParams.set("script", compressAndEncodeScript(code));
-    if (layout) {
-      playgroundURL.searchParams.set("layout", layout);
-    }
-    return playgroundURL.toString();
-  };
-
-  const base64url_encode = (buffer) => {
-    return btoa(Array.from(buffer, (b) => String.fromCharCode(b)).join(""))
-      .replace(/\+/g, "-")
-      .replace(/\//g, "_");
-  };
-
-  const compressAndEncodeScript = (script) => {
-    const textEncoder = new TextEncoder();
-    const uint8Array = textEncoder.encode(script);
-    const deflate = new pako.Deflate({ level: 9, windowBits: -15 });
-    deflate.push(uint8Array, true);
-    return base64url_encode(deflate.result);
-  };
-
   return (
     <div
       className="example-modal-overlay"
@@ -88,7 +65,7 @@ const ExampleModal = ({ isOpen, onClose, title, svgContent, code, layout }) => {
             <h2>{title}</h2>
             <a
               className="example-modal-playground"
-              href={getPlaygroundURL()}
+              href={playgroundURL(code, layout)}
               target="_blank"
               rel="noopener noreferrer"
             >

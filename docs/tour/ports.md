@@ -1,4 +1,5 @@
 import CodeBlock from '@theme/CodeBlock';
+import PortAnatomy from '@site/src/components/PortAnatomy';
 import Orders from '@site/static/bespoke-d2/ports-orders.d2';
 import Sides from '@site/static/bespoke-d2/ports-sides.d2';
 import Decision from '@site/static/bespoke-d2/ports-decision.d2';
@@ -8,9 +9,7 @@ import Decision from '@site/static/bespoke-d2/ports-decision.d2';
 A **port** gives a connection a named place to land on the edge of a shape.
 Follow the ports below to see how D2 draws this very diagram.
 
-<a href="/img/generated/anatomy.svg" target="_blank" rel="noopener noreferrer"><img src="/img/generated/anatomy.svg" width="2442" height="1263" style={{height: "auto"}} alt="D2 compiles anatomy.d2, measures the graph, places boxes with TALA, reconnects the saved pins and wires, then exports shapes and connections to render anatomy.svg." /></a>
-
-<a href="/img/generated/anatomy.svg" target="_blank" rel="noopener noreferrer">Open full-size SVG</a> · <a href="/bespoke-d2/anatomy.d2" download="anatomy.d2">Download anatomy.d2</a>
+<PortAnatomy alt="D2 compiles anatomy.d2, measures the graph, places boxes with TALA, reconnects the saved pins and wires, then exports shapes and connections to render anatomy.svg." />
 
 Look at the blue **sized** tab on the left edge of the layout box.
 From outside, `prepare.size -> layout.in` delivers the measured graph.
