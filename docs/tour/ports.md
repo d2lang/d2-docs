@@ -6,6 +6,10 @@ import Decision from '@site/static/bespoke-d2/ports-decision.d2';
 
 # Ports
 
+:::warning[AI DRAFT]
+TODO: fill out before release
+:::
+
 A **port** gives a connection a named place to land on the edge of a shape.
 Follow the ports below to see how D2 draws this very diagram.
 
