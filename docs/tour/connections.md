@@ -55,6 +55,9 @@ Backend -> Frontend
 be -> fe
 ```
 
+For a named endpoint on the edge of a shape, use a [port](./ports.md).
+Several connections can share the same port.
+
 ## Example
 
 <CodeBlock className="language-d2">

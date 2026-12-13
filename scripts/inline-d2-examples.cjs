@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const playgroundURL = require("../src/playground.cjs");
 
 function codeFence(source) {
   const runs = source.match(/`+/g) || [];
@@ -136,7 +137,7 @@ module.exports = function transform(
   }
 
   const components =
-    /^<CodeBlock\b[^>]*>\s*\{([\w$]+)\}\s*<\/CodeBlock>|^<(AnimationExample|AnnotationExample|ElkOptionExample|ExampleGrid|DonorList)\b[\s\S]*?\/>[ \t]*(?=\r?$)/gm;
+    /^<CodeBlock\b[^>]*>\s*\{([\w$]+)\}\s*<\/CodeBlock>|^<(AnimationExample|AnnotationExample|PortAnatomy|ElkOptionExample|ExampleGrid|DonorList)\b[\s\S]*?\/>[ \t]*(?=\r?$)/gm;
   // Consume each anchor as a unit so an image inside it keeps its link.
   // Skip inline code showing literal HTML. Block code is excluded by proseRanges.
   const mediaAndLinks =
@@ -160,6 +161,13 @@ module.exports = function transform(
       if (alias) {
         if (!imports.has(alias)) continue;
         value = codeFence(read(imports.get(alias)));
+      } else if (component === "PortAnatomy") {
+        const image = mediaMarkdown(
+          block.replace("<PortAnatomy", '<img src="/img/generated/anatomy.svg"'),
+          siteUrl,
+        );
+        const url = playgroundURL(read("bespoke-d2/anatomy.d2"), "tala");
+        value = image + "\n\n[Open in Playground](" + url + ")";
       } else if (component === "AnimationExample") {
         const name = /\bname="([\w-]+)"/.exec(block)?.[1];
         const alt = /\balt="([^"]*)"/.exec(block)?.[1];

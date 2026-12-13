@@ -23,7 +23,7 @@ import goGrammar from "shiki/languages/go.tmLanguage.json";
 import jsGrammar from "shiki/languages/javascript.tmLanguage.json";
 import shGrammar from "shiki/languages/shellscript.tmLanguage.json";
 
-import pako from "pako";
+import playgroundURL from "@site/src/playground.cjs";
 
 import "./CodeBlock.scss";
 
@@ -151,21 +151,6 @@ function D2CodeBlock(props) {
     }
   }
 
-  function base64url_encode(buffer) {
-    return btoa(Array.from(buffer, (b) => String.fromCharCode(b)).join(""))
-      .replace(/\+/g, "-")
-      .replace(/\//g, "_");
-  }
-
-  function compressAndEncodeScript() {
-    const textEncoder = new TextEncoder();
-    const uint8Array = textEncoder.encode(code);
-    const deflate = new pako.Deflate({ level: 9, windowBits: -15 });
-    deflate.push(uint8Array, true);
-
-    return base64url_encode(deflate.result);
-  }
-
   return (
     <section
       className={clsx("CodeBlock", props.containerClassName, {
@@ -189,15 +174,7 @@ function D2CodeBlock(props) {
         <button
           className="PlaygroundLink"
           onClick={() => {
-            const playgroundURL = new URL("https://play.d2lang.com");
-            playgroundURL.searchParams.set("script", compressAndEncodeScript());
-            if (props.layout) {
-              playgroundURL.searchParams.set("layout", props.layout);
-            }
-            if (props.ascii) {
-              playgroundURL.searchParams.set("ascii", "1");
-            }
-            window.open(playgroundURL, "_blank");
+            window.open(playgroundURL(code, props.layout, props.ascii), "_blank");
           }}
         >
           <div className="PlaygroundLink--Tooltip">{"Open in Playground"}</div>

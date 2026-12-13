@@ -20,6 +20,10 @@ _bespoke() {
     animation_file=${animation_source##*/}
     sh_c d2 --omit-version --pad 8 "$animation_source" "$output_dir/${animation_file%.d2}.svg"
   done
+  for port_source in ./static/bespoke-d2/anatomy.d2 ./static/bespoke-d2/ports-*.d2; do
+    port_file=${port_source##*/}
+    sh_c d2 --omit-version --pad 16 "$port_source" "$output_dir/${port_file%.d2}.svg"
+  done
   for annotation_source in ./static/bespoke-d2/annotation-*.d2; do
     annotation_file=${annotation_source##*/}
     sh_c d2 --omit-version --pad 16 "$annotation_source" "$output_dir/${annotation_file%.d2}.svg"

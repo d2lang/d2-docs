@@ -27,6 +27,11 @@
     .PlaygroundLink {
       visibility: visible;
     }
+
+    // Keep the copy hint inside the viewport on narrow screens.
+    .Copy--Tooltip {
+      right: -0.75rem;
+    }
   }
 
   &:hover {
