@@ -4,7 +4,7 @@
 all: fmt test build
 
 .PHONY: test
-test:
+test: node_modules
 	node --test scripts/*.test.cjs
 
 .PHONY: fmt
