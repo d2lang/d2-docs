@@ -48,12 +48,12 @@ async function checkExamples(siteDir, sourcePath, source, pageBlocks) {
   );
   const files = new Set();
   for (const [, name, file] of mdx.matchAll(
-    /^import\s+([\w$]+)\s+from\s+["']([^"'\n]+\.d2)["']/gm,
+    /^import\s+([\w$]+)\s+from\s+["']([^"'\n]+\.d2(?:\.txt)?)["']/gm,
   )) {
     if (references.has(name)) files.add(file);
   }
   for (const [, file] of mdx.matchAll(
-    /\{\s*require\(\s*["']([^"'\n]+\.d2)["']\s*\)\s*\}/g,
+    /\{\s*require\(\s*["']([^"'\n]+\.d2(?:\.txt)?)["']\s*\)\s*\}/g,
   )) {
     files.add(file);
   }

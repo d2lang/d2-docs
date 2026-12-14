@@ -1,0 +1,5 @@
+direction: right
+Satellite -> Station: Telemetry
+Satellite -> Station: Images
+
+(Satellite -> Station)[1] -> Frame counter

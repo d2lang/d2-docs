@@ -34,6 +34,7 @@ const sidebars: SidebarsConfig = {
         "tour/text",
         "tour/icons",
         "tour/ports",
+        "tour/connecting-to-connections",
         "tour/sql-tables",
         "tour/uml-classes",
         "tour/sequence-diagrams",

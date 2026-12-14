@@ -4,8 +4,8 @@
 all: fmt test build
 
 .PHONY: test
-test:
-	node --test scripts/inline-svg-fonts.test.cjs
+test: node_modules
+	node --test scripts/*.test.cjs
 
 .PHONY: fmt
 fmt: node_modules

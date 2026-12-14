@@ -127,7 +127,7 @@ module.exports = function transform(
   const read = (file) =>
     fs.readFileSync(path.join(siteDir, "static", file), "utf8");
   const importLine =
-    /^import\s+([\w$]+)\s+from\s+['"]@site\/static\/((?:bespoke-d2|d2)\/[\w.-]+\.d2)['"];?[ \t]*(?:\r?\n|$)/gm;
+    /^import\s+([\w$]+)\s+from\s+['"]@site\/static\/((?:bespoke-d2|d2)\/[\w.-]+\.d2(?:\.txt)?)['"];?[ \t]*(?:\r?\n|$)/gm;
   const ranges = proseRanges(markdown);
   const replacements = [];
   for (const [start, end] of ranges) {
@@ -137,7 +137,7 @@ module.exports = function transform(
   }
 
   const components =
-    /^<CodeBlock\b[^>]*>\s*\{([\w$]+)\}\s*<\/CodeBlock>|^<(AnimationExample|AnnotationExample|PortAnatomy|ElkOptionExample|ExampleGrid|DonorList)\b[\s\S]*?\/>[ \t]*(?=\r?$)/gm;
+    /^<CodeBlock\b[^>]*>\s*\{([\w$]+)\}\s*<\/CodeBlock>|^<(AnimationExample|AnnotationExample|DiagramPreview|ElkOptionExample|ExampleGrid|DonorList)\b[\s\S]*?\/>[ \t]*(?=\r?$)/gm;
   // Consume each anchor as a unit so an image inside it keeps its link.
   // Skip inline code showing literal HTML. Block code is excluded by proseRanges.
   const mediaAndLinks =
@@ -161,13 +161,17 @@ module.exports = function transform(
       if (alias) {
         if (!imports.has(alias)) continue;
         value = codeFence(read(imports.get(alias)));
-      } else if (component === "PortAnatomy") {
-        const image = mediaMarkdown(
-          block.replace("<PortAnatomy", '<img src="/img/generated/anatomy.svg"'),
-          siteUrl,
-        );
-        const url = playgroundURL(read("bespoke-d2/anatomy.d2"), "tala");
-        value = image + "\n\n[Open in Playground](" + url + ")";
+      } else if (component === "DiagramPreview") {
+        const name = /\bsource=\{([\w$]+)\}/.exec(block)?.[1];
+        if (!imports.has(name))
+          throw new Error("Missing DiagramPreview source");
+        const source = read(imports.get(name));
+        const url = playgroundURL(source, "tala");
+        value = [
+          mediaMarkdown(block, siteUrl),
+          "[Open in Playground](" + url + ")",
+          codeFence(source),
+        ].join("\n\n");
       } else if (component === "AnimationExample") {
         const name = /\bname="([\w-]+)"/.exec(block)?.[1];
         const alt = /\balt="([^"]*)"/.exec(block)?.[1];
