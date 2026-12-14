@@ -1,5 +1,5 @@
 ---
-pagination_next: tour/dagre
+pagination_next: tour/tala
 ---
 import CodeBlock from '@theme/CodeBlock';
 import WebPImage from '@site/src/components/WebPImage';
@@ -16,41 +16,24 @@ other layout engines support.
 
 ## Layout engines
 
-- [dagre](/tour/dagre/) (default): A fast, directed graph layout engine that produces
-  layered/hierarchical layouts. Based on Graphviz's DOT algorithm.
-- [ELK](/tour/elk/): Also a directed graph layout engine. More mature than dagre, better
-  maintained (part-time academic research team working on it), with recent releases.
-- [TALA](/tour/tala/): New layout engine designed specifically for software architecture
-  diagrams.
+- [TALA](/tour/tala/) is D2's native default layout engine for software architecture
+  diagrams. It supports orthogonal routing, nested directions, and fixed positions.
+- [ELK](/tour/elk/) provides layered and other layouts with configurable spacing and ordering.
 
-You can choose whichever layout engine you like and works best for the diagram you're
-making. Each one has its tradeoffs, visit the individual pages to learn more.
-
-To see available layouts on your machine, you can run `d2 layout`. Each layout engine can
-also have specific configurable flags, which you can find by running `d2 layout [engine]`,
-e.g. `d2 layout dagre`.
-
-To specify the layout used, you can either set the flag `--layout=dagre` or set it as an
-environment variable, `$D2_LAYOUT=dagre`.
+Run `d2 layout` to list the engines in your installation, and `d2 layout tala` or
+`d2 layout elk` for engine-specific options.
+Select one with `d2 --layout=elk input.d2`, the `D2_LAYOUT` environment variable, or
+`vars.d2-config.layout-engine` in the diagram.
 
 ### Layout-specific functionality
 
-Some keywords and functionality are only available for certain layout engines. We authored
-and maintain TALA, so it is the only one we have full control over. We write shims for
-Dagre and ELK, but some things are fundamental to the layout engines, and the only way to
-support everything we want to do on those is to fork (which we may eventually do).
-
-These are mentioned in other parts of the doc and aggregated here:
+Layout engines support different positioning and routing features.
 
 - `near` set to another object. `near` can be set to constants for all layout engines, but
   only TALA can use it to set to objects.
-- `width` and `height` on containers are supported by TALA and ELK. These keywords work on
-  non-containers in all layout engines.
 - `top` and `left` to lock positions only work in TALA.
 - `shape: hierarchy` (and `shape: hierarchy { orthogonal: false }`) for layered scopes and
   non-orthogonal hierarchy routing works in TALA.
-- Connections from ancestors to descendants (e.g. a container to its child) do not work in
-  Dagre.
 
 ## Direction
 
@@ -81,9 +64,8 @@ className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img
 ### Directions per container (TALA only)
 
 :::info
-Directions can only be set at a global level for all the layout engines except TALA. This
-is a limitation of their algorithms, which are hierarchical and only work in one
-direction. We are investigating ways to hack it to work.
+ELK only supports setting `direction` at the global level, while TALA supports setting
+directions per container.
 :::
 
 ```d2

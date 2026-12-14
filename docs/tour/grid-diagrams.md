@@ -164,7 +164,7 @@ Connections for grids themselves work normally as you'd expect.
 
 ### Connections between grid cells
 
-With Dagre or ELK, a single connection between grid cells usually follows a straight
+With ELK, a single connection between grid cells usually follows a straight
 line, even if another cell is in the way. D2 separates parallel and opposing
 connections and draws self-loops. A connection to a named SQL column meets that
 row in the table.

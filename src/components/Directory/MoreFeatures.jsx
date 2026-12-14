@@ -42,8 +42,7 @@ const moreFeatures = [
   },
   {
     title: "Multiple layout engines",
-    description:
-      "Choose from 3 layout engines that uniquely handle different types of diagrams.",
+    description: "Choose between TALA and ELK to handle different types of diagrams.",
     icon: "engines.svg",
     href: "/tour/layouts/",
   },

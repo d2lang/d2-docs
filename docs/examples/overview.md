@@ -1,12 +1,13 @@
 ---
 sidebar_label: Overview
-pagination_next: examples/dagre
+pagination_next: examples/tala
 ---
 
 # D2 examples
 
 Here you will find a collection of examples of diagrams produced by D2.
 
+Browse the [TALA](/examples/tala/) and [ELK](/examples/elk/) galleries.
 The examples are split by layout engines. Each section features a set of diagrams which
 are common among every layout engine. This makes it easy for you to toggle between each
 page and see the differences. Each section may also have a set of diagrams which use

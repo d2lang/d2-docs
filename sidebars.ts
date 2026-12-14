@@ -64,8 +64,8 @@ const sidebars: SidebarsConfig = {
         {
           type: "category",
           label: "Layout engines",
-          link: { type: "doc", id: "tour/dagre" },
-          items: ["tour/dagre", "tour/elk", "tour/tala"],
+          link: { type: "doc", id: "tour/tala" },
+          items: ["tour/tala", "tour/elk"],
         },
       ],
     },
@@ -227,7 +227,7 @@ const sidebars: SidebarsConfig = {
       type: "category",
       label: "Examples",
       link: { type: "doc", id: "examples/overview" },
-      items: ["examples/overview", "examples/dagre", "examples/elk", "examples/tala"],
+      items: ["examples/overview", "examples/tala", "examples/elk"],
     },
   ],
 };
