@@ -24,6 +24,13 @@ _bespoke() {
     port_file=${port_source##*/}
     sh_c d2 --omit-version --pad 16 "$port_source" "$output_dir/${port_file%.d2}.svg"
   done
+  # The released formatter cannot parse connection endpoints yet. Check these
+  # examples with the same development build used to draw them.
+  for source in ./static/bespoke-d2/connection-*.d2.txt; do
+    file=${source##*/}
+    sh_c d2 fmt --check "$source"
+    sh_c d2 --omit-version -l tala --pad 16 "$source" "$output_dir/${file%.d2.txt}.svg"
+  done
   for annotation_source in ./static/bespoke-d2/annotation-*.d2; do
     annotation_file=${annotation_source##*/}
     sh_c d2 --omit-version --pad 16 "$annotation_source" "$output_dir/${annotation_file%.d2}.svg"

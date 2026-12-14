@@ -1,0 +1,5 @@
+direction: right
+Packed -> In transit: Carrier pickup
+
+Address hold -> (Packed -> In transit)[0]: blocks
+(Packed -> In transit)[0] -> Tracking feed: publishes

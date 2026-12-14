@@ -57,8 +57,8 @@
   img {
     display: block;
     margin: 0;
-    width: clamp(64rem, min(96vw, 180dvh), 2442px);
-    max-width: none;
+    min-width: 64rem;
+    max-width: min(96vw, 180dvh);
     height: auto;
   }
 }

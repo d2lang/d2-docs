@@ -1,36 +1,34 @@
-import React, { useRef } from "react";
+import React, { useMemo, useRef } from "react";
 import useBaseUrl from "@docusaurus/useBaseUrl";
-import source from "@site/static/bespoke-d2/anatomy.d2";
 import playgroundURL from "@site/src/playground.cjs";
 import styles from "./styles.module.scss";
 
-const playground = playgroundURL(source, "tala");
-
-export default function PortAnatomy({ alt }) {
+export default function DiagramPreview({ src, source, title, width, height, alt }) {
   const dialog = useRef(null);
-  const image = useBaseUrl("/img/generated/anatomy.svg");
+  const image = useBaseUrl(src);
+  const playground = useMemo(() => playgroundURL(source, "tala"), [source]);
   return (
     <>
       <button
         type="button"
         className={styles.preview}
-        aria-label="Enlarge the D2 anatomy diagram"
+        aria-label={`Enlarge ${title}`}
         aria-haspopup="dialog"
         onClick={() => dialog.current.showModal()}
       >
-        <img src={image} width="2442" height="1263" alt={alt} />
+        <img src={image} width={width} height={height} alt={alt} />
       </button>
       <dialog
         ref={dialog}
         className={styles.viewer}
-        aria-label="How D2 draws this diagram"
+        aria-label={title}
         onClick={() => dialog.current.close()}
       >
         <button type="button" aria-label="Close enlarged diagram">
           ×
         </button>
         <div>
-          <img src={image} width="2442" height="1263" alt={alt} />
+          <img src={image} width={width} height={height} alt={alt} />
         </div>
       </dialog>
       <p>

@@ -8,7 +8,8 @@ import ConnectionsReference from '@site/static/d2/connections-reference.d2';
 
 # Connections
 
-Connections define relationships between shapes.
+Connections define relationships between shapes. You can also
+[connect to another connection](./connecting-to-connections.md).
 
 ## Basics
 
@@ -153,3 +154,7 @@ You can reference a connection by specifying the original ID followed by its ind
 </CodeBlock>
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-reference.svg2')}}></div>
+
+The same reference can start or end another connection.
+For example, `(x -> y)[1] -> log` branches off the line labeled **hello**.
+See [Connecting to connections](./connecting-to-connections.md).

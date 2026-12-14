@@ -82,10 +82,25 @@ export const ruleNotes = {
       "A chain has a destination and can continue with more arrows and destinations.",
     example: "a -> b -> c -> d",
   },
+  Endpoint: {
+    description:
+      "A connection can start or end at a shape, a port or another connection.",
+    example: "api -> db\n(api -> db)[0] -> audit",
+  },
+  EdgeReference: {
+    description:
+      "Use the endpoints, arrow and numeric index to select one connection. A container can qualify the reference.",
+    example: "service: { api -> db }\naudit -> service.(api -> db)[0]",
+  },
   EdgeIndex: {
     description:
       "An index counts matching connections from zero. An asterisk selects all matches.",
     example: "(api -> db)[*].style.stroke: blue",
+  },
+  NumericIndex: {
+    description:
+      "Matching connections are numbered from zero. Here, [1] selects the second connection.",
+    example: "api -> db: reads\napi -> db: writes\n(api -> db)[1] -> audit",
   },
   FirstArrow: {
     description:
