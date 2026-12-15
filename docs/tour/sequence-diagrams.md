@@ -1,4 +1,5 @@
 import CodeBlock from '@theme/CodeBlock';
+import OrionTickets from '@site/static/bespoke-d2/orion-tickets.d2';
 import Payment from '@site/static/d2/sequence-diagrams-1.d2';
 import Seats from '@site/static/d2/sequence-diagrams-scope.d2';
 import Outcome from '@site/static/d2/sequence-diagrams-group.d2';
@@ -18,9 +19,35 @@ import Checkout from '@site/static/d2/sequence-diagrams-2.d2';
 
 # Sequence Diagrams
 
-Set `shape: sequence-diagram` to show who sends each message and when.
-Read from top to bottom. Each participant has a vertical line called a
-**lifeline**.
+A sequence diagram shows who sends each message and when. Read it from top to bottom.
+
+Maya taps **Pay** for the last seat at the Orion. The bank gets the request,
+but its reply gets lost. How can the box office find out whether to issue
+the ticket without charging Maya twice?
+
+<a href="/img/sequence-diagrams/orion-tickets.svg" aria-label="Open the full-size ticket checkout diagram">
+  <img src="/img/sequence-diagrams/orion-tickets.svg" width="824" height="1596" style={{display: "block", width: "100%", maxWidth: 824, height: "auto", margin: "0 auto", cursor: "zoom-in"}} alt="Maya’s app requests seat A12. Checkout holds the seat and opens order H7. After the bank’s reply is lost, H7 checks the seat hold and payment status in parallel. A paid order issues a mobile pass. A decline releases the seat." />
+</a>
+
+<details>
+<summary>View the D2 source for the ticket checkout</summary>
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{OrionTickets}</CodeBlock>
+
+</details>
+
+Follow the orange lifeline for **Order H7**. Step 8 asks the bank to charge $84.
+The red cross at step 9 shows where the reply gets lost. After two seconds,
+H7 checks the seat hold and looks up the original payment at the same time.
+The bank's answer arrives first, even though it was sent second.
+
+Follow **14a** if the payment went through, or **14b** if it was declined.
+Both paths close the order at step 17.
+
+## A simple exchange
+
+Set `shape: sequence-diagram` on a diagram or a container. Each participant
+gets a vertical line called a **lifeline**.
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Payment}</CodeBlock>
 
@@ -522,8 +549,9 @@ its row without a click target, keyboard focus or footnote.
 
 ### Accessible SVG
 
-Give the opening example an accessible name with `vars.d2-config.title: Card check`
-or `d2 --title "Card check" payment.d2 payment.svg`. D2 adds a description
+Save the [simple exchange](#a-simple-exchange) as `payment.d2`. Give it
+an accessible name with `vars.d2-config.title: Card check` or run
+`d2 --title "Card check" payment.d2 payment.svg`. D2 adds a description
 that a screen reader can read.
 
 > Shop sends “Authorize $40” to Bank. Wait 2 seconds. Bank sends “Approved” to Shop.

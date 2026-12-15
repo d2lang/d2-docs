@@ -1,0 +1,88 @@
+shape: sequence-diagram {mirrored: true; numbered: paired}
+vertical-gap: 12
+
+classes: {
+  reply: {style.stroke-dash: 3}
+  mint: {style: {fill: "#BDF1E0"; stroke: "#13987C"; font-color: "#104E43"}}
+  blue: {style: {fill: "#D6E4FF"; stroke: "#4570D5"; font-color: "#153787"}}
+  amber: {style: {fill: "#FFE5B5"; stroke: "#DC8B27"; font-color: "#75380A"}}
+  lilac: {style: {fill: "#E4D9FF"; stroke: "#9469DF"; font-color: "#4D2684"}}
+}
+
+maya: Maya’s app {
+  shape: person
+  width: 58
+  height: 68
+  style: {fill: "#E4D9FF"; stroke: "#9469DF"}
+}
+box: Orion Tickets {
+  shape: actor-group
+  seats: Seats {shape: cylinder; width: 86; height: 94; class: mint}
+  desk: Checkout {class: blue}
+  order: Order H7 {class: amber}
+}
+bank: Bank {class: lilac}
+
+# Hold the seat and open the order on the same row.
+maya -> box.desk.book: |md
+  **Book A12** · The Midnight Set
+|
+box.desk.book.class: blue
+box.desk.book -> box.seats.lock: Hold A12 {vertical-gap: 0}
+box.desk.book -> box.order.create: New order
+box.seats.lock.class: mint
+box.seats.lock -> box.desk.book: $80 {class: reply}
+box.desk.book -> box.order: $80 + $4 fee
+box.order -> maya: |json
+  {"order": "H7", "total": 84}
+| {class: reply}
+box.seats.hold: A12 reserved until 19:05 {shape: page; class: mint}
+box.desk.hold: {shape: page}
+
+# The bank gets the request, but its reply never reaches H7.
+maya -> box.order.pay: Pay $84
+box.order.pay.class: amber
+box.order.pay -> bank.auth: Charge $84 · H7 {height: 36}
+bank.auth.class: lilac
+bank.auth -> box.order.pay: Lost reply {
+  class: reply
+  width: 144
+  target-arrowhead.shape: cross
+  style.stroke: "#DE5158"
+  annotation: {shape: trace; style.stroke: "#FF6965"}
+}
+box.order.pay -- bank: 2s timeout {vertical-gap: 0}
+maya.pending: Pending {shape: hexagon; class: amber}
+
+check: Verify the hold and payment {
+  shape: edge-group
+  box.order -> box.seats: Still holding A12? {vertical-gap: 0}
+  box.order -> bank: Look up H7
+
+  # The bank replies second but its answer arrives first.
+  box.seats -> box.order: Yes {class: reply; height: 76; vertical-gap: -54}
+  bank -> box.order: Result {class: reply; height: 28}
+}
+
+# Each outcome starts at step 14. Both paths end at step 17.
+decision: Payment outcome {
+  shape: edge-group {branched: true; numbered: true}
+  paid: Paid {
+    box.order -> box.seats: Confirm A12 {style.stroke: "#11997D"; icon.shape: circle}
+    box.order -> box.desk: Issue ticket {vertical-gap: 0}
+    box.desk -> maya: Mobile pass {class: reply; height: 48; target-arrowhead: A12}
+  }
+  declined: Declined {
+    box.order -> box.seats: Release A12 {style.stroke: "#D75E48"; icon.shape: circle}
+    box.order -> maya: Try another card {class: reply}
+  }
+}
+box.order -> box.order.delete: Close
+
+vars.d2-config: {
+  title: The last seat at the Orion
+  description: Maya tries to buy seat A12. The bank’s reply gets lost. Order H7 checks the hold and looks up the payment in parallel. If the payment went through, Maya gets a ticket. Otherwise the box office releases A12.
+  dark-theme: 200
+  pad: 12
+  scale: 1
+}
