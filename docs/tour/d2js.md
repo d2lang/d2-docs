@@ -80,7 +80,7 @@ To inspect the diagram before rendering, call `compile()` and pass its
 the source, such as the theme.
 
 ```js
-const { diagram, renderOptions } = await d2.compile(source);
+const { graph, diagram, renderOptions } = await d2.compile(source);
 const svg = await d2.render(diagram, renderOptions);
 ```
 
@@ -91,3 +91,56 @@ metadata.
 To share it in the Playground, put the result of `await d2.encode(source)` in the
 URL’s `script` parameter. See the [D2.js reference](https://github.com/d2lang/d2/tree/master/d2js/js#readme)
 for examples and options.
+
+## Editor and layout options
+
+The examples below use a D2.js build with D2 v0.12.0 or later. Start with
+`const d2 = new D2()` and call `await d2.dispose()` when you're done.
+
+### Reuse a layout
+
+If you're building an editor, pass `layoutCache: true` on each `compile()` or
+`renderSVG()` call on the same D2 instance. Here, [TALA](./tala.md) can reuse
+the positions and routes when the client changes color.
+
+```js
+const options = { layout: "tala", layoutCache: true };
+await d2.renderSVG("client -> server\nclient.style.fill: red", options);
+const svg = await d2.renderSVG("client -> server\nclient.style.fill: blue", options);
+```
+
+The cache is off by default. It keeps up to four recent TALA layouts for
+single boards without grids or sequence diagrams. Omit `layoutCache` on the
+next compile or call `dispose()` to clear it.
+
+### Fit a sequence diagram
+
+Pass `sequenceWidth` to `compile()` or `renderSVG()` to
+[fit a sequence diagram into a column](./sequence-diagrams.md#fit-a-column).
+The width is a positive whole number of pixels before scaling, including
+padding (24 pixels per side by default).
+
+```js
+const source = `shape: sequence-diagram
+Client -> API: Request an export of every transaction in the last ninety days`;
+const svg = await d2.renderSVG(source, { sequenceWidth: 360 });
+```
+
+D2 wraps plain messages and auto-sized notes. In the compiled diagram,
+`label` keeps the original text. Use `message.wrappedLabel ?? message.label`
+to read a message as displayed.
+
+For one board in a larger diagram, pass `target` at compile time, e.g.
+`{ target: "scenarios.delayed", sequenceWidth: 360 }`. Use `target: ""` for
+the root alone. Multi-board exports keep their shared canvas.
+
+### Inspect connection endpoints
+
+In `diagram.connections`, `src` and `dst` usually identify shapes on the same
+board. A [port](./ports.md) has its own shape ID, e.g. `payments.charge`.
+Read `portMarker` on the shape to see its marker. The corresponding object in
+`graph.objects` keeps the port settings in `attributes.port`, including `side: "auto"`.
+
+When a [connection starts or ends on another connection](./connecting-to-connections.md),
+check each end separately. If `srcIsConnection` is true, look up `src` in
+`diagram.connections`. The same applies to `dstIsConnection` and `dst`.

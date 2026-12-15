@@ -14,7 +14,7 @@ architecture diagrams.
 - Considers and prefers symmetry.
 - First-class consideration for containers.
 - `direction` can be set per-container.
-- `near` can be specified to be to another shape.
+- `near` can refer to another shape.
 - `sql-table` connections point to the exact row.
 - Dynamic label positioning to avoid obstructions.
 - Connections for grid cells use TALA's routing engine instead of always straight lines.
@@ -24,31 +24,53 @@ architecture diagrams.
 
 ## Hierarchies
 
-Set `shape: hierarchy` on the diagram or on a container to request a layered TALA layout
-(defaulting to `direction: down` when omitted). Pass `orthogonal: false` (default `true`)
-to route hierarchy edges directly with straight lines and smooth cubic Bézier detours while
-keeping outer container connections orthogonal:
+Set `shape: hierarchy` on the diagram or on a container to arrange shapes in layers.
+The default direction is `down`. Connections turn at right angles by default.
+Set `orthogonal: false` to use straight lines and smooth curves around obstacles.
 
 ```d2
 vars.d2-config.layout-engine: tala
 
+source -> pipeline -> dashboard
 pipeline: {
-  shape: hierarchy {
-    orthogonal: false
-  }
+  shape: hierarchy {orthogonal: false}
   direction: right
   ingest -> transform -> serve
   ingest -> audit -> serve
 }
 ```
 
+Here, only the connections inside `pipeline` can curve. Each connection uses the
+setting of the smallest container that holds both ends. If you set
+`orthogonal: false` on the diagram, set it again on any nested container whose
+connections should also curve.
+
+A hierarchy container takes the same styles as a rectangle, including
+`style.border-radius`, `style.3d` and `style.double-border`.
+
 ## Seeds
 
-TALA evaluates deterministic seeds (`[1,2,3]` by default) and picks the best complete
-layout. Override seeds with `--tala-seeds` on the CLI or `vars.d2-config.data.tala-seeds`
-in D2 source.
+Each seed gives TALA a different starting point. By default, TALA tries seeds
+`1`, `2` and `3`. On crowded diagrams it may try one extra seed or a layered
+layout. It keeps the best completed layout.
+
+To limit the search to two seeds, run `d2 --layout=tala --tala-seeds=7,11 input.d2`
+or set `vars.d2-config.data.tala-seeds: [7; 11]` in the diagram. The diagram
+takes precedence over the flag. Even listing `[1; 2; 3]` in the diagram turns
+off the extra attempt.
+
+Put your preferred seeds first. On some diagrams with 40 to 200 connections,
+TALA can skip routing a weaker layout after it finishes the first two.
+
+## Watch mode
+
+`d2 --watch --layout=tala input.d2` remembers up to four recent layouts in
+memory. If you change a fill color or undo an edit, D2 can reuse the positions
+and routes from a previous layout. This works on single boards without grids
+or sequence diagrams. In [D2.js](./d2js.md#reuse-a-layout), opt in with `layoutCache`.
 
 ## Cons
 
-- Because TALA searches across layouts, a small change to a label or structure can change
-  the overall arrangement (use `top`/`left` or `--tala-seeds` to pin a layout).
+- A small change to a label or structure can change the overall arrangement,
+  even with the same seeds. Use [`top` and `left`](./positions.md#top-and-left)
+  to lock a shape in place.

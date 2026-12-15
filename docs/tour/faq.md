@@ -10,6 +10,7 @@
 * [Layouts](#layouts)
   + [Can an object be part of more than 1 container?](#can-an-object-be-part-of-more-than-1-container)
   + [Can I specify ports?](#can-i-specify-ports)
+  + [Can I connect to another connection?](#can-i-connect-to-another-connection)
 * [Exports](#exports)
   + [No interactivity in SVG export](#no-interactivity-in-svg-export)
 
@@ -59,8 +60,17 @@ Not currently and not in the near future. See
 
 ### Can I specify ports?
 
-Not currently, but in the near future. See
-[discussion](https://github.com/d2lang/d2/discussions/605) for more.
+Yes. In D2 v0.12.0 and later, declare a [named port](./ports.md) with
+`api.http.shape: port`, then connect to it with `client -> api.http`.
+Several connections can share a port. Use `shape: port {side: left}`
+to keep it on the left edge of its parent.
+
+### Can I connect to another connection?
+
+Yes. In D2 v0.12.0 and later, use an indexed connection as either endpoint.
+For example, after `client -> api`, write `(client -> api)[0] -> log` to
+branch off that line. The index starts at zero. See
+[Connecting to connections](./connecting-to-connections.md).
 
 ## Exports
 

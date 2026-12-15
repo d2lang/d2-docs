@@ -4,7 +4,7 @@ pagination_next: tour/exports
 
 # CLI manual
 
-This is the CLI manual for D2 v0.11.0. Run `man d2` to see the manual for your installed version.
+This is the CLI manual for D2 v0.12.0. Run `man d2` to see the manual for your installed version.
 
 To connect an AI client, see [MCP server & AI tools](/tour/mcp/).
 
@@ -13,10 +13,10 @@ NAME
      d2 – compiles and renders d2 diagrams into svgs.
 
 SYNOPSIS
-     d2 [--watch false] [--theme theme] [--salt string] file.d2
-	[file.svg |
-	file.png | file.pdf | file.pptx | file.gif | file.mp4 |
-	file.webm | file.txt]
+     d2 [--watch false] [--theme theme] [--salt string]
+	[--sequence-width pixels] file.d2
+	[file.svg | file.png | file.pdf |
+	file.pptx | file.gif | file.mp4 | file.webm | file.txt]
      d2 layout [name]
      d2 fmt [--check] [--diff] file.d2 | file.md | - ...
      d2 play file.d2
@@ -31,7 +31,9 @@ DESCRIPTION
      d2 compiles and renders file.d2 to file.svg | file.png | file.pdf |
      file.pptx | file.gif | file.mp4 | file.webm | file.txt.
 
-     It defaults to file.svg if no output path is passed.
+     It defaults to file.svg if no output path is passed.  The second path
+     names the output, even with --watch.  To protect source files, d2 rejects
+     output paths ending in .d2 regardless of case.
 
      Pass - to have d2 read from stdin or write to stdout.
 
@@ -121,7 +123,21 @@ OPTIONS
 		 Path to .ttf file to use for the monospace semibold font. If
 		 none provided, Source Code Pro Semibold is used.
 
-     --pad 100	 Pixels padded around the rendered diagram.
+     --pad pixels
+		 Set the padding around the rendered diagram.  The default is
+		 24 pixels for a standalone sequence-diagram and 100 pixels
+		 otherwise.
+
+     --sequence-width pixels
+		 Wrap plain messages and auto-sized page notes in a standalone
+		 sequence-diagram to fit a positive width, including padding,
+		 before scaling.  Selecting a single sequence board with
+		 --target also enables width fitting and the default 24-pixel
+		 margin.  Subtree and multi-board exports retain the shared
+		 canvas.  By default messages and notes use their natural
+		 widths.  Notes with an explicit width, height, icon or label
+		 position keep their original line breaks.  If the diagram
+		 cannot fit, D2 warns and uses the wider layout.
 
      --animate-interval 0
 		 Set the minimum time each board is displayed in an animated
@@ -515,6 +531,9 @@ ENVIRONMENT VARIABLES
 	     See --dark-theme flag.
 
      D2_PAD  See --pad flag.
+
+     D2_SEQUENCE_WIDTH
+	     See --sequence-width flag.
 
      D2_CENTER
 	     See --center flag.
