@@ -4,7 +4,7 @@ set -eu
 cd -- "$(dirname "$0")/.."
 
 _normal() {
-  sh_c d2 --omit-version --dark-theme=200 -c --pad 0 ./static/d2/${ex}.d2 ${output_dir}/${ex}.svg2
+  sh_c d2 --omit-version --no-xml-tag --dark-theme=200 -c --pad 0 ./static/d2/${ex}.d2 ${output_dir}/${ex}.svg2
 }
 
 
@@ -14,6 +14,8 @@ _bespoke() {
   sh_c d2 --omit-version --animate-interval=1400 -l elk -c --pad 0 ./static/bespoke-d2/animated.d2 ${output_dir}/animated.svg2
   sh_c d2 --omit-version --animate-interval=1400 -c --pad 0 ./static/bespoke-d2/chicken.d2 ${output_dir}/chicken.svg2
   sh_c d2 --omit-version ./static/bespoke-d2/cache-stampede.d2 ${output_dir}/cache-stampede.svg
+  sh_c d2 --omit-version --no-xml-tag --dark-theme=200 -c ./static/bespoke-d2/sequence-width.d2 "$output_dir/sequence-natural.svg2"
+  sh_c d2 --omit-version --no-xml-tag --dark-theme=200 -c --sequence-width 340 ./static/bespoke-d2/sequence-width.d2 "$output_dir/sequence-fit.svg2"
   sh_c d2 --omit-version --pad 8 ./static/bespoke-d2/animation-recovery.d2 ${output_dir}/animation-recovery.svg
   sh_c d2 --omit-version --pad 8 ./static/bespoke-d2/animation-battery.d2 ${output_dir}/animation-battery.svg
   for animation_source in ./static/bespoke-d2/animate-*.d2; do

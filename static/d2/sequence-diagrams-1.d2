@@ -1,3 +1,6 @@
-shape: sequence_diagram
-alice -> bob: What does it mean\nto be well-adjusted?
-bob -> alice: The ability to play bridge or\ngolf as if they were games.
+shape: sequence-diagram
+Shop -> Bank: Authorize $40
+Shop -- Bank: 2 seconds
+Bank -> Shop: Approved {
+  style.stroke-dash: 3
+}

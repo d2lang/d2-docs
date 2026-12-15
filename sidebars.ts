@@ -37,7 +37,16 @@ const sidebars: SidebarsConfig = {
         "tour/connecting-to-connections",
         "tour/sql-tables",
         "tour/uml-classes",
-        "tour/sequence-diagrams",
+        {
+          type: "category",
+          label: "Sequence Diagrams",
+          link: { type: "doc", id: "tour/sequence-diagrams" },
+          items: [
+            "tour/sequence-diagrams",
+            "tour/sequence-timing",
+            "tour/sequence-layout",
+          ],
+        },
         "tour/grid-diagrams",
       ],
     },

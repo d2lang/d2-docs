@@ -1,15 +1,15 @@
-Office chatter: {
-  shape: sequence_diagram
-  alice: Alice
-  bob: Bobby
-  awkward small talk: {
-    alice -> bob: uhm, hi
-    bob -> alice: oh, hello
-    icebreaker attempt: {
-      alice -> bob: what did you have for lunch?
-    }
-    unfortunate outcome: {
-      bob -> alice: that's personal
-    }
-  }
+shape: sequence-diagram
+App
+Shop: {
+  shape: actor-group
+  Orders
+  Stock
 }
+
+App -> Shop.Orders: Buy tickets
+hold: Reserve seats {
+  shape: edge-group
+  Shop.Orders -> Shop.Stock: Hold A1 and A2
+  Shop.Stock -> Shop.Orders: Held {style.stroke-dash: 3}
+}
+Shop.Orders -> App: Ready to pay

@@ -1,0 +1,5 @@
+shape: sequence-diagram
+App -> Shop: Reserve two adjacent seats in the front row
+Shop.hold: Keep these seats together until payment clears {shape: page}
+App.hold: {shape: page}
+Shop -> App: Seats A1 and A2 reserved {style.stroke-dash: 3}
