@@ -310,9 +310,100 @@ notes and events.
   Set `--description` to supply your own.
 - Pin a tooltip with `tooltip.near` to display it beside its owner.
   Pinned tooltips don't get a footnote in [static exports](./exports.md).
-- ASCII and Unicode use inline numbering.
 - In JSON, `sequenceNumber` is the global step. Use `sequenceNumberText`
   for branch numbers and `wrappedLabel` for wrapped captions when present.
+
+### ASCII
+
+Use `d2 --ascii-mode standard in.d2 out.txt` for plain ASCII.
+Message numbers appear inline.
+
+<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 21rem), 1fr))", gap: "1rem"}}>
+<div>
+
+[Lost messages](#lost-messages)
+
+```ascii
+ +-------+         +-------+
+ |Client |         |Server |
+ +-------+         +-------+
+     | 1. Place order  |
+     |---------------->|
+     |                 |
+     |         2. 201  |
+     |        X--------|
+     |                 |
+  Timeout              |
+.....|.....            |
+     |    3. Retry     |
+     |---------------->|
+     |                 |
+     |4. Already saved |
+     |<----------------|
+     |                 |
+```
+
+</div>
+<div>
+
+[Crossed messages](#slanted-messages)
+
+```ascii
++------+                 +------+
+|Buyer |                 |Store |
++------+                 +------+
+     |       1. Order       |
+     |--------------------->|
+     |                      |
+     |     2. Shipped       |
+     |  +-------------------|
+     |  |                   |
+     |-------------------+  |
+     |  |                |  |
+     |<-+                |  |
+     |                   |  |
+     |                   +->|
+     |      3. Cancel       |
+     |                      |
+     |     4. Too late      |
+     |<---------------------|
+```
+
+</div>
+</div>
+
+`d2 in.d2 out.txt` uses [Unicode](./exports.md#ascii) by default.
+
+[Branched groups](#options-and-branched-groups)
+
+```ascii
+ ┌─────┐         ┌─────┐      ┌──────┐
+ │Shop │         │Bank │      │Buyer │
+ └─────┘         └─────┘      └──────┘
+     │    1. Pay     │            │
+     │──────────────▶│            │
+     │               │            │
+┌────────────────Payment───────────────┐
+│    │               │            │    │
+│    │ [Accepted]    │            │    │
+│    │  2a. Charge   │            │    │
+│    │◀──────────────│            │    │
+│    │               │            │    │
+│    │        3a. Receipt         │    │
+│    │───────────────────────────▶│    │
+│    │               │            │    │
+│- - - - - - - - - - - - - - - - -│- - │
+│    │ [Declined]    │            │    │
+│    │  2b. Decline  │            │    │
+│    │◀──────────────│            │    │
+│    │               │            │    │
+│    │   3b. Try another card     │    │
+│    │───────────────────────────▶│    │
+└──────────────────────────────────────┘
+     │               │            │
+     │ 4. Disconnect │            │
+     │──────────────▶│            │
+```
 
 ## Glossary
 

@@ -149,6 +149,24 @@
   cursor: pointer;
 }
 
+.CodeBlock.ascii {
+  container-type: inline-size;
+
+  pre {
+    display: grid;
+    justify-content: safe center;
+    font-size: clamp(0.75rem, 3.75cqw, 1rem);
+    padding-inline: 0.75rem;
+  }
+
+  // Leave the first row clear of the copy button in narrow columns.
+  @container (max-width: 31rem) {
+    pre {
+      padding-top: 3rem;
+    }
+  }
+}
+
 .CodeBlock pre::before {
   content: "";
   position: absolute;
