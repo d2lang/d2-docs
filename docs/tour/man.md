@@ -31,7 +31,9 @@ DESCRIPTION
      d2 compiles and renders file.d2 to file.svg | file.png | file.pdf |
      file.pptx | file.gif | file.mp4 | file.webm | file.txt.
 
-     It defaults to file.svg if no output path is passed.
+     It defaults to file.svg if no output path is passed.  The second path
+     names the output, even with --watch.  To protect source files, d2 rejects
+     output paths ending in .d2 regardless of case.
 
      Pass - to have d2 read from stdin or write to stdout.
 
