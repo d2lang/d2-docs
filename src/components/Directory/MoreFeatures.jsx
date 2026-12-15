@@ -100,7 +100,7 @@ const moreFeatures = [
   },
   {
     title: "Sequence diagrams",
-    description: "Set shape: sequence-diagram to show messages over time",
+    description: "Sequence diagrams are created by setting shape: sequence_diagram",
     icon: "sequence_diagram.svg",
     href: "/tour/sequence-diagrams/",
   },

@@ -206,15 +206,13 @@ Use `!&` to inverse-filter what globs target.
 
 ## Nested globs
 
-You can nest globs, combining the features above. Here the outer glob
-finds [sequence diagrams](./sequence-diagrams.md) and the inner glob
-gives their participants the person shape.
+You can nest globs, combining the features above.
 
 <CodeBlock className="language-d2">
     {GlobsNested}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" role="img" aria-label="Alice and Bob have person shapes in both conversations." dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-nested.svg2')}}></div>
+<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-nested.svg2')}}></div>
 
 ## Global globs
 

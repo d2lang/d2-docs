@@ -84,11 +84,6 @@ const { diagram, renderOptions } = await d2.compile(source);
 const svg = await d2.render(diagram, renderOptions);
 ```
 
-In builds with [sequence width fitting](./sequence-layout.md#fit-a-column),
-pass `{ sequenceWidth: 640 }` to `compile()` or `renderSVG()` to wrap a
-standalone sequence for a 640-pixel column. Add `target: "scenarios.delayed"`
-to fit just that board. Recompile when the column width changes.
-
 Use `await d2.validate(source)` to check D2 source and virtual imports without running
 layout, `await d2.format(source)` to [format D2](/tour/auto-formatter/) in an editor, and
 `title` / `description` in `renderSVG()` or `render()` options to emit accessible SVG
