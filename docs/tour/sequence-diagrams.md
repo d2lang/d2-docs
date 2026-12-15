@@ -1,193 +1,416 @@
 import CodeBlock from '@theme/CodeBlock';
-import WebPImage from '@site/src/components/WebPImage';
-import SequenceDiagrams1 from '@site/static/d2/sequence-diagrams-1.d2';
-import SequenceDiagrams2 from '@site/static/d2/sequence-diagrams-2.d2';
-import SequenceDiagrams3 from '@site/static/d2/sequence-diagrams-3.d2';
-import SequenceDiagrams4 from '@site/static/d2/sequence-diagrams-4.d2';
-import SequenceDiagramsScope from '@site/static/d2/sequence-diagrams-scope.d2';
-import SequenceDiagramsGroup from '@site/static/d2/sequence-diagrams-group.d2';
-import SequenceDiagramsNote from '@site/static/d2/sequence-diagrams-note.d2';
-import SequenceDiagramsSelf from '@site/static/d2/sequence-diagrams-self.d2';
-import SequenceDiagramsLifeline from '@site/static/d2/sequence-diagrams-lifeline.d2';
+import OrionTickets from '@site/static/bespoke-d2/orion-tickets.d2';
+import Payment from '@site/static/d2/sequence-diagrams-1.d2';
+import Seats from '@site/static/d2/sequence-diagrams-scope.d2';
+import Outcome from '@site/static/d2/sequence-diagrams-group.d2';
+import Concurrent from '@site/static/d2/sequence-diagrams-3.d2';
+import Audit from '@site/static/d2/sequence-diagrams-self.d2';
+import Expiry from '@site/static/d2/sequence-diagrams-note.d2';
+import Timeout from '@site/static/d2/sequence-diagrams-timeout.d2';
+import Worker from '@site/static/d2/sequence-diagrams-worker.d2';
+import Wait from '@site/static/d2/sequence-diagrams-wait.d2';
+import Crossed from '@site/static/d2/sequence-diagrams-crossing.d2';
+import Race from '@site/static/d2/sequence-diagrams-race.d2';
+import Parts from '@site/static/d2/sequence-diagrams-overtake.d2';
+import Lost from '@site/static/d2/sequence-diagrams-lost.d2';
+import Headers from '@site/static/d2/sequence-diagrams-lifeline.d2';
+import Payload from '@site/static/d2/sequence-diagrams-4.d2';
+import Checkout from '@site/static/d2/sequence-diagrams-2.d2';
 
 # Sequence Diagrams
 
-Sequence diagrams are created by setting `shape: sequence-diagram` on an object (the legacy
-`shape: sequence_diagram` spelling still renders with v1 rules and a deprecation warning).
+Set `shape: sequence-diagram` on an object.
 
-<CodeBlock className="language-d2">
-    {SequenceDiagrams1}
-</CodeBlock>
+<a href="/img/sequence-diagrams/orion-tickets.svg" aria-label="Open the full-size ticket checkout diagram">
+  <img src="/img/sequence-diagrams/orion-tickets.svg" width="824" height="1596" style={{display: "block", width: "100%", maxWidth: 824, height: "auto", margin: "0 auto", cursor: "zoom-in"}} alt="Maya’s app reserves a seat. After a lost reply, the box office checks the payment status and either issues the ticket or frees the seat." />
+</a>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-1.svg2')}}></div>
+<details>
+<summary>View D2 source</summary>
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{OrionTickets}</CodeBlock>
+
+</details>
+
+## Basics
+
+Use `->` for a message, `--` for a wait and `style.stroke-dash` for a dashed reply.
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{Payment}</CodeBlock>
+
+<div className="embedSVG overflow" role="img" aria-label="Shop sends step 1, Authorize $40. After two seconds Bank replies with step 2, Approved." style={{maxWidth: 249}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-1.svg2')}}></div>
 
 ## Rules
 
-Unlike other tools, there is no special syntax to learn for sequence diagrams. The rules
-are also almost exactly the same as everywhere else in D2, with two notable differences.
+### Ordering
+
+Messages appear from top to bottom in source order. Actors appear left to right
+in order of first use. Declare them first to choose their order.
 
 ### Scoping
 
-Children of sequence diagrams share the same scope throughout the sequence diagram.
+Frames share actors. Use the full path for actors inside a group, e.g. `Shop.Orders`.
 
-For example:
+<CodeBlock className="language-d2">{Seats}</CodeBlock>
 
-<CodeBlock className="language-d2">
-    {SequenceDiagramsScope}
-</CodeBlock>
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-scope.svg2')}}></div>
-
-Outside of a sequence diagram, there would be multiple instances of `alice` and `bob`,
-since they have different container scopes. But when nested under `shape:
-sequence-diagram`, they refer to the same `alice` and `bob`.
-
-### Ordering
-
-Elsewhere in D2, there is no notion of order. If you define a connection after another,
-there is no guarantee is will visually appear after. However, in sequence diagrams, order
-matters. The order in which you define everything is the order they will appear.
-
-This includes actors. You don't have to explicitly define actors (except when they first
-appear in a group), but if you want to define a specific order, you should.
-
-```d2
-shape: sequence-diagram
-# Remember that semicolons allow multiple objects to be defined in one line
-# Actors will appear from left-to-right as a, b, c, d...
-a; b; c; d
-# ... even if the connections are in a different order
-c -> d
-d -> a
-b -> d
-```
-
-:::info
-An actor in D2 is also known elsewhere as "participant".
-:::
+<div className="embedSVG overflow" role="img" aria-label="Orders and Stock belong to Shop. The Reserve seats frame contains their two messages. App sits outside both groups." style={{maxWidth: 436}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-scope.svg2')}}></div>
 
 ## Features
 
-### Sequence diagrams are D2 objects
-
-Like every other object in D2, they can be contained, connected, relabeled, re-styled, and
-treated like any other object.
-
-<CodeBlock className="language-d2">
-    {SequenceDiagrams2}
-</CodeBlock>
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-2.svg2')}}></div>
-
-### Spans
-
-Spans convey a beginning and end to an interaction within a sequence diagram.
-
-:::info
-A span in D2 is also known elsewhere as a "lifespan", "activation box", and "activation bar".
-:::
-
-You can specify a span by connecting a nested object on an actor.
-
-<CodeBlock className="language-d2">
-    {SequenceDiagrams3}
-</CodeBlock>
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-3.svg2')}}></div>
-
 ### Groups
 
-Groups help you label a subset of the sequence diagram.
+- `shape: actor-group` groups participants, like Shop above.
+- `shape: edge-group` frames messages, like Reserve seats.
 
-:::info
-A group in D2 is also known elsewhere as a "fragment", "edge group", and "frame".
-:::
+Both can nest. Keep each frame's messages together.
 
-We saw an example of this in an earlier example when explaining scoping rules. More
-formally, a group is a container within a `sequence-diagram` shape which is not connected
-to anything but has connections or objects inside.
+### Numbering
 
-<CodeBlock className="language-d2">
-    {SequenceDiagramsGroup}
-</CodeBlock>
+`shape.numbered` controls the style. D2 numbers messages in send order and skips waits.
 
-:::caution
-Due to the unique scoping rules in sequence diagrams, when you are within a group, the
-objects you reference in connections must exist at the top-level. Notice in the above
-example that `alice` and `bob` are explicitly declared before group declarations.
-:::
+<div className="embedSVG overflow" role="img" aria-label="In paired mode the reply has an outline. Filled uses two solid markers, tinted uses lighter markers, and inline puts the number in the text." style={{maxWidth: 508}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-numbers.svg2')}}></div>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-group.svg2')}}></div>
-
-### Notes
-
-Notes are declared by defining a nested object on an actor with no connections going to
-it.
-
-<CodeBlock className="language-d2">
-    {SequenceDiagramsNote}
-</CodeBlock>
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-note.svg2')}}></div>
-
-### Self-messages
-
-Self-referential messages can be declared from an actor to the themselves.
-
-<CodeBlock className="language-d2">
-    {SequenceDiagramsSelf}
-</CodeBlock>
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-self.svg2')}}></div>
-
-### Customization
-
-You can style shapes and connections like any other. Here we make some messages dashed and
-set the shape on an actor.
-
-<CodeBlock className="language-d2">
-    {SequenceDiagrams4}
-</CodeBlock>
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-4.svg2')}}></div>
-
-Lifeline edges (those lines going from top-down) inherit the actor's `stroke` and
-`stroke-dash` styles.
-
-<CodeBlock className="language-d2">
-    {SequenceDiagramsLifeline}
-</CodeBlock>
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-lifeline.svg2')}}></div>
+| Value | Style |
+| --- | --- |
+| `paired` (default) or `true` | Filled, outlined for dashed one-way replies |
+| `filled` | Solid |
+| `tinted` | Tinted background |
+| `inline` | Text prefix |
+| `false` | No numbers |
 
 ### Options and branched groups
 
-Configure sequence diagrams with `shape` options (`numbered: true` numbers messages in
-timeline order; `mirrored: true` repeats participant headers at the bottom) and divide
-frames into named alternatives with `shape: edge-group { branched: true }`:
+Set `branched: true` on an edge group. Each child is a branch.
 
-```d2
-checkout: {
-  shape: sequence-diagram {
-    numbered: true
-    mirrored: true
-  }
-  buyer -> api: Pay
-  outcome: {
-    shape: edge-group {
-      branched: true
-    }
-    approved: {
-      api -> buyer: 200 OK
-    }
-    declined: {
-      api -> buyer: 402 Declined
-    }
-  }
-}
+<CodeBlock className="language-d2" hidePlaygroundLink>{Outcome}</CodeBlock>
+
+<div className="embedSVG overflow" role="img" aria-label="On approval the buyer sees steps 1, 2a, 3a and 4. On decline the middle steps are 2b and 3b." style={{maxWidth: 375}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-group.svg2')}}></div>
+
+Set `numbered: true` on the frame to number each path separately.
+Numbering resumes after the longest path. Nested branches add a letter, e.g. `3a.b`.
+
+### Spans
+
+Connect to a child of an actor to create a span. Overlapping spans sit side by side.
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{Concurrent}</CodeBlock>
+
+<div className="embedSVG overflow" role="img" aria-label="Mobile starts Save while Read is still running. Two bars share the API lane and each returns to its own caller." style={{maxWidth: 452}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-3.svg2')}}></div>
+
+Spans can nest, e.g. `API.read.lookup`. Use distinct IDs for independent calls
+across branches. Declare a span explicitly to share it.
+
+### Self-messages
+
+Connect an actor to itself or one of its spans.
+
+<CodeBlock className="language-d2">{Audit}</CodeBlock>
+
+<div className="embedSVG overflow" role="img" aria-label="Shop sends an ID to its own audit operation. The return reaches the audit bar, which sends Authorize to Bank." style={{maxWidth: 292}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-self.svg2')}}></div>
+
+### Notes
+
+Use `shape: page` for a note. To span adjacent actors, repeat the page ID
+without a label on the next actor.
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{Expiry}</CodeBlock>
+
+<div className="embedSVG overflow" role="img" aria-label="One expiry note spans Shop and Bank between the hold and the reply to App." style={{maxWidth: 415}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-note.svg2')}}></div>
+
+Keep the pages consecutive and in the same branch and frame.
+Attach a note to a span with `Shop.work.memo: Check ID {shape: page}`.
+Use an [annotation](./annotations.md) to comment on a message.
+
+### Events
+
+Other shapes on a lifeline mark events. The shape declaration sets the event's
+position. Styling it earlier doesn't move it.
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{Timeout}</CodeBlock>
+
+<div className="embedSVG overflow" role="img" aria-label="The timeout diamond on Client appears halfway down the Result arrow. Client discards the late result after delivery." style={{maxWidth: 356}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-timeout.svg2')}}></div>
+
+Reusing an event ID edits the same event, even across branches.
+
+### Actor lifetimes
+
+Send a message to `Worker.create` to start a lifeline or `Worker.delete` to end it.
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{Worker}</CodeBlock>
+
+<div className="embedSVG overflow" role="img" aria-label="A new source starts a worker, runs a scan and retires it. No worker exists in the Blank field branch." style={{maxWidth: 453}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-worker.svg2')}}></div>
+
+Each actor has one lifetime. For a branch-local actor, put both messages
+in the same innermost branch. An actor can delete itself.
+
+Quote `Worker."create"` or `Worker."delete"` to use those names for spans.
+
+## Message timing
+
+### Waits
+
+`App -- App` pauses one actor. `API.pay -- API.pay` pauses one span.
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{Wait}</CodeBlock>
+
+<div className="embedSVG overflow" role="img" aria-label="A local wait on App shares a row with the Build report self-call. The wait takes no step number." style={{maxWidth: 433}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-wait.svg2')}}></div>
+
+### Slanted messages
+
+Set `height` on a one-way message between actors. The arrowhead lands that
+many pixels below the tail.
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{Crossed}</CodeBlock>
+
+<div className="embedSVG overflow" role="img" aria-label="Store sends Shipped first. Buyer sends Cancel before receiving Shipped. The two arrows cross and Store replies Too late." style={{maxWidth: 313}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-crossing.svg2')}}></div>
+
+`vertical-gap` on a message sets when the next action starts.
+
+| Value | Next action |
+| --- | --- |
+| Positive | That many pixels after receipt |
+| `0` | At receipt |
+| Negative | Before receipt, down to `-height` |
+| Omitted | After all outstanding deliveries |
+
+### Parallel messages
+
+Use `vertical-gap: 0` to share a row or reply immediately.
+Arrows can meet at an actor but can't share the same horizontal segment.
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{Race}</CodeBlock>
+
+<div className="embedSVG overflow" role="img" aria-label="App fetches from Origin and CDN at once. The cached copy arrives first. App immediately acknowledges it while the origin response is still in flight." style={{maxWidth: 394}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-race.svg2')}}></div>
+
+### Out-of-order delivery
+
+Use a negative gap to send the next message while the first is in flight.
+Keep overlapping messages in the same frame and branch.
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{Parts}</CodeBlock>
+
+<div className="embedSVG overflow" role="img" aria-label="Part A leaves first. Part B crosses it, arrives first, and Store replies only after both parts arrive." style={{maxWidth: 334}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-overtake.svg2')}}></div>
+
+Part B arrives at 100 pixels (`160 - 100 + 40`), ahead of Part A at 160.
+
+For pipelined or crossed messages, use the same endpoints and distinct
+send and arrival times. Crossed messages in opposite directions both need
+positive heights.
+
+### Lost messages
+
+Set `width` and put a cross on the receiving end. Width is measured
+horizontally from the sender.
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{Lost}</CodeBlock>
+
+<div className="embedSVG overflow" role="img" aria-label="The 201 response stops short of Client. Client times out, retries and learns that Server already saved the order." style={{maxWidth: 275}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-lost.svg2')}}></div>
+
+For `Client <- Server` use `source-arrowhead.shape: cross`.
+Omit `width` to place the cross at the receiver. Both lifelines continue.
+
+## Layout and styling
+
+### Customization
+
+Lifelines inherit the actor's `stroke` and `stroke-dash`.
+
+<CodeBlock className="language-d2">{Headers}</CodeBlock>
+
+<div className="embedSVG overflow" role="img" aria-label="Buyer and Shop repeat after the hold and at the bottom. Shop has a solid teal lifeline." style={{maxWidth: 254}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-lifeline.svg2')}}></div>
+
+| Setting | Repeats |
+| --- | --- |
+| `shape.mirrored: true` | Active participants at the bottom |
+| `shape: sequence-diagram-checkpoint` | Active participants at this row |
+| `Buyer.again: {shape: actor}` | Just Buyer |
+
+### Message labels
+
+Messages support Markdown, code, LaTeX and icons.
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{Payload}</CodeBlock>
+
+<div className="embedSVG overflow" role="img" aria-label="App sends a POST request with a JSON order. API replies with a JSON status. Each arrow has one step number outside its code panel." style={{maxWidth: 462}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-4.svg2')}}></div>
+
+Use `label.near` to pin a caption. On a frame, `label.style.fill` colors the
+title tab. On a span, an inside label widens the bar to fit.
+
+### Spacing
+
+- `horizontal-gap` sets the space between actors.
+- `vertical-gap` sets the space between rows, or after an individual item.
+- `grid-gap` sets both.
+
+### Fit a column
+
+```sh
+d2 --sequence-width 640 orders.d2 orders.svg
+d2 --target scenarios.delayed --sequence-width 640 orders.d2 delayed.svg
+```
+
+The width includes padding (24 px by default for a standalone sequence).
+D2 wraps plain messages and auto-sized notes. If they still don't fit,
+D2 warns and keeps the wider layout.
+
+Use `D2_SEQUENCE_WIDTH` in the environment, `sequenceWidth` in [D2.js](./d2js.md)
+or `CompileOptions.SequenceWidth` in Go. Set the width when compiling.
+
+## Composition
+
+### Sequence diagrams are D2 objects
+
+Outside connections attach to the participant's original header.
+
+<CodeBlock className="language-d2">{Checkout}</CodeBlock>
+
+<div className="embedSVG overflow" role="img" aria-label="The Shop participant in Checkout connects to an external email queue. Only Buy and Receipt are numbered." style={{maxWidth: 496}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-2.svg2')}}></div>
+
+### Editing messages
+
+Index messages within their frame or branch, starting at zero.
+`result.accepted.(Bank -> Shop)[0].style.stroke: teal` styles the first
+matching message in [Accepted](#options-and-branched-groups).
+
+Use `(** -> App)[*].style.stroke-dash: 3` to include replies from nested spans.
+
+### Reusing a frame
+
+`attempt.d2`
+
+```d2-incomplete
+shape: edge-group
+Client -> API: Upload
+API.log: Save attempt {shape: page}
+API -> Client: Timeout {style.stroke-dash: 3}
+```
+
+`main.d2`
+
+```d2-incomplete
+shape: sequence-diagram
+First: @attempt
+Client -> API: Check status
+Second: @attempt
+Second.(API -> Client)[0].label: Stored
+Second.API.log.label: Save retry
+```
+
+[Imported frames](./imports.md) share actors. Each copy has its own messages,
+notes and events.
+
+### Visibility
+
+`API.style.opacity: 0` hides the actor and lifeline but keeps the lane.
+`API: suspend` removes the lane and its messages. `API: unsuspend` restores them.
+
+## Exports
+
+- `--title` names an SVG. D2 can describe short sequences automatically.
+  Set `--description` to supply your own.
+- Pin a tooltip with `tooltip.near` to display it beside its owner.
+  Pinned tooltips don't get a footnote in [static exports](./exports.md).
+- In JSON, `sequenceNumber` is the global step. Use `sequenceNumberText`
+  for branch numbers and `wrappedLabel` for wrapped captions when present.
+
+### ASCII
+
+Use `d2 --ascii-mode standard in.d2 out.txt` for plain ASCII.
+Message numbers appear inline.
+
+<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 21rem), 1fr))", gap: "1rem"}}>
+<div>
+
+[Lost messages](#lost-messages)
+
+```ascii
+ +-------+         +-------+
+ |Client |         |Server |
+ +-------+         +-------+
+     | 1. Place order  |
+     |---------------->|
+     |                 |
+     |         2. 201  |
+     |        X--------|
+     |                 |
+  Timeout              |
+.....|.....            |
+     |    3. Retry     |
+     |---------------->|
+     |                 |
+     |4. Already saved |
+     |<----------------|
+     |                 |
+```
+
+</div>
+<div>
+
+[Crossed messages](#slanted-messages)
+
+```ascii
++------+                 +------+
+|Buyer |                 |Store |
++------+                 +------+
+     |       1. Order       |
+     |--------------------->|
+     |                      |
+     |     2. Shipped       |
+     |  +-------------------|
+     |  |                   |
+     |-------------------+  |
+     |  |                |  |
+     |<-+                |  |
+     |                   |  |
+     |                   +->|
+     |      3. Cancel       |
+     |                      |
+     |     4. Too late      |
+     |<---------------------|
+```
+
+</div>
+</div>
+
+`d2 in.d2 out.txt` uses [Unicode](./exports.md#ascii) by default.
+
+[Branched groups](#options-and-branched-groups)
+
+```ascii
+ ┌─────┐         ┌─────┐      ┌──────┐
+ │Shop │         │Bank │      │Buyer │
+ └─────┘         └─────┘      └──────┘
+     │    1. Pay     │            │
+     │──────────────▶│            │
+     │               │            │
+┌────────────────Payment───────────────┐
+│    │               │            │    │
+│    │ [Accepted]    │            │    │
+│    │  2a. Charge   │            │    │
+│    │◀──────────────│            │    │
+│    │               │            │    │
+│    │        3a. Receipt         │    │
+│    │───────────────────────────▶│    │
+│    │               │            │    │
+│- - - - - - - - - - - - - - - - -│- - │
+│    │ [Declined]    │            │    │
+│    │  2b. Decline  │            │    │
+│    │◀──────────────│            │    │
+│    │               │            │    │
+│    │   3b. Try another card     │    │
+│    │───────────────────────────▶│    │
+└──────────────────────────────────────┘
+     │               │            │
+     │ 4. Disconnect │            │
+     │──────────────▶│            │
 ```
 
 ## Glossary
 
-<WebPImage src={require('@site/static/img/screenshots/sequence_glossary.png').default} webpSrc={require('@site/static/img/screenshots/sequence_glossary.webp').default}
-alt="sequence diagram glossary"/>
+| Term | Meaning |
+| --- | --- |
+| Actor | Participant |
+| Lifeline | Vertical line below an actor |
+| Span | Activation bar |
+| Frame | Message group |
+| Guard | Branch condition |

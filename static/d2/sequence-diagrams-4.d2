@@ -1,25 +1,11 @@
-shape: sequence_diagram
-scorer: {shape: person}
-scorer.t -> itemResponse.t: getItem()
-scorer.t <- itemResponse.t: item {
-  style.stroke-dash: 5
-}
+shape: sequence-diagram
+App -> API: |md
+  **POST /orders**
 
-scorer.t -> item.t1: getRubric()
-scorer.t <- item.t1: rubric {
-  style.stroke-dash: 5
-}
-
-scorer.t -> essayRubric.t: applyTo(essayResp)
-itemResponse -> essayRubric.t.c
-essayRubric.t.c -> concept.t: match(essayResponse)
-scorer <- essayRubric.t: score {
-  style.stroke-dash: 5
-}
-
-scorer.t -> itemOutcome.t1: new
-scorer.t -> item.t2: getNormalMinimum()
-scorer.t -> item.t3: getNormalMaximum()
-
-scorer.t -> itemOutcome.t2: setScore(score)
-scorer.t -> itemOutcome.t3: setFeedback(missingConcepts)
+  ```json
+  {"sku": "TEA-42", "quantity": 2}
+  ```
+|
+API -> App: |json
+  {"status": "created"}
+| {style.stroke-dash: 3}

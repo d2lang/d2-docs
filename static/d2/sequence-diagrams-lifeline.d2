@@ -1,8 +1,9 @@
-shape: sequence_diagram
-alice -> bob: What does it mean\nto be well-adjusted?
-bob -> alice: The ability to play bridge or\ngolf as if they were games.
+shape: sequence-diagram {mirrored: true}
+Buyer: {shape: person}
+Shop.style: {stroke: teal; stroke-dash: 0}
 
-alice.style: {
-  stroke: red
-  stroke-dash: 0
-}
+Buyer -> Shop: Book seats
+Shop.hold: On hold {shape: diamond}
+next: {shape: sequence-diagram-checkpoint}
+Buyer -> Shop: Pay
+Shop -> Buyer: Tickets {style.stroke-dash: 3}

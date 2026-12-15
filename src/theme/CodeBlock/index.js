@@ -56,6 +56,7 @@ function D2CodeBlock(props) {
     return null;
   }
 
+  const isAscii = props.className === "language-ascii";
   let lang = props.className;
   if (props.className?.endsWith("-incomplete")) {
     lang = "d2";
@@ -74,7 +75,7 @@ function D2CodeBlock(props) {
     React.useState("Copy to clipboard");
 
   React.useEffect(() => {
-    if (tmGrammar) {
+    if (isAscii || tmGrammar) {
       return;
     }
     (async () => {
@@ -91,7 +92,7 @@ function D2CodeBlock(props) {
   let theme;
   let preStyle = {
     position: "relative",
-    lineHeight: "25px",
+    lineHeight: isAscii ? 1.1 : "25px",
     // Just a large enough value to fit all
     maxHeight: isExpanded ? "6000px" : "200px",
     overflow: props.expandeable ? "hidden" : "auto",
@@ -119,7 +120,8 @@ function D2CodeBlock(props) {
   }
 
   const code = props.children;
-  const lines = props.children.split("\n");
+  // Keep text diagrams on a single character grid without a line number gutter.
+  const lines = isAscii ? [] : code.split("\n");
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (i == lines.length - 1 && line === "") {
@@ -154,6 +156,7 @@ function D2CodeBlock(props) {
   return (
     <section
       className={clsx("CodeBlock", props.containerClassName, {
+        ascii: isAscii,
         expanded: isExpanded,
         expandeable: props.expandeable,
       })}
@@ -182,7 +185,7 @@ function D2CodeBlock(props) {
           <ExternalLink />
         </button>
       )}
-      <pre style={preStyle}>{children}</pre>
+      <pre style={preStyle}>{isAscii ? code : children}</pre>
       {props.expandeable && (
         <div className="ExpandToggleWrapper">
           <button className="ExpandToggle" onMouseDown={toggleExpand}>

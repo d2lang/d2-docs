@@ -1,11 +1,17 @@
-shape: sequence_diagram
-# Predefine actors
-alice
-bob
-shower thoughts: {
-  alice -> bob: A physicist is an atom's way of knowing about atoms.
-  alice -> bob: Today is the first day of the rest of your life.
+shape: sequence-diagram
+Shop
+Bank
+Buyer
+Shop -> Bank: Pay
+result: Payment {
+  shape: edge-group {branched: true; numbered: true}
+  accepted: Accepted {
+    Bank -> Shop: Charge
+    Shop -> Buyer: Receipt
+  }
+  failed: Declined {
+    Bank -> Shop: Decline
+    Shop -> Buyer: Try another card
+  }
 }
-life advice: {
-  bob -> alice: If all else fails, lower your standards.
-}
+Shop -> Bank: Disconnect
