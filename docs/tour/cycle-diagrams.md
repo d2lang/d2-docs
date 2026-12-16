@@ -1,11 +1,24 @@
-import CodeBlock from '@theme/CodeBlock';
-import Cassandra from '@site/static/bespoke-d2/ports-cassandra.d2';
-import Ring from '@site/static/d2/cycle-ring.d2';
-import Bus from '@site/static/d2/cycle-bus.d2';
-import Auto from '@site/static/d2/cycle-auto.d2';
-import Start from '@site/static/d2/cycle-start.d2';
-import Replication from '@site/static/d2/cycle-replication.d2';
-import Distribution from '@site/static/bespoke-d2/connection-cycle.d2.txt';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CycleExample from '@site/src/components/CycleExample';
+import Cassandra from '@site/static/bespoke-d2/cycle-cassandra.d2';
+import Moved from '@site/static/bespoke-d2/cycle-moved.d2';
+import Pinned from '@site/static/bespoke-d2/cycle-pinned.d2';
+import Ring from '@site/static/bespoke-d2/cycle-ring.d2';
+import Open from '@site/static/bespoke-d2/cycle-open.d2';
+import Steps from '@site/static/bespoke-d2/cycle-steps.d2';
+import Bus from '@site/static/bespoke-d2/cycle-bus.d2';
+import NoSpokes from '@site/static/bespoke-d2/cycle-no-spokes.d2';
+import BusLeft from '@site/static/bespoke-d2/cycle-bus-left.d2';
+import Ensemble from '@site/static/bespoke-d2/cycle-ensemble.d2';
+import Neighbors from '@site/static/bespoke-d2/cycle-neighbors.d2';
+import Mesh from '@site/static/bespoke-d2/cycle-mesh.d2';
+import ConnectionCycle from '@site/static/bespoke-d2/connection-cycle.d2.txt';
+import ConnectionCycleClosed from '@site/static/bespoke-d2/connection-cycle-closed.d2.txt';
+import Halves from '@site/static/bespoke-d2/cycle-halves.d2';
+import Parallel from '@site/static/bespoke-d2/cycle-parallel.d2';
+import Retry from '@site/static/bespoke-d2/cycle-retry.d2';
+import Mixed from '@site/static/bespoke-d2/cycle-mixed.d2';
 
 # Cycle Diagrams
 
@@ -13,116 +26,194 @@ import Distribution from '@site/static/bespoke-d2/connection-cycle.d2.txt';
 These examples require a D2 build that includes [cycle layouts](https://github.com/d2lang/d2/pull/3413).
 :::
 
-Set `layout: cycle` on a diagram or a [container](./containers.md) to arrange its
-children clockwise around a circle. Add a center to make a hub-and-spoke diagram.
+Use `layout: cycle` to arrange the children of a diagram or [container](./containers.md)
+in a ring. Add `center` for a hub and spokes.
 
-In this Cassandra cluster, the blue arrows show token order. The ring turns
-so **B** faces Orders for writes and **E** faces Reports for reads.
+In this Cassandra cluster, the blue arrows show token order. Switch the two
+entry points and watch where **A** lands.
 
-<a href="/img/generated/ports-cassandra.svg" aria-label="Open the full-size Cassandra token ring">
-  <img src="/img/generated/ports-cassandra.svg" width="846" height="492" style={{height: "auto", cursor: "zoom-in"}} alt="Orders writes to B on the left. Reports reads from E on the right. The six nodes run clockwise from A through F and back to A." />
-</a>
+<Tabs queryString="callers">
+<TabItem value="cassandra" label="B and E">
 
-<details>
-<summary>View D2 source</summary>
+Orders writes to **B** on the left. Reports reads from **E** on the right.
 
-<CodeBlock className="language-d2" hidePlaygroundLink>{Cassandra}</CodeBlock>
+<CycleExample src="/img/generated/cycle-cassandra.svg" source={Cassandra} width={846} height={492} wide alt="Orders connects to B on the left and Reports to E on the right. A is at the lower left." />
 
-</details>
+</TabItem>
+<TabItem value="moved" label="A and D">
+
+Switch to **A** and **D**. The ring turns one position to face the clients.
+
+<CycleExample src="/img/generated/cycle-moved.svg" source={Moved} width={846} height={492} wide alt="A moves to the left and D to the right, with B and C above them." />
+
+</TabItem>
+<TabItem value="pinned" label="Pin A">
+
+With `start: left`, **A** stays on the left. Both clients take a bend to reach **B** and **E**.
+
+<CycleExample src="/img/generated/cycle-pinned.svg" source={Pinned} width={846} height={456} wide alt="A is on the left. The two clients reach B and E with bent connections." />
+
+</TabItem>
+</Tabs>
 
 ## Draw a ring
 
-D2 draws only the connections you write. Here, the last `-> Plan` closes the loop.
+D2 draws only the connections you write. Try removing the last arrow, then
+all the arrows.
 
-<CodeBlock className="language-d2" hidePlaygroundLink>{Ring}</CodeBlock>
+<Tabs queryString="ring">
+<TabItem value="ring" label="Closed">
 
-<div className="embedSVG overflow" role="img" aria-label="Plan at the top leads clockwise to Build, Test, Ship and back to Plan." style={{maxWidth: 259}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/cycle-ring.svg2')}}></div>
+The final `-> Plan` closes the loop.
 
-Remove `-> Plan` and the four steps stay in place. The arc from **Ship** to
-**Plan** disappears. Links between neighbors follow the rim. A shortcut like
-`Build -> Ship` can cross the middle.
+<CycleExample src="/img/generated/cycle-ring.svg" source={Ring} width={291} height={270} alt="Plan, Build, Test and Ship form a clockwise loop." />
+
+</TabItem>
+<TabItem value="open" label="Open">
+
+Without `-> Plan`, the last step has no outgoing connection.
+
+<CycleExample src="/img/generated/cycle-open.svg" source={Open} width={291} height={270} alt="Plan leads to Build, Test and Ship. The arc from Ship back to Plan is missing." />
+
+</TabItem>
+<TabItem value="steps" label="No links">
+
+Declare the four steps on their own. They keep their places around the circle.
+
+<CycleExample src="/img/generated/cycle-steps.svg" source={Steps} width={291} height={270} alt="Plan at the top, Build on the right, Test below and Ship on the left, with no arrows." />
+
+</TabItem>
+</Tabs>
+
+### Order and rotation
+
+Declare children in the order you want them on the rim. D2 places any
+remaining children in the order they first appear in local connections.
+D2 skips the hub and any [ports](./ports.md) when counting positions on the rim.
+
+By default, the first child on the rim starts at the top. With outside
+connections, [TALA](./tala.md) can rotate the ring to face its callers.
+Set `start` to pin the first child to a side.
 
 ## Put a hub in the center
 
-Give `center` the key of a direct child. Here the key is `bus` and its label is
-**Event bus**. The [glob](./globs.md) in `bus -> *` draws a spoke to each subscriber.
+Give `center` the key of a direct child. Here the key is `bus` and its label
+is **Event bus**.
 
-<CodeBlock className="language-d2" hidePlaygroundLink>{Bus}</CodeBlock>
+<Tabs queryString="hub">
+<TabItem value="bus" label="Spokes">
 
-<div className="embedSVG overflow" role="img" aria-label="The event bus publishes directly to Billing, Search, Warehouse, Shipping, Analytics and Archive. The subscribers have no links to each other." style={{maxWidth: 431}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/cycle-bus.svg2')}}></div>
+The [glob](./globs.md) in `bus -> *` draws a spoke to each subscriber.
 
-Try removing `bus -> *`. The bus stays in the middle and all six subscribers
-stay on the rim.
+<CycleExample src="/img/generated/cycle-bus.svg" source={Bus} width={479} height={472} alt="Event bus sends to six independent subscribers, starting with Billing at the top." />
 
-## Choose where the ring starts
+</TabItem>
+<TabItem value="no-spokes" label="No spokes">
 
-By default, the first child on the rim starts at the top. When a connection
-comes from outside, [TALA](./tala.md) can rotate the ring to face the caller.
-The clockwise order stays the same.
+Remove `bus -> *`. The bus and subscribers stay in place.
 
-<CodeBlock className="language-d2" hidePlaygroundLink>{Auto}</CodeBlock>
+<CycleExample src="/img/generated/cycle-no-spokes.svg" source={NoSpokes} width={479} height={472} alt="Event bus surrounded by six subscribers with no connections." />
 
-Change one line to `layout: cycle {start: top}` to keep **A** at the top.
+</TabItem>
+<TabItem value="bus-left" label="Pin Billing">
 
-<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 17rem), 1fr))", gap: "1rem"}}>
-<div>
+Set `start: left` to place the first subscriber, **Billing**, on the left.
 
-**Automatic** · `start: auto`
+<CycleExample src="/img/generated/cycle-bus-left.svg" source={BusLeft} width={514} height={420} alt="Billing moves to the left. Event bus stays in the center with all six spokes." />
 
-<div className="embedSVG overflow" role="img" aria-label="A faces Client on the left. The connection goes straight into A." style={{maxWidth: 475}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/cycle-auto.svg2')}}></div>
+</TabItem>
+</Tabs>
 
-</div>
-<div>
+## Connect every pair
 
-**Fixed** · `start: top`
+Links between neighbors follow the rim. Links between other peers can cross
+the middle. In the ZooKeeper example, two chains connect all five voting peers
+to each other.
 
-<div className="embedSVG overflow" role="img" aria-label="A stays at the top. The connection from Client bends upward to reach A." style={{maxWidth: 475}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/cycle-start.svg2')}}></div>
+<Tabs queryString="peers">
+<TabItem value="ensemble" label="All pairs">
 
-</div>
-</div>
+The second chain adds five diagonals. Small gaps mark crossings.
 
-<details>
-<summary>View D2 source with A at the top</summary>
+<CycleExample src="/img/generated/cycle-ensemble.svg" source={Ensemble} width={612} height={454} wide alt="A client reaches A in a five-member ZooKeeper ensemble. Every pair of voting peers shares a link." />
 
-<CodeBlock className="language-d2" hidePlaygroundLink>{Start}</CodeBlock>
+</TabItem>
+<TabItem value="neighbors" label="Neighbors">
 
-</details>
+Remove the second chain to see just the five links around the rim.
 
-To choose the order, declare the children first. D2 places any remaining
-children in the order they first appear in connections inside the container.
-D2 skips the hub and [ports](./ports.md) when counting positions on the rim.
-In the event bus example,
-`layout: cycle {center: bus; start: left}` puts **Billing** on the left.
+<CycleExample src="/img/generated/cycle-neighbors.svg" source={Neighbors} width={612} height={454} wide alt="The same five ZooKeeper peers with bidirectional links only between neighbors." />
 
-## Show a round trip
+</TabItem>
+<TabItem value="mesh" label="With a hub">
 
-With two nodes, D2 can draw each direction on its own half of the circle.
-Use `start: left` to put **Primary** on the left and **Standby** on the right.
+Seven sites exchange routes with one another and with **Core**.
 
-<CodeBlock className="language-d2" hidePlaygroundLink>{Replication}</CodeBlock>
+<CycleExample src="/img/generated/cycle-mesh.svg" source={Mesh} width={628} height={616} wide alt="Seven sites form a complete mesh around Core. The green links connect each site to Core." />
 
-<div className="embedSVG overflow" role="img" aria-label="Primary sends data to Standby along the upper arc. Standby confirms along the lower arc." style={{maxWidth: 302}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/cycle-replication.svg2')}}></div>
+</TabItem>
+</Tabs>
 
 ## Combine a ring and spokes
 
-**Origin** distributes a release to six sites. A second path visits the sites
-in order from **SFO** to **SYD**. Leaving the ring open between those two sites
-gives **Deploy** a clear path to the [release port](./ports.md) on the hub.
+**Origin** sends a release to six sites. A second path visits the sites in
+order from **SFO** to **SYD**. Compare how **Deploy** reaches the
+[release port](./ports.md) on the hub.
 
-<a href="/img/generated/connection-cycle.svg" aria-label="Open the full-size edge distribution diagram">
-  <img src="/img/generated/connection-cycle.svg" loading="lazy" width="858" height="558" style={{height: "auto", cursor: "zoom-in"}} alt="Deploy reaches Origin through the gap between SFO and SYD. Six spokes lead to the sites. Audit receives a copy from the arc between IAD and FRA." />
-</a>
+<Tabs queryString="distribution">
+<TabItem value="connection-cycle" label="Open ring">
 
-<details>
-<summary>View D2 source</summary>
+The opening between **SYD** and **SFO** gives Deploy a clear path to Origin.
 
-<CodeBlock className="language-d2" hidePlaygroundLink>{Distribution}</CodeBlock>
+<CycleExample src="/img/generated/connection-cycle.svg" source={ConnectionCycle} width={858} height={558} wide alt="Deploy reaches Origin through the gap on the left. Audit receives a copy from the arc between IAD and FRA." />
 
-</details>
+</TabItem>
+<TabItem value="connection-cycle-closed" label="Closed ring">
 
-**Audit** sits outside the ring. The line `(edge.IAD -> edge.FRA)[0] -> Audit: copy`
+Add `-> SFO` after **SYD**. Deploy now crosses the rim to reach Origin.
+
+<CycleExample src="/img/generated/connection-cycle-closed.svg" source={ConnectionCycleClosed} width={858} height={558} wide alt="The SYD to SFO link crosses the deployment path. Audit still branches from the IAD to FRA link." />
+
+</TabItem>
+</Tabs>
+
+On the right, `(edge.IAD -> edge.FRA)[0] -> Audit: copy`
 [branches from the connection](./connecting-to-connections.md#branch-off-a-connection)
-between **IAD** and **FRA**.
+between **IAD** and **FRA**. The green dot marks the junction. Audit stays
+outside the ring.
+
+## More examples
+
+<Tabs queryString="example">
+<TabItem value="halves" label="Round trip">
+
+With two nodes, each direction can use its own half of the circle.
+
+<CycleExample src="/img/generated/cycle-halves.svg" source={Halves} width={338} height={266} alt="Primary replicates along the top arc and Standby confirms along the bottom arc." />
+
+</TabItem>
+<TabItem value="parallel" label="Replies">
+
+Give each direction a label. The green replies follow their own arcs.
+
+<CycleExample src="/img/generated/cycle-parallel.svg" source={Parallel} width={288} height={288} alt="West, Central and East copy clockwise and reply counterclockwise." />
+
+</TabItem>
+<TabItem value="retry" label="Retry">
+
+Connect **Worker** to itself. The retry loop sits outside the ring.
+
+<CycleExample src="/img/generated/cycle-retry.svg" source={Retry} width={392} height={296} alt="Queue leads to Worker, Commit and Notify. Worker also has an outward retry loop." />
+
+</TabItem>
+<TabItem value="mixed" label="Shapes">
+
+Each child keeps its shape. Use `shape: circle` for **Replica**.
+
+<CycleExample src="/img/generated/cycle-mixed.svg" source={Mixed} width={548} height={488} alt="A rounded rectangle, diamond, cylinder, circle and hexagon form one ring." />
+
+</TabItem>
+</Tabs>
 
 ## Options
 
@@ -131,9 +222,7 @@ between **IAD** and **FRA**.
 | `layout.center` | The key of one direct child | No hub |
 | `layout.start` | `auto`, `top`, `right`, `bottom`, `left` | `auto` |
 
-D2 selects TALA automatically for `layout: cycle`. Each child keeps its own
-shape. Use `shape: circle` for round nodes like the ones in the Cassandra ring.
-
-Keep [grid settings](./grid-diagrams.md) in a separate container. Direct
-children of a cycle cannot set `top`, `left` or `near`. A cycle cannot go
-inside a [sequence diagram](./sequence-diagrams.md).
+D2 selects TALA automatically for `layout: cycle`. Keep
+[grid settings](./grid-diagrams.md) in a separate container. Direct children
+of a cycle cannot set `top`, `left` or `near`. A cycle cannot go inside a
+[sequence diagram](./sequence-diagrams.md).

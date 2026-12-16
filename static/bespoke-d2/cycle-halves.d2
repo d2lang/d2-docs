@@ -1,0 +1,10 @@
+layout: cycle {start: left}
+primary: Primary
+standby: Standby
+primary -> standby: replicate
+standby -> primary: confirm
+
+# Appearance
+*.style: {fill: "#F0F4FF"; stroke: "#617BB3"; font-color: "#253F77"; border-radius: 10}
+(primary -> standby)[0].style: {stroke: "#405EAA"; font-color: "#334B8A"; stroke-width: 3}
+(standby -> primary)[0].style: {stroke: "#137969"; font-color: "#07574C"; stroke-width: 3}

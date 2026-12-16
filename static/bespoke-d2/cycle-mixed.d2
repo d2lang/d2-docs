@@ -1,0 +1,12 @@
+layout: cycle
+Writer: {style.border-radius: 20}
+Quorum.shape: diamond
+Storage.shape: cylinder
+Replica.shape: circle
+Cache.shape: hexagon
+Writer <-> Quorum <-> Storage
+Storage <-> Replica <-> Cache <-> Writer
+(* <-> *)[*].style.stroke-width: 6
+# Appearance
+*.style: {fill: "#F0F4FF"; stroke: "#486CA9"; font-color: "#253F77"; stroke-width: 3}
+(* <-> *)[*].style.stroke: "#31548C"

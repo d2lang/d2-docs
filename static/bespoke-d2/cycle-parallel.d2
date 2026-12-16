@@ -1,0 +1,11 @@
+layout: cycle
+West -> Central -> East -> West: copy
+West <- Central <- East <- West: reply
+
+# Appearance
+*.style: {fill: "#F0F4FF"; stroke: "#617BB3"; font-color: "#253F77"; border-radius: 10}
+(* -> *)[*].style: {stroke: "#405EAA"; font-color: "#334B8A"; stroke-width: 2}
+classes.reply.style: {stroke: "#137969"; font-color: "#07574C"}
+(West <- Central)[0].class: reply
+(Central <- East)[0].class: reply
+(East <- West)[0].class: reply

@@ -1,0 +1,20 @@
+layout: cycle {center: Core}
+SFO
+ORD
+IAD
+FRA
+SIN
+SYD
+GRU
+Core <-> *
+SFO <-> ORD <-> IAD <-> FRA <-> SIN <-> SYD <-> GRU <-> SFO
+SFO <-> IAD <-> SIN <-> GRU <-> ORD <-> FRA <-> SYD <-> SFO
+SFO <-> FRA <-> GRU <-> IAD <-> SYD <-> ORD <-> SIN <-> SFO
+*.shape: circle
+*.width: 78
+
+# Appearance
+*.style: {fill: "#F3F6FF"; stroke: "#516EA7"; font-color: "#253F77"; font-size: 17}
+Core.style: {fill: "#184479"; stroke: "#184479"; font-color: white}
+(* <-> *)[*].style: {stroke: "#677FAD"; stroke-width: 2}
+(Core <-> *)[*].style.stroke: "#117969"

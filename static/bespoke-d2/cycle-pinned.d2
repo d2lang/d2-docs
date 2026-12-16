@@ -1,6 +1,5 @@
-# Ring arrows denote token order. The client arrows show two entry points.
 cluster: Cassandra {
-  layout: cycle
+  layout: cycle {start: left}
   A -> B -> C -> D -> E -> F -> A
   *.shape: circle
 }
