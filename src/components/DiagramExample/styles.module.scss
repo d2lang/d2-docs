@@ -20,14 +20,14 @@
   > button {
     margin: 0;
     img {
-      aspect-ratio: 1.15;
+      aspect-ratio: var(--preview-ratio, 1.15);
       object-fit: contain;
     }
   }
 }
 
 .wide .figure > button img {
-  aspect-ratio: 1.7;
+  aspect-ratio: var(--preview-ratio, 1.7);
 }
 
 .source {
@@ -35,7 +35,7 @@
   pre {
     margin: 0;
     font-size: 0.85rem;
-    max-height: 24rem !important;
+    max-height: 26rem !important;
   }
 }
 
@@ -82,6 +82,12 @@
   }
 
   .source pre {
-    padding-top: 3rem;
+    padding: 3rem 0.625rem 1rem;
+  }
+}
+
+@container (max-width: 21rem) {
+  .source pre {
+    font-size: 0.73rem;
   }
 }

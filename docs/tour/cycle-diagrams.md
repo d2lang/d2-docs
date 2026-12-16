@@ -1,6 +1,6 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import CycleExample from '@site/src/components/CycleExample';
+import CycleExample from '@site/src/components/DiagramExample';
 import Cassandra from '@site/static/bespoke-d2/cycle-cassandra.d2';
 import Moved from '@site/static/bespoke-d2/cycle-moved.d2';
 import Pinned from '@site/static/bespoke-d2/cycle-pinned.d2';
