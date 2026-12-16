@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import useBaseUrl from "@docusaurus/useBaseUrl";
+import useIsBrowser from "@docusaurus/useIsBrowser";
 import CodeBlock from "@theme/CodeBlock";
 import DiagramPreview from "../DiagramPreview";
 import styles from "./styles.module.scss";
 
-export default function CycleExample({ src, source, alt, width, height, wide }) {
+export default function DiagramExample({ src, source, alt, width, height, wide, ratio }) {
+  const isBrowser = useIsBrowser();
   const [styled, setStyled] = useState(false);
   // Every example works on its own up to the optional styling section.
   const [diagram, appearance] = source.split("\n# Appearance\n");
@@ -16,7 +18,7 @@ export default function CycleExample({ src, source, alt, width, height, wide }) 
   return (
     <div className={styles.example}>
       <div className={wide ? styles.wide : styles.pair}>
-        <div className={styles.figure}>
+        <div className={styles.figure} style={{ "--preview-ratio": ratio }}>
           <DiagramPreview
             src={src}
             title={`diagram. ${alt}`}
@@ -47,9 +49,13 @@ export default function CycleExample({ src, source, alt, width, height, wide }) 
               SVG
             </a>
           </div>
-          <CodeBlock className="language-d2" hidePlaygroundLink>
-            {styled ? source : diagram.trimEnd()}
-          </CodeBlock>
+          {isBrowser ? (
+            <CodeBlock className="language-d2" hidePlaygroundLink>
+              {styled ? source : diagram.trimEnd()}
+            </CodeBlock>
+          ) : (
+            <pre>{diagram.trimEnd()}</pre>
+          )}
         </div>
       </div>
     </div>

@@ -42,20 +42,24 @@ test("Playground links preserve Unicode, optional layout and ASCII mode", () => 
   assert.equal(url.searchParams.get("ascii"), "1");
 });
 
-test("Cycle tabs export every diagram with its complete source", () => {
-  const root = path.resolve(__dirname, "..");
-  const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-  const page = read("docs/tour/cycle-diagrams.md");
-  const markdown = inlineExamples(page, root);
-  const diagrams = [...page.matchAll(/<CycleExample src="([^"]+)"/g)];
-  assert.ok(diagrams.length > 0);
-  assert.equal(diagrams.length, page.match(/<TabItem /g).length);
-  for (const [, src] of diagrams) {
-    const name = path.basename(src, ".svg");
-    const ext = name.startsWith("connection-") ? ".d2.txt" : ".d2";
-    const code = read("static/bespoke-d2/" + name + ext);
-    assert.ok(markdown.includes("https://d2lang.com" + src));
-    assert.ok(markdown.includes(code), name);
-  }
-  assert.doesNotMatch(markdown, /Open in Playground/);
-});
+for (const kind of ["Cycle", "Grid"]) {
+  test(`${kind} tabs export every diagram with its complete source`, () => {
+    const root = path.resolve(__dirname, "..");
+    const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+    const page = read(`docs/tour/${kind.toLowerCase()}-diagrams.md`);
+    const markdown = inlineExamples(page, root);
+    const example = new RegExp(`<${kind}Example src="([^"]+)"`, "g");
+    const diagrams = [...page.matchAll(example)];
+    assert.ok(diagrams.length > 0);
+    assert.equal(diagrams.length, page.match(/<TabItem /g).length);
+    for (const [, src] of diagrams) {
+      const name = path.basename(src, ".svg");
+      const ext =
+        kind === "Grid" || name.startsWith("connection-") ? ".d2.txt" : ".d2";
+      const code = read("static/bespoke-d2/" + name + ext);
+      assert.ok(markdown.includes("https://d2lang.com" + src));
+      assert.ok(markdown.includes(code), name);
+    }
+    assert.doesNotMatch(markdown, /Open in Playground/);
+  });
+}

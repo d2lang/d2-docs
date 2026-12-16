@@ -1,234 +1,160 @@
-import CodeBlock from '@theme/CodeBlock';
-import Grid from '@site/static/d2/grid.d2';
-import Grid2 from '@site/static/d2/grid-2.d2';
-import Grid3 from '@site/static/d2/grid-3.d2';
-import Grid4 from '@site/static/d2/grid-4.d2';
-import GridDimensions from '@site/static/d2/grid-dimensions.d2';
-import GridFill from '@site/static/d2/grid-fill.d2';
-import GridNestedGrid from '@site/static/d2/grid-nested-grid.d2';
-import Table from '@site/static/d2/table.d2';
-import GridUnaligned from '@site/static/d2/grid-unaligned.d2';
-import GridAligned from '@site/static/d2/grid-aligned.d2';
-import GridPadding1 from '@site/static/d2/grid-padding-1.d2';
-import GridPadding2 from '@site/static/d2/grid-padding-2.d2';
-import MdTable from '@site/static/d2/md-table.d2';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import GridExample from '@site/src/components/DiagramExample';
+import Across from '@site/static/bespoke-d2/grid-tour-flow.d2.txt';
+import Down from '@site/static/bespoke-d2/grid-tour-flow-down.d2.txt';
+import Right from '@site/static/bespoke-d2/grid-tour-platform.d2.txt';
+import Below from '@site/static/bespoke-d2/grid-tour-platform-below.d2.txt';
+import Auto from '@site/static/bespoke-d2/grid-tour-retrieval.d2.txt';
+import Equal from '@site/static/bespoke-d2/grid-tour-retrieval-equal.d2.txt';
+import Fit from '@site/static/bespoke-d2/grid-tour-retrieval-fit.d2.txt';
+import Packet from '@site/static/bespoke-d2/grid-tour-envelope.d2.txt';
+import Even from '@site/static/bespoke-d2/grid-tour-envelope-equal.d2.txt';
+import Badges from '@site/static/bespoke-d2/grid-tour-rollout.d2.txt';
+import Filled from '@site/static/bespoke-d2/grid-tour-rollout-fill.d2.txt';
+import Spaced from '@site/static/bespoke-d2/grid-tour-rollout-space.d2.txt';
 
 # Grid Diagrams
 
-Grid diagrams let you display objects in a structured grid.
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid.svg2')}}></div>
-
-<CodeBlock className="language-d2" expandeable={true}>
-    {Grid}
-</CodeBlock>
-
-Two keywords do all the magic:
-- `grid-rows`
-- `grid-columns`
-
-
-Setting just `grid-rows`:
-
-<CodeBlock className="language-d2">
-    {Grid2}
-</CodeBlock>
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid-2.svg2')}}></div>
-
-Setting just `grid-columns`:
-
-<CodeBlock className="language-d2">
-    {Grid3}
-</CodeBlock>
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid-3.svg2')}}></div>
-
-Setting both `grid-rows` and `grid-columns`:
-
-<CodeBlock className="language-d2">
-    {Grid4}
-</CodeBlock>
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid-4.svg2')}}></div>
-
-## Width and height
-
-To create specific constructions, use `width` and/or `height`.
-
-<CodeBlock className="language-d2">
-    {GridDimensions}
-</CodeBlock>
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid-dimensions.svg2')}}></div>
-
-Notice how objects are evenly distributed within each row.
-
-## Cells expand to fill
-
-When you define only one of row or column, objects will expand.
-
-<CodeBlock className="language-d2">
-    {GridFill}
-</CodeBlock>
-
-Notice how `Voters` and `Non-voters` fill the space.
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid-fill.svg2')}}></div>
-
-## Dominant direction
-
-When you apply both row and column, the first appearance is the dominant direction. The
-dominant direction is the order in which cells are filled.
-
-For example:
-
-```d2-incomplete
-grid-rows: 4
-grid-columns: 2
-# bunch of shapes
-```
-
-Since `grid-rows` is defined first, objects will fill rows before moving onto columns.
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid-row-dominant.svg2')}}></div>
-
-But if it were reversed:
-
-```d2-incomplete
-grid-columns: 2
-grid-rows: 4
-# bunch of shapes
-```
-
-It would do the opposite.
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid-column-dominant.svg2')}}></div>
-
-:::info
-These animations are also pure D2, so you can animate grid diagrams being built-up. Use
-the `animate-interval` flag with this
-[code](https://github.com/d2lang/d2-docs/blob/f5c762223ce192338d9d7865df3ca8533d683cdc/static/bespoke-d2/grid-row-dominant.d2#L1).
-More on this later, in the [composition](/tour/composition/) section.
+:::warning[AI DRAFT]
 :::
 
-## Gap size
+Use `layout: grid` on a diagram or [container](./containers.md).
+D2 picks a roughly square grid.
 
-You can control the gap size of the grid with 3 keywords:
-- `vertical-gap`
-- `horizontal-gap`
-- `grid-gap`
+## Fill rows or columns {#dominant-direction}
 
-Setting `grid-gap` is equivalent to setting both `vertical-gap` and `horizontal-gap`.
+<Tabs queryString="flow">
+<TabItem value="row" label="Across">
 
-`vertical-gap` and `horizontal-gap` can override `grid-gap`.
+By default, D2 fills a row before starting the next one.
 
-### Gap size 0
+<GridExample src="/img/generated/grid-tour-flow.svg" source={Across} ratio={1.6} width={303} height={162} alt="Three blue API servers in the first row and three green jobs in the second." />
 
-`grid-gap: 0` in particular can create some interesting constructions:
+</TabItem>
+<TabItem value="column" label="Down">
 
-#### Like this map of Japan
+`flow: column` puts the three API servers in the first column.
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/japan.svg2')}}></div>
+<GridExample src="/img/generated/grid-tour-flow-down.svg" source={Down} ratio={1.6} width={199} height={246} alt="Three blue API servers in the left column and three green jobs on the right." />
 
-> [D2 source](https://github.com/d2lang/d2/blob/master/docs/examples/japan-grid/japan.d2)
+</TabItem>
+</Tabs>
 
-#### Or a table of data
+Set `columns` or `rows` to choose the count yourself. For example,
+`layout: grid {columns: 2}` fits two shapes per row.
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/table.svg2')}}></div>
+## Place shapes by name {#connections}
 
-<CodeBlock className="language-d2">
-    {Table}
-</CodeBlock>
+Draw the grid in `map`. Repeat a name to span a rectangle. Use `_` for an empty
+cell. Move **Logs** by changing only the map. The connections follow.
 
-:::info
-You may find it easier to just use Markdown tables though, especially if there are
-duplicate cells.
+<Tabs queryString="logs">
+<TabItem value="right" label="On the right">
 
-<CodeBlock className="language-d2">
-    {MdTable}
-</CodeBlock>
+**Logs** spans three rows, starting at the API.
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/md-table.svg2')}}></div>
-:::
+<GridExample src="/img/generated/grid-tour-platform.svg" source={Right} width={335} height={330} alt="Web and Mobile share an API above Orders, Billing and DB. API, Billing and DB send logs to the right." />
 
-### Gap size 0
+</TabItem>
+<TabItem value="below" label="Below">
 
-## Connections
+**Logs** spans three columns, starting under the API.
 
-Connections for grids themselves work normally as you'd expect.
+<GridExample src="/img/generated/grid-tour-platform-below.svg" source={Below} width={418} height={246} alt="Web and Mobile connect to the API on their right. API, Billing and DB send logs down to a shared row." />
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid-connected.svg2')}}></div>
+</TabItem>
+</Tabs>
 
-> Source code [here](https://github.com/d2lang/d2-docs/blob/eda2d8739ce21c656e7608be48cb9067df36eb53/static/d2/grid-connected.d2).
+The map sets both dimensions. Leave out `rows`, `columns` and `flow`.
+[`d2 fmt`](./auto-formatter.md) lines up the columns for you.
 
-### Connections between grid cells
+## Nest grids {#nesting}
 
-With Dagre or ELK, a single connection between grid cells usually follows a straight
-line, even if another cell is in the way. D2 separates parallel and opposing
-connections and draws self-loops. A connection to a named SQL column meets that
-row in the table.
-TALA uses its own router to find paths around other cells.
+Stack three one-row grids in a column. The longest row sets the width.
+Watch **Ask** as you change how the other rows use the extra space.
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid-connections.svg2')}}></div>
+<Tabs queryString="widths">
+<TabItem value="auto" label="Auto">
 
-> Source code [here](https://github.com/d2lang/d2/blob/master/e2etests/testdata/files/simple_grid_edges.d2).
+By default, `widths: auto` splits the extra space evenly between flexible columns.
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid-nested-connections.svg2')}}></div>
+<GridExample src="/img/generated/grid-tour-retrieval.svg" source={Auto} width={566} height={378} wide alt="Five indexing steps, two retrieval steps and three answer steps reach the same outer edges. Ask is narrower than Search." />
 
-> Source code [here](https://github.com/d2lang/d2/blob/master/docs/examples/vector-grid/vector-grid.d2).
+</TabItem>
+<TabItem value="equal" label="Equal">
 
-## Nesting
+`widths: equal` makes **Ask** as wide as **Search permitted docs**.
 
-You can nest grid diagrams, sequence diagrams, and regular diagrams within grids.
+<GridExample src="/img/generated/grid-tour-retrieval-equal.svg" source={Equal} width={588} height={378} wide alt="Ask and Search each take half of the retrieval row after the gap." />
 
-<CodeBlock className="language-d2">
-    {GridNestedGrid}
-</CodeBlock>
+</TabItem>
+<TabItem value="fit" label="Fit">
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid-nested-grid.svg2')}}></div>
+`widths: fit` keeps the columns at their natural widths and centers the group.
 
-## Aligning with invisible elements
+<GridExample src="/img/generated/grid-tour-retrieval-fit.svg" source={Fit} width={566} height={378} wide alt="The retrieval and answer steps form compact groups in the middle of their rows." />
 
-A common technique to align grid elements to your liking is to pad the grid with invisible
-elements.
+</TabItem>
+</Tabs>
 
-Consider the following diagram.
+## Draw to scale {#width-and-height}
 
-<CodeBlock className="language-d2">
-    {GridUnaligned}
-</CodeBlock>
+Each row of this packet header is 32 bits. The 16-bit **Length** field should
+take up half the first row.
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid-unaligned.svg2')}}></div>
+<Tabs queryString="packet">
+<TabItem value="scale" label="To scale">
 
-It'd be nicer if it were centered. This can be achieved by adding 2 invisible elements.
+`widths: 1 1 2 4` gives **Length** four of eight shares. `gap: 0` joins the fields.
 
-<CodeBlock className="language-d2">
-    {GridAligned}
-</CodeBlock>
+<GridExample src="/img/generated/grid-tour-envelope.svg" source={Packet} width={674} height={288} wide ratio={2.34} alt="The four fields occupy one eighth, one eighth, one quarter and one half of a 32-bit row." />
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid-aligned.svg2')}}></div>
+</TabItem>
+<TabItem value="equal" label="Equal widths">
 
-## Troubleshooting
+With `widths: equal`, **Length** gets only a quarter of the row.
 
-### Why is there extra padding in one cell?
+<GridExample src="/img/generated/grid-tour-envelope-equal.svg" source={Even} width={674} height={288} wide ratio={2.34} alt="All four fields have the same width even though they hold four, four, eight and sixteen bits." />
 
-Elements in a grid column have the same width and elements in a grid row have the same
-height.
+</TabItem>
+</Tabs>
 
-So in this example, a small empty space in "Backend Node" is present.
+The weights are proportions. `2 2 4 8` draws the same header. A list sets
+the column count too. Use `heights` the same way for rows.
 
-<CodeBlock className="language-d2" expandeable={true}>
-    {GridPadding1}
-</CodeBlock>
+`width: 640` sets a minimum width for the whole header. You can leave it
+out and let D2 size the grid around the labels.
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid-padding-1.svg2')}}></div>
+## Fit cells and set spacing {#gap-size}
 
-It's due to the label of "Flask Pod" being slightly longer than "Next Pod". So the way we
-fix that is to set `width`s to match.
+`widths: fit 2 1` fits **Region** to its labels and gives **Service** twice
+the space of **Deploy status**. `heights: equal` keeps the rows even.
 
-<CodeBlock className="language-d2" expandeable={true}>
-    {GridPadding2}
-</CodeBlock>
+<Tabs queryString="rollout">
+<TabItem value="badges" label="Badges">
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/grid-padding-2.svg2')}}></div>
+`width: fit` and `height: fit` center each badge at its natural size.
+
+<GridExample src="/img/generated/grid-tour-rollout.svg" source={Badges} width={552} height={351} wide ratio={1.55} alt="Live, Paused and Queued fit their labels and sit in the center of the status column." />
+
+</TabItem>
+<TabItem value="fill" label="Fill cells">
+
+Remove the two `tag*` rules and the badges fill their cells.
+
+<GridExample src="/img/generated/grid-tour-rollout-fill.svg" source={Filled} width={552} height={351} wide ratio={1.55} alt="Every status fills the full width and height of its cell." />
+
+</TabItem>
+<TabItem value="gap" label="Larger gaps">
+
+Raise `gap` from 8 to 32. The `padding` inside the frame stays at 20.
+
+<GridExample src="/img/generated/grid-tour-rollout-space.svg" source={Spaced} width={600} height={423} wide ratio={1.55} alt="The rollout table has wider gaps between cells and the same minimum padding around them." />
+
+</TabItem>
+</Tabs>
+
+`gap` sets the space between cells in pixels. Override one direction with
+`horizontal-gap` or `vertical-gap`. A gap also sets the space inside the
+border unless you give the container its own `padding`.
