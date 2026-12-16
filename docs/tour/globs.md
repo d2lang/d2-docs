@@ -124,8 +124,9 @@ skip reserved subtrees and ignore inapplicable implicit fields.
 
 ## Filters
 
-Use `&` to filter what globs target. You may use any reserved keyword—including shape
-options such as `&shape.orthogonal: false` or `&shape.numbered: true`—to filter on.
+Use `&` to filter what globs target. You can filter on reserved keywords,
+including [layout](./layouts.md) options such as `&layout.orthogonal: false`
+or `&layout.numbered: true`.
 
 <CodeBlock className="language-d2">
     {GlobsFilter}

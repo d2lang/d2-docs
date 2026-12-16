@@ -1,0 +1,19 @@
+layout: orthogonal
+direction: right
+Push -> checks -> Deploy
+checks: Checks {
+  shape: package
+  layout: hierarchical {orthogonal: false}
+  direction: down
+  Build -> Test -> Sign
+  Build -> Scan -> Sign
+}
+
+# Appearance
+*.style: {fill: "#EBF0FF"; stroke: "#637EC9"; font-color: "#20366F"; border-radius: 9}
+(* -> *)[*].style: {stroke: "#4866A6"; stroke-width: 2}
+checks.style: {fill: "#F5F7FF"; stroke: "#AABBE0"; font-color: "#243568"}
+checks.*.style: {fill: white; stroke: "#637EC9"; font-color: "#20366F"; border-radius: 8}
+checks.Build.style: {fill: "#354DA0"; stroke: "#354DA0"; font-color: white}
+checks.Sign.style: {fill: "#D9F8EE"; stroke: "#288976"; font-color: "#07574C"}
+Deploy.style: {fill: "#D9F8EE"; stroke: "#288976"; font-color: "#07574C"}

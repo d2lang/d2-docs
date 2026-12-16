@@ -137,7 +137,7 @@ module.exports = function transform(
   }
 
   const components =
-    /^<CodeBlock\b[^>]*>\s*\{([\w$]+)\}\s*<\/CodeBlock>|^<(AnimationExample|AnnotationExample|CycleExample|GridExample|DiagramPreview|ElkOptionExample|ExampleGrid|DonorList)\b[\s\S]*?\/>[ \t]*(?=\r?$)/gm;
+    /^<CodeBlock\b[^>]*>\s*\{([\w$]+)\}\s*<\/CodeBlock>|^<(AnimationExample|AnnotationExample|CycleExample|GridExample|DiagramExample|DiagramPreview|ElkOptionExample|ExampleGrid|DonorList)\b[\s\S]*?\/>[ \t]*(?=\r?$)/gm;
   // Consume each anchor as a unit so an image inside it keeps its link.
   // Skip inline code showing literal HTML. Block code is excluded by proseRanges.
   const mediaAndLinks =
@@ -163,12 +163,12 @@ module.exports = function transform(
         value = codeFence(read(imports.get(alias)));
       } else if (
         component === "DiagramPreview" ||
+        component === "DiagramExample" ||
         component === "CycleExample" ||
         component === "GridExample"
       ) {
         const name = /\bsource=\{([\w$]+)\}/.exec(block)?.[1];
-        if (!imports.has(name))
-          throw new Error(`Missing ${component} source`);
+        if (!imports.has(name)) throw new Error(`Missing ${component} source`);
         const source = read(imports.get(name));
         value = [
           mediaMarkdown(block, siteUrl),

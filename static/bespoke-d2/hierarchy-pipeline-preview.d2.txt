@@ -1,0 +1,11 @@
+layout: hierarchical
+Build -> Tests -> Publish
+Build -> Scan -> Publish
+Build -> Lint -> Publish
+Build -> Publish: preview
+
+# Appearance
+*.style: {fill: "#EBF0FF"; stroke: "#637EC9"; font-color: "#20366F"; border-radius: 9}
+(* -> *)[*].style: {stroke: "#4866A6"; stroke-width: 2}
+Build.style: {fill: "#354DA0"; stroke: "#354DA0"; font-color: white}
+Publish.style: {fill: "#D9F8EE"; stroke: "#288976"; font-color: "#07574C"}

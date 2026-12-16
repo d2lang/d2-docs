@@ -2,6 +2,7 @@ import CodeBlock from '@theme/CodeBlock';
 import OrionTickets from '@site/static/bespoke-d2/orion-tickets.d2';
 import Payment from '@site/static/d2/sequence-diagrams-1.d2';
 import Seats from '@site/static/d2/sequence-diagrams-scope.d2';
+import Numbering from '@site/static/d2/sequence-diagrams-numbers.d2';
 import Outcome from '@site/static/d2/sequence-diagrams-group.d2';
 import Concurrent from '@site/static/d2/sequence-diagrams-3.d2';
 import Audit from '@site/static/d2/sequence-diagrams-self.d2';
@@ -19,7 +20,8 @@ import Checkout from '@site/static/d2/sequence-diagrams-2.d2';
 
 # Sequence Diagrams
 
-Set `shape: sequence-diagram` on an object.
+Use `layout: sequence` on a diagram or [container](./containers.md) to show
+who sends each message and when. Read the messages from top to bottom.
 
 <a href="/img/sequence-diagrams/orion-tickets.svg" aria-label="Open the full-size ticket checkout diagram">
   <img src="/img/sequence-diagrams/orion-tickets.svg" width="824" height="1596" style={{display: "block", width: "100%", maxWidth: 824, height: "auto", margin: "0 auto", cursor: "zoom-in"}} alt="Maya’s app reserves a seat. After a lost reply, the box office checks the payment status and either issues the ticket or frees the seat." />
@@ -66,9 +68,19 @@ Both can nest. Keep each frame's messages together.
 
 ### Numbering
 
-`shape.numbered` controls the style. D2 numbers messages in send order and skips waits.
+D2 numbers messages in send order and skips waits.
+Use `layout: sequence {numbered: inline}` to put the numbers in the labels.
 
 <div className="embedSVG overflow" role="img" aria-label="In paired mode the reply has an outline. Filled uses two solid markers, tinted uses lighter markers, and inline puts the number in the text." style={{maxWidth: 508}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-numbers.svg2')}}></div>
+
+<details>
+<summary>View D2 source for the four styles</summary>
+
+A [grid](./grid-diagrams.md) holds four sequences. Each one sets its own `layout.numbered`.
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{Numbering}</CodeBlock>
+
+</details>
 
 | Value | Style |
 | --- | --- |
@@ -221,7 +233,7 @@ Lifelines inherit the actor's `stroke` and `stroke-dash`.
 
 | Setting | Repeats |
 | --- | --- |
-| `shape.mirrored: true` | Active participants at the bottom |
+| `layout.mirrored: true` | Active participants at the bottom |
 | `shape: sequence-diagram-checkpoint` | Active participants at this row |
 | `Buyer.again: {shape: actor}` | Just Buyer |
 
@@ -238,9 +250,10 @@ title tab. On a span, an inside label widens the bar to fit.
 
 ### Spacing
 
-- `horizontal-gap` sets the space between actors.
-- `vertical-gap` sets the space between rows, or after an individual item.
-- `grid-gap` sets both.
+Use `layout: sequence {gap: 48}` to set both gaps to 48 pixels.
+`layout.horizontal-gap` controls the space between actors and
+`layout.vertical-gap` controls the space between rows. An individual
+message can override its own `vertical-gap`.
 
 ### Fit a column
 
@@ -259,6 +272,10 @@ or `CompileOptions.SequenceWidth` in Go. Set the width when compiling.
 ## Composition
 
 ### Sequence diagrams are D2 objects
+
+A container can use `layout: sequence` while the rest of the diagram uses
+[a different layout](./layouts.md). Inside a sequence, use [groups](#groups)
+to organize actors and messages. You cannot nest another layout there.
 
 Outside connections attach to the participant's original header.
 
@@ -288,7 +305,7 @@ API -> Client: Timeout {style.stroke-dash: 3}
 `main.d2`
 
 ```d2-incomplete
-shape: sequence-diagram
+layout: sequence
 First: @attempt
 Client -> API: Check status
 Second: @attempt
@@ -303,6 +320,16 @@ notes and events.
 
 `API.style.opacity: 0` hides the actor and lifeline but keeps the lane.
 `API: suspend` removes the lane and its messages. `API: unsuspend` restores them.
+
+### Migrating a sequence
+
+Replace `shape: sequence-diagram` with `layout: sequence`. Move
+`shape.numbered` and `shape.mirrored` to `layout.numbered` and
+`layout.mirrored`. Keep frame options on `shape: edge-group`.
+
+The older spelling `shape: sequence_diagram` (with an underscore) still
+uses the original sequence rules. Check actor order, groups and notes
+when you switch to `layout: sequence`.
 
 ## Exports
 

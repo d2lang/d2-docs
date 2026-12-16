@@ -69,7 +69,7 @@ variables.
 
 This is equivalent to calling the following with no `vars`:
 ```shell
-d2 --layout=elk --theme=4 --dark-theme=200 --pad=0 --sketch --center input.d2
+d2 --theme=4 --dark-theme=200 --pad=0 --sketch --center input.d2
 ```
 
 <div style={{width: 400}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/vars-config.svg2')}}></div>
@@ -113,21 +113,15 @@ To export the same diagram at its natural size without the SVG appendix, run
 `d2 --scale=1 --force-appendix=false input.d2 output.svg`.
 
 :::info `data`
-`data` holds key-value pairs that applications embedding D2 can read. Starting in v0.10.0,
-you can also set [Dagre](./dagre.md#spacing) and [ELK](./elk.md#algorithms) layout options here.
-These values take precedence over the corresponding CLI flags. This example sets the space
-between adjacent ELK layers to 100 pixels.
+`data` holds key-value pairs that applications embedding D2 can read.
+You can also use it to set [TALA’s seeds](./tala.md#seeds). This diagram
+tries two starting points, even if you pass different seeds on the command line.
 
 ```d2
-vars: {
-  d2-config: {
-    layout-engine: elk
-    data: {
-      elk-nodeNodeBetweenLayers: 100
-    }
-  }
-}
+vars.d2-config.data.tala-seeds: [7; 11]
 
-a -> b
+layout: orthogonal
+app -> api -> db
+api -> cache
 ```
 :::

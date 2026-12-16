@@ -1,22 +1,21 @@
-grid-columns: 2
-grid-gap: 24
+layout: grid {columns: 2; flow: column; gap: 24}
 paired: {
-  shape: sequence-diagram {numbered: paired}
+  layout: sequence {numbered: paired}
   Shop -> Bank: Pay
   Bank -> Shop: OK {style.stroke-dash: 3}
 }
 "filled": {
-  shape: sequence-diagram {numbered: filled}
+  layout: sequence {numbered: filled}
   Shop -> Bank: Pay
   Bank -> Shop: OK {style.stroke-dash: 3}
 }
 tinted: {
-  shape: sequence-diagram {numbered: tinted}
+  layout: sequence {numbered: tinted}
   Shop -> Bank: Pay
   Bank -> Shop: OK {style.stroke-dash: 3}
 }
 inline: {
-  shape: sequence-diagram {numbered: inline}
+  layout: sequence {numbered: inline}
   Shop -> Bank: Pay
   Bank -> Shop: OK {style.stroke-dash: 3}
 }

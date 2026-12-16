@@ -1,53 +1,21 @@
+---
+displayed_sidebar: tourSidebar
+---
 # TALA
 
-**[🔗 Gallery](/examples/tala)**
+TALA is D2’s built-in layout and routing engine. You can
+[mix layouts](./layouts.md#mix-and-match) in one diagram, set
+[`direction`](./layouts.md#direction) per container and
+[pin shapes](./positions.md#top-and-left) in place.
 
-D2's built-in layout and edge-routing engine designed specifically for software
-architecture diagrams.
-
-## Pros
-
-- As a general orthogonal layout engine, TALA is not constrained to one type like
-  hierarchies or trees or radial. For fundamentally non-hierarchical layouts, TALA can
-  produce diagrams like a human would on a whiteboard.
-- `top` and `left` can be used to lock positions.
-- Considers and prefers symmetry.
-- [Cycle diagrams](./cycle-diagrams.md) can rotate to face callers or keep the first node on a fixed side.
-- First-class consideration for containers.
-- `direction` can be set per-container.
-- `near` can refer to another shape.
-- `sql-table` connections point to the exact row.
-- Dynamic label positioning to avoid obstructions.
-- Connections for grid cells use TALA's routing engine instead of always straight lines.
-- Supports layered hierarchies via `shape: hierarchy` (at the root or on individual
-  containers) and opt-in non-orthogonal routing via `shape: hierarchy { orthogonal: false }`,
-  with an automatic layered fast path for dense directed graphs.
+Run `d2 --layout=tala input.d2` to render the [layout examples](./layouts.md)
+with TALA. See the [gallery](/examples/tala/) for complete diagrams.
 
 ## Hierarchies
 
-Set `shape: hierarchy` on the diagram or on a container to arrange shapes in layers.
-The default direction is `down`. Connections turn at right angles by default.
-Set `orthogonal: false` to use straight lines and smooth curves around obstacles.
-
-```d2
-vars.d2-config.layout-engine: tala
-
-source -> pipeline -> dashboard
-pipeline: {
-  shape: hierarchy {orthogonal: false}
-  direction: right
-  ingest -> transform -> serve
-  ingest -> audit -> serve
-}
-```
-
-Here, only the connections inside `pipeline` can curve. Each connection uses the
-setting of the smallest container that holds both ends. If you set
-`orthogonal: false` on the diagram, set it again on any nested container whose
-connections should also curve.
-
-A hierarchy container takes the same styles as a rectangle, including
-`style.border-radius`, `style.3d` and `style.double-border`.
+Use [`layout: hierarchical`](./hierarchical-diagrams.md) for a diagram or
+container with several levels. Set `orthogonal: false` to
+[allow diagonal and curved connections](./hierarchical-diagrams.md#route-connections).
 
 ## Seeds
 
@@ -70,7 +38,7 @@ memory. If you change a fill color or undo an edit, D2 can reuse the positions
 and routes from a previous layout. This works on single boards without grids
 or sequence diagrams. In [D2.js](./d2js.md#reuse-a-layout), opt in with `layoutCache`.
 
-## Cons
+## Keeping positions stable
 
 - A small change to a label or structure can change the overall arrangement,
   even with the same seeds. Use [`top` and `left`](./positions.md#top-and-left)

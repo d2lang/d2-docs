@@ -6,8 +6,8 @@ import Dimensions from '@site/static/d2/dimensions.d2';
 You can specify the `width` and `height` of most shapes.
 
 :::info
-These keywords can be set on containers when using TALA or ELK. TALA may increase the
-dimensions to fit the children.
+You can also set these keywords on containers. [TALA](./tala.md) may increase
+the dimensions to fit the children.
 :::
 
 <CodeBlock className="language-d2">

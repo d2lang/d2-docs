@@ -20,7 +20,8 @@ import Spaced from '@site/static/bespoke-d2/grid-tour-rollout-space.d2.txt';
 :::
 
 Use `layout: grid` on a diagram or [container](./containers.md).
-D2 picks a roughly square grid.
+D2 picks a roughly square grid. Each cell can have
+[its own layout](./layouts.md#mix-and-match).
 
 ## Fill rows or columns {#dominant-direction}
 

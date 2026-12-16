@@ -41,9 +41,8 @@ const moreFeatures = [
     href: "/tour/icons/",
   },
   {
-    title: "Multiple layout engines",
-    description:
-      "Choose from 3 layout engines that uniquely handle different types of diagrams.",
+    title: "Mix and match layouts",
+    description: "Combine sequences, grids, cycles and hierarchies in one diagram.",
     icon: "engines.svg",
     href: "/tour/layouts/",
   },

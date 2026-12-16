@@ -37,9 +37,6 @@ const sidebars: SidebarsConfig = {
         "tour/connecting-to-connections",
         "tour/sql-tables",
         "tour/uml-classes",
-        "tour/sequence-diagrams",
-        "tour/cycle-diagrams",
-        "tour/grid-diagrams",
       ],
     },
     {
@@ -63,12 +60,10 @@ const sidebars: SidebarsConfig = {
       link: { type: "doc", id: "tour/layouts" },
       items: [
         "tour/layouts",
-        {
-          type: "category",
-          label: "Layout engines",
-          link: { type: "doc", id: "tour/dagre" },
-          items: ["tour/dagre", "tour/elk", "tour/tala"],
-        },
+        "tour/sequence-diagrams",
+        "tour/grid-diagrams",
+        "tour/cycle-diagrams",
+        "tour/hierarchical-diagrams",
       ],
     },
     {

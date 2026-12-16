@@ -171,9 +171,8 @@ to opt out on any shape.
 <div style={{width: "400px", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-border-radius.svg2')}}></div>
 
 :::info
-`border-radius` works on connections too, which controls how rounded the corners are. This
-applies to layout engines that use orthogonal corners (e.g. TALA and ELK), and of course,
-only has effect on connections whose routes have corners.
+On connections, `border-radius` rounds the corners of
+[orthogonal routes](./layouts.md). It has no effect on a straight line.
 :::
 
 Specifying a very high value creates a "pill" effect.

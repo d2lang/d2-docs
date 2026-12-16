@@ -1,0 +1,10 @@
+layout: cycle {center: API}
+App -> API: Read
+API -> Cache: Lookup
+API -> DB: On miss
+
+# Appearance
+*.style: {fill: "#EBF0FF"; stroke: "#637EC9"; font-color: "#20366F"; border-radius: 9}
+(* -> *)[*].style: {stroke: "#4866A6"; stroke-width: 2}
+API.style: {fill: "#354DA0"; stroke: "#354DA0"; font-color: white}
+DB.style: {fill: "#D9F8EE"; stroke: "#288976"; font-color: "#07574C"}
