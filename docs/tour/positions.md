@@ -101,7 +101,7 @@ permanently show.
 ## Near objects
 
 :::info
-Works in TALA only. We are working on shims to make this possible in other layout engines.
+Positioning relative to another shape requires [TALA](./tala.md).
 :::
 
 You can also set `near` to the absolute ID of another shape to hint to the layout engine

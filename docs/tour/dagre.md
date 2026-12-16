@@ -1,12 +1,13 @@
 ---
-pagination_next: tour/elk
+unlisted: true
 ---
 
 # Dagre
 
 **[🔗 Gallery](/examples/dagre)**
 
-Dagre is D2's default layout engine.
+For versions of D2 that include Dagre, this page describes its engine options.
+See [Layouts](./layouts.md) for the layouts you can use inside a diagram.
 
 ## Reference
 

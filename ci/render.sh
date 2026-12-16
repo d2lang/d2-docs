@@ -26,7 +26,8 @@ _bespoke() {
   done
   # D2 v0.11 rejects connection endpoints and rewrites grid maps as Markdown.
   # Check these examples with the development build used to draw them.
-  for source in ./static/bespoke-d2/connection-*.d2.txt ./static/bespoke-d2/grid-tour-*.d2.txt; do
+  for source in ./static/bespoke-d2/connection-*.d2.txt ./static/bespoke-d2/grid-tour-*.d2.txt \
+    ./static/bespoke-d2/layouts-*.d2.txt ./static/bespoke-d2/hierarchy-*.d2.txt; do
     file=${source##*/}
     sh_c d2 fmt --check "$source"
     sh_c d2 --omit-version -l tala --pad 16 "$source" "$output_dir/${file%.d2.txt}.svg"

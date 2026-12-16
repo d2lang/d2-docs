@@ -10,9 +10,10 @@ Here you will find a collection of examples of diagrams produced by D2.
 The examples are split by layout engines. Each section features a set of diagrams which
 are common among every layout engine. This makes it easy for you to toggle between each
 page and see the differences. Each section may also have a set of diagrams which use
-features from that layout engine specifically. These are placed after the common set. See
-[the page on layouts](/tour/layouts/) for more information on differences in layout
-engines.
+features from that layout engine specifically. These are placed after the common set.
+
+See [Layouts](/tour/layouts/) to learn how to combine sequences, grids, cycles
+and hierarchies in one diagram.
 
 There is no particular system to these examples. They may be written by various authors
 from across the web in various styles, use different themes, be complex or simple. When a

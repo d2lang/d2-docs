@@ -79,7 +79,7 @@ stay on different sides of the diamond, even if you change the next steps.
 - D2 sizes each port from its marker and caption. Use `shape.side` to place
   it. Position and size keys such as `near`, `left`, `top`, `width`, `height`
   and `label.near` belong on the parent.
-- TALA, Dagre and ELK place the shapes. D2 then positions the ports and
-  routes connections to them. Wires sharing a port can share a segment.
+- D2 places the shapes first, then positions the ports and routes
+  connections to them. Wires sharing a port can share a segment.
   Crossings are still possible. When you position boxes manually, leave
   space between them for tabs and turns.

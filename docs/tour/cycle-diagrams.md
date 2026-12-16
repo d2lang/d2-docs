@@ -26,8 +26,6 @@ import Mixed from '@site/static/bespoke-d2/cycle-mixed.d2';
 # Cycle Diagrams
 
 :::warning[AI DRAFT]
-These examples use [cycle layouts](https://github.com/d2lang/d2/pull/3413)
-with the [routing and label updates](https://github.com/d2lang/d2/pull/3416).
 :::
 
 Use `layout: cycle` to arrange the children of a diagram or [container](./containers.md)
@@ -248,9 +246,6 @@ Each child keeps its shape. Use `shape: circle` for **Replica**.
 | `layout.center` | The key of a direct child other than a port | No hub |
 | `layout.start` | `auto`, `top`, `right`, `bottom`, `left` | `auto` |
 
-Cycle diagrams require [TALA](./tala.md). If you selected another layout
-engine, run `d2 --layout=tala input.d2`.
-
-Keep [grid settings](./grid-diagrams.md) in a separate container. Direct children
-of a cycle cannot set `top`, `left` or `near`. A cycle cannot go inside a
-[sequence diagram](./sequence-diagrams.md).
+You can [put a cycle in a grid](./layouts.md#mix-and-match). Give each
+layout its own container. Direct children of a cycle cannot set `top`,
+`left` or `near`. A cycle cannot go inside a [sequence diagram](./sequence-diagrams.md).

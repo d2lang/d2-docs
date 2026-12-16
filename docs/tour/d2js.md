@@ -25,15 +25,15 @@ For changes in each version, see the [D2 release notes](/releases/intro/).
 
 ### Node.js
 
-Save this as `diagram.mjs`. The second argument to `renderSVG()` selects the
-[ELK layout engine](/tour/elk/).
+Save this as `diagram.mjs`. Use the [`layout` keyword](./layouts.md) in your
+D2 source to arrange shapes.
 
 ```js
 import { D2 } from "@d2lang/d2";
 
 const d2 = new D2();
 try {
-  const svg = await d2.renderSVG("client -> server", { layout: "elk" });
+  const svg = await d2.renderSVG("client -> server");
   console.log(svg);
 } finally {
   await d2.dispose();
@@ -121,7 +121,7 @@ The width is a positive whole number of pixels before scaling, including
 padding (24 pixels per side by default).
 
 ```js
-const source = `shape: sequence-diagram
+const source = `layout: sequence
 Client -> API: Request an export of every transaction in the last ninety days`;
 const svg = await d2.renderSVG(source, { sequenceWidth: 360 });
 ```

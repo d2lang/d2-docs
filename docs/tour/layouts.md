@@ -1,110 +1,113 @@
 ---
-pagination_next: tour/dagre
+pagination_next: tour/sequence-diagrams
+sidebar_label: Overview
 ---
-import CodeBlock from '@theme/CodeBlock';
-import WebPImage from '@site/src/components/WebPImage';
-import DirectionRight from '@site/static/d2/direction-right.d2';
-import DirectionUp from '@site/static/d2/direction-up.d2';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import DiagramExample from '@site/src/components/DiagramExample';
+import Orthogonal from '@site/static/bespoke-d2/layouts-read-orthogonal.d2.txt';
+import Sequence from '@site/static/bespoke-d2/layouts-read-sequence.d2.txt';
+import Grid from '@site/static/bespoke-d2/layouts-read-grid.d2.txt';
+import Cycle from '@site/static/bespoke-d2/layouts-read-cycle.d2.txt';
+import Hierarchical from '@site/static/bespoke-d2/layouts-read-hierarchical.d2.txt';
+import Mixed from '@site/static/bespoke-d2/layouts-mixed.d2.txt';
+import Right from '@site/static/bespoke-d2/layouts-flow-right.d2.txt';
+import Up from '@site/static/bespoke-d2/layouts-flow-up.d2.txt';
 
-# Overview
+# Layouts
 
-D2 supports using a variety of different layout engines. The choice of layout engines can
-significantly influence your overall diagram. Each layout also has varying degrees of
-support for certain keywords. Though we try our best to keep things consistent, ultimately
-we have the most control over our custom-built layout engine and are limited by what the
-other layout engines support.
+:::warning[AI DRAFT]
+:::
 
-## Layout engines
+By default, [TALA](./tala.md) routes connections **orthogonally**. Lines run
+horizontally and vertically, with right angles at the bends.
 
-- [dagre](/tour/dagre/) (default): A fast, directed graph layout engine that produces
-  layered/hierarchical layouts. Based on Graphviz's DOT algorithm.
-- [ELK](/tour/elk/): Also a directed graph layout engine. More mature than dagre, better
-  maintained (part-time academic research team working on it), with recent releases.
-- [TALA](/tour/tala/): New layout engine designed specifically for software architecture
-  diagrams.
+Set `layout` at the top of a diagram or inside a [container](./containers.md).
+You can mix and match layouts in a single diagram.
 
-You can choose whichever layout engine you like and works best for the diagram you're
-making. Each one has its tradeoffs, visit the individual pages to learn more.
+## Choose a layout
 
-To see available layouts on your machine, you can run `d2 layout`. Each layout engine can
-also have specific configurable flags, which you can find by running `d2 layout [engine]`,
-e.g. `d2 layout dagre`.
+An app reads from an API. The API checks its cache and queries the database
+on a miss. Switch layouts to see the same three connections in different ways.
 
-To specify the layout used, you can either set the flag `--layout=dagre` or set it as an
-environment variable, `$D2_LAYOUT=dagre`.
+<Tabs queryString="view">
+<TabItem value="orthogonal" label="Orthogonal">
 
-### Layout-specific functionality
+Follow the two paths out of **API**. Both turn at right angles.
 
-Some keywords and functionality are only available for certain layout engines. We authored
-and maintain TALA, so it is the only one we have full control over. We write shims for
-Dagre and ELK, but some things are fundamental to the layout engines, and the only way to
-support everything we want to do on those is to fork (which we may eventually do).
+<DiagramExample src="/img/generated/layouts-read-orthogonal.svg" source={Orthogonal} width={241} height={383} ratio={1} alt="App calls API. Two branches lead to Cache and DB." />
 
-These are mentioned in other parts of the doc and aggregated here:
+</TabItem>
+<TabItem value="sequence" label="Sequence">
 
-- `near` set to another object. `near` can be set to constants for all layout engines, but
-  only TALA can use it to set to objects.
-- `width` and `height` on containers are supported by TALA and ELK. These keywords work on
-  non-containers in all layout engines.
-- `top` and `left` to lock positions only work in TALA.
-- [`layout: cycle`](./cycle-diagrams.md) uses TALA to arrange a ring of peers or a hub and spokes.
-- `shape: hierarchy` (and `shape: hierarchy { orthogonal: false }`) for layered scopes and
-  non-orthogonal hierarchy routing works in TALA.
-- Connections from ancestors to descendants (e.g. a container to its child) do not work in
-  Dagre.
+A [sequence](./sequence-diagrams.md) shows the cache lookup before the database call.
+
+<DiagramExample src="/img/generated/layouts-read-sequence.svg" source={Sequence} width={465} height={213} ratio={1} alt="The three messages in order are Read, Lookup and On miss." />
+
+</TabItem>
+<TabItem value="grid" label="Grid">
+
+A [grid](./grid-diagrams.md) puts two services in each row, in declaration order.
+
+<DiagramExample src="/img/generated/layouts-read-grid.svg" source={Grid} width={256} height={202} ratio={1} alt="The first row contains App and API. The second contains Cache and DB." />
+
+</TabItem>
+<TabItem value="cycle" label="Cycle">
+
+A [cycle](./cycle-diagrams.md) puts **API** at the center of three spokes.
+
+<DiagramExample src="/img/generated/layouts-read-cycle.svg" source={Cycle} width={417} height={356} ratio={1} alt="API is the hub, with App, Cache and DB on the rim." />
+
+</TabItem>
+<TabItem value="hierarchical" label="Hierarchical">
+
+A [hierarchy](./hierarchical-diagrams.md) groups **Cache** and **DB** on the same level.
+
+<DiagramExample src="/img/generated/layouts-read-hierarchical.svg" source={Hierarchical} width={200} height={380} ratio={1} alt="App is at the top, API is in the middle, and DB and Cache share the bottom level." />
+
+</TabItem>
+</Tabs>
+
+When you leave out `layout`, D2 uses `auto`. TALA can place shapes in
+levels when a graph has many connections. Set `layout: orthogonal` to
+let shapes sit freely around their neighbors, or `layout: hierarchical`
+to put them in levels. Both route connections at right angles by default.
+
+## Mix and match
+
+Each layout arranges its **direct children**. Here a [grid](./grid-diagrams.md)
+holds three views of one storage system.
+
+- The [hierarchy](./hierarchical-diagrams.md) shows where the API can write.
+- The [cycle](./cycle-diagrams.md) shows which replica comes next.
+- The [sequence](./sequence-diagrams.md) traces a write to **B**, which copies the data to **C**.
+
+<DiagramExample src="/img/generated/layouts-mixed.svg" source={Mixed} width={596} height={671} ratio={0.89} alt="A grid places write routing and replica order side by side, with the four messages of a write spanning the bottom row." />
+
+Repeating `write` in the grid map makes the sequence span both columns.
+Each container has its own names. For example, `routes.B` and `ring.B`
+represent the same replica in different views.
+
+A sequence can sit inside another layout. Inside the sequence itself,
+use [groups](./sequence-diagrams.md#groups) to organize messages.
 
 ## Direction
 
-Set `direction` to one of the following to influence an explicit direction your diagram
-flows towards.
+Set `direction` to `down`, `up`, `right` or `left` to guide the flow.
+The default is `down`.
 
-:::info Options
-- `up`
-- `down`
-- `right`
-- `left`
-:::
+<Tabs queryString="flow">
+<TabItem value="right" label="Right">
 
-<CodeBlock className="language-d2">
-    {DirectionRight}
-</CodeBlock>
+<DiagramExample src="/img/generated/layouts-flow-right.svg" source={Right} width={375} height={172} alt="App connects to API on its right, then API branches to Cache and DB." />
 
-<div
-className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/direction-right.svg2')}}></div>
+</TabItem>
+<TabItem value="up" label="Up">
 
-<CodeBlock className="language-d2">
-    {DirectionUp}
-</CodeBlock>
+<DiagramExample src="/img/generated/layouts-flow-up.svg" source={Up} width={209} height={318} alt="App is at the bottom, API is above it, and Cache and DB are at the top." />
 
-<div
-className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/direction-up.svg2')}}></div>
+</TabItem>
+</Tabs>
 
-### Directions per container (TALA only)
-
-:::info
-Directions can only be set at a global level for all the layout engines except TALA. This
-is a limitation of their algorithms, which are hierarchical and only work in one
-direction. We are investigating ways to hack it to work.
-:::
-
-```d2
-vars: {
-  d2-config: {
-    layout-engine: tala
-  }
-}
-direction: down
-a -> b -> c
-
-b: {
-  direction: right
-  1 -> 2 -> 3
-}
-
-a: {
-  direction: left
-  foo -> bar
-}
-```
-
-<WebPImage src={require('@site/static/img/screenshots/tala-direction.png').default} webpSrc={require('@site/static/img/screenshots/tala-direction.webp').default} alt="directions in TALA" />
+You can also [change direction inside a container](./hierarchical-diagrams.md#inside-a-container).
+For example, a pipeline can run left to right while its checks run top to bottom.

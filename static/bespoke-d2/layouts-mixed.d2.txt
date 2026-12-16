@@ -1,0 +1,39 @@
+layout: grid {
+  map: |
+    routes  ring
+    write   write
+  |
+}
+routes: Write routing {
+  layout: hierarchical
+  API -> A
+  API -> B
+  API -> C
+}
+ring: Replica order {
+  layout: cycle
+  A -> B -> C -> A
+}
+write: One write {
+  layout: sequence
+  API -> B: Store
+  B -> C: Replicate
+  C -> B: Stored
+  B -> API: Done
+}
+
+# Appearance
+*.style: {fill: "#F5F7FF"; stroke: "#B0BEE3"; font-color: "#223569"; border-radius: 14}
+routes.*.style: {fill: "#FFFFFF"; stroke: "#637EC9"; font-color: "#20366F"; border-radius: 8}
+ring.*.style: {fill: "#FFFFFF"; stroke: "#637EC9"; font-color: "#20366F"; border-radius: 8}
+routes.API.style: {fill: "#354DA0"; stroke: "#354DA0"; font-color: white}
+write.API.style: {fill: "#354DA0"; stroke: "#354DA0"; font-color: white}
+routes.B.style: {fill: "#D9F8EE"; stroke: "#288976"; font-color: "#07574C"}
+routes.C.style: {fill: "#FFF0CF"; stroke: "#C18727"; font-color: "#77490E"}
+ring.B.style: {fill: "#D9F8EE"; stroke: "#288976"; font-color: "#07574C"}
+ring.C.style: {fill: "#FFF0CF"; stroke: "#C18727"; font-color: "#77490E"}
+write.B.style: {fill: "#D9F8EE"; stroke: "#288976"; font-color: "#07574C"}
+write.C.style: {fill: "#FFF0CF"; stroke: "#C18727"; font-color: "#77490E"}
+write.(C -> B)[0].style.stroke-dash: 3
+write.(B -> API)[0].style.stroke-dash: 3
+write.layout.horizontal-gap: 160
