@@ -3,6 +3,7 @@ import TabItem from '@theme/TabItem';
 import GridExample from '@site/src/components/DiagramExample';
 import Across from '@site/static/bespoke-d2/grid-tour-flow.d2.txt';
 import Down from '@site/static/bespoke-d2/grid-tour-flow-down.d2.txt';
+import Heights from '@site/static/bespoke-d2/grid-tour-flow-heights.d2.txt';
 import Right from '@site/static/bespoke-d2/grid-tour-platform.d2.txt';
 import Below from '@site/static/bespoke-d2/grid-tour-platform-below.d2.txt';
 import Auto from '@site/static/bespoke-d2/grid-tour-retrieval.d2.txt';
@@ -38,6 +39,14 @@ By default, D2 fills a row before starting the next one.
 `flow: column` puts the three API servers in the first column.
 
 <GridExample src="/img/generated/grid-tour-flow-down.svg" source={Down} ratio={1.6} width={199} height={246} alt="Three blue API servers in the left column and three green jobs on the right." />
+
+</TabItem>
+<TabItem value="heights" label="Row heights">
+
+`heights: 1 1 1 4` makes the fourth row four times as tall as the others.
+`flow: column` puts **job1** there. Row flow would leave that row empty.
+
+<GridExample src="/img/generated/grid-tour-flow-heights.svg" source={Heights} ratio={0.95} width={200} height={462} alt="Job1 fills the tall row below three API servers. Job2 and job3 start the next column." />
 
 </TabItem>
 </Tabs>
@@ -156,6 +165,9 @@ Raise `gap` from 8 to 32. The `padding` inside the frame stays at 20.
 </TabItem>
 </Tabs>
 
-`gap` sets the space between cells in pixels. Override one direction with
-`horizontal-gap` or `vertical-gap`. A gap also sets the space inside the
-border unless you give the container its own `padding`.
+`gap` sets the space between cells, 40 px by default.
+Use `horizontal-gap` or `vertical-gap` to change one direction.
+D2 can widen a gap to fit an arrow or its label.
+
+Inside a container, the padding on each side follows the gap in that
+direction. Set `padding` to override all four sides.
