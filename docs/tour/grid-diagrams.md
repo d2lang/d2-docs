@@ -16,11 +16,11 @@ import Spaced from '@site/static/bespoke-d2/grid-tour-rollout-space.d2.txt';
 
 # Grid Diagrams
 
+:::warning[AI DRAFT]
+:::
+
 Use `layout: grid` on a diagram or [container](./containers.md).
 D2 picks a roughly square grid.
-
-*These examples use a development build of D2. On v0.11, try `grid-rows: 2`
-in place of `layout: grid` in the first example.*
 
 ## Fill rows or columns {#dominant-direction}
 
@@ -158,15 +158,3 @@ Raise `gap` from 8 to 32. The `padding` inside the frame stays at 20.
 `gap` sets the space between cells in pixels. Override one direction with
 `horizontal-gap` or `vertical-gap`. A gap also sets the space inside the
 border unless you give the container its own `padding`.
-
-<details>
-<summary>Using an older version of D2?</summary>
-
-To try **Across** and **Down** in D2 v0.11, replace the first line with
-`grid-rows: 2` and `grid-columns: 2` respectively. Use `grid-gap` for spacing.
-
-Existing `grid-rows`, `grid-columns`, `grid-gap` and `grid-map` diagrams still
-work. When moving a grid with both counts to `layout: grid`, set
-`flow: column` if you wrote `grid-columns` first.
-
-</details>
