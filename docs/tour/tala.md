@@ -12,6 +12,7 @@ architecture diagrams.
   produce diagrams like a human would on a whiteboard.
 - `top` and `left` can be used to lock positions.
 - Considers and prefers symmetry.
+- [Cycle diagrams](./cycle-diagrams.md) can rotate to face callers or keep the first node on a fixed side.
 - First-class consideration for containers.
 - `direction` can be set per-container.
 - `near` can refer to another shape.

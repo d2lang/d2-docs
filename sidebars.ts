@@ -38,6 +38,7 @@ const sidebars: SidebarsConfig = {
         "tour/sql-tables",
         "tour/uml-classes",
         "tour/sequence-diagrams",
+        "tour/cycle-diagrams",
         "tour/grid-diagrams",
       ],
     },
