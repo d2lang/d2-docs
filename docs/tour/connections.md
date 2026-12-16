@@ -24,8 +24,9 @@ Write Replica -> Master
 Read Replica 1 -- Read Replica 2
 ```
 
-If you reference an undeclared shape in a connection, it's created (as shown in the [hello
-world](hello-world.md) example).
+If you name an undeclared shape in a connection, D2 creates it, as in
+[Hello World](./hello-world.md). A [wildcard endpoint](./globs.md#glob-connections)
+selects existing shapes.
 
 :::info
 There are 4 valid ways to define a connection:
@@ -147,7 +148,9 @@ x -> y: {
 
 ## Referencing connections
 
-You can reference a connection by specifying the original ID followed by its index.
+To edit a connection, put its endpoints and arrow in parentheses and
+add an index. D2 counts matching connections in declaration order,
+starting at `[0]`. Use `[*]` to edit all matches.
 
 <CodeBlock className="language-d2">
     {ConnectionsReference}
@@ -155,6 +158,14 @@ You can reference a connection by specifying the original ID followed by its ind
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-reference.svg2')}}></div>
 
-The same reference can start or end another connection.
+The index is required even for a single match. To create a red connection,
+write `x -> y: {style.stroke: red}`. To recolor the first existing one,
+write `(x -> y)[0].style.stroke: red`.
+
+Use an index with [`null`](./overrides.md#nulling-a-connection), `suspend`
+and `unsuspend` too. For example, `(x -> y)[*]: null` deletes both arrows.
+Quote these words to use them as labels, as in `x -> y: "null"`.
+
+A numeric reference can also start or end another connection.
 For example, `(x -> y)[1] -> log` branches off the line labeled **hello**.
 See [Connecting to connections](./connecting-to-connections.md).

@@ -263,7 +263,23 @@ OPTIONS
 
      -l, --layout dagre
 		 Set the diagram layout engine to the passed string. For a
-		 list of available options, run layout.
+		 list of available options, run layout.  The flag selects the
+		 engine for the entire document.  In the source, use layout on
+		 the board or inside a container to arrange its children.  The
+		 default is auto.  Use layout: grid for rows and columns or
+		 layout: sequence for ordered messages.  The modes
+		 hierarchical, orthogonal and cycle select TALA unless an
+		 incompatible engine is explicitly selected.  Use layout:
+		 cycle to arrange children clockwise on the board or in a
+		 container.  Set layout.center: hub to put the child named hub
+		 in the middle.  Use layout.start: left to keep the first peer
+		 on the left.
+
+     --tala-seeds list
+		 Give TALA a comma-separated list of starting seeds, for
+		 example 7,11.	TALA keeps the best completed layout.  The
+		 diagram setting vars.d2-config.data.tala-seeds: [7; 11] takes
+		 precedence over this flag.
 
      --dagre-nodesep pixels
 		 Set the spacing between nodes in a Dagre rank.

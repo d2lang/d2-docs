@@ -8,7 +8,6 @@ import Decision from '@site/static/bespoke-d2/ports-decision.d2';
 # Ports
 
 :::warning[AI DRAFT]
-TODO: fill out before release
 :::
 
 A **port** gives a connection a named place to land on the edge of a shape.
@@ -17,11 +16,12 @@ Follow the ports below to see how D2 draws this very diagram.
 <DiagramPreview src="/img/generated/anatomy.svg" source={Anatomy} width={2442} height={1263} title="the D2 anatomy diagram" alt="D2 compiles anatomy.d2, measures the graph, places boxes with TALA, reconnects the saved pins and wires, then exports shapes and connections to render anatomy.svg." />
 
 Look at the blue **sized** tab on the left edge of the layout box.
-From outside, `prepare.size -> layout.in` delivers the measured graph.
+From outside, `prepare.size -> "layout".in` delivers the measured graph.
 Inside, `in -> collect.graph` passes it to the first operation.
 Both connections meet at the same port.
 
-To render these examples, use a build that includes [named ports](https://github.com/d2lang/d2/pull/3368). D2 v0.11.0 reports `unknown shape "port"`.
+The quotes in `"layout".in` let you use the reserved word
+[`layout`](./layouts.md) as a shape ID.
 
 ## Give a service an interface
 
@@ -33,7 +33,8 @@ would connect to a [shape inside a container](./containers.md).
 <img src="/img/generated/ports-orders.svg" width="849" height="189" style={{height: "auto"}} alt="Web and Mobile share the POST /orders input. Inside Orders, Validate connects that input to the order.created output, which feeds Fulfillment." />
 
 Both clients use `orders.submit`. You can rename the label `POST /orders`
-without changing either connection.
+without changing either connection. In an editor with the D2 language server,
+type `orders.` in a connection to see ports declared directly in this file.
 
 Try removing `submit -> Validate -> created`. Now all you see of Orders is
 its interface. The three external connections still work. You can also
@@ -45,7 +46,8 @@ By default, inputs face upstream and outputs face downstream. With
 `direction: right`, inputs go on the left and outputs on the right.
 With the default downward flow, they go on the top and bottom.
 An arrow from a port to a child counts as an input. If the counts tie,
-or the port is unused, D2 uses the output side.
+or the port is unused, D2 uses the output side. Ports on the same side
+appear in declaration order, including unused ports.
 
 Set `side` and `marker` inside `shape: port` to control individual ports.
 

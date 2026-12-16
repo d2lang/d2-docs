@@ -25,6 +25,9 @@ file will be the input name as an SVG file.
 
 For example, `d2 in.d2` will produce a file named `in.svg`.
 
+The second path is always the output, even with `--watch`. D2 rejects
+output paths ending in `.d2` in any letter case to protect your source.
+
 The resulting SVG has CSS injected into it. You can open it in your browser or embed it
 onto a webpage. Different SVG viewers may handle CSS and fonts differently.
 

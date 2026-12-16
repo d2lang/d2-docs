@@ -43,7 +43,9 @@ By default, D2 fills a row before starting the next one.
 </Tabs>
 
 Set `columns` or `rows` to choose the count yourself. For example,
-`layout: grid {columns: 2}` fits two shapes per row.
+`layout: grid {columns: 2}` fits two shapes per row. If you set both counts
+and the grid fills up, `flow: row` adds rows and `flow: column` adds columns.
+The order of the keys has no effect.
 
 ## Place shapes by name {#connections}
 
@@ -67,8 +69,15 @@ cell. Move **Logs** by changing only the map. The connections follow.
 </TabItem>
 </Tabs>
 
-The map sets both dimensions. Leave out `rows`, `columns` and `flow`.
-[`d2 fmt`](./auto-formatter.md) lines up the columns for you.
+Each name declares a child. Set its label, styles and connections outside
+the map. A shared service like **API** needs just one ID. Arrows from
+**Web** and **Mobile** meet it under their own columns.
+
+- Give every row the same number of cells. Include every direct child.
+  Quote IDs with spaces or dots, like `"New York"` or `"us.east"`.
+- The map sets both dimensions. Leave out `rows`, `columns` and `flow`.
+  Put `map` directly on the grid. A [class](./classes.md) can set gaps and sizes.
+- Run [`d2 fmt`](./auto-formatter.md) to line up the columns in the source.
 
 ## Nest grids {#nesting}
 
@@ -122,7 +131,9 @@ With `widths: equal`, **Length** gets only a quarter of the row.
 </Tabs>
 
 The weights are proportions. `2 2 4 8` draws the same header. A list sets
-the column count too. Use `heights` the same way for rows.
+the column count too. Give one positive integer or `fit` per column.
+If you also set `columns` or use a map, the counts must agree. Use
+`heights` the same way for rows.
 
 `width: 640` sets a minimum width for the whole header. You can leave it
 out and let D2 size the grid around the labels.
@@ -158,4 +169,7 @@ Raise `gap` from 8 to 32. The `padding` inside the frame stays at 20.
 
 `gap` sets the space between cells in pixels. Override one direction with
 `horizontal-gap` or `vertical-gap`. A gap also sets the space inside the
-border unless you give the container its own `padding`.
+border unless you give the container its own `padding`. By default,
+cells have 40 pixels between them and a named grid has 60 pixels of
+padding. D2 can leave more room for a title or connection label.
+Use `--pad` for the margin outside the diagram.

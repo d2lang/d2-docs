@@ -8,7 +8,6 @@ import Stream from '@site/static/bespoke-d2/connection-stream.d2.txt';
 # Connecting to connections
 
 :::warning[AI DRAFT]
-TODO: fill out before release
 :::
 
 A connection can start or end on another connection. Here, each pink
@@ -20,9 +19,6 @@ The package might stay **In transit** for days. The buyer is charged
 just once, when the carrier picks it up. That's why the first pink arrow
 starts on **Carrier pickup**.
 
-These examples need a [build with connection endpoints](https://github.com/d2lang/d2/pull/3385).
-Older versions of the Playground can open the source but can't draw it.
-
 ## Connect two transitions
 
 Put the shape keys and arrow in parentheses, then add `[0]` for the first
@@ -31,7 +27,7 @@ you'd use to style a connection.
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Charge}</CodeBlock>
 
-<img src="/img/generated/connection-charge.svg" width="401" height="156" style={{height: "auto"}} alt="Charge buyer starts at a dot on Carrier pickup and points to Capture." />
+<img src="/img/generated/connection-charge.svg" width="405" height="175" style={{height: "auto"}} alt="Charge buyer starts at a dot on Carrier pickup and points to Capture." />
 
 The last line uses a reference at each end. `(Packed -> In transit)[0]`
 selects **Carrier pickup** and `(Authorized -> Funds held)[0]` selects
@@ -62,6 +58,19 @@ counter only needs the images.
 Change `[1]` to `[0]` to move the branch to Telemetry. D2 numbers matching
 connections in declaration order, starting at zero. The labels and the
 order of the lines on screen don't affect the index.
+
+### Inside a container
+
+Put the container name before the parentheses to reference a connection
+inside it. Here the audit log records a payment without becoming a step
+between the shop and the bank.
+
+```d2
+checkout: {
+  Shop -> Bank: Pay
+}
+checkout.(Shop -> Bank)[0] -> Audit: Record payment
+```
 
 ## Layout and limits
 
