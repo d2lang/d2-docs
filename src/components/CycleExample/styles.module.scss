@@ -1,0 +1,87 @@
+.example {
+  container-type: inline-size;
+  margin: 1rem 0 1.5rem;
+}
+.pair,
+.wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.figure {
+  display: grid;
+  place-items: center;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+
+  > button {
+    margin: 0;
+    img {
+      aspect-ratio: 1.15;
+      object-fit: contain;
+    }
+  }
+}
+
+.wide .figure > button img {
+  aspect-ratio: 1.7;
+}
+
+.source {
+  min-width: 0;
+  pre {
+    margin: 0;
+    font-size: 0.85rem;
+    max-height: 24rem !important;
+  }
+}
+
+.tools {
+  display: flex;
+  gap: 0.4rem 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-right: auto;
+    cursor: pointer;
+  }
+  input {
+    margin: 0;
+    accent-color: var(--ifm-color-primary);
+  }
+}
+@container (min-width: 40rem) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+// Keep the diagram at the same height as the reader switches between captions.
+:global(.tabs-container):has(.example) {
+  container-type: inline-size;
+}
+
+@container (max-width: 35rem) {
+  :global([role="tabpanel"]) > p:has(+ .example) {
+    min-height: 2lh;
+  }
+}
+
+@container (max-width: 24rem) {
+  :global(.tabs-container):has(.example) :global(.tabs__item) {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .source pre {
+    padding-top: 3rem;
+  }
+}

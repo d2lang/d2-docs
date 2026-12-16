@@ -20,9 +20,9 @@ _bespoke() {
     animation_file=${animation_source##*/}
     sh_c d2 --omit-version --pad 8 "$animation_source" "$output_dir/${animation_file%.d2}.svg"
   done
-  for port_source in ./static/bespoke-d2/anatomy.d2 ./static/bespoke-d2/ports-*.d2; do
-    port_file=${port_source##*/}
-    sh_c d2 --omit-version --pad 16 "$port_source" "$output_dir/${port_file%.d2}.svg"
+  for source in ./static/bespoke-d2/anatomy.d2 ./static/bespoke-d2/ports-*.d2 ./static/bespoke-d2/cycle-*.d2; do
+    file=${source##*/}
+    sh_c d2 --omit-version --pad 16 "$source" "$output_dir/${file%.d2}.svg"
   done
   # The released formatter cannot parse connection endpoints yet. Check these
   # examples with the same development build used to draw them.

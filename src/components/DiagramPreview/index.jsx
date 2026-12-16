@@ -6,7 +6,7 @@ import styles from "./styles.module.scss";
 export default function DiagramPreview({ src, source, title, width, height, alt }) {
   const dialog = useRef(null);
   const image = useBaseUrl(src);
-  const playground = useMemo(() => playgroundURL(source, "tala"), [source]);
+  const playground = useMemo(() => source && playgroundURL(source, "tala"), [source]);
   return (
     <>
       <button
@@ -31,11 +31,13 @@ export default function DiagramPreview({ src, source, title, width, height, alt 
           <img src={image} width={width} height={height} alt={alt} />
         </div>
       </dialog>
-      <p>
-        <a href={playground} target="_blank" rel="noopener noreferrer">
-          Open in Playground
-        </a>
-      </p>
+      {playground && (
+        <p>
+          <a href={playground} target="_blank" rel="noopener noreferrer">
+            Open in Playground
+          </a>
+        </p>
+      )}
     </>
   );
 }

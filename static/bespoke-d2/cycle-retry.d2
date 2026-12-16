@@ -1,0 +1,8 @@
+layout: cycle
+Queue -> Worker -> Commit -> Notify -> Queue
+Worker -> Worker: retry
+
+# Appearance
+*.style: {fill: "#F0F4FF"; stroke: "#617BB3"; font-color: "#253F77"; border-radius: 10}
+(* -> *)[*].style.stroke: "#365DA3"
+(Worker -> Worker)[0].style: {stroke: "#137969"; font-color: "#07574C"; stroke-width: 2.5}
