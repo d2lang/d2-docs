@@ -4,17 +4,20 @@ import CycleExample from '@site/src/components/CycleExample';
 import Cassandra from '@site/static/bespoke-d2/cycle-cassandra.d2';
 import Moved from '@site/static/bespoke-d2/cycle-moved.d2';
 import Pinned from '@site/static/bespoke-d2/cycle-pinned.d2';
+import Shared from '@site/static/bespoke-d2/cycle-shared.d2';
 import Ring from '@site/static/bespoke-d2/cycle-ring.d2';
 import Open from '@site/static/bespoke-d2/cycle-open.d2';
 import Steps from '@site/static/bespoke-d2/cycle-steps.d2';
 import Bus from '@site/static/bespoke-d2/cycle-bus.d2';
 import NoSpokes from '@site/static/bespoke-d2/cycle-no-spokes.d2';
 import BusLeft from '@site/static/bespoke-d2/cycle-bus-left.d2';
+import Events from '@site/static/bespoke-d2/cycle-events.d2';
 import Ensemble from '@site/static/bespoke-d2/cycle-ensemble.d2';
 import Neighbors from '@site/static/bespoke-d2/cycle-neighbors.d2';
 import Mesh from '@site/static/bespoke-d2/cycle-mesh.d2';
 import ConnectionCycle from '@site/static/bespoke-d2/connection-cycle.d2.txt';
 import ConnectionCycleClosed from '@site/static/bespoke-d2/connection-cycle-closed.d2.txt';
+import ConnectionCycleRow from '@site/static/bespoke-d2/connection-cycle-row.d2.txt';
 import Halves from '@site/static/bespoke-d2/cycle-halves.d2';
 import Parallel from '@site/static/bespoke-d2/cycle-parallel.d2';
 import Retry from '@site/static/bespoke-d2/cycle-retry.d2';
@@ -23,7 +26,8 @@ import Mixed from '@site/static/bespoke-d2/cycle-mixed.d2';
 # Cycle Diagrams
 
 :::warning[AI DRAFT]
-These examples require a D2 build that includes [cycle layouts](https://github.com/d2lang/d2/pull/3413).
+These examples use [cycle layouts](https://github.com/d2lang/d2/pull/3413)
+with the [routing and label updates](https://github.com/d2lang/d2/pull/3416).
 :::
 
 Use `layout: cycle` to arrange the children of a diagram or [container](./containers.md)
@@ -52,6 +56,13 @@ Switch to **A** and **D**. The ring turns one position to face the clients.
 With `start: left`, **A** stays on the left. Both clients take a bend to reach **B** and **E**.
 
 <CycleExample src="/img/generated/cycle-pinned.svg" source={Pinned} width={846} height={456} wide alt="A is on the left. The two clients reach B and E with bent connections." />
+
+</TabItem>
+<TabItem value="shared" label="Both at B">
+
+Connect both clients to **B**. Each gets its own arrowhead on the left.
+
+<CycleExample src="/img/generated/cycle-shared.svg" source={Shared} width={638} height={492} wide alt="Reports and Orders connect to B from the left. The arrow from A reaches B from below." />
 
 </TabItem>
 </Tabs>
@@ -115,11 +126,18 @@ Remove `bus -> *`. The bus and subscribers stay in place.
 <CycleExample src="/img/generated/cycle-no-spokes.svg" source={NoSpokes} width={479} height={472} alt="Event bus surrounded by six subscribers with no connections." />
 
 </TabItem>
-<TabItem value="bus-left" label="Pin Billing">
+<TabItem value="bus-left" label="Pin left">
 
 Set `start: left` to place the first subscriber, **Billing**, on the left.
 
 <CycleExample src="/img/generated/cycle-bus-left.svg" source={BusLeft} width={514} height={420} alt="Billing moves to the left. Event bus stays in the center with all six spokes." />
+
+</TabItem>
+<TabItem value="events" label="Events">
+
+Use `[0]` to [label](./connections.md#arrowheads) the first arrow. Add a second for **refund**.
+
+<CycleExample src="/img/generated/cycle-events.svg" source={Events} width={553} height={568} alt="Two arrows from Event bus to Billing have separate invoice and refund labels. The other five subscribers have one arrow each." />
 
 </TabItem>
 </Tabs>
@@ -175,12 +193,20 @@ Add `-> SFO` after **SYD**. Deploy now crosses the rim to reach Origin.
 <CycleExample src="/img/generated/connection-cycle-closed.svg" source={ConnectionCycleClosed} width={858} height={558} wide alt="The SYD to SFO link crosses the deployment path. Audit still branches from the IAD to FRA link." />
 
 </TabItem>
+<TabItem value="connection-cycle-row" label="SQL row">
+
+Send the copy to `Audit.event`, a row in a [SQL table](./sql-tables.md).
+
+<CycleExample src="/img/generated/connection-cycle-row.svg" source={ConnectionCycleRow} width={939} height={558} wide alt="A green line runs from the IAD to FRA arc to the event row in the Audit table." />
+
+</TabItem>
 </Tabs>
 
-On the right, `(edge.IAD -> edge.FRA)[0] -> Audit: copy`
-[branches from the connection](./connecting-to-connections.md#branch-off-a-connection)
-between **IAD** and **FRA**. The green dot marks the junction. Audit stays
-outside the ring.
+On the right, `(edge.IAD -> edge.FRA)[0]` selects the first connection from
+**IAD** to **FRA**. The green dot marks where the
+[branch to Audit](./connecting-to-connections.md#branch-off-a-connection)
+leaves that arc. Change the destination from `Audit` to `Audit.event` to
+line up the arrow with the `event` row.
 
 ## More examples
 
@@ -219,10 +245,12 @@ Each child keeps its shape. Use `shape: circle` for **Replica**.
 
 | Option | Values | Default |
 | --- | --- | --- |
-| `layout.center` | The key of one direct child | No hub |
+| `layout.center` | The key of a direct child other than a port | No hub |
 | `layout.start` | `auto`, `top`, `right`, `bottom`, `left` | `auto` |
 
-D2 selects TALA automatically for `layout: cycle`. Keep
-[grid settings](./grid-diagrams.md) in a separate container. Direct children
+Cycle diagrams require [TALA](./tala.md). If you selected another layout
+engine, run `d2 --layout=tala input.d2`.
+
+Keep [grid settings](./grid-diagrams.md) in a separate container. Direct children
 of a cycle cannot set `top`, `left` or `near`. A cycle cannot go inside a
 [sequence diagram](./sequence-diagrams.md).
