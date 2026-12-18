@@ -75,8 +75,12 @@ stay on different sides of the diamond, even if you change the next steps.
 
 ## Layout and limits
 
-- Rectangles, squares, diamonds and hierarchy shapes can have ports. A port
-  is a leaf. It cannot contain other shapes or display an icon.
+- Rectangles, squares and diamonds can have ports, including rectangular
+  containers with a [hierarchical layout](./hierarchical-diagrams.md)
+  or a [grid](./grid-diagrams.md). Ports on the grid frame take no cell
+  in the map. D2 can widen the gap between facing tabs to fit a wire
+  and its label, even at `gap: 0`.
+- A port is a leaf. It cannot contain other shapes or display an icon.
   Ports are unavailable inside sequence diagrams.
 - D2 sizes each port from its marker and caption. Use `shape.side` to place
   it. Position and size keys such as `near`, `left`, `top`, `width`, `height`

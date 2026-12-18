@@ -27,7 +27,7 @@ you'd use to style a connection.
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Charge}</CodeBlock>
 
-<img src="/img/generated/connection-charge.svg" width="405" height="175" style={{height: "auto"}} alt="Charge buyer starts at a dot on Carrier pickup and points to Capture." />
+<img src="/img/generated/connection-charge.svg" width="405" height="177" style={{height: "auto"}} alt="Charge buyer starts at a dot on Carrier pickup and points to Capture." />
 
 The last line uses a reference at each end. `(Packed -> In transit)[0]`
 selects **Carrier pickup** and `(Authorized -> Funds held)[0]` selects
@@ -40,7 +40,7 @@ gets an update. Both branches use the same reference.
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Tracking}</CodeBlock>
 
-<img src="/img/generated/connection-tracking.svg" loading="lazy" width="524" height="184" style={{height: "auto"}} alt="The blocks arrow points to Carrier pickup. The publishes arrow starts on Carrier pickup and points to Tracking feed." />
+<img src="/img/generated/connection-tracking.svg" loading="lazy" width="524" height="186" style={{height: "auto"}} alt="The blocks arrow points to Carrier pickup. The publishes arrow starts on Carrier pickup and points to Tracking feed." />
 
 **blocks** points at the line. **publishes** leaves it with a solid dot.
 To draw a hollow circle on the incoming branch, set its

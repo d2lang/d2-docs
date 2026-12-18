@@ -36,7 +36,7 @@ on a miss. Switch layouts to see the same three connections in different ways.
 
 Follow the two paths out of **API**. Both turn at right angles.
 
-<DiagramExample src="/img/generated/layouts-read-orthogonal.svg" source={Orthogonal} width={241} height={383} ratio={1} alt="App calls API. Two branches lead to Cache and DB." />
+<DiagramExample src="/img/generated/layouts-read-orthogonal.svg" source={Orthogonal} width={251} height={383} ratio={1} alt="App calls API. Two branches lead to Cache and DB." />
 
 </TabItem>
 <TabItem value="sequence" label="Sequence">
@@ -50,7 +50,7 @@ A [sequence](./sequence-diagrams.md) shows the cache lookup before the database 
 
 A [grid](./grid-diagrams.md) puts two services in each row, in declaration order.
 
-<DiagramExample src="/img/generated/layouts-read-grid.svg" source={Grid} width={256} height={202} ratio={1} alt="The first row contains App and API. The second contains Cache and DB." />
+<DiagramExample src="/img/generated/layouts-read-grid.svg" source={Grid} width={261} height={206} ratio={1} alt="The first row contains App and API. The second contains Cache and DB." />
 
 </TabItem>
 <TabItem value="cycle" label="Cycle">
@@ -64,13 +64,16 @@ A [cycle](./cycle-diagrams.md) puts **API** at the center of three spokes.
 
 A [hierarchy](./hierarchical-diagrams.md) groups **Cache** and **DB** on the same level.
 
-<DiagramExample src="/img/generated/layouts-read-hierarchical.svg" source={Hierarchical} width={200} height={380} ratio={1} alt="App is at the top, API is in the middle, and DB and Cache share the bottom level." />
+<DiagramExample src="/img/generated/layouts-read-hierarchical.svg" source={Hierarchical} width={205} height={380} ratio={1} alt="App is at the top, API is in the middle, and DB and Cache share the bottom level." />
 
 </TabItem>
 </Tabs>
 
-When you leave out `layout`, D2 uses `auto`. TALA can place shapes in
-levels when a graph has many connections. Set `layout: orthogonal` to
+When you leave out `layout`, D2 uses `auto`. The CLI defaults to Dagre
+for ordinary diagrams. To use TALA explicitly, run `d2 --layout=tala input.d2`.
+
+In `auto`, TALA can place shapes in levels when a graph has many
+connections. Set `layout: orthogonal` to
 let shapes sit freely around their neighbors, or `layout: hierarchical`
 to put them in levels. Both route connections at right angles by default.
 

@@ -2,7 +2,7 @@
 vars: {
   d2-config: {
     layout-engine: tala
-    theme-id: 200
+    theme: 200
     theme-overrides: {N1: "#F5F4FF"}
     animate-interval: 1800ms
     animate-duration: 480ms
@@ -62,9 +62,9 @@ delivery: Alert delivery {
   ledger: alert_outbox {
     top: 28
     left: 184
-    shape: sql_table
-    style: {fill: "#557"; stroke: "#234"; font-color: "#FFF"}
-    candidate_id: varchar(16) {constraint: primary_key}
+    shape: sql-table
+    style: {fill: "#557"; stroke: "#65708F"; font-color: "#FFF"}
+    candidate_id: varchar(16) {constraint: primary-key}
   }
   feed: Live feed {
     top: 69
@@ -95,7 +95,7 @@ steps: {
       ledger.left: null
       feed.top: null
       feed.left: null
-      shape: sequence_diagram
+      layout: sequence
 
       # Begin the write immediately. Reveal the remaining messages on these same lanes.
       publisher -> ledger: Insert if absent

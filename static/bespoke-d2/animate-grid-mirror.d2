@@ -1,8 +1,6 @@
 vars: {d2-config: {animate-duration: 900ms; animate-interval: 1200ms; pad: 8}}
 style.fill: transparent
-grid-rows: 3
-grid-columns: 1
-grid-gap: 10
+layout: grid {rows: 3; columns: 1; gap: 10}
 
 classes: {
   mirror: {width: 402; height: 48; style: {fill: "#EDF3F3"; stroke: "#A4B8B6"; stroke-width: 1; border-radius: 8; font-size: 17; font-color: "#2A4644"; bold: true}}
@@ -18,9 +16,7 @@ steps: {
   inspect: {
     mirrorB: {
       height: 121
-      grid-rows: 1
-      grid-columns: 2
-      grid-gap: 12
+      layout: grid {rows: 1; columns: 2; gap: 12}
       nvme02: nvme-02 {class: disk}
       nvme05: nvme-05 {class: [disk; replacing]}
     }
@@ -32,9 +28,7 @@ steps: {
   close: {
     mirrorB.nvme02: null
     mirrorB.nvme07: null
-    mirrorB.grid-rows: null
-    mirrorB.grid-columns: null
-    mirrorB.grid-gap: null
+    mirrorB.layout: null
     mirrorB.height: 48
   }
 }

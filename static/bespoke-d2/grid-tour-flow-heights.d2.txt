@@ -1,0 +1,14 @@
+layout: grid {
+  flow: column
+  heights: 1 1 1 4
+}
+api1
+api2
+api3
+job1
+job2
+job3
+
+# Appearance
+*.style: {bold: true; border-radius: 7; stroke-width: 2; fill: "#E4ECFF"; stroke: "#839BE0"; font-color: "#243F8A"}
+job*.style: {fill: "#D9F6EE"; stroke: "#57AF96"; font-color: "#0C6050"}

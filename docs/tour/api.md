@@ -119,6 +119,12 @@ tag, cells := "", "db api"
 g, err := d2oracle.Set(g, nil, "rack.layout.map", &tag, &cells)
 ```
 
+For a map written directly on the grid, `d2oracle.Rename` updates every
+occurrence of a cell, including spans. `d2oracle.Delete` replaces each
+occurrence with `_` so other cells stay in place. Deleting the last cell
+clears the map. Both calls return an error if they can't safely edit the
+map in place, for example when a variable supplies the map.
+
 ## Delete
 
 ```go
