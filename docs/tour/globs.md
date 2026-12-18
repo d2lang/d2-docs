@@ -32,7 +32,7 @@ Globs are a powerful language feature to make global changes in one line.
     {GlobsIntro}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-intro.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-intro.svg2')}}></div>
 
 ## Globs apply backwards and forwards
 
@@ -47,7 +47,7 @@ In the following example, the instructions are as follows:
     {GlobsLazy}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-lazy.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-lazy.svg2')}}></div>
 
 ## Globs are case insensitive
 
@@ -55,7 +55,7 @@ In the following example, the instructions are as follows:
     {GlobsCasing}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-casing.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-casing.svg2')}}></div>
 
 ## Globs can appear multiple times
 
@@ -63,30 +63,56 @@ In the following example, the instructions are as follows:
     {GlobsMultiple}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-multiple.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-multiple.svg2')}}></div>
+
+## Select a path or create a child
+
+A wildcard in a path selects shapes that match the whole path. This rule
+colors `prod.api` without creating an API under `qa`.
+
+```d2
+*.api.style.fill: salmon
+prod.api
+qa.db
+```
+
+To give **both** environments an API, move the child inside the rule.
+This is also how to keep the behavior of `*.api.style.fill` from v0.11
+and earlier.
+
+```d2
+prod.api
+qa.db
+*: {
+  api.style.fill: salmon
+}
+```
 
 ## Glob connections
 
-You can use globs to create connections.
+A wildcard endpoint selects existing shapes. With just `prod.api` and
+`qa.db`, the rule `*.api -> *.db` draws one connection. A literal endpoint
+can still create a shape, so `*.api -> metrics` adds `metrics`.
 
 <CodeBlock className="language-d2">
     {GlobsConnections}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-connections.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-connections.svg2')}}></div>
 
 :::info
 Notice how self-connections were omitted. While not entirely consistent with what you may
 expect from globs, we feel it is more pragmatic for this to be the behavior.
 :::
 
-You can also use globs to target modifying existing connections.
+To edit all matching connections, use the
+[`[*]` index](./connections.md#referencing-connections).
 
 <CodeBlock className="language-d2">
     {GlobsIndexedConnections}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-indexed-connections.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-indexed-connections.svg2')}}></div>
 
 ## Scoped globs
 
@@ -96,23 +122,38 @@ Notice that in the below example, globs only apply to the scope they are specifi
     {GlobsScope}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-scope.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-scope.svg2')}}></div>
 
 ## Recursive globs
 
-`**` means target recursively.
+Before a name, `**.` matches zero or more levels of containers.
+
+```d2
+**.api*.style.fill: salmon
+
+api
+prod.api
+prod.eu.api2
+```
+
+This colors all three APIs, including the top-level `api`. To match only
+nested APIs, use `*.**.api*.style.fill: salmon`. If you have a separate
+`api*` rule for the top level, check whether you still need it. Two rules
+that create the same connection draw two arrows.
+
+Before a property, `**` applies that property to every shape in scope.
 
 <CodeBlock className="language-d2">
     {GlobsRecursive}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-recursive.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-recursive.svg2')}}></div>
 
 <CodeBlock className="language-d2">
     {GlobsRecursive2}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-recursive-2.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-recursive-2.svg2')}}></div>
 
 
 :::info
@@ -132,7 +173,27 @@ or `&layout.numbered: true`.
     {GlobsFilter}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter.svg2')}}></div>
+
+### Filters and classes
+
+A filter sees properties supplied by a [class](./classes.md). A shape can
+override them directly.
+
+```d2
+classes.store.shape: cylinder
+primary.class: store
+backup.shape: cylinder
+cache: {class: store; shape: rectangle}
+
+*: {
+  &shape: cylinder
+  style.stroke: red
+}
+```
+
+The red stroke goes to `primary` and `backup`, the two cylinders. Change
+the filter to `&class: store` to match `primary` and `cache` instead.
 
 ### Property filters
 
@@ -146,7 +207,7 @@ targeting.
     {GlobsFilter3}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-3.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-3.svg2')}}></div>
 
 ### Filters on array values
 
@@ -157,7 +218,7 @@ element of the array.
     {GlobsFilter2}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-2.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-2.svg2')}}></div>
 
 ### Globs as filter values
 
@@ -168,7 +229,7 @@ means the key must be specified.
     {GlobsFilterGlobValue}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-glob-value.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-glob-value.svg2')}}></div>
 
 ### AND filter
 
@@ -178,7 +239,7 @@ Adding multiple lines of filters counts as an AND.
     {GlobsFilterAnd}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-and.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-and.svg2')}}></div>
 
 ### Connection endpoint filters
 
@@ -203,7 +264,7 @@ Use `!&` to inverse-filter what globs target.
     {GlobsInverseFilter}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-inverse-filter.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-inverse-filter.svg2')}}></div>
 
 ## Nested globs
 
@@ -213,7 +274,7 @@ You can nest globs, combining the features above.
     {GlobsNested}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-nested.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-nested.svg2')}}></div>
 
 ## Global globs
 
@@ -253,12 +314,8 @@ A shape or connection can override a glob's default with a class or by setting
 the property directly. See [Overriding classes](./classes.md#overriding-classes)
 for an example and a note about earlier versions.
 
-This precedence determines which value appears after a glob matches. Filters
-are evaluated before classes are applied. To select shapes that use a specific
-class, match the class name with `&class`.
-
 <CodeBlock className="language-d2">
     {Defaults}
 </CodeBlock>
 
-<div style={{width: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/defaults.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/defaults.svg2')}}></div>

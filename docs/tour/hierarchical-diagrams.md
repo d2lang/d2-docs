@@ -56,7 +56,7 @@ The preview path runs between the checks.
 
 With `orthogonal: false`, the preview path curves around **Lint**.
 
-<DiagramExample src="/img/generated/hierarchy-pipeline-curves.svg" source={Curves} width={355} height={302} ratio={1} alt="Diagonal lines join the three levels. The preview connection curves around the right side of Lint." />
+<DiagramExample src="/img/generated/hierarchy-pipeline-curves.svg" source={Curves} width={360} height={302} ratio={1} alt="Diagonal lines join the three levels. The preview connection curves around the right side of Lint." />
 
 </TabItem>
 </Tabs>

@@ -131,7 +131,7 @@ viz-engine: {
   class: container
   label: "Visualization Engine"
 
-  layout: {
+  "layout": {
     class: component
     label: "Layout Engine\n\nHandles visualization\nlayout"
   }
@@ -150,9 +150,9 @@ viz-engine: {
     class: component
     label: "Frame Output\n\nOutputs animation frames\n(on-screen or as PNG files)"
   }
-  protocol-viz -> layout: "Assembled with"
-  p2p-viz -> layout: "Assembled with"
-  layout -> frame-output: "Emits frames"
+  protocol-viz -> "layout": "Assembled with"
+  p2p-viz -> "layout": "Assembled with"
+  "layout" -> frame-output: "Emits frames"
 }
 
 # Event Consumer Container

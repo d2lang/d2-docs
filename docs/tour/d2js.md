@@ -97,6 +97,37 @@ for examples and options.
 The examples below use a D2.js build with D2 v0.12.0 or later. Start with
 `const d2 = new D2()` and call `await d2.dispose()` when you're done.
 
+### Choose a layout
+
+Put the [layout](./layouts.md) in the D2 source. For example, this
+package arranges three replicas around a router.
+
+```js
+const { graph, diagram } = await d2.compile(`
+replicas: {
+  shape: package
+  layout: cycle {center: router}
+  router -> A
+  router -> B
+  router -> C
+}`);
+const replicas = graph.objects.find(obj => obj?.id === "replicas");
+console.log(replicas.attributes.layout.value); // "cycle"
+console.log(replicas.attributes.cycle.center); // "router"
+console.log(diagram.hasCycleLayout); // true
+```
+
+The JavaScript option `layout` selects an engine for the whole document.
+Leave it out to let `layout: cycle`, `layout: hierarchical` or
+`layout: orthogonal` select TALA automatically. Passing `{ layout: "cycle" }`
+as a JavaScript option is an error.
+
+For a [grid](./grid-diagrams.md), read `attributes.gridMap` for the
+zero-based cell positions and spans of an explicit map. Read
+`attributes.gridSizing` for the sizing rules. For example,
+`widths: fit 2 1` produces `widths: [0, 2, 1]`. Use `diagram.shapes`
+for the final widths and heights in pixels.
+
 ### Reuse a layout
 
 If you're building an editor, pass `layoutCache: true` on each `compile()` or
@@ -128,7 +159,11 @@ const svg = await d2.renderSVG(source, { sequenceWidth: 360 });
 
 D2 wraps plain messages and auto-sized notes. In the compiled diagram,
 `label` keeps the original text. Use `message.wrappedLabel ?? message.label`
-to read a message as displayed.
+to read a message as displayed. Filter `diagram.connections` by
+`sequenceRole === "message"` to skip lifelines and dividers.
+For a numbered message, `sequenceNumber` is its global send order.
+Use `sequenceNumberText ?? sequenceNumber` for the number shown in a
+[branch](./sequence-diagrams.md#options-and-branched-groups), such as `2b`.
 
 For one board in a larger diagram, pass `target` at compile time, e.g.
 `{ target: "scenarios.delayed", sequenceWidth: 360 }`. Use `target: ""` for

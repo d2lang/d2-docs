@@ -74,7 +74,7 @@ export const ruleNotes = {
   },
   EdgeGroup: {
     description:
-      "Parentheses group a connection so you can select an index, a property, or both.",
+      "A group without an index declares connections. To edit a property, delete, suspend or restore a connection, add an index such as [0] or [*].",
     example: "(api -> db)[0].style.stroke: blue",
   },
   EdgeTargets: {

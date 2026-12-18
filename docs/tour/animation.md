@@ -2,6 +2,7 @@ import AnimationExample from '@site/src/components/AnimationExample';
 import CodeBlock from '@theme/CodeBlock';
 import CacheStampede from '@site/static/bespoke-d2/cache-stampede.d2';
 import Battery from '@site/static/bespoke-d2/animation-battery.d2';
+import GridMap from '@site/static/bespoke-d2/animate-grid-map.d2.txt';
 import NightSignal from '@site/static/bespoke-d2/night-signal.d2';
 
 # Animation
@@ -254,7 +255,20 @@ to new slots. New cells grow into place, and removed cells shrink away.
 
 ### Reorder cells
 
-A grid fills in [declaration order](./grid-diagrams.md#dominant-direction).
+With a [grid map](./grid-diagrams.md#connections), change `layout.map` in
+the step. Here the four services move one position clockwise. **API**
+keeps its dark fill as it moves from the top left to the top right.
+
+<img src="/img/generated/animate-grid-map.svg" loading="lazy" width="235" height="204" style={{height: "auto", backgroundColor: "#fff"}} alt="API, DB, Logs and Auth move clockwise around a two-by-two grid." />
+
+<details>
+<summary>View D2 source</summary>
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{GridMap}</CodeBlock>
+
+</details>
+
+Without a map, the grid fills in [declaration order](./grid-diagrams.md#dominant-direction).
 To move a cell later in that order, remove it with `null` and redeclare the
 same ID in the same step.
 
@@ -274,8 +288,8 @@ in the same slot. Keep its size and style, and leave its neighbors in place.
 Use centered, single-line labels. The label rolls inside the outline.
 Equal-length monospace labels can keep a shared prefix in place.
 
-A new cell is appended after the surviving cells. For example, in a two-column
-grid, declare the fixed cell first and the cell you plan to replace second.
+Without a map, D2 appends new cells after the surviving cells. In a
+two-column grid, declare the fixed cell first and the cell to replace second.
 The replacement then lands in the second slot. If you replace the first cell,
 its neighbor moves into that slot and the new cell grows in the second slot.
 A lone cell also shrinks away and its replacement grows into place. If the new
@@ -296,10 +310,10 @@ its original dimensions.
 
 You can use [steps](./steps.md) to build up a diagram and walk your audience through a sequence.
 
-<a href="/img/animation/night-signal.svg" aria-label="Open the full-size Night Signal animation">
+<a href="/img/generated/night-signal.svg" aria-label="Open the full-size Night Signal animation">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcSet="/img/animation/night-signal-still.svg" width="1188" height="677" />
-    <img src="/img/animation/night-signal.svg" loading="lazy" width="1188" height="691" style={{height: 'auto'}} alt="A telescope detects a signal. The outbox publishes one alert and returns the saved receipt when the publisher retries." />
+    <source media="(prefers-reduced-motion: reduce)" srcSet="/img/generated/night-signal-still.svg" width="1141" height="564" />
+    <img src="/img/generated/night-signal.svg" loading="lazy" width="1174" height="579" style={{height: 'auto'}} alt="A telescope detects a signal. The outbox publishes one alert and returns the saved receipt when the publisher retries." />
   </picture>
 </a>
 

@@ -1,9 +1,6 @@
 vars: {d2-config: {animate-duration: 900ms; animate-interval: 1200ms; pad: 8}}
 style.fill: transparent
-grid-rows: 4
-grid-columns: 3
-horizontal-gap: 10
-vertical-gap: 9
+layout: grid {rows: 4; columns: 3; horizontal-gap: 10; vertical-gap: 9}
 
 classes: {
   axis: {width: 96; height: 46; style: {fill: "#E8EDF0"; stroke-width: 0; border-radius: 7; font-size: 16; font-color: "#253A43"; bold: true}}
@@ -28,7 +25,7 @@ win26: MSVC build {class: job}
 
 steps: {
   add-runtime: {
-    grid-columns: 4
+    layout.columns: 4
     # Redeclare the same cell IDs in the new column order.
     runtime26: null
     linux: null
@@ -57,8 +54,8 @@ steps: {
     win26: MSVC build {class: job}
   }
   retire-node-22: {
-    grid-rows: 4
-    grid-columns: 3
+    layout.rows: 4
+    layout.columns: 3
     runtime22: null
     linux22: null
     mac22: null

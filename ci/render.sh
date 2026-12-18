@@ -16,6 +16,8 @@ _bespoke() {
   sh_c d2 --omit-version ./static/bespoke-d2/cache-stampede.d2 ${output_dir}/cache-stampede.svg
   sh_c d2 --omit-version --pad 8 ./static/bespoke-d2/animation-recovery.d2 ${output_dir}/animation-recovery.svg
   sh_c d2 --omit-version --pad 8 ./static/bespoke-d2/animation-battery.d2 ${output_dir}/animation-battery.svg
+  sh_c d2 --omit-version ./static/bespoke-d2/night-signal.d2 "${output_dir}/night-signal.svg"
+  sh_c d2 --omit-version --target steps.receipt --animate-interval=0 ./static/bespoke-d2/night-signal.d2 "${output_dir}/night-signal-still.svg"
   for animation_source in ./static/bespoke-d2/animate-*.d2; do
     animation_file=${animation_source##*/}
     sh_c d2 --omit-version --pad 8 "$animation_source" "$output_dir/${animation_file%.d2}.svg"
@@ -26,6 +28,8 @@ _bespoke() {
   done
   # D2 v0.11 rejects connection endpoints and rewrites grid maps as Markdown.
   # Check these examples with the development build used to draw them.
+  sh_c d2 fmt --check ./static/bespoke-d2/animate-grid-map.d2.txt
+  sh_c d2 --omit-version --pad 8 ./static/bespoke-d2/animate-grid-map.d2.txt "$output_dir/animate-grid-map.svg"
   for source in ./static/bespoke-d2/connection-*.d2.txt ./static/bespoke-d2/grid-tour-*.d2.txt \
     ./static/bespoke-d2/layouts-*.d2.txt ./static/bespoke-d2/hierarchy-*.d2.txt; do
     file=${source##*/}

@@ -1,0 +1,20 @@
+classes.panel.layout: grid {
+  columns: 2
+  gap: 12
+}
+
+checkout: Checkout {
+  class: panel
+  layout.map: | App  Orders  Queue |
+  App -> Orders: submit
+  Orders -> App: receipt
+  Orders -> Queue: publish
+  Queue -> Queue: retry
+}
+
+# Appearance
+checkout.style: {fill: "#F6F8FC"; stroke: "#B6C5DE"; font-color: "#1F3755"; stroke-width: 1; border-radius: 12; font-size: 18; bold: true}
+checkout.*.style: {fill: "#E8EEFF"; stroke: "#839CE3"; font-color: "#223E86"; border-radius: 8; stroke-width: 2; bold: true}
+checkout.Orders.style: {fill: "#334E99"; stroke: "#334E99"; font-color: white}
+checkout.Queue.style: {fill: "#DCFBF1"; stroke: "#5BB49C"; font-color: "#0C5C50"}
+checkout.(Orders -> App)[0].style.stroke-dash: 4

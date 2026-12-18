@@ -94,7 +94,7 @@ see the [setup-d2 repository](https://github.com/d2lang/setup-d2).
 
 ## Install from source
 
-Building D2 v0.10.0 from source requires Go 1.27.4 or newer.
+Building D2 v0.12.0 from source requires Go 1.27.4 or newer.
 
 ```shell
 go install github.com/d2lang/d2@latest

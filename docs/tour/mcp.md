@@ -13,7 +13,10 @@ commands in Claude Code.
 ```
 
 The plugin uses `uvx` to download its pinned version of D2 from PyPI and run
-the server locally. To use your own D2 binary instead, follow the CLI setup below.
+the server locally. The plugin version can differ from your installed CLI.
+If a diagram uses `layout`, named ports or connections to connections,
+check that the server runs D2 v0.12.0 or later. To use your own binary,
+follow the CLI setup below.
 
 ## MCP server
 
