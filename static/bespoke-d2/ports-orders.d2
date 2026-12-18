@@ -1,7 +1,7 @@
 direction: right
 orders: Orders {
   submit: POST /orders {shape: port}
-  created: order.created {shape: port {marker: tab}}
+  created: order.created {shape: port {icon: tab}}
 
   submit -> Validate -> created
 }
