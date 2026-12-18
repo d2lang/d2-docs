@@ -41,6 +41,42 @@ npx --yes --package=yarn@1.22.22 -- yarn run dev
 
 The site is maintained in English only.
 
+### Edit a page in the browser
+
+After installing the dependencies above, put D2 v0.12 or newer on your `PATH`.
+You can also set `D2_BIN` to the path of a development build. From the repository
+root, run
+
+```sh
+npm run edit -- ports
+```
+
+This opens [Ports](http://127.0.0.1:8890/tour/ports/) in the local Docusaurus site.
+Use the sidebar to switch pages, or pass another page name or path, such as
+`npm run edit -- docs/tour/cycle-diagrams.md`. Set `PORT` to change the port
+or append `--no-open` to start without launching a browser.
+
+- Click a heading, paragraph, simple list item or table cell and type in place.
+  Select text to apply bold, italics, inline code or a link.
+- Click a diagram, its D2 code or **Edit D2**. The source opens beside the page.
+  The preview keeps the last successful render while you fix a syntax error.
+  Use **Reset** to undo changes to just that example.
+- Use **Preview** to read the page with editing turned off. Use **Markdown** to
+  edit the full file, including front matter, imports and custom components.
+  This view previews ordinary Markdown as you type. Custom MDX runs on save.
+- **Save** or **Cmd/Ctrl+S** writes to your checkout and reloads the page.
+  A changed example updates its D2 source, generated SVG and any recorded
+  dimensions. Fenced D2 stays in the Markdown file. A shared source affects every
+  page that uses it. If a file changed on disk, copy your edits before reloading.
+  Review `git diff` before committing.
+
+Use the editor in a trusted checkout. It listens on `127.0.0.1`, and the write
+API exists only in edit mode. By default D2 cannot read local files. For trusted
+examples with imports or local icons, run `npm run edit -- imports --allow-local-files`.
+This gives the compiler access to files readable by your user account.
+
+Run `D2_BIN=/path/to/d2 node --test scripts/*.test.cjs` to include compiler tests.
+
 ### Production build
 
 ```sh

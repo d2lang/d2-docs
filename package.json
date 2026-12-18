@@ -10,7 +10,8 @@
     "prod": "docusaurus build",
     "clear": "docusaurus clear",
     "swizzle": "docusaurus swizzle",
-    "spell-check": "cspell \"**/*.md\" --config .cspell.json --no-exit-code --quiet | grep 'fix:' || echo 'No spelling errors found'"
+    "spell-check": "cspell \"**/*.md\" --config .cspell.json --no-exit-code --quiet | grep 'fix:' || echo 'No spelling errors found'",
+    "edit": "node scripts/editor/start.cjs"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",
@@ -43,8 +44,18 @@
     ]
   },
   "devDependencies": {
+    "@codemirror/commands": "^6.8.0",
+    "@codemirror/lang-markdown": "^6.3.0",
+    "@codemirror/language": "^6.10.0",
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.36.0",
+    "@docusaurus/utils": "3.10.2",
+    "@mdx-js/mdx": "^3.0.0",
     "docusaurus-plugin-llms": "0.6.2",
     "mdast-util-from-markdown": "^2.1.0",
-    "minimatch": "9.0.9"
+    "minimatch": "9.0.9",
+    "remark-directive": "^3.0.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.0"
   }
 }
