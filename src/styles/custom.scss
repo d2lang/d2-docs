@@ -2,6 +2,7 @@
 @use "./navbar.scss";
 @use "./search.scss";
 @use "./sidebar.scss";
+@use "./docChanges.scss";
 
 :root {
   --ifm-color-primary: var(--blue-600);
