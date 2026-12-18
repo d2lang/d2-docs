@@ -3,6 +3,9 @@ import type * as Preset from "@docusaurus/preset-classic";
 import { themes } from "prism-react-renderer";
 import { ruleNotes } from "./src/components/Grammar/ruleNotes";
 
+const editing =
+  process.env.NODE_ENV === "development" && process.env.D2_DOCS_EDITOR === "1";
+
 const config: Config = {
   title: "D2 Documentation",
   tagline: "D2 is a modern DSL that turns text to diagrams.",
@@ -77,6 +80,9 @@ const config: Config = {
           routeBasePath: "/",
           sidebarPath: "./sidebars.ts",
           breadcrumbs: false,
+          ...(editing && {
+            beforeDefaultRemarkPlugins: [require("./scripts/editor/page.cjs").remark],
+          }),
         },
         blog: {
           showReadingTime: true,
@@ -218,6 +224,7 @@ const config: Config = {
     },
   } satisfies Preset.ThemeConfig,
 
+  themes: editing ? [require.resolve("./scripts/editor/plugin.cjs")] : [],
   plugins: [
     [require.resolve("./scripts/llms.cjs"), { ruleNotes }],
     "docusaurus-plugin-sass",
@@ -283,13 +290,15 @@ const config: Config = {
     }),
   ],
 
-  scripts: [
-    {
-      src: "https://d2lang.com/js/script.js",
-      defer: true,
-      "data-domain": "d2lang.com",
-    },
-  ],
+  scripts: editing
+    ? []
+    : [
+        {
+          src: "https://d2lang.com/js/script.js",
+          defer: true,
+          "data-domain": "d2lang.com",
+        },
+      ],
 };
 
 export default config;
