@@ -40,7 +40,7 @@ Try removing `submit -> Validate -> created`. Now all you see of Orders is
 its interface. The three external connections still work. You can also
 replace Validate with a whole pipeline and keep the same interface.
 
-## Choose a side and a marker
+## Choose a side and an icon
 
 By default, inputs face upstream and outputs face downstream. With
 `direction: right`, inputs go on the left and outputs on the right.
@@ -49,7 +49,8 @@ An arrow from a port to a child counts as an input. If the counts tie,
 or the port is unused, D2 uses the output side. Ports on the same side
 appear in declaration order, including unused ports.
 
-Set `side` and `marker` inside `shape: port` to control individual ports.
+Set `side` and `icon` inside `shape: port`. You can also set them separately
+with dotted keys like `mixer.live.shape.icon: tab`.
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Sides}</CodeBlock>
 
@@ -58,20 +59,20 @@ Set `side` and `marker` inside `shape: port` to control individual ports.
 | Option | Values | Default |
 | --- | --- | --- |
 | `shape.side` | `auto`, `left`, `right`, `top`, `bottom` | `auto` |
-| `shape.marker` | `square`, `tab`, `none` | `square`, or `none` for an empty label |
+| `shape.icon` | `square`, `tab`, `none` | `square`, or `none` for an empty label |
 
 A `tab` puts the label across the border. With `none`, the caption still
 appears. To draw just the socket, give it an empty label and set
-`marker: square`, like `cue` above.
+`icon: square`, like `cue` above.
 
 ## Anchor a branch without drawing a socket
 
-An empty label with no explicit marker makes an invisible port. Here the two answers
+An empty label defaults to `icon: none`, making the port invisible. The two answers
 stay on different sides of the diamond, even if you change the next steps.
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Decision}</CodeBlock>
 
-<img src="/img/generated/ports-decision.svg" loading="lazy" width="516" height="234" style={{height: "auto"}} alt="The Yes branch leaves the right point of the Valid? diamond. The No branch leaves the bottom point. Neither branch has a visible marker." />
+<img src="/img/generated/ports-decision.svg" loading="lazy" width="516" height="234" style={{height: "auto"}} alt="The Yes branch leaves the right point of the Valid? diamond. The No branch leaves the bottom point. Neither branch has a visible icon." />
 
 ## Layout and limits
 
@@ -80,9 +81,9 @@ stay on different sides of the diamond, even if you change the next steps.
   or a [grid](./grid-diagrams.md). Ports on the grid frame take no cell
   in the map. D2 can widen the gap between facing tabs to fit a wire
   and its label, even at `gap: 0`.
-- A port is a leaf. It cannot contain other shapes or display an icon.
+- A port is a leaf. It cannot contain other shapes or use an image as its icon.
   Ports are unavailable inside sequence diagrams.
-- D2 sizes each port from its marker and caption. Use `shape.side` to place
+- D2 sizes each port from its icon and caption. Use `shape.side` to place
   it. Position and size keys such as `near`, `left`, `top`, `width`, `height`
   and `label.near` belong on the parent.
 - D2 places the shapes first, then positions the ports and routes
