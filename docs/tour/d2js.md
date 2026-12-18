@@ -138,8 +138,9 @@ the root alone. Multi-board exports keep their shared canvas.
 
 In `diagram.connections`, `src` and `dst` usually identify shapes on the same
 board. A [port](./ports.md) has its own shape ID, e.g. `payments.charge`.
-Read `portMarker` on the shape to see its marker. The corresponding object in
-`graph.objects` keeps the port settings in `attributes.port`, including `side: "auto"`.
+Read `portMarker` on the shape to see the resolved value of `shape.icon`.
+In `graph.objects`, the corresponding object stores the icon in
+`attributes.port.marker` and the side in `attributes.port.side`, including `"auto"`.
 
 When a [connection starts or ends on another connection](./connecting-to-connections.md),
 check each end separately. If `srcIsConnection` is true, look up `src` in
