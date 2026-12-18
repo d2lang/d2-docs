@@ -69,11 +69,15 @@ function recipe(file) {
   }
 }
 
-function compile(source, args, { root, signal, bin, file, allowLocalFiles = false }) {
+function compile(
+  source,
+  args,
+  { root, signal, bin = "d2", file, allowLocalFiles = false },
+) {
+  signal?.throwIfAborted();
   // The opt-in is a server startup flag. Request bodies cannot enable it.
   const directory = allowLocalFiles && file ? path.dirname(path.join(root, file)) : root;
   const executable = bin.includes("/") || bin.includes("\\") ? path.resolve(bin) : bin;
-  signal?.throwIfAborted();
   return new Promise((resolve, reject) => {
     const child = execFile(
       executable,

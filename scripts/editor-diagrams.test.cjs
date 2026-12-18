@@ -46,7 +46,7 @@ test("reject paths outside supported standalone diagrams", async () => {
 });
 
 test("canceled previews do not launch a compiler", async () => {
-  await assert.rejects(render("x", { ...options, signal: AbortSignal.abort() }), {
+  await assert.rejects(render("x", { root, signal: AbortSignal.abort() }), {
     name: "AbortError",
   });
 });
