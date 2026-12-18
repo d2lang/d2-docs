@@ -5,33 +5,17 @@ import Charge from '@site/static/bespoke-d2/connection-charge.d2.txt';
 import Tracking from '@site/static/bespoke-d2/connection-tracking.d2.txt';
 import Stream from '@site/static/bespoke-d2/connection-stream.d2.txt';
 
-# Connecting to connections
+# Connections on connections
 
-:::warning[AI DRAFT]
-:::
-
-A connection can start or end on another connection. Here, each pink
-arrow shows how a change in shipment status triggers a payment.
+A connection can start or end on another connection.
 
 <DiagramPreview src="/img/generated/connection-escrow.svg" source={Escrow} width={1582} height={899} title="the shipment and payment diagram" alt="Two pink arrows connect shipment events to payments. Carrier pickup triggers a charge to the buyer. Signed delivery releases the funds to the seller." />
 
-The package might stay **In transit** for days. The buyer is charged
-just once, when the carrier picks it up. That's why the first pink arrow
-starts on **Carrier pickup**.
-
-## Connect two transitions
-
-Put the shape keys and arrow in parentheses, then add `[0]` for the first
-match. This is the same [reference](./connections.md#referencing-connections)
-you'd use to style a connection.
+You can specify a connection by its [reference](./connections.md#referencing-connections).
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Charge}</CodeBlock>
 
 <img src="/img/generated/connection-charge.svg" width="405" height="177" style={{height: "auto"}} alt="Charge buyer starts at a dot on Carrier pickup and points to Capture." />
-
-The last line uses a reference at each end. `(Packed -> In transit)[0]`
-selects **Carrier pickup** and `(Authorized -> Funds held)[0]` selects
-**Capture**. Both connections keep their labels and arrowheads.
 
 ## Branch off a connection
 
