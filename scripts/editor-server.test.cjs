@@ -5,7 +5,13 @@ const http = require("node:http");
 const os = require("node:os");
 const path = require("node:path");
 const { before, test } = require("node:test");
-const { annotate, resize, initialize } = require("./editor/page.cjs");
+const {
+  annotate,
+  annotatePage,
+  parse,
+  resize,
+  initialize,
+} = require("./editor/page.cjs");
 const { load, middleware, save } = require("./editor/server.cjs");
 
 before(initialize);
@@ -136,3 +142,158 @@ test(
     assert.equal(read(page), resize(data.source, file, { width, height }));
   },
 );
+
+const draft = {
+  id: "de-9bc93ad7-9858-4829-bb8c-d72f1ab026ae",
+  source: "Client -> API",
+  alt: 'A "client" calls <API> & {db}',
+};
+const marker = ({ id }) => "{/* d2-editor:" + id + " */}";
+const cli = { skip: !process.env.D2_BIN && "Set D2_BIN to test the local compiler" };
+
+test("removing the last diagram reference leaves shared assets alone", async (t) => {
+  const { root, read } = fixture(t);
+  const data = { page, ...load(root, page) };
+  data.source = data.source.split("<DiagramPreview")[0];
+  data.diagrams[0].source = "Ignore this stale change";
+  await save({ root }, data);
+  assert.deepEqual(load(root, page).diagrams, []);
+  assert.equal(read(file), "A -> B");
+  assert.equal(read(output), "<svg/>");
+  await assert.rejects(
+    save({ root }, { ...data, version: load(root, page).version }),
+    /Unknown diagram/,
+  );
+});
+
+test("only valid, standalone D2 placeholders with a description may be materialized", async (t) => {
+  const { root, snapshot } = fixture(t);
+  const before = snapshot();
+  const data = { page, version: load(root, page).version };
+  const tag = marker(draft);
+  for (const text of [
+    tag + "\n\n" + tag,
+    "",
+    "~~~mdx\n" + tag + "\n~~~",
+    "hello " + tag,
+  ]) {
+    await assert.rejects(
+      save({ root }, { ...data, source: source + text, newDiagrams: [draft] }),
+      /placeholder/,
+    );
+  }
+  for (const invalid of [
+    { ...draft, id: "../../../other" },
+    { ...draft, alt: " " },
+    { ...draft, source: "" },
+  ]) {
+    await assert.rejects(
+      save({ root }, { ...data, source: source + tag, newDiagrams: [invalid] }),
+      /placeholder|description|D2 source/,
+    );
+  }
+  await assert.rejects(save({ root }, { ...data, source: source + tag }), /placeholder/);
+  assert.deepEqual(snapshot(), before);
+});
+
+test("new D2 blocks save as native examples and are editable again", cli, async (t) => {
+  const { root, write, read } = fixture(t);
+  const options = { root, bin: process.env.D2_BIN };
+  const second = {
+    ...draft,
+    id: "de-ad0c4158-9907-484e-ae15-3c78513c040a",
+    source: "A -> C\nC -> D",
+  };
+  const old = "---\r\ntitle: Ports\r\n---\r\n" + source.replaceAll("\n", "\r\n");
+  write(page, old);
+  write("static/d2/ports-1.d2", "old");
+  fs.symlinkSync("missing.svg2", path.join(root, "static/img/generated/ports-2.svg2"));
+  const body =
+    old + "\r\n" + marker(second) + "\r\n\r\n## Between\r\n\r\n" + marker(draft) + "\r\n";
+  await save(options, {
+    page,
+    version: load(root, page).version,
+    source: body,
+    newDiagrams: [draft, second],
+  });
+  const doc = load(root, page);
+  assert.match(doc.source, /^---\r\ntitle: Ports\r\n---\r\nimport /);
+  assert.doesNotMatch(doc.source, /d2-editor:|(?<!\r)\n/);
+  assert.match(
+    doc.source,
+    /aria-label="A &quot;client&quot; calls &lt;API&gt; &amp; \{db\}"/,
+  );
+  assert.match(doc.source, /\{Diagram4\}[\s\S]*## Between[\s\S]*\{Diagram3\}/);
+  assert.equal(doc.diagrams.length, 3);
+  const tree = parse(doc.source);
+  annotatePage(tree, page, doc.source, doc.source);
+  const groups = tree.children.filter(
+    (node) =>
+      node.attributes?.some?.((a) => a.name === "data-de-kind" && a.value === "d2") &&
+      node.children.length === 2,
+  );
+  assert.equal(groups.length, 2);
+  assert.equal(read("static/d2/ports-1.d2"), "old");
+  assert.equal(
+    fs.readlinkSync(path.join(root, "static/img/generated/ports-2.svg2")),
+    "missing.svg2",
+  );
+  assert.equal(read("static/d2/ports-3.d2"), draft.source + "\r\n");
+  assert.equal(read("static/d2/ports-4.d2"), "A -> C\r\nC -> D\r\n");
+  const changed = doc.diagrams.find((d) => d.file === "static/d2/ports-3.d2");
+  const svg = read(changed.output);
+  const width = svg.match(/viewBox="0 0 (\d+)/)[1];
+  assert.ok(doc.source.includes("maxWidth: " + width + "}"));
+  await save(options, {
+    page,
+    version: doc.version,
+    source: doc.source,
+    diagrams: [{ ...changed, source: "New -> API" }],
+  });
+  assert.notEqual(read(changed.output), svg);
+  assert.equal(read(changed.file), "New -> API");
+  assert.equal(read(page).match(/import CodeBlock/g).length, 1);
+});
+
+test("a stale filename collision rolls back every new asset", cli, async (t) => {
+  const { root, write, snapshot } = fixture(t);
+  const before = snapshot();
+  write("static/d2/other.d2", "keep");
+  const link = fs.linkSync;
+  t.mock.method(fs, "linkSync", (temp, dest) => {
+    if (dest.endsWith(".svg2"))
+      fs.writeFileSync(dest, "concurrent change", { flag: "wx" });
+    return link(temp, dest);
+  });
+  const data = {
+    page,
+    version: load(root, page).version,
+    source: source + marker(draft),
+    newDiagrams: [draft],
+  };
+  await assert.rejects(save({ root, bin: process.env.D2_BIN }, data), { status: 409 });
+  assert.deepEqual(snapshot(), before);
+  assert.deepEqual(fs.readdirSync(path.join(root, "static/d2")), ["other.d2"]);
+  assert.equal(
+    fs.readFileSync(path.join(root, "static/img/generated/ports-1.svg2"), "utf8"),
+    "concurrent change",
+  );
+});
+
+test("a symlinked diagram directory cannot redirect a save", cli, async (t) => {
+  const { root, snapshot } = fixture(t);
+  const before = snapshot();
+  fs.symlinkSync("bespoke-d2", path.join(root, "static/d2"));
+  const data = {
+    page,
+    version: load(root, page).version,
+    source: source + marker(draft),
+    newDiagrams: [draft],
+  };
+  await assert.rejects(
+    save({ root, bin: process.env.D2_BIN }, data),
+    /Invalid diagram destination/,
+  );
+  assert.deepEqual(snapshot(), before);
+  assert.equal(fs.existsSync(path.join(root, "static/bespoke-d2/ports-1.d2")), false);
+});

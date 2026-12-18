@@ -1,4 +1,5 @@
 import React from "react";
+import Admonition from "@theme/Admonition";
 
 // Only the server's small vocabulary of Markdown elements is used here.
 // No MDX imports, expressions, URLs or event handlers from a draft run.
@@ -16,9 +17,9 @@ export default function MarkdownPreview({ tree, doc, edits, previews }) {
     }
     if (tag === "alert")
       return (
-        <div className="alert alert--warning" key={key}>
+        <Admonition type={node.type} title={node.title || undefined} key={key}>
           {children.map(show)}
-        </div>
+        </Admonition>
       );
     if (tag === "br" || tag === "hr") return React.createElement(tag, { key });
     return React.createElement(tag, { key }, children.map(show));

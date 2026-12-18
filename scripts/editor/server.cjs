@@ -1,7 +1,17 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { randomUUID } = require("node:crypto");
-const { digest, examples, resize, initialize, markdown } = require("./page.cjs");
+const {
+  digest,
+  resize,
+  initialize,
+  markdown,
+  parse,
+  importsOf,
+  diagramForTag,
+  visit,
+} = require("./page.cjs");
+const { addDiagrams, draftFile } = require("./new-diagrams.cjs");
 const { recipe, render } = require("./diagrams.cjs");
 
 function check(ok, message, status = 400) {
@@ -40,34 +50,62 @@ function digestOrEmpty(value) {
   return value ? digest(value) : "";
 }
 
+// Removing a block leaves its imports and possibly shared files intact. Only
+// diagrams still referenced by a rendered component belong in this editor.
+function referencedFiles(source) {
+  const tree = parse(source);
+  const aliases = importsOf(tree);
+  const files = new Set();
+  visit(tree, (node) => {
+    if (node.type !== "mdxJsxFlowElement" && node.type !== "mdxJsxTextElement") return;
+    const target = diagramForTag(node, aliases);
+    if (target) files.add(target);
+  });
+  return files;
+}
+
 function load(root, page) {
   const source = pageSource(root, page);
-  const diagrams = Array.from(new Set(examples(source).values()), (file) =>
-    diagram(root, file),
-  );
+  const diagrams = Array.from(referencedFiles(source), (file) => diagram(root, file));
   return { source, version: digest(source), diagrams };
 }
 
 // Stage every changed file before replacing any. The synchronous commit section
 // also keeps two saves in this process from interleaving after the version check.
-function commit(root, changes) {
+function commit(root, changes, additions) {
   const staged = [],
     written = [];
   try {
-    for (const [relative, value] of changes) {
-      const before = read(root, relative);
-      if (before === value) continue;
+    for (const [relative, value] of [...additions, ...changes]) {
       const dest = path.join(root, relative);
+      const create = additions.has(relative);
+      if (create)
+        check(
+          fs.realpathSync(path.dirname(dest)) === path.dirname(dest),
+          "Invalid diagram destination",
+        );
+      const before = create ? null : read(root, relative);
+      if (before === value) continue;
       const temp = dest + "." + randomUUID() + ".tmp";
       staged.push({ temp, dest, before });
-      fs.writeFileSync(temp, value, { flag: "wx", mode: fs.statSync(dest).mode });
+      fs.writeFileSync(temp, value, {
+        flag: "wx",
+        mode: create ? 0o644 : fs.statSync(dest).mode,
+      });
     }
     for (const entry of staged) {
-      fs.renameSync(entry.temp, entry.dest);
+      // Publish a new file atomically only if its name is still unused.
+      if (entry.before === null) fs.linkSync(entry.temp, entry.dest);
+      else fs.renameSync(entry.temp, entry.dest);
       written.push(entry);
     }
   } catch (error) {
-    for (const { dest, before } of written.reverse()) fs.writeFileSync(dest, before);
+    for (const { dest, before } of written.reverse()) {
+      if (before === null) fs.unlinkSync(dest);
+      else fs.writeFileSync(dest, before);
+    }
+    if (error.code === "EEXIST")
+      check(false, "A new diagram file appeared during the save. Try saving again.", 409);
     throw error;
   } finally {
     for (const { temp } of staged) fs.rmSync(temp, { force: true });
@@ -76,17 +114,18 @@ function commit(root, changes) {
 
 async function save(options, data) {
   const { root } = options;
-  const { page, version, diagrams = [], inline = [] } = data;
+  const { page, version, diagrams = [], inline = [], newDiagrams = [] } = data;
   const original = pageSource(root, page);
   let source = data.source;
   check(
     typeof source === "string" &&
       source.trim() &&
+      Array.isArray(newDiagrams) &&
       Array.isArray(diagrams) &&
       Array.isArray(inline),
     "Expected a document and diagrams",
   );
-  const allowed = new Set(examples(original).values());
+  const allowed = referencedFiles(original);
   const verify = () => {
     check(
       digest(pageSource(root, page)) === version,
@@ -107,7 +146,13 @@ async function save(options, data) {
   };
   verify();
   const changes = new Map();
+  const additions = new Map();
+  if (newDiagrams.length || source.includes("/* d2-editor:de-")) {
+    source = await addDiagrams(options, page, source, newDiagrams, additions);
+  }
+  const keep = diagrams.length && referencedFiles(source);
   for (const entry of diagrams) {
+    if (!keep.has(entry.file)) continue;
     const { file } = entry;
     const { output, still } = recipe(file);
     const result = await render(entry.source, { ...options, file });
@@ -134,8 +179,8 @@ async function save(options, data) {
   }
   options.signal?.throwIfAborted();
   verify();
-  commit(root, changes);
-  return { saved: [...changes.keys()] };
+  commit(root, changes, additions);
+  return { saved: [...additions.keys(), ...changes.keys()] };
 }
 
 function middleware({ root, bin, allowLocalFiles = false }) {
@@ -173,16 +218,27 @@ function middleware({ root, bin, allowLocalFiles = false }) {
           break;
         case "/__d2edit/markdown":
           check(typeof data.source === "string", "Expected Markdown");
-          result = await markdown(data.source, true);
+          result = await markdown(
+            data.source,
+            true,
+            data.page ? pageSource(root, data.page) : null,
+          );
           break;
         case "/__d2edit/render":
           check(
             typeof data.source === "string" &&
               (data.file == null ||
-                new Set(examples(pageSource(root, data.page)).values()).has(data.file)),
+                referencedFiles(pageSource(root, data.page)).has(data.file)),
             "Unknown diagram",
           );
-          result = await render(data.source, { ...options, file: data.file });
+          if (data.newDiagram === true) {
+            check(data.file == null, "New diagrams cannot supply a filename.");
+            pageSource(root, data.page);
+            result = await render(data.source, {
+              ...options,
+              file: draftFile(data.page),
+            });
+          } else result = await render(data.source, { ...options, file: data.file });
           break;
         case "/__d2edit/save":
           result = await save(options, data);

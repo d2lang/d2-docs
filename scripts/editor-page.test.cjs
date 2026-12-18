@@ -1,6 +1,18 @@
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const { before, test } = require("node:test");
-const { initialize, annotate, examples, resize } = require("./editor/page.cjs");
+const {
+  initialize,
+  annotate,
+  annotatePage,
+  examples,
+  resize,
+  parse,
+  preprocess,
+  markdown,
+  visit,
+} = require("./editor/page.cjs");
 
 const file = "static/bespoke-d2/ports-demo.d2";
 const declaration = "import Demo from '@site/" + file + "';\n\n";
@@ -21,7 +33,7 @@ function markers(source, name) {
   function walk(node) {
     const value =
       node.data?.hProperties?.[name] ??
-      node.attributes?.find((attr) => attr.name === name)?.value;
+      node.attributes?.find?.((attr) => attr.name === name)?.value;
     if (value)
       result.push([
         node.name || node.type,
@@ -99,7 +111,6 @@ test("animation and reduced motion dimensions stay independent", () => {
 });
 
 test("the source preview includes semantic Markdown and known examples, never executable MDX", async () => {
-  const { markdown } = require("./editor/page.cjs");
   const tree = await markdown(
     declaration +
       "# Example\n\n**Edit** this.\n\n<CodeBlock>{Demo}</CodeBlock>\n\n" +
@@ -128,4 +139,129 @@ test("an embedded SVG's measured width stays in sync", () => {
     resize(source, "static/d2/example.d2", { width: 401, height: 109 }),
     source.replace("230", "401"),
   );
+});
+
+function mapped(source) {
+  const tree = parse(source);
+  annotatePage(tree, "docs/tour/demo.md", source, preprocess(source));
+  return tree.children.flatMap((node) => {
+    const attr = (name) => node.attributes?.find?.((a) => a.name === name)?.value;
+    const range = attr("data-de-block");
+    if (!range) return [];
+    const [from, to] = range.split(":").map(Number);
+    return [
+      { from, to, kind: attr("data-de-kind"), source: source.slice(from, to), node },
+    ];
+  });
+}
+
+test("blocks preserve raw directive syntax, heading IDs and CRLF, leaving metadata and comments out", () => {
+  const source = [
+    "---",
+    "sidebar_label: Demo",
+    "---",
+    declaration.trim(),
+    "",
+    "# Demo",
+    "",
+    ":::warning[AI DRAFT]",
+    ":::",
+    "",
+    "{/* keep this */}",
+    "",
+    "## A heading {#same}",
+    "",
+    ":::info Old title",
+    "Body",
+    ":::",
+    "",
+    "- a",
+    "- b",
+    "",
+    "~~~d2",
+    "A -> B",
+    "~~~",
+    "",
+  ].join("\r\n");
+  const blocks = mapped(source);
+  assert.deepEqual(
+    blocks.map((b) => [b.kind, b.source]),
+    [
+      ["title", "# Demo"],
+      ["notice", ":::warning[AI DRAFT]\r\n:::"],
+      ["heading", "## A heading {#same}"],
+      ["notice", ":::info Old title\r\nBody\r\n:::"],
+      ["list", "- a\r\n- b"],
+      ["d2", "~~~d2\r\nA -> B\r\n~~~"],
+    ],
+  );
+  const inner = blocks[2].node.children[0].data.hProperties["data-d2-text"];
+  assert.equal(source.slice(...inner.split(":")), "A heading");
+});
+
+test("matching source and image move as a pair in either order, with tabs kept intact", () => {
+  const code = "<CodeBlock>{Demo}</CodeBlock>";
+  const tabs = "<Tabs>\n<TabItem>\n\n" + image + "\n\n</TabItem>\n</Tabs>";
+  const source =
+    declaration + [code, image, tabs, image, code, "{/* barrier */}", image].join("\n\n");
+  assert.deepEqual(
+    mapped(source).map((b) => [b.kind, b.source]),
+    [
+      ["d2", code + "\n\n" + image],
+      ["component", tabs],
+      ["d2", image + "\n\n" + code],
+      ["d2", image],
+    ],
+  );
+});
+
+test("Markdown notice previews carry the actual type and title without repeating the label in the body", async () => {
+  const preview = await markdown(
+    ":::warning[AI DRAFT]\n:::\n\n:::info About `data`\nAbout a record\n:::\n\n:::tip\nTry it\n:::",
+    true,
+  );
+  assert.deepEqual(
+    preview.filter((n) => n.tag === "alert"),
+    [
+      { tag: "alert", type: "warning", title: "AI DRAFT", children: [] },
+      {
+        tag: "alert",
+        type: "info",
+        title: "About data",
+        children: [{ tag: "p", children: ["About a record"] }],
+      },
+      {
+        tag: "alert",
+        type: "tip",
+        title: "",
+        children: [{ tag: "p", children: ["Try it"] }],
+      },
+    ],
+  );
+});
+
+test("all docs have non-overlapping block ranges containing their own editable spans", () => {
+  const docs = path.resolve(__dirname, "../docs");
+  for (const name of fs
+    .readdirSync(docs, { recursive: true })
+    .filter((n) => /\.mdx?$/.test(n))) {
+    const source = fs.readFileSync(path.join(docs, name), "utf8");
+    let end = 0;
+    for (const block of mapped(source)) {
+      const label = name + " " + block.kind + " at " + block.from;
+      assert.ok(
+        end <= block.from && block.from < block.to && block.to <= source.length,
+        label,
+      );
+      end = block.to;
+      visit(block.node, (child) => {
+        const range =
+          child.data?.hProperties?.["data-d2-text"] ??
+          child.attributes?.find?.((a) => a.name === "data-d2-inline")?.value;
+        if (!range) return;
+        const [from, to] = range.split(":").map(Number);
+        assert.ok(block.from <= from && from <= to && to <= block.to, label);
+      });
+    }
+  }
 });

@@ -146,7 +146,7 @@ body.de-local {
       text-overflow: ellipsis;
     }
   }
-  .de-bar > div {
+  .de-bar > :where(div:not(.de-menu)) {
     display: flex;
     align-items: center;
     gap: 4px;

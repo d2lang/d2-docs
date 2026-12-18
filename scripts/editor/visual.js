@@ -2,7 +2,7 @@ import { prepare, toMarkdown, safeDestination } from "./prose.cjs";
 import { slice } from "./model.cjs";
 
 export const diagramSelector = "[data-d2-file],[data-d2-inline]";
-const textSelector = "[data-d2-text]";
+const textSelector = "[data-d2-text],[data-de-field]";
 export const keyOf = (el) => el.dataset.d2File || "inline:" + el.dataset.d2Inline;
 
 export function format(command) {
@@ -61,8 +61,9 @@ export function bindArticle(article, doc, actions) {
     article.addEventListener(type, fn, { capture: true, signal: abort.signal });
 
   function attach() {
-    for (const el of article.querySelectorAll(textSelector)) {
+    for (const el of article.querySelectorAll("[data-d2-text]")) {
       if (rich.has(el)) continue;
+      if (el.closest('[data-de-kind="notice"]')) continue;
       const key = el.dataset.d2Text;
       const original = slice(doc.source, key);
       if (!prepare(el, original)) continue;
@@ -135,7 +136,7 @@ export function bindArticle(article, doc, actions) {
     if (e.target.closest(textSelector)) e.preventDefault();
   });
   on("keydown", (e) => {
-    if (e.key !== "Enter" || !rich.has(e.target)) return;
+    if (e.defaultPrevented || e.key !== "Enter" || !rich.has(e.target)) return;
     if (!e.target.matches("p") || e.target.closest("blockquote,li")) {
       e.preventDefault();
       e.target.blur();

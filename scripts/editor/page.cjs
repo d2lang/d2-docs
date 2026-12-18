@@ -2,6 +2,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
 const { recipe } = require("./diagrams.cjs");
+const { wrapBlocks } = require("./block-map.cjs");
+const { supportedNoticeTypes: noticeTypes } = require("./notice.cjs");
 
 const digest = (str) => createHash("sha256").update(str).digest("hex");
 
@@ -26,19 +28,16 @@ async function initialize() {
 
 // Parse, never evaluate, exactly the MDX the site will see. This also keeps
 // examples in code fences, inline code, comments and front matter inert.
-function parse(source) {
+function preprocess(source) {
   const {
     escapeMarkdownHeadingIds,
     admonitionTitleToDirectiveLabel,
   } = require("@docusaurus/utils");
-  const processed = admonitionTitleToDirectiveLabel(escapeMarkdownHeadingIds(source), [
-    "note",
-    "info",
-    "tip",
-    "caution",
-    "warning",
-    "danger",
-  ]);
+  return admonitionTitleToDirectiveLabel(escapeMarkdownHeadingIds(source), noticeTypes);
+}
+
+function parse(source) {
+  const processed = preprocess(source);
   try {
     return parser.parse(processed);
   } catch (error) {
@@ -77,15 +76,40 @@ function previewNodes(node, imports) {
     const children = previewNodes(child, imports);
     if (child.type === "element" && allowedTags.has(child.tagName))
       return [{ tag: child.tagName, children }];
-    if (child.type === "element" && child.tagName === "div")
-      return [{ tag: "alert", children }];
+    if (child.type === "element" && child.tagName === "admonition") {
+      const { type, title } = child.properties;
+      return [{ tag: "alert", type, title, children }];
+    }
     return children;
   });
 }
 
-async function markdown(source, preview = false) {
+// Titles are directive labels in Markdown. Keep them separate from the body
+// as Docusaurus does, but never evaluate expressions in an unsaved title.
+function previewNotice(node) {
+  if (node.type !== "containerDirective" || !noticeTypes.includes(node.name)) return;
+  let title = "";
+  if (node.children[0]?.data?.directiveLabel) {
+    visit(node.children.shift(), (child) => {
+      if (child.type === "text" || child.type === "inlineCode") title += child.value;
+    });
+  }
+  node.data = {
+    hName: "admonition",
+    hProperties: { type: node.name, title: node.attributes?.title ?? title },
+  };
+}
+
+async function markdown(source, preview = false, pageSource) {
   const tree = parse(source);
-  const data = preview ? { imports: importsOf(tree) } : {};
+  if (preview) visit(tree, previewNotice);
+  const data = preview
+    ? {
+        imports: pageSource
+          ? new Map([...examples(pageSource), ...importsOf(tree)])
+          : importsOf(tree),
+      }
+    : {};
   await parser.run(tree, { data });
   return data.preview;
 }
@@ -229,7 +253,7 @@ const safeInline = (node) =>
   (["strong", "emphasis", "delete", "link"].includes(node.type) &&
     node.children.every(safeInline));
 
-function annotate(tree, file, raw, processed) {
+function annotate(tree, file, raw, processed, { blocks = false } = {}) {
   const lines = raw.split("\n");
   if (processed.split("\n").length !== lines.length) return;
   const pos = positions(raw);
@@ -319,16 +343,38 @@ function annotate(tree, file, raw, processed) {
       });
     return node;
   }
-  tree.children = tree.children.map((node) => walk(node));
+  const nodes = tree.children.map((node) => walk(node));
+  tree.children = blocks
+    ? wrapBlocks(nodes, tree.children, raw, processed, pos, marker)
+    : nodes;
   tree.children.push(marker({ "data-d2-page": file, "data-d2-version": digest(raw) }));
+}
+
+function annotatePage(tree, file, raw, processed) {
+  annotate(tree, file, raw, processed, { blocks: true });
 }
 
 function remark() {
   return (tree, vfile) => {
     const file = path.relative(process.cwd(), vfile.path).split(path.sep).join("/");
     if (file.startsWith("docs/"))
-      annotate(tree, file, fs.readFileSync(vfile.path, "utf8"), String(vfile));
+      annotatePage(tree, file, fs.readFileSync(vfile.path, "utf8"), String(vfile));
   };
 }
 
-module.exports = { remark, annotate, digest, examples, resize, initialize, markdown };
+module.exports = {
+  remark,
+  annotatePage,
+  annotate,
+  digest,
+  examples,
+  resize,
+  initialize,
+  markdown,
+  parse,
+  preprocess,
+  positions,
+  importsOf,
+  diagramForTag,
+  visit,
+};

@@ -57,10 +57,23 @@ Use the sidebar to switch pages, or pass another page name or path, such as
 or append `--no-open` to start without launching a browser.
 
 - Click a heading, paragraph, simple list item or table cell and type in place.
-  Select text to apply bold, italics, inline code or a link.
+  Select text to apply bold, italics, inline code or a link. Press **Enter** to
+  split a paragraph. In a new paragraph, type `## `, `### ` or `> ` to start a
+  heading, subheading or quote.
+- Hover over a block and click **+** to insert below it, or type `/` at the start
+  of a paragraph and search. Try `/tip`, `/table` or `/d2`. The insert menu also
+  includes lists, images, code blocks, dividers and custom Markdown.
+- Click **Edit notice** to change the kind, title and Markdown body. Check the
+  preview, then apply the change. Click **×** to remove the whole notice.
+- Drag the six dots beside a block to move it, or click them to edit, convert,
+  duplicate or delete it. The toolbar arrows undo and redo block changes.
+  A tab set moves as a unit. Use **Edit Markdown** for its internal structure.
 - Click a diagram, its D2 code or **Edit D2**. The source opens beside the page.
   The preview keeps the last successful render while you fix a syntax error.
-  Use **Reset** to undo changes to just that example.
+  Use **Reset** to undo changes to just that example. For a new diagram, enter
+  alternative text. Save creates the source in `static/d2/` and the SVG in
+  `static/img/generated/`. Removing a block leaves existing files in place
+  because other pages may share them.
 - Use **Preview** to read the page with editing turned off. Use **Markdown** to
   edit the full file, including front matter, imports and custom components.
   This view previews ordinary Markdown as you type. Custom MDX runs on save.
