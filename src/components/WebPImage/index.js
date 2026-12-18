@@ -9,6 +9,7 @@ const WebPImage = ({ src, webpSrc, alt, className, style, width, height, ...prop
 
   const pictureStyle = {
     display: "block",
+    maxWidth: "100%",
     ...(width && !style?.width ? { width } : {}),
     ...(height && !style?.height ? { height } : {}),
     ...(style || {}),
