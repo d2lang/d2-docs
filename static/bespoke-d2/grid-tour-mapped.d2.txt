@@ -5,7 +5,7 @@ classes.panel.layout: grid {
 
 checkout: Checkout {
   class: panel
-  layout.map: | App Orders Queue |
+  layout.map: | App  Orders  Queue |
   App -> Orders: submit
   Orders -> App: receipt
   Orders -> Queue: publish

@@ -2,6 +2,7 @@ import AnimationExample from '@site/src/components/AnimationExample';
 import CodeBlock from '@theme/CodeBlock';
 import CacheStampede from '@site/static/bespoke-d2/cache-stampede.d2';
 import Battery from '@site/static/bespoke-d2/animation-battery.d2';
+import GridMap from '@site/static/bespoke-d2/animate-grid-map.d2.txt';
 import NightSignal from '@site/static/bespoke-d2/night-signal.d2';
 
 # Animation
@@ -258,7 +259,14 @@ With a [grid map](./grid-diagrams.md#connections), change `layout.map` in
 the step. Here the four services move one position clockwise. **API**
 keeps its dark fill as it moves from the top left to the top right.
 
-<AnimationExample name="grid-map" width={235} height={204} backgroundColor="#fff" alt="API, DB, Logs and Auth move clockwise around a two-by-two grid." />
+<img src="/img/generated/animate-grid-map.svg" loading="lazy" width="235" height="204" style={{height: "auto", backgroundColor: "#fff"}} alt="API, DB, Logs and Auth move clockwise around a two-by-two grid." />
+
+<details>
+<summary>View D2 source</summary>
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{GridMap}</CodeBlock>
+
+</details>
 
 Without a map, the grid fills in [declaration order](./grid-diagrams.md#dominant-direction).
 To move a cell later in that order, remove it with `null` and redeclare the
