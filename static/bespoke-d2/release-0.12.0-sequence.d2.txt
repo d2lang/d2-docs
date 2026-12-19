@@ -1,20 +1,58 @@
 vars.d2-config: {layout-engine: tala; pad: 18}
 
-layout: sequence {horizontal-gap: 268}
+layout: sequence {horizontal-gap: 128; vertical-gap: 8}
+classes.reply.style.stroke-dash: 3
 
-Buyer -> Store: Place order
-Store -> Buyer: Order shipped {
-  height: 128
-  vertical-gap: -88
-  style: {stroke: "#007D66"; font-color: "#006450"; stroke-width: 2}
+Developer
+CI
+Runner
+
+Developer -> CI: Push commit
+CI -> Runner.create: Start job
+
+# A negative gap starts the next event before this message arrives.
+CI -> Developer: Build started {
+  class: reply
+  height: 96
+  vertical-gap: -64
 }
-Buyer -> Store: Cancel order {
-  height: 128
-  style: {stroke: "#BB2C5A"; font-color: "#A21848"; stroke-width: 2}
+Developer -> CI: Cancel {
+  height: 96
+  vertical-gap: -64
 }
-Store -> Buyer: Too late to cancel {style.stroke-dash: 3}
+Runner.tests: Testing {shape: hexagon}
+
+CI -> Runner: Stop job
+Runner -> CI: Status {
+  class: reply
+  width: 144
+  target-arrowhead.shape: cross
+}
+CI -- CI: 5s timeout
+CI -> Runner: Check status
+
+cancel: Cancellation {
+  shape: edge-group {branched: true; numbered: true}
+  In time: {
+    Runner -> CI: Stopped {class: reply; vertical-gap: 0}
+    CI -> Developer: Build canceled {class: reply}
+  }
+  Too late: {
+    Runner -> CI: Finished {class: reply; vertical-gap: 0}
+    CI -> Developer: Build log {class: reply}
+  }
+}
+
+CI -> Runner.delete: Shut down
 
 # Appearance
-(* -> *)[*].style: {font-size: 18; stroke-width: 2}
-Buyer.style: {fill: "#EAF0FF"; stroke: "#7295E1"; font-color: "#133F8A"; bold: true; font-size: 21}
-Store.style: {fill: "#DBF6EE"; stroke: "#44A78C"; font-color: "#06584E"; bold: true; font-size: 21}
+(** -> **)[*].style: {font-size: 18; stroke-width: 2}
+Developer.style: {fill: "#EAF0FF"; stroke: "#7295E1"; font-color: "#133F8A"; bold: true; font-size: 21}
+CI.style: {fill: "#DBF6EE"; stroke: "#44A78C"; font-color: "#06584E"; bold: true; font-size: 21}
+Runner.style: {fill: "#FFF2D9"; stroke: "#E1A046"; font-color: "#794100"; bold: true; font-size: 21}
+Runner.tests.style: {fill: "#FFF2D9"; stroke: "#E1A046"; font-color: "#794100"; font-size: 18}
+(CI -> Developer)[0].style: {stroke: "#007D66"; font-color: "#006450"}
+(Developer -> CI)[1].style: {stroke: "#BB2C5A"; font-color: "#A21848"}
+(Runner -> CI)[0].style: {stroke: "#BB2C5A"; font-color: "#A21848"}
+cancel.In time.(** -> **)[*].style: {stroke: "#007D66"; font-color: "#006450"}
+cancel.Too late.(** -> **)[*].style: {stroke: "#3256AB"; font-color: "#233F80"}
