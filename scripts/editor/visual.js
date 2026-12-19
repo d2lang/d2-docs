@@ -1,9 +1,57 @@
-import { prepare, toMarkdown, safeDestination } from "./prose.cjs";
+import { prepare, toMarkdown, safeDestination, codeSpans } from "./prose.cjs";
 import { slice } from "./model.cjs";
 
 export const diagramSelector = "[data-d2-file],[data-d2-inline]";
 const textSelector = "[data-d2-text],[data-de-field]";
 export const keyOf = (el) => el.dataset.d2File || "inline:" + el.dataset.d2Inline;
+
+function insertCode(field, input) {
+  if (!input?.includes("`")) return false;
+  const selection = getSelection();
+  if (!selection?.rangeCount) return false;
+  const range = selection.getRangeAt(0);
+  const node = range.startContainer;
+  const el = node.nodeType === 3 ? node.parentElement : node;
+  if (!field.contains(range.commonAncestorContainer) || el.closest("code")) return false;
+
+  // A typed closing backtick can finish a span in this text node. A pasted
+  // sentence is self-contained and must never consume neighboring markup.
+  const before =
+    input === "`" && range.collapsed && node.nodeType === 3
+      ? node.data.slice(0, range.startOffset)
+      : "";
+  const text = before + input;
+  const spans = codeSpans(text, before.length);
+  if (!spans.length) return false;
+
+  // Use a native edit for undo/redo. Only our own elements are markup, even
+  // if the pasted text contains an HTML tag or an MDX expression.
+  const holder = document.createElement("div");
+  function plain(chunk) {
+    for (const [i, line] of chunk.split(/\r?\n/).entries()) {
+      if (i) holder.append(document.createElement("br"));
+      holder.append(line);
+    }
+  }
+  let pos = Math.min(before.length, spans[0].start);
+  for (const { start, end, value } of spans) {
+    plain(text.slice(pos, start));
+    const code = document.createElement("code");
+    code.textContent = value.replace(/\u00a0/g, " ");
+    holder.append(code);
+    pos = end;
+  }
+  if (pos < text.length) plain(text.slice(pos));
+  else {
+    const caret = document.createElement("span");
+    caret.dataset.deCaret = "";
+    holder.append(caret);
+  }
+  if (before) range.setStart(node, spans[0].start);
+  if (document.execCommand("insertHTML", false, holder.innerHTML)) return true;
+  if (before) range.collapse(false);
+  return false;
+}
 
 export function format(command) {
   const selection = getSelection();
@@ -122,15 +170,25 @@ export function bindArticle(article, doc, actions) {
     const block = e.target.closest(diagramSelector);
     if (diagrams.has(block)) actions.replay(block, keyOf(block));
   });
+  const isProse = (el) =>
+    editing && el.isContentEditable && (rich.has(el) || el.matches("[data-de-field]"));
+  on("beforeinput", (e) => {
+    if (
+      e.inputType === "insertText" &&
+      e.cancelable &&
+      !e.isComposing &&
+      isProse(e.target) &&
+      insertCode(e.target, e.data)
+    )
+      e.preventDefault();
+  });
   on("paste", (e) => {
-    if (!rich.has(e.target)) return;
+    if (!isProse(e.target)) return;
     e.preventDefault();
-    const text = e.clipboardData.getData("text/plain");
-    document.execCommand(
-      "insertText",
-      false,
-      e.target.closest("li,blockquote") ? text.replace(/\r?\n/g, " ") : text
-    );
+    let text = e.clipboardData.getData("text/plain");
+    if (e.target.closest("li,blockquote,[data-de-field]"))
+      text = text.replace(/\r?\n/g, " ");
+    if (!insertCode(e.target, text)) document.execCommand("insertText", false, text);
   });
   on("drop", (e) => {
     if (e.target.closest(textSelector)) e.preventDefault();
@@ -144,6 +202,18 @@ export function bindArticle(article, doc, actions) {
   });
   on("input", (e) => {
     const el = e.target;
+    if (!isProse(el)) return;
+    // Browsers keep typing inside a trailing </code>. An empty, non-editable
+    // boundary gives the caret a plain-text position without invisible text.
+    const end = el.querySelector("[data-de-caret]:not([contenteditable])");
+    if (end) {
+      end.contentEditable = "false";
+      const range = document.createRange();
+      range.setStartAfter(end);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
     if (!rich.has(el)) return;
     const key = el.dataset.d2Text;
     const original = rich.get(el);

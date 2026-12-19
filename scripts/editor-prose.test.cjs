@@ -1,6 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { prepare, supports, toMarkdown } = require("./editor/prose.cjs");
+const { codeSpans, prepare, supports, toMarkdown } = require("./editor/prose.cjs");
 
 // Minimal browser-like nodes so these tests can run with the site's Node suite.
 function el(tagName, ...content) {
@@ -61,6 +61,48 @@ test("generated heading anchors, source spelling and wrapped lines survive no-op
   const wrapped = "Connect to a port\n  on its left.";
   assert.ok(prepare(li, wrapped));
   assert.equal(toMarkdown(li, wrapped), wrapped);
+});
+
+test("only a newly closed backtick pair formats existing prose", () => {
+  const before = "Keep `literal` and type `layout: grid";
+  assert.deepEqual(codeSpans(before + "`", before.length), [
+    { start: before.lastIndexOf("`"), end: before.length + 1, value: "layout: grid" },
+  ]);
+  assert.deepEqual(codeSpans(before, before.length - 1), []);
+  for (const text of [
+    "unfinished `name",
+    "\\`name\\`",
+    "``",
+    "` `",
+    "`x\ny`",
+    "```d2```",
+  ])
+    assert.deepEqual(codeSpans(text), [], text);
+});
+
+test("pasted code spans keep punctuation outside and MDX syntax inside", () => {
+  const text = "Use `layout: grid`. Try ` API -> DB: {style.bold: true} ` and `<Tip />`.";
+  const spans = codeSpans(text);
+  assert.deepEqual(
+    spans.map(({ value }) => value),
+    ["layout: grid", "API -> DB: {style.bold: true}", "<Tip />"],
+  );
+  assert.deepEqual(
+    spans.map(({ start, end }) => text.slice(start, end)),
+    ["`layout: grid`", "` API -> DB: {style.bold: true} `", "`<Tip />`"],
+  );
+});
+
+test("the caret after code never adds text or breaks adjacent code on save", () => {
+  const caret = Object.assign(el("SPAN"), { "data-de-caret": "" });
+  const block = el("P", "Use ", el("CODE", "layout: grid"), caret, ".");
+  assert.ok(prepare(block, "Use `layout: grid`."));
+  block.childNodes[0].data = "Declare with ";
+  assert.equal(toMarkdown(block, ""), "Declare with `layout: grid`.");
+  const parts = el("P", el("CODE", "x"), caret, el("CODE", "y"));
+  assert.equal(toMarkdown(parts, ""), "`xy`");
+  assert.equal(supports(el("P", el("SPAN", "unknown"))), false);
+  assert.equal(toMarkdown(el("P", "Literal `x`."), ""), "Literal \\`x\\`.");
 });
 
 test("new browser formatting leaves surrounding whitespace outside delimiters", () => {
