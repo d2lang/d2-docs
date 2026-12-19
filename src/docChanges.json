@@ -51,5 +51,5 @@
     "tour/models",
     "tour/modular-classes"
   ],
-  "links": ["releases/0.10.0"]
+  "links": ["releases/0.10.0", "releases/intro"]
 }
