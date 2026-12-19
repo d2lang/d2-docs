@@ -78,7 +78,20 @@ export default class Editor extends React.Component {
         },
         { signal }
       );
-      this.setState({ ready: true });
+      this.setState({ ready: true }, () => {
+        // A direct link can arrive before the dev server has mounted the
+        // heading. Wait for the editor toolbar and respect restored scroll.
+        if (!location.hash || window.scrollY !== 0) return;
+        let id;
+        try {
+          id = decodeURIComponent(location.hash.slice(1));
+        } catch {
+          return;
+        }
+        const target = document.getElementById(id);
+        if (target && this.article.contains(target))
+          target.scrollIntoView({ behavior: "instant" });
+      });
     } catch (error) {
       if (!signal.aborted) this.setState({ error: error.message });
     }
