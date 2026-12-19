@@ -3,22 +3,11 @@ import { createPortal } from "react-dom";
 import MarkdownPreview from "./MarkdownPreview";
 import CodeEditor from "./CodeEditor";
 import { slice } from "./model.cjs";
+import { request, EditorUnavailableError } from "./request.cjs";
 import { activeEdits, blockPayload } from "./blocks.cjs";
 import BlockCanvas, { readBlocks } from "./BlockCanvas";
 import { bindArticle, keyOf, diagramSelector, display, format } from "./visual";
 import "./editor.scss";
-
-async function request(action, data, signal) {
-  const response = await fetch("/__d2edit/" + action, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-D2-Editor": "1" },
-    body: JSON.stringify(data),
-    signal,
-  });
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error);
-  return result;
-}
 
 const filename = (key) =>
   key.startsWith("de-")
@@ -124,7 +113,12 @@ export default class Editor extends React.Component {
   }
   failed() {
     return [...this.errors.keys()].find(
-      (key) => (key in this.edits || key.startsWith("de-")) && this.liveKey(key)
+      // Save validates every edited diagram again. A disconnected preview
+      // must not prevent a later save once the server is back.
+      (key) =>
+        !(this.errors.get(key) instanceof EditorUnavailableError) &&
+        (key in this.edits || key.startsWith("de-")) &&
+        this.liveKey(key)
     );
   }
   original(key) {
@@ -152,7 +146,10 @@ export default class Editor extends React.Component {
 
   openDiagram(key) {
     this.setState({ selected: key, mode: "Edit" });
-    if (!this.previews.has(key) && !this.jobs.has(key))
+    if (
+      !this.jobs.has(key) &&
+      (!this.previews.has(key) || this.errors.get(key) instanceof EditorUnavailableError)
+    )
       this.preview(key, this.edits[key] ?? this.original(key));
   }
 
@@ -184,7 +181,7 @@ export default class Editor extends React.Component {
         }
         if (previous) URL.revokeObjectURL(previous.url);
       } catch (error) {
-        if (!job.signal.aborted) this.errors.set(key, error.message);
+        if (!job.signal.aborted) this.errors.set(key, error);
       } finally {
         if (!job.signal.aborted) {
           this.jobs.delete(key);
@@ -285,7 +282,8 @@ export default class Editor extends React.Component {
     if (!key && !md) return null;
     const preview = this.previews.get(key);
     const draft = this.blocks.find((row) => row.id === key && row.diagram);
-    const error = md ? this.state.mdError : this.errors.get(key);
+    const previewError = this.errors.get(key);
+    const error = md ? this.state.mdError : previewError?.message;
     return (
       <aside
         className="de-dock"
@@ -296,7 +294,13 @@ export default class Editor extends React.Component {
           <strong title={key || this.doc.page}>{filename(key || this.doc.page)}</strong>
           {!md && (
             <span role="status">
-              {this.jobs.has(key) ? "Rendering…" : error ? "Check D2" : "Live preview"}
+              {this.jobs.has(key)
+                ? "Rendering…"
+                : previewError instanceof EditorUnavailableError
+                ? "Preview offline"
+                : error
+                ? "Check D2"
+                : "Live preview"}
             </span>
           )}
           {!md && key in this.edits && (
