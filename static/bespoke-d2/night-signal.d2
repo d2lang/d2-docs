@@ -16,13 +16,11 @@ station: "" {
   left: 0
   style: {fill: transparent; stroke-width: 0}
   observatory: Observatory {
-    grid-columns: 1
-    vertical-gap: 30
+    layout: grid {columns: 1; horizontal-gap: 60; vertical-gap: 30}
     style.fill: "#252B45"
 
     camera: Telescope {
-      grid-columns: 1
-      grid-gap: 4
+      layout: grid {columns: 1; gap: 4}
       style.fill: "#446"
       readout: Exposure readout {
         width: 142
@@ -84,8 +82,7 @@ steps: {
     station.left: null
     delivery.top: null
     delivery.left: null
-    grid-columns: 2
-    horizontal-gap: 48
+    layout: grid {columns: 2; horizontal-gap: 48}
 
     delivery: {
       height: null

@@ -1,4 +1,4 @@
-vars: {d2-config: {animate-duration: 900ms; animate-interval: 1200ms; pad: 8}}
+vars: {d2-config: {animate-duration: 900ms; animate-interval: 1800ms; pad: 8}}
 style.fill: transparent
 layout: grid {rows: 1; columns: 4; gap: 34}
 
@@ -8,8 +8,7 @@ classes: {
   input: {width: 139; height: 59; style: {fill: "#F1F5F7"; stroke: "#A4B5C0"; stroke-width: 1; border-radius: 7; font: mono; font-size: 16; font-color: "#334C5C"}}
   worker: {width: 122; height: 59; style: {fill: "#ECF2F6"; stroke: "#96ABBC"; stroke-width: 1; border-radius: 7; font: mono; font-size: 16; font-color: "#2E495C"}}
   active: {style: {fill: "#D5E9F9"; stroke: "#5183A8"; stroke-width: 2; font-color: "#19486A"; bold: true}}
-  view: {width: 250; height: 59; style: {fill: "#E3F0E9"; stroke: "#89AA99"; stroke-width: 1; border-radius: 7; font-size: 16; font-color: "#305441"; bold: true}}
-  offset: {width: 100; height: 48; style: {fill: "#F5FAF7"; stroke: "#94B8A4"; stroke-width: 1; border-radius: 5; font-size: 14; font-color: "#315743"}}
+  view: {width: 146; height: 59; style: {fill: "#E3F0E9"; stroke: "#89AA99"; stroke-width: 1; border-radius: 7; font-size: 16; font-color: "#305441"; bold: true}}
   flow: {style: {stroke: "#5E7787"; stroke-width: 2}}
 }
 
@@ -39,7 +38,7 @@ workers: {
 }
 views: {
   class: column
-  viewH: Ledger view {class: head; width: 250}
+  viewH: Ledger view {class: head; width: 146}
   posted: Posted ledger {class: view}
   refundLedger: Refund ledger {class: view}
 }
@@ -55,13 +54,5 @@ steps: {
     workers.worker37: worker-37 {class: [worker; active]}
     inputs.refunds0 -> workers.worker37: {class: flow}
     workers.worker37 -> views.refundLedger: {class: flow}
-  }
-  inspect: {
-    views.refundLedger: {
-      height: 122
-      layout: grid {rows: 1; columns: 2; gap: 9}
-      committed: "Applied offset\n18,240" {class: offset}
-      resume: "Resume at\n18,241" {class: offset}
-    }
   }
 }

@@ -24,9 +24,8 @@ Write Replica -> Master
 Read Replica 1 -- Read Replica 2
 ```
 
-If you name an undeclared shape in a connection, D2 creates it, as in
-[Hello World](./hello-world.md). A [wildcard endpoint](./globs.md#glob-connections)
-selects existing shapes.
+D2 creates the shapes for you, as in [Hello World](./hello-world.md).
+You can also connect to existing shapes with a [glob](./globs.md#glob-connections).
 
 :::info
 There are 4 valid ways to define a connection:
@@ -57,8 +56,7 @@ Backend -> Frontend
 be -> fe
 ```
 
-For a named endpoint on the edge of a shape, use a [port](./ports.md).
-Several connections can share the same port.
+To connect to a specific point on a shape, give it a [port](./ports.md).
 
 ## Example
 
@@ -70,7 +68,8 @@ Several connections can share the same port.
 
 ## Repeated connections
 
-Repeated connections do not override existing connections. They declare new ones.
+Each time you write `x -> y`, you get a new connection. To change an
+existing one, [reference it by index](#referencing-connections).
 
 <CodeBlock className="language-d2">
     {Connections2}
@@ -80,7 +79,7 @@ Repeated connections do not override existing connections. They declare new ones
 
 ## Connection chaining
 
-For readability, it may look more natural to define multiple connection in a single line.
+You can chain multiple connections on one line.
 
 <CodeBlock className="language-d2">
     {Connections3}
@@ -95,6 +94,8 @@ For readability, it may look more natural to define multiple connection in a sin
 </CodeBlock>
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-4.svg2')}}></div>
+
+To arrange the shapes in a circle, use [`layout: cycle`](./cycle-diagrams.md).
 
 ## Arrowheads
 
@@ -148,9 +149,8 @@ x -> y: {
 
 ## Referencing connections
 
-To edit a connection, put its endpoints and arrow in parentheses and
-add an index. D2 counts matching connections in declaration order,
-starting at `[0]`. Use `[*]` to edit all matches.
+Put the connection in parentheses and specify its index, starting at `[0]`.
+D2 counts matching connections in the order you declared them.
 
 <CodeBlock className="language-d2">
     {ConnectionsReference}
@@ -158,14 +158,9 @@ starting at `[0]`. Use `[*]` to edit all matches.
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-reference.svg2')}}></div>
 
-The index is required even for a single match. To create a red connection,
-write `x -> y: {style.stroke: red}`. To recolor the first existing one,
-write `(x -> y)[0].style.stroke: red`.
+Even if there's only one connection, you still need the index.
+Use `[*]` to select them all.
 
-Use an index with [`null`](./overrides.md#nulling-a-connection), `suspend`
-and `unsuspend` too. For example, `(x -> y)[*]: null` deletes both arrows.
-Quote these words to use them as labels, as in `x -> y: "null"`.
-
-A numeric reference can also start or end another connection.
-For example, `(x -> y)[1] -> log` branches off the line labeled **hello**.
-See [Connecting to connections](./connecting-to-connections.md).
+You can use the same syntax to [delete](./overrides.md#nulling-a-connection)
+connections, e.g. `(x -> y)[*]: null`, or to
+[connect to one](./connecting-to-connections.md), e.g. `(x -> y)[1] -> log`.

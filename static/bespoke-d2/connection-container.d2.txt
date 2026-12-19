@@ -1,0 +1,7 @@
+checkout: {
+  Shop -> Bank: Pay
+  (Shop -> Bank)[0] -> Receipt
+}
+checkout.(Shop -> Bank)[0] -> Audit: Record payment
+
+vars.d2-config.layout-engine: tala

@@ -1,6 +1,8 @@
+layout: hierarchical
+
 DebitCard: Debit card {
   shape: class
-  +cardno
+  +cardNo
   +ownedBy
 
   +access()
@@ -18,7 +20,7 @@ Bank: {
 ATMInfo: ATM info {
   shape: class
   +location
-  +manageBy
+  +managedBy
 
   +identifies()
   +transactions()
@@ -57,7 +59,7 @@ CurrentAccount: Current account {
   +credit()
 }
 
-SavingAccount: Saving account {
+SavingsAccount: Savings account {
   shape: class
   +accountNo
   +balance
@@ -66,11 +68,11 @@ SavingAccount: Saving account {
   +credit()
 }
 
-WidthdrawlTransaction: Withdrawl transaction {
+WithdrawalTransaction: Withdrawal transaction {
   shape: class
   +amount
 
-  +Withdrawl()
+  +withdraw()
 }
 
 QueryTransaction: Query transaction {
@@ -140,12 +142,12 @@ CurrentAccount -> Account: {
   target-arrowhead.style.filled: false
 }
 
-SavingAccount -> Account: {
+SavingsAccount -> Account: {
   target-arrowhead.shape: triangle
   target-arrowhead.style.filled: false
 }
 
-WidthdrawlTransaction -> ATMTransaction: {
+WithdrawalTransaction -> ATMTransaction: {
   target-arrowhead.shape: triangle
   target-arrowhead.style.filled: false
 }

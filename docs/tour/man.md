@@ -4,7 +4,7 @@ pagination_next: tour/exports
 
 # CLI manual
 
-This is the CLI manual for D2 v0.12.0. Run `man d2` to see the manual for your installed version.
+This manual covers D2 v0.12.0. Run `man d2` to see the manual for your installed version.
 
 To connect an AI client, see [MCP server & AI tools](/tour/mcp/).
 

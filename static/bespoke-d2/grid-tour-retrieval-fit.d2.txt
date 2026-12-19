@@ -20,6 +20,8 @@ answer: Cite sources {
 index.Store -> query.search
 query.search -> answer.Generate
 
+vars.d2-config.layout-engine: tala
+
 # Appearance
 *.style: {fill: "#F6F8FC"; stroke: "#BDCBDF"; font-color: "#263B57"; font-size: 17; stroke-width: 1; bold: true; border-radius: 10}
 *.*.style: {font-size: 16; bold: true; border-radius: 7; stroke-width: 1}

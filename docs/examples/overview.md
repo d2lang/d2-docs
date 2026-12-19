@@ -5,26 +5,15 @@ pagination_next: examples/dagre
 
 # D2 examples
 
-Here you will find a collection of examples of diagrams produced by D2.
+Click a diagram to see its D2 source. You can also open it in the Playground
+and make your own changes.
 
-The examples are split by layout engines. Each section features a set of diagrams which
-are common among every layout engine. This makes it easy for you to toggle between each
-page and see the differences. Each section may also have a set of diagrams which use
-features from that layout engine specifically. These are placed after the common set.
+The [TALA](./tala.md), [Dagre](./dagre.md) and [ELK](./elk.md) galleries
+start with the same examples so you can compare the results.
 
-See [Layouts](/tour/layouts/) to learn how to combine sequences, grids, cycles
-and hierarchies in one diagram.
+Each example fits in a single file. You can also [import](../tour/imports.md)
+parts of a diagram from other files or [mix layouts](../tour/layouts.md#mix-and-match)
+in one diagram.
 
-There is no particular system to these examples. They may be written by various authors
-from across the web in various styles, use different themes, be complex or simple. When a
-source is publicly available, it is commented in the first line of the D2 code.
-
-Note that this gallery is a collection of single files to single images. This serves to
-demonstrate how easy it is to use D2 to make production-level aesthetics with simple
-syntax. But it omits demonstration of several of the killer features: modularization
-(importing from multiple files), composition (separating a diagram into multiple boards),
-and more. Some of these examples originally were split into multiple files, and have been
-combined for a simplified gallery.
-
-We welcome contributions. These are all open-source; simply submit a PR
-[here](https://github.com/d2lang/d2-docs/tree/master/ci/examples).
+Have a diagram you'd like to share?
+[Contributions are welcome](https://github.com/d2lang/d2-docs/tree/master/ci/examples).

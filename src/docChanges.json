@@ -24,6 +24,7 @@
     "tour/grammar",
     "tour/grid-diagrams",
     "tour/install",
+    "tour/intro",
     "tour/layouts",
     "tour/man",
     "tour/mcp",
@@ -33,16 +34,15 @@
     "tour/sql-tables",
     "tour/style",
     "tour/tala",
+    "tour/themes",
+    "tour/uml-classes",
     "tour/vars"
   ],
   "diagrams": [
     "tour/hello-world",
-    "tour/intro",
     "tour/legend",
     "tour/models",
-    "tour/modular-classes",
-    "tour/themes",
-    "tour/uml-classes"
+    "tour/modular-classes"
   ],
   "links": ["releases/0.10.0"]
 }

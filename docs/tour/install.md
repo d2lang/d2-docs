@@ -23,8 +23,7 @@ curl -fsSL https://d2lang.com/install.sh | sh -s -- --dry-run
 curl -fsSL https://d2lang.com/install.sh | sh -s --
 ```
 
-Follow the instructions, if any. Test your installation was successful by running `d2
-version`.
+Run `d2 --version` to check your installation.
 
 If you want to uninstall:
 
@@ -46,7 +45,7 @@ To remove this installation, use `--method=standalone --uninstall`. [How verific
 
 On x64 Windows, download an MSI from the [D2 releases page](https://github.com/d2lang/d2/releases).
 
-- **Just for your account (v0.10.0 and later).** Choose the file ending in
+- **Just for your account.** Choose the file ending in
   `-windows-amd64-user.msi`. It installs in `%LOCALAPPDATA%\Programs\D2` without administrator rights.
 - **For all users.** Choose the file ending in `-windows-amd64.msi`. It requires
   administrator rights and installs in `%ProgramFiles%\D2`.
@@ -89,23 +88,19 @@ jobs:
 
 The `@v1` ref selects the action version. Use `version: latest` or omit `version` to
 install the latest stable D2 CLI release. To keep the same D2 version across runs,
-set an exact version such as `v0.10.0`. For inputs, outputs, and runner requirements,
+set an exact version. For inputs, outputs, and runner requirements,
 see the [setup-d2 repository](https://github.com/d2lang/setup-d2).
 
 ## Install from source
 
-Building D2 v0.12.0 from source requires Go 1.27.4 or newer.
+You'll need Go 1.27.4 or newer.
 
 ```shell
 go install github.com/d2lang/d2@latest
 ```
 
-
-:::info
-You can also download precompiled binaries specific to your OS on the Github releases
-page:
-[https://github.com/d2lang/d2/releases](https://github.com/d2lang/d2/releases).
-:::
+You can also download a binary for your OS from
+[GitHub Releases](https://github.com/d2lang/d2/releases).
 
 # Try it out
 

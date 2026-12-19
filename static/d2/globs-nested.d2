@@ -1,20 +1,17 @@
 conversation 1: {
-  shape: sequence_diagram
+  layout: sequence
   alice -> bob: hi
   bob -> alice: hi
 }
 
 conversation 2: {
-  shape: sequence_diagram
+  layout: sequence
   alice -> bob: hello again
   alice -> bob: hello?
   bob -> alice: hello
 }
 
-# Recursively target all shapes...
 **: {
-  # ... that are sequence diagrams
-  &shape: sequence_diagram
-  # Then recursively set all shapes in them to person
+  &layout: sequence
   **: {shape: person}
 }

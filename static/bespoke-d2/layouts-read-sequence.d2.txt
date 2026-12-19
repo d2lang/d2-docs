@@ -1,7 +1,8 @@
 layout: sequence
-App -> API: Read
-API -> Cache: Lookup
-API -> DB: On miss
+App -> API: Submit
+API -> DB: Save job
+API -> Worker: Start
+Worker -> DB: Save result
 
 # Appearance
 *.style: {fill: "#EBF0FF"; stroke: "#637EC9"; font-color: "#20366F"; border-radius: 9}
