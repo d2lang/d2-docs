@@ -1,6 +1,7 @@
 export const ruleNotes = {
   File: {
-    description: "A D2 file is a map. Write its entries directly at the top level.",
+    description:
+      "A D2 file is a map. Write its entries directly at the top level.",
     example: "api.v1: API\ndb\napi.v1 -> db: reads",
   },
   Map: {
@@ -19,11 +20,13 @@ export const ruleNotes = {
     example: "colors: [red; green; blue]",
   },
   Padding: {
-    description: "Whitespace, comments, and extra semicolons can appear before an entry.",
+    description:
+      "Whitespace, comments, and extra semicolons can appear before an entry.",
     example: null,
   },
   Boundary: {
-    description: "A newline, semicolon, or line comment separates adjacent entries.",
+    description:
+      "A newline, semicolon, or line comment separates adjacent entries.",
     example: "api; db # Two entries",
   },
   spaces: {
@@ -36,12 +39,15 @@ export const ruleNotes = {
     example: "api -> db: reads",
   },
   ArrayEntry: {
-    description: "An array item holds a value or spreads an import or substitution.",
+    description:
+      "An array item holds a value or spreads an import or substitution.",
     example: "colors: [red; ...${more}]",
   },
   Filter: {
-    description: "An ampersand adds a condition to a glob. Use !& to negate it.",
-    example: "api1: preview\napi2: stable\napi*: { &label: pre*; style.fill: blue }",
+    description:
+      "An ampersand adds a condition to a glob. Use !& to negate it.",
+    example:
+      "api1: preview\napi2: stable\napi*: { &label: pre*; style.fill: blue }",
   },
   EntryKey: {
     description:
@@ -118,7 +124,8 @@ export const ruleNotes = {
     example: "api ---> db",
   },
   EdgeContinuation: {
-    description: "A backslash continues the shaft of an arrow onto the next line.",
+    description:
+      "A backslash continues the shaft of an arrow onto the next line.",
     example: "api --\\\n  > db",
   },
   Spread: {
@@ -187,7 +194,8 @@ export const ruleNotes = {
     example: "edge service.v1",
   },
   keyStart: {
-    description: "The first character, escape, or line continuation of a bare key.",
+    description:
+      "The first character, escape, or line continuation of a bare key.",
     example: null,
   },
   keyUnit: {
@@ -239,7 +247,8 @@ export const ruleNotes = {
     example: "owner: 'Ada''s ${service}'",
   },
   singleChar: {
-    description: "Any Unicode scalar value except an apostrophe or a line feed.",
+    description:
+      "Any Unicode scalar value except an apostrophe or a line feed.",
     example: null,
   },
   doubleQuotedKey: {
@@ -248,7 +257,8 @@ export const ruleNotes = {
     example: '"api.v1": Service',
   },
   doubleQuotedValue: {
-    description: "Double quotes preserve spaces and allow escapes and substitutions.",
+    description:
+      "Double quotes preserve spaces and allow escapes and substitutions.",
     example: 'api: "Hello ${name}"',
   },
   doubleChar: {
