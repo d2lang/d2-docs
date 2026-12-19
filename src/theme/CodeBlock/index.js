@@ -2,7 +2,7 @@ import * as React from "react";
 import clsx from "clsx";
 
 import * as docusaurusThemeCommon from "@docusaurus/theme-common";
-import ExecutionEnvironment from "@docusaurus/ExecutionEnvironment";
+import useIsBrowser from "@docusaurus/useIsBrowser";
 import PrismCodeBlock from "@theme-original/CodeBlock";
 
 import * as vscOniguruma from "vscode-oniguruma";
@@ -22,15 +22,22 @@ import metadataConsts from "./metadata-consts";
 import goGrammar from "shiki/languages/go.tmLanguage.json";
 import jsGrammar from "shiki/languages/javascript.tmLanguage.json";
 import shGrammar from "shiki/languages/shellscript.tmLanguage.json";
+import jsonGrammar from "shiki/languages/json.tmLanguage.json";
+import yamlGrammar from "shiki/languages/yaml.tmLanguage.json";
 
 import playgroundURL from "@site/src/playground.cjs";
 
 import "./CodeBlock.scss";
 
-if (!ExecutionEnvironment.canUseDOM) {
-  // TODO: real static rendering
-  global.window = {};
-}
+const grammarScopes = new Map([
+  ["language-d2", "source.d2"],
+  ["language-d2-incomplete", "source.d2"],
+  ["language-go", "source.go"],
+  ["language-sh", "source.shell"],
+  ["language-shell", "source.shell"],
+  ["language-json", "source.json"],
+  ["language-yaml", "source.yaml"],
+]);
 
 const prismClassNames = new Set([
   "language-bash",
@@ -43,28 +50,13 @@ export default function CodeBlock(props) {
   if (prismClassNames.has(props.className)) {
     return <PrismCodeBlock showLineNumbers {...props} />;
   }
-  return <D2CodeBlock {...props} />;
+  return <D2CodeBlock key={props.className} {...props} />;
 }
 
 function D2CodeBlock(props) {
-  if (!ExecutionEnvironment.canUseDOM) {
-    // React requires this to rerender correctly on hydration.
-    // See https://github.com/facebook/react/issues/8017#issuecomment-256351955
-    // To test, comment out this line and go to a docs page. Switch to dark mode and then
-    // reload. The rest of the page will be rendered in dark mode but the code block will
-    // still be in light mode because hydration didn't merge the preStyle object...
-    return null;
-  }
-
+  const isBrowser = useIsBrowser();
   const isAscii = props.className === "language-ascii";
-  let lang = props.className;
-  if (props.className?.endsWith("-incomplete")) {
-    lang = "d2";
-  }
-  let scope = "plaintext";
-  if (props.className) {
-    scope = `source.${lang.replace(/^language-/, "")}`;
-  }
+  const scope = grammarScopes.get(props.className);
 
   const [isExpanded, setIsExpanded] = React.useState(!props.expandeable);
   const toggleExpand = () => {
@@ -75,7 +67,7 @@ function D2CodeBlock(props) {
     React.useState("Copy to clipboard");
 
   React.useEffect(() => {
-    if (isAscii || tmGrammar) {
+    if (!scope || tmGrammar) {
       return;
     }
     (async () => {
@@ -115,13 +107,15 @@ function D2CodeBlock(props) {
   if (tmGrammar) {
     // vscode-textmate expects "tokenColors" as "settings".
     theme.settings = theme.tokenColors;
-    window.tmRegistry.setTheme(theme);
-    window.tmRegistry.ruleStack = vscTextMate.INITIAL;
+    tmRegistry.setTheme(theme);
+    tmRegistry.ruleStack = vscTextMate.INITIAL;
   }
 
   const code = props.children;
   // Keep text diagrams on a single character grid without a line number gutter.
-  const lines = isAscii ? [] : code.split("\n");
+  // Send the source as plain text and add line numbers only after hydration.
+  const plain = !isBrowser || isAscii;
+  const lines = plain ? [] : code.split("\n");
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (i == lines.length - 1 && line === "") {
@@ -185,7 +179,7 @@ function D2CodeBlock(props) {
           <ExternalLink />
         </button>
       )}
-      <pre style={preStyle}>{isAscii ? code : children}</pre>
+      <pre style={preStyle}>{plain ? code : children}</pre>
       {props.expandeable && (
         <div className="ExpandToggleWrapper">
           <button className="ExpandToggle" onMouseDown={toggleExpand}>
@@ -197,10 +191,11 @@ function D2CodeBlock(props) {
   );
 }
 
-window.tmGrammars = new Map();
+const tmGrammars = new Map();
+let tmRegistry;
 
 function getTextMateGrammar(scope) {
-  const g = window.tmGrammars.get(scope);
+  const g = tmGrammars.get(scope);
   if (g && !(g instanceof Promise)) {
     return g;
   }
@@ -208,20 +203,20 @@ function getTextMateGrammar(scope) {
 }
 
 async function initTextMateGrammar(scope) {
-  let g = window.tmGrammars.get(scope);
+  let g = tmGrammars.get(scope);
   if (g) {
     return await g;
   }
 
-  if (!window.tmRegistry) {
-    window.tmRegistry = newTextMateRegistry();
+  if (!tmRegistry) {
+    tmRegistry = newTextMateRegistry();
   }
-  window.tmRegistry = await window.tmRegistry;
+  tmRegistry = await tmRegistry;
 
-  g = window.tmRegistry.loadGrammar(scope);
-  window.tmGrammars.set(scope, g);
+  g = tmRegistry.loadGrammar(scope);
+  tmGrammars.set(scope, g);
   g = await g;
-  window.tmGrammars.set(scope, g);
+  tmGrammars.set(scope, g);
   return g;
 }
 
@@ -233,6 +228,10 @@ async function newTextMateRegistry() {
     onigLib: vscOniguruma,
     loadGrammar: async (scope) => {
       switch (scope) {
+        case "source.json":
+          return parseRawGrammar(jsonGrammar);
+        case "source.yaml":
+          return parseRawGrammar(yamlGrammar);
         case "source.js":
           return parseRawGrammar(jsGrammar);
         case "source.go":
@@ -251,8 +250,8 @@ async function newTextMateRegistry() {
 }
 
 async function parseRawGrammar(path) {
-  const json = await (await fetch(path)).text();
-  return vscTextMate.parseRawGrammar(json, path);
+  // Small grammars can be inlined as data URLs without a .json extension.
+  return (await fetch(path)).json();
 }
 
 async function fetch(path) {
@@ -273,8 +272,8 @@ const fontStyles = {
 
 function highlightLine(tmGrammar, line) {
   const children = [];
-  const colorMap = window.tmRegistry.getColorMap();
-  const res = tmGrammar.tokenizeLine2(line, window.tmRegistry.ruleStack);
+  const colorMap = tmRegistry.getColorMap();
+  const res = tmGrammar.tokenizeLine2(line, tmRegistry.ruleStack);
 
   for (let j = 0; j < res.tokens.length; j += 2) {
     let style = {};
@@ -316,6 +315,6 @@ function highlightLine(tmGrammar, line) {
       </span>
     );
   }
-  window.tmRegistry.ruleStack = res.ruleStack;
+  tmRegistry.ruleStack = res.ruleStack;
   return children;
 }
