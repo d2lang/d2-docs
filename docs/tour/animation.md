@@ -140,11 +140,11 @@ and sketch mode.
 
 ### Border radius
 
-<AnimationExample name="border-radius" width={273} height={144} alt="A square upload stays fixed while its matching profile avatar rounds into a circle." />
+<AnimationExample name="border-radius" width={272} height={144} alt="A square upload stays fixed while its matching profile avatar rounds into a circle." />
 
 ### Font size
 
-<AnimationExample name="font-size" width={288} height={173} alt="A numeric label grows while a second label stays the same size." />
+<AnimationExample name="font-size" width={248} height={173} alt="A numeric label grows while a second label stays the same size." />
 
 ### Width
 

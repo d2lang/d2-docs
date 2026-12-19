@@ -99,7 +99,7 @@ const moreFeatures = [
   },
   {
     title: "Sequence diagrams",
-    description: "Sequence diagrams are created by setting shape: sequence_diagram",
+    description: "Use layout: sequence to show messages in the order they happen.",
     icon: "sequence_diagram.svg",
     href: "/tour/sequence-diagrams/",
   },

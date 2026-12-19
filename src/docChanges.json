@@ -8,8 +8,12 @@
     "tour/ports"
   ],
   "updated": [
+    "examples/dagre",
+    "examples/elk",
     "examples/overview",
+    "examples/tala",
     "tour/animation",
+    "tour/annotations",
     "tour/api",
     "tour/classes",
     "tour/connections",
@@ -28,15 +32,18 @@
     "tour/layouts",
     "tour/man",
     "tour/mcp",
+    "tour/nested-composition",
     "tour/positions",
     "tour/sequence-diagrams",
     "tour/shapes",
     "tour/sql-tables",
     "tour/style",
     "tour/tala",
+    "tour/text",
     "tour/themes",
     "tour/uml-classes",
-    "tour/vars"
+    "tour/vars",
+    "tour/version-visualization"
   ],
   "diagrams": [
     "tour/hello-world",

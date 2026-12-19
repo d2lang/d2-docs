@@ -173,7 +173,7 @@ bank.Equities.app14522 -> bank.Fixed Income.app14500: security reference
 
 -- udp-tunnel --
 # source: https://github.com/Crtrpt/Twinkle/blob/8e1ab8a5efd3fc1afee69ab5b9ce4da8017435f0/flow_udp_tunnel.d2
-shape: sequence_diagram
+layout: sequence
 
 backend_server
 local_server
@@ -181,13 +181,15 @@ ssh_server
 other_server
 
 启动阶段: {
+    shape: edge-group
     local_server->ssh_server:ssh_login
     local_server<-ssh_server:ssh 登录成功
     local_server->ssh_server:sftp_copy 辅助转发服务器
     local_server->ssh_server:ssh  启动转发服务器
 }
 
-启动成功运行阶段:{
+启动成功运行阶段: {
+    shape: edge-group
 
         other_server->ssh_server.a:请求udp packet{
             style.animated: true
@@ -226,7 +228,7 @@ other_server
 # source: https://github.com/gokhanercan/gen-atomic/blob/78b4199febfabc88e1aa826d75140b23200eb185/docs/arch.d2
 vars: {
   d2-config: {
-    theme-id: 3 # terrastruct
+    theme: 3 # terrastruct
     sketch: true
     layout-engine: elk
   }
@@ -334,7 +336,7 @@ conns: Connections (will be removed in the future,\nuse global_connection) {
 conns.style.fill: "#C5C6C7"
 
 env_creds: Environment Credentials {
-  grid-columns: 2
+  layout: grid {columns: 2}
   athena_credential
   databricks_credential
   snowflake_credential
@@ -405,20 +407,20 @@ account_level_settings.style.fill-pattern: dots
 
 -- game-state-sequence --
 # source: https://github.com/BigJk/end_of_eden/blob/bdfd8e319f654ebda836199853fbfbb2afd6558b/docs/diagrams/fight.d2
-shape: sequence_diagram
+layout: sequence
 
 User
 Session
 Lua
 
-User."Init"
+User."Init": {shape: page}
 
 User.t1 -> Session.t1: "SetupFight()"
 Session.t1 -> Session.t1: "Create clean fight state"
 Session.t1 -> Lua: "Trigger OnPlayerTurn"
 User.t1 <- Session.t1
 
-User."Repeat"
+User."Repeat": {shape: page}
 
 User.mid -> Session.mid: "PlayerCastHand() etc."
 Session.mid -> Lua: "Trigger OnDamage etc."
@@ -519,26 +521,26 @@ container: Application {
     bold: true
     font-size: 28
   }
-  icon: https://icons.terrastruct.com/dev%2Fgo.svg
+  icon: https://icons.d2lang.com/dev%2Fgo.svg
 
   task01: {
-    icon: https://icons.terrastruct.com/essentials%2F092-graph%20bar.svg
+    icon: https://icons.d2lang.com/essentials%2F092-graph%20bar.svg
     class: [task; multiple]
   }
 
   task02: {
-    icon: https://icons.terrastruct.com/essentials%2F095-download.svg
+    icon: https://icons.d2lang.com/essentials%2F095-download.svg
     class: [task; multiple]
   }
 
   task03: {
-    icon: https://icons.terrastruct.com/essentials%2F195-attachment.svg
+    icon: https://icons.d2lang.com/essentials%2F195-attachment.svg
     class: [task; multiple]
   }
 
   queue: {
     label: Queue Library
-    icon: https://icons.terrastruct.com/dev%2Fgo.svg
+    icon: https://icons.d2lang.com/dev%2Fgo.svg
     style: {
       bold: true
       font-size: 32
@@ -571,22 +573,22 @@ container: Application {
   }
 
   worker01: {
-    icon: https://icons.terrastruct.com/essentials%2F092-graph%20bar.svg
+    icon: https://icons.d2lang.com/essentials%2F092-graph%20bar.svg
     class: [task]
   }
 
   worker02: {
-    icon: https://icons.terrastruct.com/essentials%2F095-download.svg
+    icon: https://icons.d2lang.com/essentials%2F095-download.svg
     class: [task]
   }
 
   worker03: {
-    icon: https://icons.terrastruct.com/essentials%2F092-graph%20bar.svg
+    icon: https://icons.d2lang.com/essentials%2F092-graph%20bar.svg
     class: [task]
   }
 
   worker04: {
-    icon: https://icons.terrastruct.com/essentials%2F195-attachment.svg
+    icon: https://icons.d2lang.com/essentials%2F195-attachment.svg
     class: [task]
   }
 
@@ -619,7 +621,7 @@ direction: right
 
 github: GitHub {
   shape: image
-  icon: https://icons.terrastruct.com/dev%2Fgithub.svg
+  icon: https://icons.d2lang.com/dev%2Fgithub.svg
   style: {
     font-color: green
     font-size: 30
@@ -628,7 +630,7 @@ github: GitHub {
 
 github_actions: GitHub Actions {
   lambda_action: Lambda Action {
-    icon: https://icons.terrastruct.com/dev%2Fgithub.svg
+    icon: https://icons.d2lang.com/dev%2Fgithub.svg
     style.multiple: true
   }
   style: {
@@ -646,17 +648,17 @@ aws: AWS Cloud VPC {
     opacity: 0.5
   }
   lambda01: Lambda01 {
-    icon: https://icons.terrastruct.com/aws%2FCompute%2FAWS-Lambda.svg
+    icon: https://icons.d2lang.com/aws%2FCompute%2FAWS-Lambda.svg
     shape: parallelogram
     style.fill: "#B6DDF6"
   }
   lambda02: Lambda02 {
-    icon: https://icons.terrastruct.com/aws%2FCompute%2FAWS-Lambda.svg
+    icon: https://icons.d2lang.com/aws%2FCompute%2FAWS-Lambda.svg
     shape: parallelogram
     style.fill: "#B6DDF6"
   }
   lambda03: Lambda03 {
-    icon: https://icons.terrastruct.com/aws%2FCompute%2FAWS-Lambda.svg
+    icon: https://icons.d2lang.com/aws%2FCompute%2FAWS-Lambda.svg
     shape: parallelogram
     style.fill: "#B6DDF6"
   }

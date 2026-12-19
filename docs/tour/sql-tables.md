@@ -7,7 +7,7 @@ import Tables3 from '@site/static/d2/tables-3.d2';
 
 ## Basics
 
-You can easily diagram entity-relationship diagrams (ERDs) in D2 by using the `sql-table` shape (underscore spelling `sql_table` is also accepted). Here's a minimal example:
+Use `shape: sql-table` to draw a database table.
 
 <CodeBlock className="language-d2">
     {Tables1}

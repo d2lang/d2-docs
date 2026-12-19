@@ -16,7 +16,7 @@ vars: {
   d2-config: {
     animate-interval: 140ms
     animate-duration: 2100ms
-    theme-id: 200
+    theme: 200
     theme-overrides: {B1: "#73B2AF"; B4: "#234959"; B6: "#203F50"; N1: "#E9F5EC"}
     pad: 24
     data: {dagre-nodesep: 16}
@@ -43,9 +43,7 @@ v: "1,200 viewers\n200 per edge\n300 MiB total" {width: 154; height: 88}
 shield: "Shield cache\nIn-flight requests" {
   width: 206
   height: 124
-  grid-rows: 2
-  grid-columns: 3
-  grid-gap: 6
+  layout: grid {rows: 2; columns: 3; gap: 6}
   style.font-size: 16
   label.near: top-center
   # A suspended cell keeps its place in declaration order.
