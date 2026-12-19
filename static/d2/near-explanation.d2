@@ -1,25 +1,14 @@
 explanation: |md
-  # LLMs
-  The Large Language Model (LLM) is a powerful AI\
-    system that learns from vast amounts of text data.\
-  By analyzing patterns and structures in language,\
-  it gains an understanding of grammar, facts,\
-  and even some reasoning abilities. As users input text,\
-  the LLM predicts the most likely next words or phrases\
-  to create coherent responses. The model\
-  continuously fine-tunes its output, considering both the\
-  user's input and its own vast knowledge base.\
-  This cutting-edge technology enables LLM to generate human-like text,\
-  making it a valuable tool for various applications.
+  # Which model is live?
+
+  Batch jobs pick up the latest model\
+  every night. The API keeps serving\
+  the last approved version until\
+  someone approves a new one.
 | {
   near: center-left
 }
 
-ML Platform -> Pre-trained models
-ML Platform -> Model registry
-ML Platform -> Compiler
-ML Platform -> Validation
-ML Platform -> Auditing
-
-Model registry -> Server.Batch Predictor
-Server.Online Model Server
+Training -> Registry: publish
+Registry -> Batch: nightly
+Registry -> API: on approval

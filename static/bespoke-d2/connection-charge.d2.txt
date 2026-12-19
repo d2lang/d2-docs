@@ -3,3 +3,5 @@ Packed -> In transit: Carrier pickup
 Authorized -> Funds held: Capture
 
 (Packed -> In transit)[0] -> (Authorized -> Funds held)[0]: Charge buyer
+
+vars.d2-config.layout-engine: tala

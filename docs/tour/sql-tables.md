@@ -7,7 +7,7 @@ import Tables3 from '@site/static/d2/tables-3.d2';
 
 ## Basics
 
-You can easily diagram entity-relationship diagrams (ERDs) in D2 by using the `sql-table` shape (underscore spelling `sql_table` is also accepted). Here's a minimal example:
+Use `shape: sql-table` to draw a database table.
 
 <CodeBlock className="language-d2">
     {Tables1}
@@ -58,7 +58,7 @@ my_table: {
 
 ## Foreign Keys
 
-Here's an example of how you'd define a foreign key connection between two tables:
+Connect the two columns by their keys, e.g. `objects.disk -> disks.id`.
 
 <CodeBlock className="language-d2">
     {Tables2}
@@ -66,10 +66,7 @@ Here's an example of how you'd define a foreign key connection between two table
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tables-2.svg2')}}></div>
 
-:::info
-[TALA](./tala.md) routes connections to the row you name. See the
-[Audit table example](./cycle-diagrams.md#combine-a-ring-and-spokes).
-:::
+You can also connect to a column from [another connection](/tour/cycle-diagrams/?distribution=connection-cycle-row#combine-a-ring-and-spokes).
 
 ## Example
 

@@ -14,6 +14,15 @@ function render(svg, emitFiles = true) {
   return { output, files };
 }
 
+test("inline diagrams omit the standalone XML declaration", () => {
+  const svg = '<svg viewBox="0 0 32 32"><text>hello</text></svg>';
+  const source = '<?xml version="1.0" encoding="utf-8"?>\n' + svg;
+  for (const emit of [true, false]) {
+    assert.equal(render(source, emit).output, svg);
+    assert.equal(render(svg, emit).output, svg);
+  }
+});
+
 test("inline imports share font URLs across diagrams and server rendering", () => {
   for (const [magic, ext] of [
     ["wOFF", "woff"],

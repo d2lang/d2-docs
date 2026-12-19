@@ -20,17 +20,17 @@ On the CLI, you may export `.d2` into
 d2 in.d2 out.svg
 ```
 
-SVG is the default export format on the CLI. If you don't specify an output, the export
-file will be the input name as an SVG file.
+`d2 in.d2` produces `in.svg` by default. To change the name or format,
+give D2 a second path, e.g. `d2 in.d2 diagram.png`.
 
-For example, `d2 in.d2` will produce a file named `in.svg`.
+The second path is always the output, even with `--watch`. D2 won't write
+over a `.d2` file.
 
-The resulting SVG has CSS injected into it. You can open it in your browser or embed it
-onto a webpage. Different SVG viewers may handle CSS and fonts differently.
+Use `-` for the input to read from stdin or for the output to write to
+[stdout](#stdout).
 
-On the CLI, if you pass in `-`
-- for the input, it reads D2 from stdin
-- for the output, it writes SVG to stdout by default
+You can open the SVG in your browser or embed it in a webpage. D2 includes
+the CSS in the file. Support for CSS and fonts varies by SVG viewer.
 
 :::info Technical details on SVG exports This information might be useful if you're
 planning on doing post-processing on the SVG exports.

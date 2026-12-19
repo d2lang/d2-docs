@@ -3,3 +3,5 @@ Packed -> In transit: Carrier pickup
 
 Address hold -> (Packed -> In transit)[0]: blocks
 (Packed -> In transit)[0] -> Tracking feed: publishes
+
+vars.d2-config.layout-engine: tala

@@ -49,12 +49,13 @@ Keys are case-insensitive, so `postgresql` and `postgreSQL` will reference the s
 
 <div className="embedSVG overflow" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/shapes-3.svg2')}}></div>
 
-Special shapes include [SQL tables](./sql-tables.md), [classes](./uml-classes.md)
-and [images](./icons.md). A `package` places `top-left` and `top-center` labels
-inside the top tab when they fit.
+Some shapes have their own syntax, e.g. [SQL tables](./sql-tables.md),
+[classes](./uml-classes.md), [images](./icons.md) and [ports](./ports.md).
 
-Use [`layout`](./layouts.md) to arrange the contents of a shape. For example,
-a [package can contain a hierarchy](./hierarchical-diagrams.md#inside-a-container).
+You can give a shape its own [layout](./layouts.md). For example,
+a `package` can contain a [hierarchy](./hierarchical-diagrams.md#inside-a-container).
+To put its label in the tab, use `label.near: top-left` or `top-center`.
+The label has to fit.
 :::
 
 ## 1:1 Ratio shapes

@@ -1,7 +1,7 @@
 users: {
-  shape: sql_table
-  id: int {constraint: primary_key}
-  email: int {constraint: foreign_key}
+  shape: sql-table
+  id: int {constraint: primary-key}
+  email: int {constraint: foreign-key}
   name: string
   password: text
   created_at: timestamp
@@ -9,8 +9,8 @@ users: {
 }
 
 emails: {
-  shape: sql_table
-  id: int {constraint: [primary_key; unique]}
+  shape: sql-table
+  id: int {constraint: [primary-key; unique]}
   local: string
   domain: string
   verified: boolean

@@ -1,0 +1,17 @@
+direction: right
+orders: Orders {
+  submit: POST /orders {
+    shape: port
+    style.border-radius: 5
+  }
+  created: order.created {
+    shape: port
+    style: {
+      border-radius: 5
+      fill: "#0D32B2"
+      stroke: "#0D32B2"
+    }
+  }
+}
+Web -> orders.submit
+orders.created -> Fulfillment

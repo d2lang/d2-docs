@@ -24,8 +24,8 @@ Write Replica -> Master
 Read Replica 1 -- Read Replica 2
 ```
 
-If you reference an undeclared shape in a connection, it's created (as shown in the [hello
-world](hello-world.md) example).
+D2 creates the shapes for you, as in [Hello World](./hello-world.md).
+You can also connect to existing shapes with a [glob](./globs.md#glob-connections).
 
 :::info
 There are 4 valid ways to define a connection:
@@ -56,8 +56,7 @@ Backend -> Frontend
 be -> fe
 ```
 
-For a named endpoint on the edge of a shape, use a [port](./ports.md).
-Several connections can share the same port.
+To connect to a specific point on a shape, give it a [port](./ports.md).
 
 ## Example
 
@@ -69,7 +68,8 @@ Several connections can share the same port.
 
 ## Repeated connections
 
-Repeated connections do not override existing connections. They declare new ones.
+Each time you write `x -> y`, you get a new connection. To change an
+existing one, [reference it by index](#referencing-connections).
 
 <CodeBlock className="language-d2">
     {Connections2}
@@ -79,7 +79,7 @@ Repeated connections do not override existing connections. They declare new ones
 
 ## Connection chaining
 
-For readability, it may look more natural to define multiple connection in a single line.
+You can chain multiple connections on one line.
 
 <CodeBlock className="language-d2">
     {Connections3}
@@ -94,6 +94,8 @@ For readability, it may look more natural to define multiple connection in a sin
 </CodeBlock>
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-4.svg2')}}></div>
+
+To arrange the shapes in a circle, use [`layout: cycle`](./cycle-diagrams.md).
 
 ## Arrowheads
 
@@ -147,7 +149,8 @@ x -> y: {
 
 ## Referencing connections
 
-You can reference a connection by specifying the original ID followed by its index.
+Put the connection in parentheses and specify its index, starting at `[0]`.
+D2 counts matching connections in the order you declared them.
 
 <CodeBlock className="language-d2">
     {ConnectionsReference}
@@ -155,6 +158,9 @@ You can reference a connection by specifying the original ID followed by its ind
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-reference.svg2')}}></div>
 
-The same reference can start or end another connection.
-For example, `(x -> y)[1] -> log` branches off the line labeled **hello**.
-See [Connecting to connections](./connecting-to-connections.md).
+Even if there's only one connection, you still need the index.
+Use `[*]` to select them all.
+
+You can use the same syntax to [delete](./overrides.md#nulling-a-connection)
+connections, e.g. `(x -> y)[*]: null`, or to
+[connect to one](./connecting-to-connections.md), e.g. `(x -> y)[1] -> log`.

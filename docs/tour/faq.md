@@ -60,17 +60,20 @@ Not currently and not in the near future. See
 
 ### Can I specify ports?
 
-Yes. In D2 v0.12.0 and later, declare a [named port](./ports.md) with
-`api.http.shape: port`, then connect to it with `client -> api.http`.
-Several connections can share a port. Use `shape: port {side: left}`
-to keep it on the left edge of its parent.
+Yes. Declare a [port](./ports.md) with `api.http.shape: port`,
+then connect to it with `client -> api.http`.
 
 ### Can I connect to another connection?
 
-Yes. In D2 v0.12.0 and later, use an indexed connection as either endpoint.
-For example, after `client -> api`, write `(client -> api)[0] -> log` to
-branch off that line. The index starts at zero. See
-[Connecting to connections](./connecting-to-connections.md).
+Yes. You can use a [connection reference](./connections.md#referencing-connections)
+on either end of an arrow.
+
+```d2
+client -> api
+(client -> api)[0] -> log
+```
+
+See [Connections on connections](./connecting-to-connections.md).
 
 ## Exports
 

@@ -1,0 +1,18 @@
+vars: {d2-config: {animate-duration: 900ms; animate-interval: 1200ms; pad: 8}}
+layout: grid {gap: 88}
+layout.map: |
+  API   DB
+  Auth  Logs
+|
+
+*.style: {fill: "#ECF0F7"; stroke: "#A4B0C1"; font-color: "#344253"; border-radius: 7}
+API.style: {fill: "#374E78"; stroke: "#374E78"; font-color: white; bold: true}
+
+steps: {
+  rotate: {
+    layout.map: |
+      Auth  API
+      Logs  DB
+    |
+  }
+}

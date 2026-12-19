@@ -4,265 +4,176 @@ pagination_next: tour/man
 
 # D2 Oracle
 
-D2 has an API built on top of its AST for **programmatically creating diagrams in Go**.
-This package is `d2/d2oracle`.
+[`d2oracle`](https://github.com/d2lang/d2/tree/master/d2oracle) lets you edit D2 source from Go.
 
-D2 has [comprehensive test coverage](https://github.com/d2lang/d2/blob/master/d2oracle/edit_test.go) of these functions. If there's any confusion from the docs, there's almost certainly a test that answers your question. (We're also happy to help, just file a GitHub issue!)
+Say you want to [branch off a connection](./connecting-to-connections.md)
+going into a [port](./ports.md). Compile the source, make your edits and
+call `d2format.Format(g.AST)` to get the D2 back.
 
-:::info No mutations
-All functions in `d2oracle` are pure: they do not mutate the original graph, they return a new one. If you are chaining calls, don't forget to use the resulting graph from the previous call.
-:::
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+	"strings"
+
+	"github.com/d2lang/d2/d2compiler"
+	"github.com/d2lang/d2/d2format"
+	"github.com/d2lang/d2/d2oracle"
+)
+
+func main() {
+	const source = `Payments.charge.shape: port
+Checkout -> Payments.charge`
+
+	g, _, err := d2compiler.Compile("main.d2", strings.NewReader(source), nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	g, branch, err := d2oracle.Create(g, nil, "(Checkout -> Payments.charge)[0] -> Audit")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	color := "teal"
+	g, err = d2oracle.Set(g, nil, branch+".style.stroke", nil, &color)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Print(d2format.Format(g.AST))
+}
+```
+
+```d2
+Payments.charge.shape: port
+Checkout -> Payments.charge
+(Checkout -> Payments.charge)[0] -> Audit: {style.stroke: teal}
+```
+
+Use the graph returned by each call for your next edit. If you need undo,
+save the source first. Edits can change the original syntax tree.
+
+Pass `nil` for `boardPath` to edit the root. For a [layer](./layers.md)
+named `checkout`, pass `[]string{"checkout"}`.
 
 ## Create
 
-Create a shape or connection.
+```go
+func Create(g *d2graph.Graph, boardPath []string, key string) (*d2graph.Graph, string, error)
+```
+
+`Create` returns the ID it assigned. Use that ID for subsequent edits,
+especially when you have [repeated connections](./connections.md#repeated-connections).
 
 ```go
-func Create(g *d2graph.Graph, boardPath []string, key string) (newG *d2graph.Graph, newKey string, _ error)
+g, id, err := d2oracle.Create(g, nil, "Audit")
+fmt.Println(id) // Audit 2
+g, retry, err := d2oracle.Create(g, nil, "Checkout -> Payments.charge")
+fmt.Println(retry) // (Checkout -> Payments.charge)[1]
 ```
 
-**Parameters**:
-- `g`: D2 graph
-- `boardPath`: Path of the board to modify. Only applicable to multi-board diagrams;
-  otherwise, pass in `nil`.
-- `key`: The ID of the shape or connection being created
-
-**Return**:
-- `newG`: The modified D2 graph
-- `newKey`: The actual ID of the created shape or connection created
-
-Everything specified in the given `key` will be created. So
-for example, if you create a connection between 2 shapes that don't exist, they will be
-  created in the same call. If you specify a nested object, it will create the parent
-  containers if they do not exist.
-
-```go
-// This call creates 6 shapes and 1 connection
-d2oracle.Create(g, nil, "a.b.c -> x.y.z")
-```
-
-If you call `Create` twice with the same shape ID, you will get an
-error. If you call it twice with the same edge ID, you will create another edge.
-
-`newKey` is the ID of the object created. This doesn't always match the input key.
-
-For shapes, there may be an ID collision. `Create` appends a counter in this case.
-```go
-// newKey = "a"
-g, newKey, _ = d2oracle.Create(g, nil, "a")
-// newKey = "a 2"
-_, newKey, _ = d2oracle.Create(g, nil, "a")
-```
-
-
-Connection IDs include the index.
-```go
-// newKey = "(a -> b[0])"
-g, newKey, _ = d2oracle.Create(g, nil, "a -> b")
-// newKey = "(a -> b[1])"
-_, newKey, _ = d2oracle.Create(g, nil, "a -> b")
-```
-
-If you have a multi-board diagram like so:
-
-```d2-incomplete
-x
-
-layers: {
-  y: {}
-}
-```
-
-```go
-// This creates a shape "a" at the root
-g, _ = d2oracle.Create(g, nil, "a")
-// This creates a shape "a" at layer "y"
-g, _ = d2oracle.Create(g, []string{"y"}, "a")
-```
+D2 creates missing shapes and containers for you. If you connect to
+another connection, that connection must already exist.
 
 ## Set
 
-Set an attribute on a shape or connection.
-
 ```go
-func Set(g *d2graph.Graph, boardPath []string, key string, tag, value *string) (newG *d2graph.Graph, _ error)
+func Set(g *d2graph.Graph, boardPath []string, key string, tag, value *string) (*d2graph.Graph, error)
 ```
 
-**Parameters**:
-- `g`: D2 graph
-- `boardPath`: Path of the board to modify. Only applicable to multi-board diagrams;
-  otherwise, pass in `nil`.
-- `key`: The identifier for the attribute
-- `tag`: The language tag. This is only non-nil when text values are set that can be
-  different languages, e.g. a code snippet value.
-- `value`: Value being set
-
-**Return**:
-- `newG`: The modified D2 graph
-
-The shape or connection that `Set` is modifying must exist.
+Pass the ID to set a label. Append a property to change just that property.
 
 ```go
-g, _, _ := d2oracle.Create(g, "a")
-g, _ = d2oracle.Set(g, "a.style.fill", nil, "red")
+label := "Retry"
+g, err = d2oracle.Set(g, nil, retry, nil, &label)
+blue := "blue"
+g, err = d2oracle.Set(g, nil, retry+".style.stroke", nil, &blue)
 ```
 
-If the attribute is already set, it is overwritten.
+For block strings, set `tag` to the language, e.g. `"md"` for Markdown.
+Use an empty tag for an untagged block like a [grid map](./grid-diagrams.md#connections).
 
 ```go
-// D2 graph: "a.style.fill: red"
-g, _ = d2oracle.Set(g, "a.style.fill", nil, "red")
-// D2 graph: "a.style.fill: blue"
-g, _ = d2oracle.Set(g, "a.style.fill", nil, "blue")
+// Given rack: {layout: grid {map: | api db |}}
+tag, cells := "", "db api"
+g, err = d2oracle.Set(g, nil, "rack.layout.map", &tag, &cells)
 ```
-
-Connections are targeted with an index.
-
-```go
-// Set the label of the first connection created
-g, _ = d2oracle.Set(g, "(a -> b)[0].style.label", nil, "uno")
-// Set the label of the second connection created
-g, _ = d2oracle.Set(g, "(a -> b)[1].style.label", nil, "dos")
-```
-
-To unset an attribute, just pass `nil`.
-
-```go
-g, _ = d2oracle.Set(g, "a.style.fill", nil, nil)
-g, _ = d2oracle.Set(g, "(a -> b)[0].style.label", nil, nil)
-```
-
-If you do not pass an attribute and just give the ID of a shape or connection, it will set
-that object's primary value (usually label).
-
-```go
-// Sets `a`'s label to be Markdown text
-g, _ = d2oracle.Set(g, "a", "md", "# I am A")
-```
-
-
 
 ## Delete
 
-Delete a shape or connection.
-
 ```go
-func Delete(g *d2graph.Graph, boardPath []string, key string) (newG *d2graph.Graph, _ error)
+func Delete(g *d2graph.Graph, boardPath []string, key string) (*d2graph.Graph, error)
 ```
 
-**Parameters**:
-- `g`: D2 graph
-- `boardPath`: Path of the board to modify. Only applicable to multi-board diagrams;
-  otherwise, pass in `nil`.
-- `key`: The identifier for the shape or connection
-
-**Return**:
-- `newG`: The modified D2 graph
-
-If you specify a container with children, those children will be deleted too.
+You can remove a single property or the whole connection.
 
 ```go
-g, _, _ := d2oracle.Create(g, "a.b")
-// `a.b` will also be deleted
-g, _ = d2oracle.Delete(g, "a")
+g, err = d2oracle.Delete(g, nil, retry+".style.stroke")
+g, err = d2oracle.Delete(g, nil, retry)
 ```
+
+If another connection branches off the one you're deleting, delete the
+branch first.
+
+Deleting a container moves its ordinary children up one level. Ports
+are deleted with their owner.
 
 ## Rename
 
-Rename the ID of a shape or connection.
-
-:::info
-Note that the ID != label. If you want to change the label, use `Set`.
-:::
-
 ```go
-func Rename(g *d2graph.Graph, boardPath []string, key, newName string) (newG *d2graph.Graph, err error)
+func Rename(g *d2graph.Graph, boardPath []string, key, newName string) (*d2graph.Graph, string, error)
 ```
 
-**Parameters**:
-- `g`: D2 graph
-- `boardPath`: Path of the board to modify. Only applicable to multi-board diagrams;
-  otherwise, pass in `nil`.
-- `key`: The current identifier for the shape or connection
-- `newName`: The new identifier for the shape or connection
-
-**Return**:
-- `newG`: The modified D2 graph
-
-Rename will rename all references of the given key.
+Pass the full ID and the new local name. D2 updates references to the ID
+and returns the name it assigned. To change just the label, use [Set](#set).
 
 ```go
-g, _, _ := d2oracle.Create(g, "a.b -> a.c")
-// New D2: `z.b -> z.c`
-g, _ = d2oracle.Rename(g, "a", "z)
+g, name, err := d2oracle.Rename(g, nil, "Payments.charge", "capture")
+fmt.Println(name) // capture
 ```
+
+Renaming a [cycle](./cycle-diagrams.md) hub updates `layout.center`.
+In a [grid map](./grid-diagrams.md#connections), `Rename` updates every occurrence
+of a cell. `Delete` replaces them with `_` and clears the map when it's empty.
+Both require an editable map written directly on the grid.
 
 ## Move
 
-Move a given shape or connection to a different container.
-
 ```go
-func Move(g *d2graph.Graph, boardPath []string, key, newKey string) (newG *d2graph.Graph, err error)
+func Move(g *d2graph.Graph, boardPath []string, key, newKey string, includeDescendants bool) (*d2graph.Graph, error)
 ```
 
-:::info
-If you give two keys of the same scope (e.g. "a" to "b"), it's the same as `Rename`.
-:::
-
-**Parameters**:
-- `g`: D2 graph
-- `boardPath`: Path of the board to modify. Only applicable to multi-board diagrams;
-  otherwise, pass in `nil`.
-- `key`: The current identifier for the shape or connection
-- `newKey`: The new identifier for the shape or connection
-
-**Return**:
-- `newG`: The modified D2 graph
-
-You can move things out of containers, into container, or across containers
+To move `Audit` into `Payments`, give its full ID before and after the move.
+The destination container must already exist.
 
 ```go
-g, _, _ := d2oracle.Create(g, "a.b.c -> x.y.z")
-// Move c out of b into a
-g, _ = d2oracle.Move(g, "a.b.c", "a.c")
-// Move c back into b
-g, _ = d2oracle.Move(g, "a.c", "a.b.c")
-// Move c into x.y.z
-g, _ = d2oracle.Move(g, "a.b.c", "x.y.z.c")
+g, err = d2oracle.Move(g, nil, "Audit", "Payments.Audit", true)
 ```
+
+Set `includeDescendants` to `true` to bring a container's children along.
+With `false` they stay in the original parent. Ports always move with their owner.
 
 ## ID Deltas
 
-For calls which can affect more than one ID, there is an API for getting a map of every single ID change.
-This can be hard to keep track of; for example, if you move a container with many
-descendants, the ID of all those descendants have changed, as well as all the connections
-that reference anything within the container.
+To keep a shape selected in your editor, call `MoveIDDeltas` **before** the
+move. It maps old IDs to new IDs, including connections.
 
-When would you use this? If you are keeping state of D2 objects somewhere else other than
-the graph, e.g. in your own storage or writing back to somewhere, these calls should be
-used to keep track of all programmatic changes.
-
-Delta methods:
-- MoveIDDeltas
-- DeleteIDDeltas
-- RenameIDDeltas
-
-Each of these have the same input parameters as their counterparts, and return a string to
-string map of ID changes.
-
-Given this input D2 script:
-```d2
-x
-y
-x -> z
+```go
+deltas, err := d2oracle.MoveIDDeltas(g, "Audit", "Payments.Audit", true)
+fmt.Println(deltas["Audit"]) // Payments.Audit
 ```
 
-`deltas, err := MoveIDDeltas(g, nil, "x", "y.x")`
+For the original diagram, `deltas` contains two entries.
 
-`deltas`:
 ```json
 {
-  "(x -> z)[0]": "(y.x -> z)[0]",
-  "x": "y.x"
+  "Audit": "Payments.Audit",
+  "((Checkout -> Payments.charge)[0] -> Audit)[0]": "((Checkout -> Payments.charge)[0] -> Payments.Audit)[0]"
 }
 ```
+
+Pass the board's graph directly to `MoveIDDeltas`. `DeleteIDDeltas`,
+`RenameIDDeltas` and `ReconnectEdgeIDDeltas` take the same arguments as the
+corresponding edits. Each returns `(map[string]string, error)`.

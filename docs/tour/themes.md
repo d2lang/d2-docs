@@ -96,9 +96,7 @@ default:
 
 <div style={{width: "100%", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/terminal-theme.svg2')}}></div>
 
-Source code for the above diagram (rendered with ELK) is as follows. Notice that many of
-the properties apparent in the diagram do not appear in the source, such as the casing of
-the labels, because the special theme uses different defaults.
+You can write the labels in lowercase. `Terminal` capitalizes them for you.
 
 <CodeBlock className="language-d2">
     {TerminalTheme}

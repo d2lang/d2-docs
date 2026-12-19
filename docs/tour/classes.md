@@ -6,7 +6,7 @@ import OrderedClasses from '@site/static/d2/ordered-classes.d2';
 
 # Classes
 
-Classes let you aggregate attributes and reuse them.
+Classes let you reuse a set of attributes across shapes and connections.
 
 <CodeBlock className="language-d2">
     {StyleClasses1}
@@ -16,48 +16,22 @@ Classes let you aggregate attributes and reuse them.
 
 ## Connection classes
 
-As a reminder of D2 syntax, you can apply classes to connections both at the initial
-declaration as well as afterwards.
-
-On initial declaration:
+You can apply a class when you create a connection or use a
+[reference](./connections.md#referencing-connections) to apply it later.
 
 ```d2
-a -> b: {class: something}
-```
+classes.retry.style.stroke-dash: 5
 
-Targeting:
+api -> cache: {class: retry}
 
-```d2
-a -> b
-# ...
-(a -> b)[0].class: something
+api -> db
+(api -> db)[0].class: retry
 ```
 
 ## Overriding classes
 
-D2 resolves each property separately. A value written directly on a shape or
-connection takes precedence over the value from its class. The class takes
-precedence over a value supplied by a [glob](./globs.md). This ordering holds
-even when the glob appears last.
-
-```d2
-classes.warning.style.fill: orange
-
-normal
-slow: {class: warning}
-offline: {class: warning; style.fill: red}
-
-*.style.fill: lightblue
-```
-
-Here, `normal` gets the light blue default, `slow` gets the orange class fill,
-and `offline` keeps its explicit red fill. In D2 v0.11.0 and earlier, a glob
-could override a class or a value written directly on a shape.
-
-The same rule applies across steps. For example, if a connection starts with
-an explicit `style.opacity: 0`, reveal it with `(a -> b)[0].style.opacity: 1`.
-To reveal many connections with a glob, use a glob for their initial opacity
-as well.
+To make an exception, set the attribute directly on the shape or connection.
+The rest of the class still applies.
 
 <CodeBlock className="language-d2">
     {StyleClasses2}
@@ -65,9 +39,26 @@ as well.
 
 <div style={{width: 100, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/style-classes-2.svg2')}}></div>
 
+Use a [glob](./globs.md) to set the default fill for all shapes.
+The class overrides the glob, even if the glob comes last.
+
+```d2
+classes.unhealthy.style.fill: red
+
+api1
+api2.class: unhealthy
+api3: {class: unhealthy; style.fill: orange}
+
+*.style.fill: lightblue
+```
+
+The same rules apply across [steps](./steps.md). If you hide a connection with
+`(a -> b)[0].style.opacity: 0`, show it again with `(a -> b)[0].style.opacity: 1`.
+To reveal a group of connections with a glob, hide them with a glob too.
+
 ## Multiple classes
 
-You may use arrays for the value as well to apply multiple classes.
+Use an array to apply multiple classes.
 
 <CodeBlock className="language-d2">
     {MultipleClasses}
@@ -77,7 +68,7 @@ You may use arrays for the value as well to apply multiple classes.
 
 ### Order matters
 
-When multiple classes are given, they are applied left-to-right.
+If two classes set the same attribute, the last one in the array wins.
 
 <CodeBlock className="language-d2">
     {OrderedClasses}
@@ -87,7 +78,5 @@ When multiple classes are given, they are applied left-to-right.
 
 ## Advanced: Using classes as tags
 
-If you want to post-process D2 diagrams, you can also use classes to arbitrarily tag
-objects. Any `class` you apply is written into the SVG element as a `class` attribute. So
-for example, you can then apply custom CSS like `.stuff { ... }` (or use Javascript for
-  onclick handlers and such) on a web page that D2 SVG is embedded in.
+D2 includes your class names in the SVG's `class` attributes.
+If you embed the SVG inline, you can target `.unhealthy` with CSS or JavaScript.

@@ -74,7 +74,7 @@ export const ruleNotes = {
   },
   EdgeGroup: {
     description:
-      "Parentheses group a connection so you can select an index, a property, or both.",
+      "Put a connection in parentheses and add an index to edit it. Use [0] for the first match or [*] for all of them.",
     example: "(api -> db)[0].style.stroke: blue",
   },
   EdgeTargets: {
@@ -89,7 +89,7 @@ export const ruleNotes = {
   },
   EdgeReference: {
     description:
-      "Use the endpoints, arrow and numeric index to select one connection. A container can qualify the reference.",
+      "To reference a connection inside a container, put the container’s key before the parentheses.",
     example: "service: { api -> db }\naudit -> service.(api -> db)[0]",
   },
   EdgeIndex: {
@@ -98,8 +98,7 @@ export const ruleNotes = {
     example: "(api -> db)[*].style.stroke: blue",
   },
   NumericIndex: {
-    description:
-      "Matching connections are numbered from zero. Here, [1] selects the second connection.",
+    description: "Count matching connections in declaration order, starting at zero.",
     example: "api -> db: reads\napi -> db: writes\n(api -> db)[1] -> audit",
   },
   FirstArrow: {

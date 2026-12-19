@@ -15,7 +15,7 @@ For example, download the CLI, create a file named `input.d2`, copy paste the fo
 run this command, and you get the image below.
 
 ```sh
-d2 --theme=300 --dark-theme=200 -l elk --pad 0 ./input.d2
+d2 --dark-theme=200 --pad 0 input.d2
 ```
 
 <div style={{width: "100%"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/terminal-theme.svg2')}}></div>

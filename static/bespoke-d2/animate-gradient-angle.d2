@@ -4,8 +4,7 @@ vars: {
 }
 
 restore: "" {
-  grid-rows: 1
-  grid-gap: 14
+  layout: grid {rows: 1; gap: 14}
   style: {fill: white; stroke: "#c5d3da"; stroke-width: 1; border-radius: 10}
   spinner: "" {
     shape: circle
@@ -18,8 +17,7 @@ restore: "" {
     }
   }
   status: "" {
-    grid-columns: 1
-    grid-gap: 2
+    layout: grid {columns: 1; gap: 2}
     style: {fill: transparent; stroke-width: 0}
     action: Restoring snapshot {shape: text; style: {font-size: 18; bold: true; font-color: "#183544"}}
     database: orders-db {shape: text; style: {font: mono; font-size: 14; font-color: "#4c6472"}}

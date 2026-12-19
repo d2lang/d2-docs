@@ -6,6 +6,8 @@ import ContainersUnderscore from '@site/static/d2/containers-underscore.d2';
 
 # Containers
 
+Use a dot to put one shape inside another, e.g. `server.process`.
+
 <CodeBlock className="language-d2">
     {Containers1}
 </CodeBlock>
@@ -24,7 +26,7 @@ You can avoid repeating containers by creating nested maps.
 
 ## Container labels
 
-There are two ways define container labels.
+There are two ways to label a container.
 
 ### 1. Shorthand container labels
 
@@ -51,13 +53,12 @@ gcloud: {
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-3.svg2')}}></div>
 
-A container can expose [ports](./ports.md) so that other shapes can connect
-to its inputs and outputs even when you hide the details inside.
+You can give a container its own [layout](./layouts.md#mix-and-match).
+To connect to an input or output on its border, use a [port](./ports.md).
 
 ## Reference parent
 
-Sometimes you want to reference something outside of the container from within. The
-underscore (`_`) refers to parent.
+To connect to something outside the container, use `_` to refer to its parent.
 
 <CodeBlock className="language-d2">
     {ContainersUnderscore}

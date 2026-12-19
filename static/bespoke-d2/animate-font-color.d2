@@ -8,8 +8,7 @@ vars: {
 delivery: "POST /webhooks/orders" {
   created: "order.created" {shape: text}
   paid: "order.paid" {shape: text; style.font-color: darkslategray}
-  grid-columns: 1
-  vertical-gap: 8
+  layout: grid {columns: 1; vertical-gap: 8}
 }
 
 steps: {

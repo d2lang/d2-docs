@@ -16,6 +16,8 @@ function fontExtension(bytes) {
 // their embedded fonts so that they still work when opened offline.
 module.exports = function inlineSvgFonts(svg) {
   const { baseUrl, emitFiles } = this.getOptions();
+  // An XML declaration is valid in a standalone SVG but invalid inside HTML.
+  svg = svg.replace(/^\s*<\?xml\s+[^?]*\?>\s*(?=<svg\b)/, "");
   const fontSource =
     /(\bsrc\s*:\s*)url\(\s*(["']?)data:(?:application\/font-woff|font\/woff2?);base64,([A-Za-z0-9+/]+={0,2})\2\s*\)/gi;
 

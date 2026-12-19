@@ -2,7 +2,7 @@
 vars: {
   d2-config: {
     layout-engine: tala
-    theme-id: 200
+    theme: 200
     theme-overrides: {N1: "#F5F4FF"}
     animate-interval: 1800ms
     animate-duration: 480ms
@@ -16,13 +16,11 @@ station: "" {
   left: 0
   style: {fill: transparent; stroke-width: 0}
   observatory: Observatory {
-    grid-columns: 1
-    vertical-gap: 30
+    layout: grid {columns: 1; horizontal-gap: 60; vertical-gap: 30}
     style.fill: "#252B45"
 
     camera: Telescope {
-      grid-columns: 1
-      grid-gap: 4
+      layout: grid {columns: 1; gap: 4}
       style.fill: "#446"
       readout: Exposure readout {
         width: 142
@@ -62,9 +60,9 @@ delivery: Alert delivery {
   ledger: alert_outbox {
     top: 28
     left: 184
-    shape: sql_table
-    style: {fill: "#557"; stroke: "#234"; font-color: "#FFF"}
-    candidate_id: varchar(16) {constraint: primary_key}
+    shape: sql-table
+    style: {fill: "#557"; stroke: "#65708F"; font-color: "#FFF"}
+    candidate_id: varchar(16) {constraint: primary-key}
   }
   feed: Live feed {
     top: 69
@@ -84,8 +82,7 @@ steps: {
     station.left: null
     delivery.top: null
     delivery.left: null
-    grid-columns: 2
-    horizontal-gap: 48
+    layout: grid {columns: 2; horizontal-gap: 48}
 
     delivery: {
       height: null
@@ -95,7 +92,7 @@ steps: {
       ledger.left: null
       feed.top: null
       feed.left: null
-      shape: sequence_diagram
+      layout: sequence
 
       # Begin the write immediately. Reveal the remaining messages on these same lanes.
       publisher -> ledger: Insert if absent

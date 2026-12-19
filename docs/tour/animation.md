@@ -2,6 +2,7 @@ import AnimationExample from '@site/src/components/AnimationExample';
 import CodeBlock from '@theme/CodeBlock';
 import CacheStampede from '@site/static/bespoke-d2/cache-stampede.d2';
 import Battery from '@site/static/bespoke-d2/animation-battery.d2';
+import GridMap from '@site/static/bespoke-d2/animate-grid-map.d2.txt';
 import NightSignal from '@site/static/bespoke-d2/night-signal.d2';
 
 # Animation
@@ -139,11 +140,11 @@ and sketch mode.
 
 ### Border radius
 
-<AnimationExample name="border-radius" width={273} height={144} alt="A square upload stays fixed while its matching profile avatar rounds into a circle." />
+<AnimationExample name="border-radius" width={272} height={144} alt="A square upload stays fixed while its matching profile avatar rounds into a circle." />
 
 ### Font size
 
-<AnimationExample name="font-size" width={288} height={173} alt="A numeric label grows while a second label stays the same size." />
+<AnimationExample name="font-size" width={248} height={173} alt="A numeric label grows while a second label stays the same size." />
 
 ### Width
 
@@ -249,16 +250,27 @@ in the step moves the shape immediately.
 
 ## Grid animations
 
-When a grid changes, D2 matches cells by ID. Cells that keep their IDs can move
-to new slots. New cells grow into place, and removed cells shrink away.
+D2 matches cells by ID. Keep the same ID to move a cell, or give it a
+new one to replace it.
 
 ### Reorder cells
 
-A grid fills in [declaration order](./grid-diagrams.md#dominant-direction).
-To move a cell later in that order, remove it with `null` and redeclare the
-same ID in the same step.
+With a [grid map](./grid-diagrams.md#connections), just rearrange the names
+in `layout.map` in the next [step](./steps.md).
 
-<AnimationExample name="grid-restore" width={478} height={161} backgroundColor="#fff" alt="Grid cells slide into new slots as one cell leaves and two enter." />
+<img src="/img/generated/animate-grid-map.svg" loading="lazy" width="235" height="204" style={{height: "auto", backgroundColor: "#fff"}} alt="API, DB, Logs and Auth move clockwise around a two-by-two grid." />
+
+<details>
+<summary>View D2 source</summary>
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{GridMap}</CodeBlock>
+
+</details>
+
+Without a map, cells go in [declaration order](./grid-diagrams.md#dominant-direction).
+To move one to the end, remove it with `null` and redeclare it in the same step.
+
+<AnimationExample name="grid-restore" width={477} height={160} backgroundColor="#fff" alt="Grid cells slide into new slots as one cell leaves and two enter." />
 
 ### Add or remove a row or column
 
@@ -269,20 +281,14 @@ cells in the same relative order. The row or column grows or shrinks as a group.
 
 ### Replace a cell in place
 
-In a grid with at least two cells, replace one plain rectangle with a new ID
-in the same slot. Keep its size and style, and leave its neighbors in place.
-Use centered, single-line labels. The label rolls inside the outline.
-Equal-length monospace labels can keep a shared prefix in place.
+To roll a label inside a cell, replace the shape with a new one in the
+same slot. Use plain rectangles of the same size and style with centered,
+single-line labels. If the text lengths differ, set the same `width` on both.
 
-A new cell is appended after the surviving cells. For example, in a two-column
-grid, declare the fixed cell first and the cell you plan to replace second.
-The replacement then lands in the second slot. If you replace the first cell,
-its neighbor moves into that slot and the new cell grows in the second slot.
-A lone cell also shrinks away and its replacement grows into place. If the new
-label would resize the box, give the old cell and its replacement the same
-explicit width.
+Keep the other cells in place. Without a map, declare the cell you plan
+to replace last, since D2 appends new cells to the end of the grid.
 
-<AnimationExample name="grid-consumers" width={754} height={295} backgroundColor="#fff" alt="The end of a label rolls to a new value inside a fixed cell." />
+<AnimationExample name="grid-consumers" width={650} height={231} backgroundColor="#fff" alt="The end of a label rolls to a new value inside a fixed cell." />
 
 ### Expand or collapse a cell
 
@@ -296,10 +302,10 @@ its original dimensions.
 
 You can use [steps](./steps.md) to build up a diagram and walk your audience through a sequence.
 
-<a href="/img/animation/night-signal.svg" aria-label="Open the full-size Night Signal animation">
+<a href="/img/generated/night-signal.svg" aria-label="Open the full-size Night Signal animation">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcSet="/img/animation/night-signal-still.svg" width="1188" height="677" />
-    <img src="/img/animation/night-signal.svg" loading="lazy" width="1188" height="691" style={{height: 'auto'}} alt="A telescope detects a signal. The outbox publishes one alert and returns the saved receipt when the publisher retries." />
+    <source media="(prefers-reduced-motion: reduce)" srcSet="/img/generated/night-signal-still.svg" width="1141" height="564" />
+    <img src="/img/generated/night-signal.svg" loading="lazy" width="1174" height="579" style={{height: 'auto'}} alt="A telescope detects a signal. The outbox publishes one alert and returns the saved receipt when the publisher retries." />
   </picture>
 </a>
 
