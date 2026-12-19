@@ -1,0 +1,20 @@
+vars.d2-config: {layout-engine: tala; pad: 18}
+
+layout: sequence {horizontal-gap: 268}
+
+Buyer -> Store: Place order
+Store -> Buyer: Order shipped {
+  height: 128
+  vertical-gap: -88
+  style: {stroke: "#007D66"; font-color: "#006450"; stroke-width: 2}
+}
+Buyer -> Store: Cancel order {
+  height: 128
+  style: {stroke: "#BB2C5A"; font-color: "#A21848"; stroke-width: 2}
+}
+Store -> Buyer: Too late to cancel {style.stroke-dash: 3}
+
+# Appearance
+(* -> *)[*].style: {font-size: 18; stroke-width: 2}
+Buyer.style: {fill: "#EAF0FF"; stroke: "#7295E1"; font-color: "#133F8A"; bold: true; font-size: 21}
+Store.style: {fill: "#DBF6EE"; stroke: "#44A78C"; font-color: "#06584E"; bold: true; font-size: 21}

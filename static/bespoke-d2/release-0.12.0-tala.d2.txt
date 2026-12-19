@@ -1,0 +1,17 @@
+vars.d2-config: {layout-engine: tala; pad: 18}
+
+Commit -> Web.Build -> Web.Test -> Deploy
+Commit -> API.Build -> API.Test -> Deploy
+Commit -> Mobile.Build -> Mobile.Test -> Deploy
+API.Build -> Web.Test
+API.Build -> Mobile.Test
+
+# Appearance
+*.style: {fill: "#EFF4FF"; stroke: "#96AEE7"; font-color: "#234694"; font-size: 20; bold: true}
+*.*.style: {fill: "#FFFFFF"; stroke: "#5273C0"; font-color: "#1B336B"; font-size: 19; bold: true}
+API.style: {fill: "#E0F7F1"; stroke: "#65B8A3"; font-color: "#096357"}
+API.*.style: {stroke: "#27967C"; font-color: "#075A4B"}
+Commit.style: {fill: "#254694"; stroke: "#254694"; font-color: white}
+Deploy.style: {fill: "#254694"; stroke: "#254694"; font-color: white}
+(** -> **)[*].style.stroke: "#284E9E"
+(API.Build -> *.Test)[*].style.stroke: "#008165"
