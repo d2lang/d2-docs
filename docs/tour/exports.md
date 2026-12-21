@@ -32,17 +32,46 @@ Use `-` for the input to read from stdin or for the output to write to
 You can open the SVG in your browser or embed it in a webpage. D2 includes
 the CSS in the file. Support for CSS and fonts varies by SVG viewer.
 
-:::info Technical details on SVG exports This information might be useful if you're
-planning on doing post-processing on the SVG exports.
+### Embedding SVGs in HTML
 
-**Element IDs**: All shape elements get CSS classes with base64-encoded IDs for safe CSS
-targeting. For example, a shape with ID `my-shape` gets class `bXktc2hhcGU` (base64
-encoding of "my-shape").
+Use `<img src="orders.svg" alt="Order flow">` to show a diagram as an image.
+You can reuse the same file anywhere on the page. To keep links and tooltips
+interactive, insert trusted SVG markup directly into the page.
 
-**Unique identifiers**: Each diagram gets a deterministic hash prefix (e.g.,
-`d2-1234567890`) used for clip paths, gradients, and other SVG elements to prevent
-conflicts when multiple diagrams are on the same page.
+For inline SVG, give each placement its own `--salt`, even when you render
+the same source twice. D2 mixes the salt into the diagram hash used for
+generated IDs and styles. Copying one export twice also copies all its IDs.
+
+```sh
+d2 --no-xml-tag --salt=overview orders.d2 overview.svg
+d2 --no-xml-tag --salt=detail orders.d2 detail.svg
+```
+
+Inline SVG uses both `<style>` elements and `style` attributes. If your page's
+Content Security Policy blocks inline styling, use an image instead.
+
+:::info Targeting a shape
+Give a shape an explicit class, such as `my-shape: {class: customer-facing}`.
+From the diagram's SVG element, use `svg.querySelector(".customer-facing")`.
+D2 also emits a URL-safe Base64 class for the object ID. For `my-shape`,
+use `svg.querySelector('[class~="bXktc2hhcGU="]')`, including the final `=`.
+Generated paint IDs and element order may change between renders.
 :::
+
+### Reading the D2 version
+
+Check the outer SVG for `data-d2-version`. Older board animations used
+`d2Version` in SVG files, which HTML parsers lowercase to `d2version`.
+To read both formats, use
+
+```js
+const version = svg.getAttribute("data-d2-version")
+  ?? svg.getAttribute("d2Version")
+  ?? svg.getAttribute("d2version");
+```
+
+The marker is optional. `--omit-version` removes it and `--no-xml-tag`
+removes the XML declaration independently.
 
 ### Accessible metadata
 
