@@ -84,6 +84,21 @@ export const ruleNotes = {
   },
   Endpoint: {
     description:
+      "Either side of an arrow can name a single endpoint or an array of endpoints.",
+    example: "Fruit -> [Apple; Pear]",
+  },
+  EndpointArray: {
+    description:
+      "Connect each source to each destination in order. A semicolon or line break distinguishes an array from a bracketed name.",
+    example: "[A; B] -> [X; Y]",
+  },
+  EndpointList: {
+    description:
+      "Separate endpoint keys with semicolons or line breaks. A repeated key creates another connection.",
+    example: "Fruit -> [\n  Apple\n  Pear\n]",
+  },
+  SingleEndpoint: {
+    description:
       "A connection can start or end at a shape, a port or another connection.",
     example: "api -> db\n(api -> db)[0] -> audit",
   },
