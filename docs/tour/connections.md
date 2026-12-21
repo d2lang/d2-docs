@@ -93,7 +93,7 @@ You can chain multiple connections on one line.
 To connect one shape to several others, put the keys in square brackets.
 Separate them with semicolons or line breaks.
 
-<CodeBlock className="language-d2" hidePlaygroundLink>{ConnectionArrays}</CodeBlock>
+<CodeBlock className="language-text" hidePlaygroundLink>{ConnectionArrays}</CodeBlock>
 
 <img src="/img/generated/connection-arrays.svg" loading="lazy" width="221" height="198" style={{height: "auto"}} alt="Fruit has one arrow to Apple and another to Pear." />
 
