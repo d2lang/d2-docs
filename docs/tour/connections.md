@@ -4,6 +4,7 @@ import Connections2 from '@site/static/d2/connections-2.d2';
 import Connections3 from '@site/static/d2/connections-3.d2';
 import Connections4 from '@site/static/d2/connections-4.d2';
 import Connections5 from '@site/static/d2/connections-5.d2';
+import ConnectionArrays from '@site/static/bespoke-d2/connection-arrays.d2.txt';
 import ConnectionsReference from '@site/static/d2/connections-reference.d2';
 
 # Connections
@@ -86,6 +87,32 @@ You can chain multiple connections on one line.
 </CodeBlock>
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-3.svg2')}}></div>
+
+## Array connections
+
+To connect one shape to several others, put the keys in square brackets.
+Separate them with semicolons or line breaks.
+
+<CodeBlock className="language-d2" hidePlaygroundLink>{ConnectionArrays}</CodeBlock>
+
+<img src="/img/generated/connection-arrays.svg" loading="lazy" width="221" height="198" style={{height: "auto"}} alt="Fruit has one arrow to Apple and another to Pear." />
+
+You can use an array on either side of an arrow, or on both sides.
+
+- `[Apple; Pear] -> Basket` sends both arrows to Basket.
+- `[A; B] -> [X; Y]` creates four connections in order, from A to X and Y,
+  then from B to X and Y.
+- `Object -> Fruit -> [Apple; Pear]` connects Object to Fruit once. Only
+  the second arrow branches.
+
+Labels and styles apply to every connection in the statement. You can still
+[refer to one connection by index](#referencing-connections). For example,
+`(Fruit -> Pear)[0].style.stroke: green` changes only the arrow to Pear.
+Repeating a key in the array creates a [parallel connection](#repeated-connections).
+
+A comma is part of a name. `[Apple, Pear]` and `[Apple]` each name a
+single shape, including the brackets. Use `[Apple; Pear]` for two shapes.
+Quote keys that contain a separator, as in `Fruit -> ["Apple; green"; Pear]`.
 
 ## Cycles are okay
 
