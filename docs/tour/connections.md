@@ -90,6 +90,11 @@ You can chain multiple connections on one line.
 
 ## Array connections
 
+:::warning[AI DRAFT]
+These examples require a D2 build with [array connections](https://github.com/d2lang/d2/pull/3518).
+In D2 0.12, write `Fruit -> Apple` and `Fruit -> Pear` on separate lines.
+:::
+
 To connect one shape to several others, put the keys in square brackets.
 Separate them with semicolons or line breaks.
 
@@ -113,6 +118,10 @@ Repeating a key in the array creates a [parallel connection](#repeated-connectio
 A comma is part of a name. `[Apple, Pear]` and `[Apple]` each name a
 single shape, including the brackets. Use `[Apple; Pear]` for two shapes.
 Quote keys that contain a separator, as in `Fruit -> ["Apple; green"; Pear]`.
+
+By default, arrays and [connection globs](./globs.md#glob-connections)
+share a limit of 1,024 endpoint pairs per compilation. Connecting 32 sources
+to 32 destinations uses the full limit.
 
 ## Cycles are okay
 
