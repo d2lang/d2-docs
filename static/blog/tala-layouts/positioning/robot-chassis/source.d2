@@ -22,11 +22,11 @@ chassis: "MULE / AUTONOMOUS UTILITY ROVER" {
   fr: "FRONT RIGHT\nM2" {left: 600; top: 0; width: 140; height: 125; icon: ./icons/wheel.svg; icon.near: top-center; label.near: bottom-center; style: {fill: "#E3AD72"; stroke: "#A55D22"; stroke-width: 3; font-color: "#603C21"; bold: true}}
   rl: "REAR LEFT\nM3" {left: 0; top: 600; width: 140; height: 125; icon: ./icons/wheel.svg; icon.near: top-center; label.near: bottom-center; style: {fill: "#E3AD72"; stroke: "#A55D22"; stroke-width: 3; font-color: "#603C21"; bold: true}}
   rr: "REAR RIGHT\nM4" {left: 600; top: 600; width: 140; height: 125; icon: ./icons/wheel.svg; icon.near: top-center; label.near: bottom-center; style: {fill: "#E3AD72"; stroke: "#A55D22"; stroke-width: 3; font-color: "#603C21"; bold: true}}
-  drive: "Drive controller" {class: [auto; icon]; icon: ./icons/cpu.svg; style.fill: "#EDDBBD"}
+  drive: "Drive controller" {class: [auto, icon]; icon: ./icons/cpu.svg; style.fill: "#EDDBBD"}
   planner: "Local planner" {class: auto}
-  lidar: "360° LiDAR" {class: [auto; icon]; icon: ./icons/radar.svg}
+  lidar: "360° LiDAR" {class: [auto, icon]; icon: ./icons/radar.svg}
   imu: "IMU + odometry" {class: auto}
-  battery: "48 V battery" {class: [auto; icon]; icon: ./icons/battery.svg; style.fill: "#E8DEC9"}
+  battery: "48 V battery" {class: [auto, icon]; icon: ./icons/battery.svg; style.fill: "#E8DEC9"}
   power: "Power distribution" {class: auto}
   estop: "E-STOP" {class: auto; shape: hexagon; style: {fill: "#B5533C"; stroke: "#813A29"; font-color: "#FFFFFF"; bold: true}}
   telemetry: "Telemetry" {class: auto}
@@ -44,8 +44,8 @@ fleet: "FLEET OPERATIONS" {
   direction: down
   style: {fill: "#E5D8C8"; stroke: "#BAA898"; font-color: "#603C21"; font-size: 18; border-radius: 4}
   dispatch: "Job queue" {class: auto; shape: queue}
-  console: "Operator console" {class: [auto; icon]; icon: ./icons/eye.svg}
-  dock: "Charging dock" {class: [auto; icon]; icon: ./icons/battery.svg}
+  console: "Operator console" {class: [auto, icon]; icon: ./icons/eye.svg}
+  dock: "Charging dock" {class: [auto, icon]; icon: ./icons/battery.svg}
   console -> dispatch
   dispatch -> dock: "return home"
 }

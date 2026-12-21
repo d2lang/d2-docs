@@ -1,1 +1,1 @@
-Fruit -> [Apple; Pear]
+Fruit -> [Apple, Pear]

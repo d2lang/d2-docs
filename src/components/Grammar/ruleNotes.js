@@ -15,16 +15,25 @@ export const ruleNotes = {
   },
   Array: {
     description:
-      "Square brackets hold values in order. A semicolon or newline separates adjacent items.",
-    example: "colors: [red; green; blue]",
+      "Square brackets hold values in order. A comma or newline separates adjacent items. Quote a value that contains a comma.",
+    example: "colors: [red, green, blue]",
   },
   Padding: {
-    description: "Whitespace, comments, and extra semicolons can appear before an entry.",
+    description:
+      "Whitespace, comments, and extra semicolons can appear before a map entry.",
     example: null,
   },
   Boundary: {
-    description: "A newline, semicolon, or line comment separates adjacent entries.",
+    description: "A newline, semicolon, or line comment separates adjacent map entries.",
     example: "api; db # Two entries",
+  },
+  ArrayPadding: {
+    description: "Whitespace, comments, and extra commas can appear between array items.",
+    example: null,
+  },
+  ArrayBoundary: {
+    description: "A newline, comma, or line comment separates adjacent array items.",
+    example: 'Origin -> ["0,1", "1,0"]',
   },
   spaces: {
     description: "Zero or more whitespace characters on the same line.",
@@ -37,7 +46,7 @@ export const ruleNotes = {
   },
   ArrayEntry: {
     description: "An array item holds a value or spreads an import or substitution.",
-    example: "colors: [red; ...${more}]",
+    example: "colors: [red, ...${more}]",
   },
   Filter: {
     description: "An ampersand adds a condition to a glob. Use !& to negate it.",
@@ -85,16 +94,16 @@ export const ruleNotes = {
   Endpoint: {
     description:
       "Either side of an arrow can name a single endpoint or an array of endpoints.",
-    example: "Fruit -> [Apple; Pear]",
+    example: "Fruit -> [Apple, Pear]",
   },
   EndpointArray: {
     description:
-      "Connect each source to each destination in order. A semicolon or line break distinguishes an array from a bracketed name.",
-    example: "[A; B] -> [X; Y]",
+      "Connect each source to each destination in order. A comma or line break distinguishes an array from a bracketed name.",
+    example: "[A, B] -> [X, Y]",
   },
   EndpointList: {
     description:
-      "Separate endpoint keys with semicolons or line breaks. A repeated key creates another connection.",
+      "Separate endpoint keys with commas or line breaks. A repeated key creates another connection.",
     example: "Fruit -> [\n  Apple\n  Pear\n]",
   },
   SingleEndpoint: {

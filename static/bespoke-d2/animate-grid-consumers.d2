@@ -34,7 +34,7 @@ workers: {
   class: column
   workerH: Worker process {class: head; width: 122}
   worker11: worker-11 {class: worker}
-  worker23: worker-23 {class: [worker; active]}
+  worker23: worker-23 {class: [worker, active]}
 }
 views: {
   class: column
@@ -51,7 +51,7 @@ workers.worker23 -> views.refundLedger: {class: flow}
 steps: {
   replace: {
     workers.worker23: null
-    workers.worker37: worker-37 {class: [worker; active]}
+    workers.worker37: worker-37 {class: [worker, active]}
     inputs.refunds0 -> workers.worker37: {class: flow}
     workers.worker37 -> views.refundLedger: {class: flow}
   }

@@ -18,9 +18,9 @@ style.fill: "#F7F4EC"
 direction: right
 prepress: "01 / PREPRESS" {
   style: {fill: "#F0ECDD"; stroke: "#D2CABB"; font-color: "#5E594D"; font-size: 18; border-radius: 0}
-  manuscript: "Manuscript" {class: [auto; icon]; icon: ./icons/paper.svg}
+  manuscript: "Manuscript" {class: [auto, icon]; icon: ./icons/paper.svg}
   proof: "Color proof" {class: auto}
-  plates: "Plate imaging" {class: [auto; icon]; icon: ./icons/print.svg}
+  plates: "Plate imaging" {class: [auto, icon]; icon: ./icons/print.svg}
   manuscript -> proof -> plates
 }
 press: "02 / FOUR-COLOR PRESS" {
@@ -29,9 +29,9 @@ press: "02 / FOUR-COLOR PRESS" {
   m: "M\nMAGENTA" {left: 280; top: 180; width: 135; height: 170; style: {fill: "#EC63A5"; stroke: "#AF2267"; stroke-width: 3; font-size: 26; bold: true; font-color: "#5E1736"}}
   y: "Y\nYELLOW" {left: 560; top: 180; width: 135; height: 170; style: {fill: "#F2D24A"; stroke: "#B89600"; stroke-width: 3; font-size: 26; bold: true; font-color: "#524100"}}
   k: "K\nBLACK" {left: 840; top: 180; width: 135; height: 170; style: {fill: "#292925"; stroke: "#111111"; stroke-width: 3; font-size: 26; bold: true; font-color: "#FFFFFF"}}
-  feed: "Paper feed" {class: [auto; icon]; icon: ./icons/paper.svg}
-  registration: "Registration\ncontroller" {class: [auto; icon]; icon: ./icons/gear.svg}
-  camera: "Alignment camera" {class: [auto; icon]; icon: ./icons/eye.svg}
+  feed: "Paper feed" {class: [auto, icon]; icon: ./icons/paper.svg}
+  registration: "Registration\ncontroller" {class: [auto, icon]; icon: ./icons/gear.svg}
+  camera: "Alignment camera" {class: [auto, icon]; icon: ./icons/eye.svg}
   dryer: "IR dryer" {class: auto}
   feed -> c -> m -> y -> k -> dryer: {style: {stroke: "#262624"; stroke-width: 3}}
   camera -> registration: "offset"
@@ -44,7 +44,7 @@ finishing: "03 / FINISHING" {
   style: {fill: "#F0ECDD"; stroke: "#D2CABB"; font-color: "#5E594D"; font-size: 18; border-radius: 0}
   trim: "Guillotine trim" {class: auto}
   bind: "Perfect binding" {class: auto}
-  edition: "First edition" {class: [auto; icon]; icon: ./icons/paper.svg; style.fill: "#E6EAD6"}
+  edition: "First edition" {class: [auto, icon]; icon: ./icons/paper.svg; style.fill: "#E6EAD6"}
   trim -> bind -> edition
 }
 prepress.plates -> press.registration: "separations"

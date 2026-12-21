@@ -489,30 +489,51 @@ classes: {
 
 user01: {
   label: User01
-  class: [base; person; multiple]
+  class: [
+    base
+    person
+    multiple
+  ]
 }
 
 user02: {
   label: User02
-  class: [base; person; multiple]
+  class: [
+    base
+    person
+    multiple
+  ]
 }
 
 user03: {
   label: User03
-  class: [base; person; multiple]
+  class: [
+    base
+    person
+    multiple
+  ]
 }
 
 user01 -> container.task01: {
   label: Create Task
-  class: [base; animated]
+  class: [
+    base
+    animated
+  ]
 }
 user02 -> container.task02: {
   label: Create Task
-  class: [base; animated]
+  class: [
+    base
+    animated
+  ]
 }
 user03 -> container.task03: {
   label: Create Task
-  class: [base; animated]
+  class: [
+    base
+    animated
+  ]
 }
 
 container: Application {
@@ -525,17 +546,26 @@ container: Application {
 
   task01: {
     icon: https://icons.d2lang.com/essentials%2F092-graph%20bar.svg
-    class: [task; multiple]
+    class: [
+      task
+      multiple
+    ]
   }
 
   task02: {
     icon: https://icons.d2lang.com/essentials%2F095-download.svg
-    class: [task; multiple]
+    class: [
+      task
+      multiple
+    ]
   }
 
   task03: {
     icon: https://icons.d2lang.com/essentials%2F195-attachment.svg
-    class: [task; multiple]
+    class: [
+      task
+      multiple
+    ]
   }
 
   queue: {
@@ -593,25 +623,46 @@ container: Application {
   }
 
   task01 -> queue.producer: {
-    class: [base; enqueue]
+    class: [
+      base
+      enqueue
+    ]
   }
   task02 -> queue.producer: {
-    class: [base; enqueue]
+    class: [
+      base
+      enqueue
+    ]
   }
   task03 -> queue.producer: {
-    class: [base; enqueue]
+    class: [
+      base
+      enqueue
+    ]
   }
   queue.consumer -> worker01: {
-    class: [base; dispatch]
+    class: [
+      base
+      dispatch
+    ]
   }
   queue.consumer -> worker02: {
-    class: [base; dispatch]
+    class: [
+      base
+      dispatch
+    ]
   }
   queue.consumer -> worker03: {
-    class: [base; dispatch]
+    class: [
+      base
+      dispatch
+    ]
   }
   queue.consumer -> worker04: {
-    class: [base; dispatch]
+    class: [
+      base
+      dispatch
+    ]
   }
 }
 

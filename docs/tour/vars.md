@@ -110,10 +110,14 @@ If you're embedding D2, use `vars.d2-config.data` to pass key-value pairs
 to your application.
 
 You can also specify which [seeds](./tala.md#seeds) TALA should try.
-Seeds in `data` override the `--tala-seeds` flag.
+Seeds in `data` override the `--tala-seeds` flag. You can write the list
+as `[7, 11]` or use line breaks to support D2 0.12.
 
 ```d2
-vars.d2-config.data.tala-seeds: [7; 11]
+vars.d2-config.data.tala-seeds: [
+  7
+  11
+]
 
 layout: orthogonal
 app -> api -> db

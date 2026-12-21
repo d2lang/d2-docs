@@ -278,7 +278,7 @@ OPTIONS
      --tala-seeds list
 		 Give TALA a comma-separated list of starting seeds, for
 		 example 7,11.	TALA keeps the best completed layout.  The
-		 diagram setting vars.d2-config.data.tala-seeds: [7; 11] takes
+		 diagram setting vars.d2-config.data.tala-seeds: [7, 11] takes
 		 precedence over this flag.
 
      --dagre-nodesep pixels

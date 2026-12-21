@@ -38,19 +38,19 @@ steps: {
     win22: null
     win26: null
 
-    runtime24: Node 24 {class: [runtime; newRuntime]}
+    runtime24: Node 24 {class: [runtime, newRuntime]}
     runtime26: Node 26 {class: runtime}
     linux: Linux {class: axis}
     linux22: glibc build {class: job}
-    linux24: glibc build {class: [job; newJob]}
+    linux24: glibc build {class: [job, newJob]}
     linux26: glibc build {class: job}
     mac: macOS {class: axis}
     mac22: arm64 build {class: job}
-    mac24: arm64 build {class: [job; newJob]}
+    mac24: arm64 build {class: [job, newJob]}
     mac26: arm64 build {class: job}
     win: Windows {class: axis}
     win22: MSVC build {class: job}
-    win24: MSVC build {class: [job; newJob]}
+    win24: MSVC build {class: [job, newJob]}
     win26: MSVC build {class: job}
   }
   retire-node-22: {

@@ -58,7 +58,14 @@ To reveal a group of connections with a glob, hide them with a glob too.
 
 ## Multiple classes
 
-Use an array to apply multiple classes.
+Use an array to apply multiple classes. Separate the names with commas or
+line breaks. For example, `logo.class: [d2, sphere]` applies both classes.
+`logo.class: ["d2, sphere"]` applies one class whose name includes a comma.
+
+:::warning[AI DRAFT]
+In D2 0.12, inline arrays use semicolons. When upgrading, change
+`[d2; sphere]` to `[d2, sphere]`. The line breaks below work in both versions.
+:::
 
 <CodeBlock className="language-d2">
     {MultipleClasses}

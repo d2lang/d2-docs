@@ -31,7 +31,7 @@ You can pass several seeds, e.g. `--tala-seeds=7,11`, and let TALA pick the
 best result. By default it starts with `1`, `2` and `3`.
 
 To save the seeds with your diagram, set
-[`vars.d2-config.data.tala-seeds`](./vars.md) to `[7; 11]`.
+[`vars.d2-config.data.tala-seeds`](./vars.md) to `[7, 11]`.
 This overrides the CLI flag.
 
 ## Watch mode

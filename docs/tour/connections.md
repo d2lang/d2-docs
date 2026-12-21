@@ -91,12 +91,12 @@ You can chain multiple connections on one line.
 ## Array connections
 
 :::warning[AI DRAFT]
-These examples require a D2 build with [array connections](https://github.com/d2lang/d2/pull/3518).
+These examples require a D2 build with [comma-separated arrays](https://github.com/d2lang/d2/pull/3520).
 In D2 0.12, write `Fruit -> Apple` and `Fruit -> Pear` on separate lines.
 :::
 
 To connect one shape to several others, put the keys in square brackets.
-Separate them with semicolons or line breaks.
+Separate the keys with commas or line breaks.
 
 <CodeBlock className="language-text" hidePlaygroundLink>{ConnectionArrays}</CodeBlock>
 
@@ -104,10 +104,10 @@ Separate them with semicolons or line breaks.
 
 You can use an array on either side of an arrow, or on both sides.
 
-- `[Apple; Pear] -> Basket` sends both arrows to Basket.
-- `[A; B] -> [X; Y]` creates four connections in order, from A to X and Y,
+- `[Apple, Pear] -> Basket` sends both arrows to Basket.
+- `[A, B] -> [X, Y]` creates four connections in order, from A to X and Y,
   then from B to X and Y.
-- `Object -> Fruit -> [Apple; Pear]` connects Object to Fruit once. Only
+- `Object -> Fruit -> [Apple, Pear]` connects Object to Fruit once. Only
   the second arrow branches.
 
 Labels and styles apply to every connection in the statement. You can still
@@ -115,9 +115,12 @@ Labels and styles apply to every connection in the statement. You can still
 `(Fruit -> Pear)[0].style.stroke: green` changes only the arrow to Pear.
 Repeating a key in the array creates a [parallel connection](#repeated-connections).
 
-A comma is part of a name. `[Apple, Pear]` and `[Apple]` each name a
-single shape, including the brackets. Use `[Apple; Pear]` for two shapes.
-Quote keys that contain a separator, as in `Fruit -> ["Apple; green"; Pear]`.
+Quote keys that contain commas. `Origin -> ["0,1", "1,0"]` connects Origin
+to two shapes named `0,1` and `1,0`. Outside an array, `0,1 -> 1,0` works
+without quotes.
+
+`[Apple]` is a shape name that includes the brackets. Use `[Apple,]` for an
+array with one key, or write `Apple` directly.
 
 By default, arrays and [connection globs](./globs.md#glob-connections)
 share a limit of 1,024 endpoint pairs per compilation. Connecting 32 sources

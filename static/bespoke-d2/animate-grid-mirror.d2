@@ -18,12 +18,12 @@ steps: {
       height: 121
       layout: grid {rows: 1; columns: 2; gap: 12}
       nvme02: nvme-02 {class: disk}
-      nvme05: nvme-05 {class: [disk; replacing]}
+      nvme05: nvme-05 {class: [disk, replacing]}
     }
   }
   exchange: {
     mirrorB.nvme05: null
-    mirrorB.nvme07: nvme-07 {class: [disk; replacing]}
+    mirrorB.nvme07: nvme-07 {class: [disk, replacing]}
   }
   close: {
     mirrorB.nvme02: null

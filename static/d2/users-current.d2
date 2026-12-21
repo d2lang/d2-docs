@@ -10,7 +10,12 @@ users: {
 
 emails: {
   shape: sql-table
-  id: int {constraint: [primary-key; unique]}
+  id: int {
+    constraint: [
+      primary-key
+      unique
+    ]
+  }
   local: string
   domain: string
   verified: boolean

@@ -30,13 +30,17 @@ shorten:
 But you can set any constraint you'd like. It just won't be shortened if unrecognized.
 
 :::info
-You can specify multiple constraints with an array (`x: int { constraint: [primary-key; unique] }`),
-or declare a composite primary key on the table with `shape.primary-key`:
+Use an array for multiple constraints, as in `x: int {constraint: [primary-key, unique]}`.
+A table can also declare a composite primary key with `shape.primary-key`.
+To support D2 0.12, put each item on its own line.
 
 ```d2
 memberships: {
   shape: sql-table {
-    primary-key: [tenant_id; user_id]
+    primary-key: [
+      tenant_id
+      user_id
+    ]
   }
   tenant_id: uuid
   user_id: uuid
