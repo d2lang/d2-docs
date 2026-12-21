@@ -93,6 +93,8 @@ You can chain multiple connections on one line.
 :::warning[AI DRAFT]
 These examples require a D2 build with [comma-separated arrays](https://github.com/d2lang/d2/pull/3520).
 In D2 0.12, write `Fruit -> Apple` and `Fruit -> Pear` on separate lines.
+If an older diagram uses `[Apple, Pear]` as a single shape name, quote the
+whole name when upgrading, as in `Fruit -> "[Apple, Pear]"`.
 :::
 
 To connect one shape to several others, put the keys in square brackets.
@@ -109,6 +111,10 @@ You can use an array on either side of an arrow, or on both sides.
   then from B to X and Y.
 - `Object -> Fruit -> [Apple, Pear]` connects Object to Fruit once. Only
   the second arrow branches.
+
+D2 creates shapes in the order they first appear. For example,
+`[A, B] -> [X, Y]` introduces A, B, X, then Y. To preserve the order from
+an existing diagram, declare the shapes first.
 
 Labels and styles apply to every connection in the statement. You can still
 [refer to one connection by index](#referencing-connections). For example,

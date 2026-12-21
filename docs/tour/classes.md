@@ -64,7 +64,8 @@ line breaks. For example, `logo.class: [d2, sphere]` applies both classes.
 
 :::warning[AI DRAFT]
 In D2 0.12, inline arrays use semicolons. When upgrading, change
-`[d2; sphere]` to `[d2, sphere]`. The line breaks below work in both versions.
+`[d2; sphere]` to `[d2, sphere]`. Check for unquoted commas too. What used to
+be one name can now apply two classes. The line breaks below work in both versions.
 :::
 
 <CodeBlock className="language-d2">

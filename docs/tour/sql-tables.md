@@ -32,7 +32,9 @@ But you can set any constraint you'd like. It just won't be shortened if unrecog
 :::info
 Use an array for multiple constraints, as in `x: int {constraint: [primary-key, unique]}`.
 A table can also declare a composite primary key with `shape.primary-key`.
-To support D2 0.12, put each item on its own line.
+D2 0.12 reads `[primary-key, unique]` as a single constraint. To support
+both versions, put each item on its own line. Quote custom constraints
+that contain commas, as in `constraint: ["CHECK (score IN (1, 2))", unique]`.
 
 ```d2
 memberships: {
