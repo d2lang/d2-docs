@@ -428,7 +428,7 @@ OPTIONS
 		 generating SVGs for direct HTML embedding.
 
      --omit-version false
-		 omit D2 version from generated image.
+		 Omit the D2 version marker from static and animated SVGs.
 
      --title string
 		 Accessible title emitted as the root SVG <title> element with

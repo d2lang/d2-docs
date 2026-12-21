@@ -47,8 +47,12 @@ d2 --no-xml-tag --salt=overview orders.d2 overview.svg
 d2 --no-xml-tag --salt=detail orders.d2 detail.svg
 ```
 
-Inline SVG uses both `<style>` elements and `style` attributes. If your page's
-Content Security Policy blocks inline styling, use an image instead.
+Consider using `<img>` in either of these cases.
+
+- In D2 0.12, some styles, gradients and shadows can still conflict with
+  the page even with different salts.
+- If the page's Content Security Policy blocks `<style>` elements or `style`
+  attributes, labels can move or change appearance.
 
 :::info Targeting a shape
 Give a shape an explicit class, such as `my-shape: {class: customer-facing}`.
@@ -60,8 +64,8 @@ Generated paint IDs and element order may change between renders.
 
 ### Reading the D2 version
 
-Check the outer SVG for `data-d2-version`. Older board animations used
-`d2Version` in SVG files, which HTML parsers lowercase to `d2version`.
+Check the outer SVG for `data-d2-version`. Board animations exported by
+D2 0.12 use `d2Version` in SVG files, which HTML parsers lowercase to `d2version`.
 To read both formats, use
 
 ```js
