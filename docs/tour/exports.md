@@ -79,22 +79,38 @@ removes the XML declaration independently.
 
 ### Accessible metadata
 
-Set `vars.d2-config.title` and `vars.d2-config.description` (or `--title` / `--description`
-and `D2_TITLE` / `D2_DESCRIPTION`) to emit `role="img"`, `aria-labelledby`, and
-diagram-scoped `<title>` / `<desc>` elements on static and animated SVGs.
+Give the diagram a short title. Use the description to explain what a reader
+should learn from the diagram.
 
 ```d2
-vars: {
-  d2-config: {
-    title: Payment Pipeline
-    description: Checkout API writes ledger entries and fans out events through an outbox queue.
-  }
+vars.d2-config: {
+  title: Payment pipeline
+  description: Checkout records each payment in the ledger before queuing an event.
 }
 
-api -> ledger -> outbox
+Checkout -> Ledger -> Outbox
 ```
 
-Flags take precedence over environment variables, which take precedence over `vars.d2-config`.
+If either field has text, D2 adds `role="img"` to the outer SVG. This works for
+both static and animated diagrams. The title names the image (`aria-labelledby`)
+and the description supplies the details (`aria-describedby`). If you supply
+only a description, it becomes the image name.
+
+D2 0.12 includes both fields in the name when you set both. Re-exporting with
+a newer build separates them.
+
+For some sequence diagrams with a title, D2 can generate a description from
+the messages. A description you write takes precedence.
+
+The `--title` and `--description` flags override `D2_TITLE` and `D2_DESCRIPTION`,
+which override `vars.d2-config.title` and `vars.d2-config.description`.
+
+When embedding an SVG with `<img>`, provide `alt` on the HTML element too.
+The page uses that text as the image name.
+
+```html
+<img src="payment.svg" alt="Checkout records each payment before queuing an event.">
+```
 
 ## PNG
 
