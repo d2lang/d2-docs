@@ -94,3 +94,37 @@
   font-weight: 800;
   font-style: italic;
 }
+
+// Match the three common Source Sans Pro weights while the site fonts load.
+// Each size adjustment is the 75th percentile of Source Sans Pro / Arial
+// text widths across the Tour. Divide the ascent (98.4%) and descent (27.3%)
+// by that scale so the fallback occupies the same line box.
+@font-face {
+  font-family: "SourceSansFallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 400;
+  size-adjust: 92.7%;
+  ascent-override: 106.1%;
+  descent-override: 29.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "SourceSansFallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600;
+  size-adjust: 88.9%;
+  ascent-override: 110.7%;
+  descent-override: 30.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "SourceSansFallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 700;
+  size-adjust: 91.3%;
+  ascent-override: 107.8%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+}
