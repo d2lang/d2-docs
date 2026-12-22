@@ -88,3 +88,22 @@ test("small icons, links, nested SVGs and invalid data remain untouched", () => 
   assert.equal(output, input);
   assert.equal(files.size, 0);
 });
+
+test("inline Markdown labels keep their appearance without taking over the article outline", () => {
+  const input =
+    "<svg><style>.diagram .md h1,.diagram .md h2 code{color:red}.other h1{color:blue}</style>" +
+    '<foreignObject><div xmlns="http://www.w3.org/1999/xhtml" class="md color-N1">' +
+    '<h1 id="title">A &amp; B</h1><h2><code>server</code></h2><p>Details</p>' +
+    "</div></foreignObject><text>h1</text></svg>";
+  const { output } = render(input);
+  assert.match(output, /<div id="title" data-d2-heading="h1">A &amp; B<\/div>/);
+  assert.ok(output.includes('<div data-d2-heading="h2"><code>server</code></div>'));
+  assert.ok(
+    output.includes(".md [data-d2-heading=h1],.diagram .md [data-d2-heading=h2] code"),
+  );
+  assert.ok(output.includes(".other h1{color:blue}"));
+  assert.ok(output.includes("<text>h1</text>"));
+  assert.equal(output, render(input, false).output);
+  const nonMarkdown = input.replace('class="md color-N1"', 'class="example"');
+  assert.equal(render(nonMarkdown).output, nonMarkdown);
+});

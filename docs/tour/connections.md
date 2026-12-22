@@ -1,4 +1,5 @@
 ---
+sidebar_label: Connections
 description: "Draw arrows between D2 shapes. Add labels, change arrowheads, chain connections and refer to a specific edge."
 ---
 
@@ -11,7 +12,7 @@ import Connections5 from '@site/static/d2/connections-5.d2';
 import ConnectionArrays from '@site/static/bespoke-d2/connection-arrays.d2.txt';
 import ConnectionsReference from '@site/static/d2/connections-reference.d2';
 
-# Connections
+# Connections and arrows
 
 Connections define relationships between shapes. You can also
 [connect to another connection](./connecting-to-connections.md).
