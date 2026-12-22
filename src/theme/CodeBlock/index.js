@@ -78,8 +78,29 @@ function D2CodeBlock(props) {
   const container = React.useRef(null);
   const [loaded, setLoaded] = React.useState(null);
   const tmGrammar = loaded?.scope === scope && loaded?.grammar;
-  const [clipboardTooltipText, setClipboardTooltipText] =
-    React.useState("Copy to clipboard");
+  const [message, setMessage] = React.useState("");
+  const code = props.children;
+  const showPlayground = props.className === "language-d2" && !props.hidePlaygroundLink;
+  const hasActions = !props.hideCopyButton || showPlayground;
+  const playground = React.useMemo(
+    () => showPlayground && playgroundURL(code, props.layout, { ascii: props.ascii }),
+    [showPlayground, code, props.layout, props.ascii]
+  );
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(code);
+      setMessage("Copied");
+    } catch {
+      setMessage("Select and copy manually");
+    }
+  }
+
+  React.useEffect(() => {
+    if (!message) return;
+    const timer = setTimeout(() => setMessage(""), 2400);
+    return () => clearTimeout(timer);
+  }, [message]);
 
   React.useEffect(() => {
     if (!scope) return;
@@ -118,16 +139,20 @@ function D2CodeBlock(props) {
 
   let preStyle = {
     position: "relative",
-    lineHeight: isAscii ? 1.1 : "25px",
+    lineHeight: isAscii ? 1.1 : "var(--code-line-height, 25px)",
     // Just a large enough value to fit all
     maxHeight: isExpanded ? "6000px" : "200px",
-    overflow: props.expandeable ? "hidden" : "auto",
+    overflowX: "auto",
+    overflowY: isExpanded ? "auto" : "hidden",
     transition: "max-height 1s ease",
   };
   const { colorMode } = docusaurusThemeCommon.useColorMode();
   const theme = themes[colorMode];
-  preStyle.border = colorMode === "light" ? "solid #dee1eb 1px" : "solid #606770 1px";
-  preStyle.backgroundColor = theme.colors["editor.background"];
+  const frame = {
+    border: colorMode === "light" ? "solid #dee1eb 1px" : "solid #606770 1px",
+    backgroundColor: theme.colors["editor.background"],
+  };
+  if (!hasActions) Object.assign(preStyle, frame);
 
   const children = [];
   if (tmGrammar) {
@@ -135,7 +160,6 @@ function D2CodeBlock(props) {
     tmRegistry.ruleStack = vscTextMate.INITIAL;
   }
 
-  const code = props.children;
   // Keep text diagrams on a single character grid without a line number gutter.
   // Send the source as plain text and add line numbers only after hydration.
   const plain = !isBrowser || isAscii;
@@ -154,8 +178,8 @@ function D2CodeBlock(props) {
           userSelect: "none",
           textAlign: "right",
           width: lines.length > 9 ? "20px" : undefined,
-          display: "inline-block",
         }}
+        className="CodeBlock--LineNumber"
         aria-hidden="true"
         key={`ln-${i}`}
       >
@@ -175,47 +199,69 @@ function D2CodeBlock(props) {
   return (
     <section
       ref={container}
+      style={hasActions ? frame : undefined}
       className={clsx("CodeBlock", props.containerClassName, {
         ascii: isAscii,
+        "single-line": !isAscii && !code.trimEnd().includes("\n"),
+        "with-actions": hasActions,
         expanded: isExpanded,
         expandeable: props.expandeable,
       })}
     >
-      {!props.hideCopyButton && (
-        <button
-          className="Copy"
-          onMouseLeave={() => setClipboardTooltipText("Copy to clipboard")}
-          onClick={() => {
-            navigator.clipboard.writeText(code);
-            setClipboardTooltipText("Copied");
-          }}
-        >
-          <div className="Copy--Tooltip">{clipboardTooltipText}</div>
-          <div className="Copy--Arrow"></div>
-          {clipboardTooltipText === "Copied" ? <CheckCircle /> : <Clipboard />}
-        </button>
-      )}
-      {props.className === "language-d2" && !props.hidePlaygroundLink && (
-        <button
-          className="PlaygroundLink"
-          onClick={() => {
-            window.open(
-              playgroundURL(code, props.layout, { ascii: props.ascii }),
-              "_blank"
-            );
-          }}
-        >
-          <div className="PlaygroundLink--Tooltip">{"Open in Playground"}</div>
-          <div className="Copy--Arrow"></div>
-          <ExternalLink />
-        </button>
+      {hasActions && (
+        <div className="CodeBlock--Actions">
+          {playground && (
+            <a
+              className="PlaygroundLink"
+              href={playground}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open in Playground"
+            >
+              <span className="CodeBlock--Hint" aria-hidden="true">
+                Open in Playground
+              </span>
+              <ExternalLink aria-hidden="true" />
+            </a>
+          )}
+          {!props.hideCopyButton && (
+            <button
+              className="Copy"
+              type="button"
+              disabled={!isBrowser}
+              onClick={copy}
+              aria-label="Copy to clipboard"
+            >
+              <span
+                className="CodeBlock--Hint"
+                aria-hidden="true"
+                data-active={!!message}
+              >
+                {message || "Copy to clipboard"}
+              </span>
+              {message === "Copied" ? (
+                <CheckCircle aria-hidden="true" />
+              ) : (
+                <Clipboard aria-hidden="true" />
+              )}
+            </button>
+          )}
+          <span className="CodeBlock--Status" role="status">
+            {message}
+          </span>
+        </div>
       )}
       <pre style={preStyle} tabIndex={props.tabIndex} aria-label={props["aria-label"]}>
         {plain ? code : children}
       </pre>
       {props.expandeable && (
         <div className="ExpandToggleWrapper">
-          <button className="ExpandToggle" onMouseDown={toggleExpand}>
+          <button
+            className="ExpandToggle"
+            type="button"
+            aria-expanded={isExpanded}
+            onClick={toggleExpand}
+          >
             {isExpanded ? "See less" : "See more"}
           </button>
         </div>

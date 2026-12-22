@@ -22,7 +22,9 @@ d2 --sketch input.d2
 
 <!-- truncate -->
 
+<DiagramZoom name="Training and inference">
 <div dangerouslySetInnerHTML={{__html: require('@site/static/blog/sketch/main.svg?inline')}}></div>
+</DiagramZoom>
 
 
 > [Playground link to modify diagram](https://play.d2lang.com/?script=nFRPj9M-EL3nU4z6U45tvflRhHxAQssWIf4VCuKyF9edJhaJHcbjhl203x1N04RWqGLFzY5f3vi98ZvRcw0kxmTZioLFGJ0vYeVaFKSGnxnAQZkGxh8sOyk_G23VsFhkAGKSBg7t1KJnpOxBCLEdOXsqsV9DxdxGPZ_LLs4YiUxkSpZnNjRzc58I82L50rDZmIgxL9Qaae8s5oW6lu7mxfJFj1Lrj2_zQgn2qyGsQoo4i_tS6pdt0vBOujh9tfpy6z_LgxN5j75JF_Ni-SlsAjt7uhwq3OxN_XhhGCN6dqYWqqsrNb0PockL5fzA99rvkNBb_EdSpRbTlkJJpmmQBtYPZCt5aIYD9cTt2N9lqmvoAn1zvrz1w_cDaGz894QJM4CHP5oK0-dwyj4bCMT7y4di2-XT0YTLkDNJApP-w_gAsux834tekWsM3elzcfaudhKMgz6ANdrgt3-FHUIwQGQaaZj8t9vuNvj_ZHBq8j4waugQrPFA2NbGInCFEE5v3zmu4E3aIHlkjNBV6OUnSh5CYgg74Mr5MgIH2IbJMZN9Co-V1eLp9ZObyXk6D3NQQ1c5xvHkdJpoUBnAcflMqTHGm8Acmt9J_hUAAP__&layout=elk&sketch=1&)
@@ -68,4 +70,6 @@ It even works with animated connections!
     {Animated}
 </CodeBlock>
 
+<DiagramZoom name="Seasonal changes">
 <div style={{width:'30%'}} dangerouslySetInnerHTML={{__html: require('@site/static/blog/sketch/animated.svg?inline')}}></div>
+</DiagramZoom>

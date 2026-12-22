@@ -22,96 +22,137 @@
   max-width: 100%;
   box-sizing: border-box;
 
-  @media (max-width: 996px) {
-    .Copy,
-    .PlaygroundLink {
-      visibility: visible;
-    }
+  // Keep the controls beside short lines. When the source needs the
+  // full width, give it a line of its own and let it scroll independently.
+  &.with-actions {
+    display: flex;
+    flex-flow: row-reverse wrap;
+    align-items: flex-start;
+    border-radius: var(--ifm-pre-border-radius);
+    margin-bottom: var(--ifm-spacing-vertical);
 
-    // Keep the copy hint inside the viewport on narrow screens.
-    .Copy--Tooltip {
-      right: -0.75rem;
-    }
-  }
-
-  &:hover {
-    .Copy,
-    .PlaygroundLink {
-      visibility: visible;
+    > pre {
+      flex: 1 1 max-content;
+      min-width: 0;
+      max-width: 100%;
+      margin: 0;
+      background: transparent;
     }
   }
 }
 
-.Copy,
-.PlaygroundLink {
-  z-index: 1;
-  position: absolute;
-  top: 0.8rem;
-  right: 1.2rem;
-  background: var(--copy-bg);
-  border: 1px solid var(--copy-border);
-  border-radius: 4px;
+.CodeBlock--Actions {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  cursor: pointer;
-  margin-left: auto;
-  box-shadow: var(--copy-shadow);
-  overflow: visible;
-  visibility: hidden;
+  gap: 0.35rem;
+  padding: 0.7rem 0.8rem 0 0;
+  z-index: 1;
+  flex-shrink: 0;
 
-  svg {
-    width: 1rem;
-    height: 1rem;
-    filter: var(--copy-filter);
-  }
+  .Copy,
+  .PlaygroundLink {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border-radius: 5px;
+    background: var(--copy-bg);
+    border: 1px solid var(--copy-border);
+    cursor: pointer;
+    text-decoration: none;
 
-  &:hover {
-    background: var(--copy-hover-bg);
-
-    .Copy--Tooltip,
-    .PlaygroundLink--Tooltip {
-      visibility: visible;
+    svg {
+      width: 1rem;
+      height: 1rem;
+      filter: var(--copy-filter);
     }
-
-    .Copy--Arrow,
-    .PlaygroundLink--Arrow {
-      visibility: visible;
+    &:hover,
+    &:focus-visible {
+      background: var(--copy-hover-bg);
     }
-  }
-
-  .Copy--Tooltip,
-  .PlaygroundLink--Tooltip {
-    position: absolute;
-    top: -39px;
-    white-space: nowrap;
-    background: var(--steel-900);
-    border-radius: 2px;
-    padding: 6px 8px 6px 8px;
-    visibility: hidden;
-    color: white;
-    font-size: 12px;
-    text-align: center;
-    font-family: var(--ifm-font-family-base) !important;
-  }
-
-  .Copy--Arrow,
-  .PlaygroundLink--Arrow {
-    visibility: hidden;
-    position: absolute;
-    margin: -47px 0 0 0px;
-    width: 0;
-    height: 0;
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-top: 6px solid var(--steel-900);
+    &:focus-visible {
+      outline: 2px solid var(--ifm-color-primary);
+      outline-offset: 2px;
+    }
+    &:disabled {
+      opacity: 0.5;
+    }
   }
 }
 
-.PlaygroundLink {
-  right: 3.6rem;
+.CodeBlock--LineNumber {
+  display: inline-block;
+}
+
+.CodeBlock--Status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// A long line keeps its line number, even when it wraps. Preserve
+// whitespace and the original line breaks in the clipboard source.
+@media (max-width: 640px) {
+  .CodeBlock.with-actions:not(.ascii) > pre {
+    --code-line-height: 1.6;
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding-inline: 0.75rem;
+
+    > span:not([aria-hidden]) {
+      display: inline-block;
+      max-width: calc(100% - 40px);
+      vertical-align: top;
+    }
+  }
+
+  .CodeBlock.with-actions.single-line > .CodeBlock--Actions {
+    padding: 0.65rem 0.55rem 0 0;
+  }
+
+  .CodeBlock.with-actions.single-line > pre {
+    padding-inline: 0.55rem;
+
+    > .CodeBlock--LineNumber {
+      display: none;
+    }
+
+    > span:not([aria-hidden]) {
+      max-width: 100%;
+    }
+  }
+}
+
+.CodeBlock--Hint {
+  visibility: hidden;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--steel-900);
+  border-radius: 3px;
+  padding: 5px 9px;
+  color: white;
+  font-size: 0.8rem;
+  font-family: var(--ifm-font-family-base);
+  line-height: 1.5;
+  font-weight: 400;
+}
+.CodeBlock--Actions :focus-visible > .CodeBlock--Hint,
+.CodeBlock--Hint[data-active="true"] {
+  visibility: visible;
+}
+@media (hover: hover) {
+  .CodeBlock--Actions :hover > .CodeBlock--Hint {
+    visibility: visible;
+  }
 }
 
 .ExpandToggleWrapper {
@@ -142,13 +183,6 @@
     justify-content: safe center;
     font-size: clamp(0.75rem, 3.75cqw, 1rem);
     padding-inline: 0.75rem;
-  }
-
-  // Leave the first row clear of the copy button in narrow columns.
-  @container (max-width: 31rem) {
-    pre {
-      padding-top: 3rem;
-    }
   }
 }
 

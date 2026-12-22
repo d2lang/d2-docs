@@ -85,7 +85,9 @@ CSS color name, hex code, or a subset of CSS gradient strings.
 For `sql-table`s and `class`es, `stroke` is applied as `fill` to the body (since `fill` is
 already used to control header's `fill`).
 
+<DiagramZoom name="Table borders">
 <div style={{maxWidth: 600, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-table-stroke.svg?inline')}}></div>
+</DiagramZoom>
 
 ## Fill
 
@@ -101,7 +103,9 @@ CSS color name, hex code, or a subset of CSS gradient strings.
 
 For `sql-table`s and `class`es, `fill` is applied to the header.
 
+<DiagramZoom name="Table fill">
 <div style={{maxWidth: 600, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-table-fill.svg?inline')}}></div>
+</DiagramZoom>
 
 Want transparent?
 
@@ -255,7 +259,9 @@ CSS color name, hex code, or a subset of CSS gradient strings.
 For `sql-table`s and `class`es, `font-color` is applied to the header text only (theme
 controls other colors in the body).
 
+<DiagramZoom name="Table text color">
 <div style={{maxWidth: 600, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-table-color.svg?inline')}}></div>
+</DiagramZoom>
 
 ## Animated
 

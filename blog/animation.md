@@ -6,7 +6,9 @@ date: 2023-04-01
 
 This is a single SVG file created purely through D2 text:
 
+<DiagramZoom name="Deployment changes">
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/animated.svg?inline')}}></div>
+</DiagramZoom>
 
 > D2 source to reproduce this is here: [here](https://github.com/d2lang/d2-docs/blob/master/static/bespoke-d2/animated.d2), rendered with [these parameters](https://github.com/d2lang/d2-docs/blob/master/ci/render.sh#L12).
 
@@ -33,7 +35,9 @@ together the deltas.
 Instead, you can overlay and switch back and forth in place, making that process much
 easier and clarifying the differences.
 
+<DiagramZoom name="Filing taxes">
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tax.svg?inline')}}></div>
+</DiagramZoom>
 
 Showing **versions** is a form of showing change. An example of this is conveyed in the
 first example above.
@@ -42,11 +46,15 @@ first example above.
 
 Take the viewer through a sequence of steps
 
+<DiagramZoom name="Sequence of events">
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/johnwick.svg?inline')}}></div>
+</DiagramZoom>
 
 Or a journey to build up to something.
 
+<DiagramZoom name="Building a pizza">
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/pizza.svg?inline')}}></div>
+</DiagramZoom>
 
 ## Ergonomics will be better soon
 

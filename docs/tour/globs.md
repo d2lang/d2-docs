@@ -29,7 +29,9 @@ all keys ending in `mini`.
     {GlobsIntro}
 </CodeBlock>
 
+<DiagramZoom name="Matching names">
 <div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-intro.svg?inline')}}></div>
+</DiagramZoom>
 
 ## Globs apply backwards and forwards
 
@@ -111,7 +113,9 @@ Put a glob inside a [container](./containers.md) to limit it to that container.
     {GlobsScope}
 </CodeBlock>
 
+<DiagramZoom name="Glob scope">
 <div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-scope.svg?inline')}}></div>
+</DiagramZoom>
 
 ## Recursive globs
 
@@ -146,7 +150,9 @@ As a connection endpoint, `**` only matches shapes without children.
     {GlobsRecursive2}
 </CodeBlock>
 
+<DiagramZoom name="Deployment zones">
 <div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-recursive-2.svg?inline')}}></div>
+</DiagramZoom>
 
 ## Filters
 
@@ -158,7 +164,9 @@ like `&layout.numbered: true`.
     {GlobsFilter}
 </CodeBlock>
 
+<DiagramZoom name="Matching teams">
 <div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter.svg?inline')}}></div>
+</DiagramZoom>
 
 ### Filters and classes
 
@@ -247,7 +255,9 @@ Use `!&` to exclude matches.
     {GlobsInverseFilter}
 </CodeBlock>
 
+<DiagramZoom name="Excluding teams">
 <div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-inverse-filter.svg?inline')}}></div>
+</DiagramZoom>
 
 ## Nested globs
 

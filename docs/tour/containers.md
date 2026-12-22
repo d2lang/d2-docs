@@ -22,7 +22,9 @@ You can avoid repeating containers by creating nested maps.
     {Containers2}
 </CodeBlock>
 
+<DiagramZoom name="Cloud providers">
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-2.svg?inline')}}></div>
+</DiagramZoom>
 
 ## Container labels
 
@@ -51,7 +53,9 @@ gcloud: {
     {Containers3}
 </CodeBlock>
 
+<DiagramZoom name="Cloud deployment">
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-3.svg?inline')}}></div>
+</DiagramZoom>
 
 You can give a container its own [layout](./layouts.md#mix-and-match).
 To connect to an input or output on its border, use a [port](./ports.md).
