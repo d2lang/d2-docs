@@ -1,3 +1,4 @@
+import Link from "@docusaurus/Link";
 import React from "react";
 
 import "./Features.scss";
@@ -33,7 +34,12 @@ export const Features = (props) => {
     <div className="Features">
       {props.features.map((feature) => {
         return (
-          <a key={feature.title} className="Features__Item" href={feature.href}>
+          <Link
+            key={feature.title}
+            className="Features__Item"
+            to={feature.href}
+            target="_self"
+          >
             {renderFeatureImage(feature)}
             <div className="Features__Item--Bottom">
               {feature.icon && (
@@ -47,7 +53,7 @@ export const Features = (props) => {
               <span className="Features__Item--Title">{feature.title}</span>
               <span className="Features__Item--Description">{feature.description}</span>
             </div>
-          </a>
+          </Link>
         );
       })}
     </div>

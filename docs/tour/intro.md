@@ -37,8 +37,7 @@ d2 --dark-theme=200 --pad 0 input.d2
 />
 
 You can finish this tour in about 5-10 minutes, and at the end, there's a cheat sheet you
-can download and refer to. If you want just the bare essentials, <a
-href="/tour/hello-world/">Getting Started</a> takes
+can download and refer to. If you want just the bare essentials, [Getting Started](./hello-world.md) takes
 ~2 mins.
 
 :::info
@@ -50,7 +49,6 @@ The source code for these docs are here:
 :::
 
 :::info
-For each D2 snippet, you can hover over it to open directly in the Playground and tinker.
-
-There's some exceptions like snippets that use imports.
+Select **Open in Playground** on a D2 snippet to edit it. A few snippets, such as
+those that use imports, need files on your computer.
 :::

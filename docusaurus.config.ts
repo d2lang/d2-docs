@@ -218,6 +218,7 @@ const config: Config = {
     },
   } satisfies Preset.ThemeConfig,
 
+  clientModules: [require.resolve("./src/prefetch.mjs")],
   plugins: [
     [require.resolve("./scripts/llms.cjs"), { ruleNotes }],
     "docusaurus-plugin-sass",
@@ -287,6 +288,7 @@ const config: Config = {
               {
                 test: /\.wasm$/,
                 type: "asset",
+                generator: { filename: "assets/syntax/[contenthash][ext]" },
               },
               {
                 test: /\.d2/,
@@ -303,10 +305,12 @@ const config: Config = {
               {
                 test: new RegExp(`d2-vscode/syntaxes/.*\.json$`),
                 type: "asset",
+                generator: { filename: "assets/syntax/[contenthash][ext]" },
               },
               {
                 test: new RegExp(`shiki/languages/.*\.json$`),
                 type: "asset",
+                generator: { filename: "assets/syntax/[contenthash][ext]" },
               },
             ],
           },

@@ -1,3 +1,4 @@
+import Link from "@docusaurus/Link";
 import React, { useEffect } from "react";
 import { useHistory, useLocation } from "@docusaurus/router";
 import useIsBrowser from "@docusaurus/useIsBrowser";
@@ -13,7 +14,7 @@ const filters = [
 function Card({ item: { slug, name, alt, render } }) {
   return (
     <li className={styles.card}>
-      <a href={`/examples/${slug}/`} aria-describedby={`preview-${slug}`}>
+      <Link to={`/examples/${slug}/`} aria-describedby={`preview-${slug}`}>
         <div
           id={`preview-${slug}`}
           aria-hidden="true"
@@ -27,7 +28,7 @@ function Card({ item: { slug, name, alt, render } }) {
           )}
         </div>
         <h2>{name}</h2>
-      </a>
+      </Link>
     </li>
   );
 }
