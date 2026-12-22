@@ -1,5 +1,6 @@
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
+import type { Experiments as RspackExperiments } from "@rspack/core";
 import { themes } from "prism-react-renderer";
 import { ruleNotes } from "./src/components/Grammar/ruleNotes";
 
@@ -273,12 +274,18 @@ const config: Config = {
         if (!svg?.oneOf) {
           throw new Error("Expected Docusaurus to configure an SVG rule with SVGR");
         }
+        const inlineSvg = require.resolve("./scripts/inline-svg.cjs");
+        // Rspack can reuse the previous SVG markup when only the loader changes.
+        const cache = (config.experiments as RspackExperiments | undefined)?.cache;
+        if (typeof cache === "object" && cache?.type === "persistent") {
+          (cache.buildDependencies ??= []).push(inlineSvg);
+        }
         svg.oneOf.unshift({
           resourceQuery: /^\?inline$/,
           type: "asset/source",
           use: [
             {
-              loader: require.resolve("./scripts/inline-svg.cjs"),
+              loader: inlineSvg,
               options: { baseUrl: ctx.baseUrl, emitFiles: !isServer },
             },
           ],
