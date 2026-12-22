@@ -1,39 +1,34 @@
 # D2 diagram examples
 
-The [gallery](https://d2lang.com/examples/overview/) groups diagrams by topic.
-Every diagram uses TALA. A project can come from a real codebase. A starter
-shows how a single extra line changes the diagram.
+The [gallery](https://d2lang.com/examples/overview/) shows a diagram and
+title for each example. The detail page pairs the same diagram with its
+source. The renderer and the Playground link both select TALA. Keep the
+source free of layout engine settings.
 
-## Add or update an example
+## Add an example
 
-1. Put a standalone D2 file in `static/examples/<slug>.d2`. Use a short,
-   descriptive slug with hyphens. Add `vars.d2-config.layout-engine: tala`,
-   or set `layout-engine: tala` in the file's existing `vars.d2-config` block.
-   This keeps downloads consistent on D2 releases that default to another engine.
-2. Edit `static/examples/manifest.json`. The array order sets the gallery order.
-   Include a name, category, one-sentence summary, useful search terms and
-   alternative text explaining the diagram. For a starter, add `edit.label`,
-   `edit.line` and `edit.description`. The line is appended to the source.
-3. Write `docs/examples/<slug>.md`. Copy the structure of
-   [job-queue.md](../../docs/examples/job-queue.md). Update the front matter,
-   source import and prose. Explain one path through the diagram and suggest a
-   concrete edit. Link the relevant tour page.
-4. For an external project, cite the original file at a fixed revision in both
-   `source` and the page. Include any shared files in the standalone version,
-   check permission to share the example and keep the project's notices in
-   `static/examples/NOTICE.txt`.
-5. Render the SVGs. Add or update the 1200 × 630 link preview in
-   `static/img/examples/cards/<slug>.jpg` using the diagram, name and category.
-
-Keep slugs stable. Previously shared gallery links include them in
-`#example-<slug>`. The old routes forward those fragments to the gallery,
-which opens the corresponding page.
+1. Put a standalone, formatted D2 file in `static/examples/<slug>.d2`.
+   Use a short, descriptive slug with hyphens. Keep it stable so links to
+   the page and downloads continue to work.
+2. Add the slug, name, category, alternative text and search keywords to
+   `static/examples/manifest.json`. The array sets the gallery order.
+   Describe the content of the diagram in the alternative text. The SVG
+   uses it as its accessible description.
+3. Copy [job-queue.md](../../docs/examples/job-queue.md) to
+   `docs/examples/<slug>.md`. Update the title, description, image and
+   source import. The component supplies the heading and controls.
+4. For an external project, link to a fixed revision in the manifest's
+   `source` field. Check permission to share the example and keep its
+   notices in `static/examples/NOTICE.txt`.
+5. Render the SVG and add a 1200 × 630 link preview to
+   `static/img/examples/cards/<slug>.jpg`. Commit both files with the
+   source and page. Site builds use the checked-in assets.
 
 ## Render and check
 
-From the repository root, use a D2 build with TALA and SVG title and
-description support on your `PATH`. The renderer bundles remote icons, so
-regenerating the AWS Lambda and Go diagrams needs network access.
+Use a D2 build with TALA and SVG title and description support on your
+`PATH`. Bundling icons for the AWS Lambda and Go examples needs network
+access. From the repository root, render selected examples or the full set.
 
 ```sh
 ci/examples/examples.sh job-queue orders-erd
@@ -42,13 +37,11 @@ node --test scripts/*.test.cjs
 yarn prod
 ```
 
-The first command renders two examples. The second renders the entire gallery.
-The script writes base and edited SVGs into `static/img/examples/` after all
-selected renders succeed. Commit them with the source and documentation.
-Building the docs uses those checked-in SVGs.
+The script writes to `static/img/examples/` after every selected render
+succeeds. To render a download with the same layout and padding, run
+`d2 --layout=tala --pad=18 job-queue.d2 job-queue.svg`.
 
-Open `/examples/overview/` in the local site. Check search, the diagram at
-phone width and the enlarged view. For a starter, try the edit and undo it.
-The copied source, both downloads, the embed snippet and the Playground
-should all reflect the version on screen. The page's Markdown export at
-`/examples/<slug>.md` contains the base source.
+Check the thumbnail on `/examples/overview/` and the enlarged diagram at
+phone width. The source on the page, in the D2 download, on the clipboard,
+in the Playground and in `/examples/<slug>.md` should agree. Old links
+ending in `#example-<slug>` should still open the corresponding example.

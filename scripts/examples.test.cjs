@@ -7,7 +7,6 @@ const {
   examples,
   fromFragment,
   matches,
-  variants,
 } = require("../src/components/Examples/model.cjs");
 const inlineExamples = require("./inline-d2-examples.cjs");
 
@@ -50,7 +49,7 @@ test("the gallery, docs, downloads and rendered diagrams agree", () => {
     assert.ok(exported.includes(`/img/examples/${slug}.svg`), slug);
     assert.ok(doc.includes(`image: /img/examples/cards/${slug}.jpg`), slug);
     if (example.source) {
-      assert.ok(doc.includes(example.source), slug);
+      assert.ok(exported.includes(example.source), slug);
       assert.ok(notices.includes(example.source), slug);
     }
     const [, href] = exported.match(/\[Open in Playground\]\(([^)]+)\)/);
@@ -63,26 +62,13 @@ test("the gallery, docs, downloads and rendered diagrams agree", () => {
       source,
       slug,
     );
-    for (const item of variants(example, source)) {
-      // A plain "d2 file.d2" must use the same engine as the Playground.
-      assert.deepEqual(
-        item.source.match(/layout-engine:\s*\w+/g),
-        ["layout-engine: tala"],
-        slug,
-      );
-      if (item.file !== slug) {
-        assert.equal(
-          item.source,
-          source.trimEnd() + "\n" + example.edit.line + "\n",
-        );
-      }
-      images.push(`${item.file}.svg`);
-      const svg = read(`static/img/examples/${item.file}.svg`);
-      assert.match(svg, /<svg [^>]*role="img"/);
-      assert.match(svg, /<title\b[^>]*>[^<]+<\/title>/);
-      assert.match(svg, /<desc\b[^>]*>[^<]+<\/desc>/);
-      assert.doesNotMatch(svg, /<image\b[^>]*href="https?:/);
-    }
+    assert.doesNotMatch(source, /\blayout-engine\s*:/, slug);
+    images.push(`${slug}.svg`);
+    const svg = read(`static/img/examples/${slug}.svg`);
+    assert.match(svg, /<svg [^>]*role="img"/);
+    assert.match(svg, /<title\b[^>]*>[^<]+<\/title>/);
+    assert.match(svg, /<desc\b[^>]*>[^<]+<\/desc>/);
+    assert.doesNotMatch(svg, /<image\b[^>]*href="https?:/);
   }
   assert.deepEqual(files("static/img/examples", ".svg"), images.sort());
 });
@@ -116,6 +102,12 @@ test("filter by task, including acronyms, plurals and punctuation", () => {
     ["AWS Lambda", "lambda-infra"],
     ["sequence diagrams", "checkout-sequence"],
     ["Go queue", "golang-queue"],
+    ["grid map", "subway-map"],
+    ["cycles", "circle-of-fifths"],
+    ["ports", "audio-mixer"],
+    ["state machine", "playback-states"],
+    ["3D", "canary-deployment"],
+    ["git graph", "git-branches"],
   ]) {
     assert.ok(
       examples.some((item) => item.slug === slug && matches(item, query)),

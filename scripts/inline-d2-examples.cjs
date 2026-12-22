@@ -180,10 +180,7 @@ module.exports = function transform(
         value = `[View the current donor list](${siteUrl}/donors/)`;
       } else if (component === "Gallery") {
         value = examples
-          .map(
-            ({ slug, name, summary }) =>
-              `- [${name}](${siteUrl}/examples/${slug}/) — ${summary}`,
-          )
+          .map(({ slug, name }) => `- [${name}](${siteUrl}/examples/${slug}/)`)
           .join("\n");
       } else if (component === "Example") {
         const alias = /\bsource=\{([\w$]+)\}/.exec(block)?.[1];
@@ -195,10 +192,14 @@ module.exports = function transform(
         const source = read(file);
         const image = `${siteUrl}/img/examples/${example.slug}.svg`;
         value = [
-          example.summary,
           `![${example.alt}](${image})`,
           `[Open in Playground](${playgroundURL(source, "tala")})`,
           codeFence(source),
+          ...(example.source
+            ? [
+                `[Original project](${example.source}) · [Notices](${siteUrl}/examples/NOTICE.txt)`,
+              ]
+            : []),
         ].join("\n\n");
       }
       replacements.push({

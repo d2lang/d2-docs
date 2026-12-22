@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import Icon from "./Icon";
 import styles from "./styles.module.scss";
 
-export default function Viewer({ src, alt, name }) {
+export default function Viewer({ slug, src, alt, name }) {
   const dialog = useRef(null);
   const viewport = useRef(null);
   const [zoom, setZoom] = useState(1);
@@ -35,15 +35,17 @@ export default function Viewer({ src, alt, name }) {
 
   return (
     <>
-      <a href={src} onClick={open} className={styles.diagram} aria-haspopup="dialog">
-        <span className={styles.paneHeader}>
-          Diagram{" "}
-          <span>
+      <div className={styles.output}>
+        <div className={styles.paneHeader}>
+          <a href={src} download={`${slug}.svg`} aria-label="Download SVG">
+            <Icon name="download" /> SVG
+          </a>
+          <a href={src} onClick={open} aria-haspopup="dialog" className={styles.enlarge}>
             <Icon name="expand" /> Enlarge
-          </span>
-        </span>
+          </a>
+        </div>
         <img src={src} alt={alt} />
-      </a>
+      </div>
       <dialog
         ref={dialog}
         aria-label={name}

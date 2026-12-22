@@ -1,0 +1,47 @@
+layout: grid {
+  gap: 24
+  map: |
+    Owls  _     _       _     Comets
+    _     west  winner  east  _
+    Lynx  _     _       _     Orcas
+  |
+}
+west: Lynx
+east: Comets
+winner: Comets
+
+Owls -- west -- winner
+Lynx -- west
+Comets -- east -- winner
+Orcas -- east
+
+*.style: {
+  fill: "#E8EEFC"
+  stroke-width: 0
+  font-color: "#27355B"
+  border-radius: 8
+  bold: true
+}
+(* -- *)[*].style: {
+  stroke: "#ADB8D6"
+  stroke-width: 3
+}
+west.style: {
+  fill: "#A9C2FF"
+  font-color: "#152D67"
+}
+east.style: {
+  fill: "#16B68A"
+  font-color: "#082715"
+}
+Comets.style: {
+  fill: "#C6F7E8"
+  font-color: "#075744"
+}
+winner.style: {
+  fill: "#FFC457"
+  font-color: "#4D2512"
+  font-size: 24
+}
+(Comets -- east)[0].style.stroke: "#0A956E"
+(east -- winner)[0].style.stroke: "#0A956E"

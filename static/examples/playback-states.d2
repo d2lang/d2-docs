@@ -1,0 +1,34 @@
+layout: cycle
+Idle -> Playing: play
+Playing -> Paused: pause
+Paused -> Playing: resume
+Playing -> Idle: stop
+Paused -> Idle: stop
+
+*.style: {
+  fill: "#EBE9FF"
+  stroke: "#6354C7"
+  font-color: "#343080"
+  border-radius: 28
+  bold: true
+}
+Playing.style: {
+  fill: "#CAF9E1"
+  stroke: "#10A071"
+  font-color: "#0B5844"
+}
+Paused.style: {
+  fill: "#FFE7BA"
+  stroke: "#DE8A2B"
+  font-color: "#6B3707"
+}
+(* -> *)[*].style: {
+  stroke-width: 3
+  stroke: "#5B549B"
+  font-color: "#403969"
+}
+(* -> Idle)[*].style: {
+  stroke-dash: 4
+  stroke: "#CF5672"
+  font-color: "#9B2443"
+}

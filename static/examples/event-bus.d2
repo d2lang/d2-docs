@@ -1,0 +1,29 @@
+layout: cycle {center: Bus}
+Search
+Catalog
+Billing
+Shipping
+Alerts
+Archive
+Bus -> *
+*.style: {
+  fill: "#EFE9FF"
+  stroke: "#AD97FF"
+  font-color: "#351679"
+  border-radius: 12
+  bold: true
+}
+Bus: Event\nbus {
+  shape: circle
+  width: 102
+  style: {
+    fill: "#3B238F"
+    stroke: "#3B238F"
+    font-color: white
+    font-size: 20
+  }
+}
+(Bus -> *)[*].style: {
+  stroke: "#8350FF"
+  stroke-width: 3
+}

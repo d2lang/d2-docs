@@ -1,0 +1,30 @@
+layout: grid {
+  widths: equal
+  heights: equal
+  gap: 0
+  map: |
+    _  _   _   _   _   r1  _   _   _   _   _
+    _  _   _   _   r2  r2  r2  _   _   y1  _
+    _  y2  _   _   w1  w1  w1  _   _   _   _
+    _  _   _   w2  w2  w2  w2  s1  _   _   _
+    _  _   _   w3  b1  b1  b1  s1  _   _   _
+    _  _   _   w3  b2  g1  b3  s1  _   _   _
+    _  _   _   w3  b4  b4  b4  s1  _   _   _
+    _  _   r3  w3  w4  w4  w4  s1  r4  _   _
+    _  r5  r3  s2  s2  s2  s2  s2  r4  r6  _
+    _  r5  _   _   b5  b5  b5  _   _   r6  _
+    _  _   _   _   o1  y3  o2  _   _   _   _
+    _  y4  _   _   _   o3  _   _   _   _   _
+  |
+}
+*.label: ""
+*.width: 24
+*.height: 24
+*.style: {stroke-width: 0; border-radius: 0}
+r*.style.fill: "#F14755"
+w*.style.fill: "#E7EFFF"
+s*.style.fill: "#9CB5ED"
+b*.style.fill: "#22235A"
+g*.style.fill: "#0EBFAF"
+y*.style.fill: "#FFBF30"
+o*.style.fill: "#FF6D22"

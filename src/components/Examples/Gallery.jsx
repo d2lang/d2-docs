@@ -1,5 +1,4 @@
 import React, { useEffect } from "react";
-import Link from "@docusaurus/Link";
 import { useHistory, useLocation } from "@docusaurus/router";
 import useIsBrowser from "@docusaurus/useIsBrowser";
 import Icon from "./Icon";
@@ -7,27 +6,17 @@ import { examples, fromFragment, matches } from "./model.cjs";
 import styles from "./styles.module.scss";
 
 const topics = [...new Set(examples.map(({ category }) => category))];
-const filters = ["All", "Starters", "Projects", ...topics];
+const filters = ["All", ...topics];
 
-function Card({ item }) {
-  const { slug, alt, name, summary, category, edit } = item;
+function Card({ item: { slug, name, alt } }) {
   return (
     <li className={styles.card}>
-      <div className={styles.thumbnail}>
-        <img src={`/img/examples/${slug}.svg`} alt={alt} loading="lazy" />
-      </div>
-      <div className={styles.caption}>
-        <div className={styles.meta}>
-          <span data-topic={category}>{category}</span>
-          <span>{edit ? "Starter" : "Project"}</span>
-        </div>
-        <h2>
-          <Link to={`/examples/${slug}/`} aria-describedby={`summary-${slug}`}>
-            {name} <Icon name="right" />
-          </Link>
-        </h2>
-        <p id={`summary-${slug}`}>{summary}</p>
-      </div>
+      <a href={`/examples/${slug}/`} aria-labelledby={`title-${slug}`}>
+        <span className={styles.thumbnail}>
+          <img src={`/img/examples/${slug}.svg`} alt={alt} loading="lazy" />
+        </span>
+        <h2 id={`title-${slug}`}>{name}</h2>
+      </a>
     </li>
   );
 }
@@ -55,27 +44,20 @@ export default function Gallery() {
     history.replace({ pathname: location.pathname, search: next.toString() });
   }
 
-  const visible = examples.filter((item) => {
-    const level = item.edit ? "Starters" : "Projects";
-    return (
-      (category === "All" || category === item.category || category === level) &&
-      matches(item, query)
-    );
-  });
+  const visible = examples.filter(
+    (item) => (category === "All" || category === item.category) && matches(item, query)
+  );
 
   return (
     <div className={styles.gallery} data-ready={ready}>
       <div className={styles.intro}>
-        <div>
-          <h1>D2 diagram examples</h1>
-          <p>Choose a diagram to view its source and try it in the Playground.</p>
-        </div>
+        <h1>Examples</h1>
         <label className={styles.search}>
           <Icon name="search" />
           <input
             type="search"
             aria-label="Search examples"
-            placeholder="Try “ER diagram” or “Lambda”"
+            placeholder="Search examples"
             value={query}
             onChange={(event) => filter(category, event.target.value)}
           />
@@ -118,7 +100,6 @@ export default function Gallery() {
       ) : (
         <div className={styles.empty}>
           <h2>No matching examples</h2>
-          <p>Try a shorter search or look in another topic.</p>
           <button
             type="button"
             className={styles.primary}
@@ -128,13 +109,6 @@ export default function Gallery() {
           </button>
         </div>
       )}
-      <p className={styles.contribute}>
-        Every diagram uses <Link to="/tour/tala/">TALA</Link>.{" "}
-        <a href="https://github.com/d2lang/d2-docs/tree/master/ci/examples">
-          Contribute an example
-        </a>
-        . <a href="/examples/NOTICE.txt">Project notices</a>.
-      </p>
     </div>
   );
 }

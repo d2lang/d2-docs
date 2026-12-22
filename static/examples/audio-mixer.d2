@@ -1,0 +1,49 @@
+direction: right
+mixer: Mixer {
+  a: IN 1 {shape: port {side: left}}
+  b: IN 2 {shape: port {side: left}}
+  wet: Send {shape: port {side: right}}
+  mix: Mix {shape: port {side: right}}
+  ret: Return {shape: port {side: top}}
+  style: {
+    fill: "#20213A"
+    stroke: "#20213A"
+    font-color: white
+    border-radius: 12
+    bold: true
+  }
+}
+Lead -> mixer.a
+Bass -> mixer.b
+mixer.wet -> Reverb -> mixer.ret
+mixer.mix -> Master
+
+Lead.style: {
+  fill: "#E0DBFF"
+  stroke: "#856FE5"
+  font-color: "#36247A"
+}
+Bass.style: {
+  fill: "#D3FCF2"
+  stroke: "#239D91"
+  font-color: "#12584F"
+}
+Reverb.style: {
+  fill: "#FFE5DB"
+  stroke: "#EB7149"
+  font-color: "#983814"
+}
+Master.style: {
+  fill: "#FFF2BE"
+  stroke: "#D6A22F"
+  font-color: "#765413"
+}
+mixer.*.style: {
+  font-color: white
+  stroke: white
+}
+(Lead -> mixer.a)[0].style.stroke: "#856FE5"
+(Bass -> mixer.b)[0].style.stroke: "#239D91"
+(mixer.wet -> Reverb)[0].style.stroke: "#EB7149"
+(Reverb -> mixer.ret)[0].style.stroke: "#EB7149"
+(mixer.mix -> Master)[0].style.stroke: "#D6A22F"

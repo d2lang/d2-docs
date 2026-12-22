@@ -1,0 +1,29 @@
+layout: grid {
+  map: |
+    Web    Mobile  API
+    App    App     App
+    Auth   Orders  Search
+    Cache  DB      DB
+  |
+  widths: equal
+  gap: 13
+}
+App: Application
+DB: Database
+*.style: {
+  3d: true
+  fill: "#BDC7FF"
+  stroke: "#3545A7"
+  font-color: "#182265"
+  bold: true
+}
+App.style: {
+  fill: "#5E52E9"
+  stroke: "#282092"
+  font-color: white
+}
+Auth.style.fill: "#78DED0"
+Orders.style.fill: "#78DED0"
+Search.style.fill: "#78DED0"
+Cache.style.fill: "#FFBA83"
+DB.style.fill: "#FFD572"

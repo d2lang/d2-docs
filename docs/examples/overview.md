@@ -1,6 +1,6 @@
 ---
 title: D2 diagram examples
-description: Browse diagrams with editable D2 source. Start with a flowchart, sequence diagram or database schema, or explore projects built with Terraform, AWS and Go.
+description: Explore D2 diagrams with editable source, including grid maps, cycles, flowcharts, sequences, database schemas and cloud architecture.
 image: /img/examples/cards/overview.jpg
 hide_title: true
 hide_table_of_contents: true

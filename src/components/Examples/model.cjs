@@ -1,18 +1,5 @@
 const examples = require("../../../static/examples/manifest.json");
 
-function variants(example, source) {
-  const { slug, alt, edit } = example;
-  const items = [{ file: slug, source, alt }];
-  if (edit) {
-    items.push({
-      file: slug + "-changed",
-      source: source.trimEnd() + "\n" + edit.line + "\n",
-      alt: alt + " " + edit.description,
-    });
-  }
-  return items;
-}
-
 // The same names also appear in links shared from the former gallery modals.
 function fromFragment(hash) {
   return examples.find((example) => hash === "#example-" + example.slug);
@@ -28,8 +15,8 @@ function words(text) {
 }
 
 function matches(example, query) {
-  const { name, category, summary, keywords } = example;
-  const terms = words([name, category, summary, keywords, "diagram"].join(" "));
+  const { name, category, alt, keywords } = example;
+  const terms = words([name, category, alt, keywords, "diagram"].join(" "));
   return words(query).every((word) =>
     terms.some(
       (term) =>
@@ -40,4 +27,4 @@ function matches(example, query) {
   );
 }
 
-module.exports = { examples, variants, fromFragment, matches };
+module.exports = { examples, fromFragment, matches };

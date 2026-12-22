@@ -1,0 +1,34 @@
+layout: grid {
+  gap: 58
+  widths: equal
+  heights: equal
+  map: |
+    _   _   g1   _   _    _   r1
+    b1  b2  mid  b3  hub  b4  b5
+    _   _   g2   _   r2   _   _
+    r5  r4  low  r3  _    _   _
+    _   _   g3   _   _    _   _
+  |
+}
+b1 -- b2 -- mid -- b3 -- hub -- b4 -- b5
+g1 -- mid -- g2 -- low -- g3
+r1 -- hub -- r2 -- r3 -- low -- r4 -- r5
+*.shape: circle
+*.label: ""
+*.width: 24
+*.style: {
+  stroke-width: 5
+  fill: white
+  stroke: "#1A1D38"
+}
+b*.style.stroke: "#3661E4"
+g*.style.stroke: "#009E80"
+r*.style.stroke: "#EE5144"
+(* -- *)[*].style: {
+  stroke-width: 10
+  stroke: "#EE5144"
+}
+(b* -- *)[*].style.stroke: "#3661E4"
+(* -- b*)[*].style.stroke: "#3661E4"
+(g* -- *)[*].style.stroke: "#009E80"
+(* -- g*)[*].style.stroke: "#009E80"

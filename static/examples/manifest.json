@@ -1,105 +1,188 @@
 [
   {
-    "slug": "job-queue",
-    "name": "Job queue",
-    "category": "Architecture",
-    "summary": "Trace a background job from the API to storage.",
-    "alt": "The API accepts a job, the queue passes it to a worker and the worker writes the result to a database.",
-    "keywords": "async background task message broker system design service architecture",
-    "edit": {
-      "label": "Add a retry path",
-      "line": "Worker -> Queue: retry",
-      "description": "The worker sends a failed job back to the queue for another attempt."
-    }
+    "slug": "chip-floorplan",
+    "name": "Chip floorplan",
+    "category": "Grid",
+    "alt": "Four CPU cores and a GPU sit above a shared cache. I/O and the memory controller occupy the bottom row.",
+    "keywords": "hardware cpu gpu system on chip soc architecture block diagram layout grid map spans processor"
   },
   {
-    "slug": "checkout-sequence",
-    "name": "Checkout sequence",
-    "category": "Sequence",
-    "summary": "Follow a payment request and its reply.",
-    "alt": "The buyer starts checkout. The shop asks the bank to authorize the payment and the bank replies with its decision.",
-    "keywords": "transaction request response payment message",
-    "edit": {
-      "label": "Send the receipt",
-      "line": "Shop -> Buyer: Receipt",
-      "description": "The shop sends a receipt to the buyer after approval."
-    }
+    "slug": "circle-of-fifths",
+    "name": "Circle of fifths",
+    "category": "Cycle",
+    "alt": "Twelve musical keys form a color wheel. Clockwise from C, the keys are G, D, A, E, B, F sharp, D flat, A flat, E flat, B flat and F.",
+    "keywords": "music theory notes scale colors colour wheel ring circular radial layout"
+  },
+  {
+    "slug": "audio-mixer",
+    "name": "Audio mixer",
+    "category": "Architecture",
+    "alt": "Lead and bass enter two mixer inputs. A send routes sound through reverb and back to the mixer. The mix output feeds the master.",
+    "keywords": "port ports routing audio signal flow loop effect return synthesizer music"
   },
   {
     "slug": "release-flowchart",
     "name": "Release flowchart",
     "category": "Flowchart",
-    "summary": "Branch on a test result and loop back after a fix.",
     "alt": "A build enters a decision labeled Tests pass? Yes leads to Release. No leads to Fix.",
-    "keywords": "flow chart decision tree ci cd pipeline deployment release process",
-    "edit": {
-      "label": "Loop back after a fix",
-      "line": "Fix -> Build: Retry",
-      "description": "After a fix, the build runs again."
-    }
+    "keywords": "flow chart decision tree ci cd pipeline deployment release process"
+  },
+  {
+    "slug": "subway-map",
+    "name": "Subway map",
+    "category": "Grid",
+    "alt": "A blue east-west line, a green north-south line and a winding red line meet at three transfer stations marked by dark rings.",
+    "keywords": "metro train transit railway transport network routes stations city connections grid map"
+  },
+  {
+    "slug": "checkout-sequence",
+    "name": "Checkout sequence",
+    "category": "Sequence",
+    "alt": "The buyer starts checkout. The shop asks the bank to authorize the payment and the bank replies with its decision.",
+    "keywords": "transaction request response payment message bank buyer shop authorize"
+  },
+  {
+    "slug": "replication-rings",
+    "name": "Replication rings",
+    "category": "Cycle",
+    "alt": "Three replicas form a ring in each region. The west and east rings synchronize through a two-way link between w2 and e1.",
+    "keywords": "multi region topology network replication distributed database cluster circular nested cycle bidirectional sync"
+  },
+  {
+    "slug": "job-queue",
+    "name": "Job queue",
+    "category": "Architecture",
+    "alt": "The API accepts a job, the queue passes it to a worker and the worker writes the result to a database.",
+    "keywords": "async background task message broker system design service architecture API storage worker database"
+  },
+  {
+    "slug": "canary-deployment",
+    "name": "Canary deployment",
+    "category": "Infrastructure",
+    "alt": "A gateway sends traffic to a splitter. Two stable instances each receive 45 percent of requests and the canary receives 10 percent.",
+    "keywords": "canary release rollout traffic split load balancer animated arrows 3d grid ci cd"
+  },
+  {
+    "slug": "git-branches",
+    "name": "Git branches",
+    "category": "Grid",
+    "alt": "A fix and a feature branch off the same commit on main. The fix merges first, then the feature.",
+    "keywords": "git graph branching version control history fork merge commit tree grid map"
   },
   {
     "slug": "orders-erd",
     "name": "Customers and orders",
     "category": "Database",
-    "summary": "Connect two SQL tables by their key columns.",
     "alt": "The customer_id column of orders references the id column of customers. Several orders can refer to one customer.",
-    "keywords": "er diagram erd entity relationship database schema sql tables foreign primary key",
-    "edit": {
-      "label": "Add an order status",
-      "line": "orders.status: text",
-      "description": "The orders table also has a text column called status."
-    }
+    "keywords": "er diagram erd entity relationship database schema sql tables foreign primary key"
+  },
+  {
+    "slug": "pixel-rocket",
+    "name": "Pixel art rocket",
+    "category": "Grid",
+    "alt": "A red and blue rocket lifts off between three gold stars. Rows of colored squares form the window, fins and flames.",
+    "keywords": "pixel art rocket ship space sprite drawing grid map shapes glob"
+  },
+  {
+    "slug": "playback-states",
+    "name": "Playback states",
+    "category": "Cycle",
+    "alt": "Play starts the player from idle. Pause and resume switch between playing and paused. Stop returns either state to idle.",
+    "keywords": "audio video state machine finite automaton fsm transition diagram flowchart circular parallel edges"
   },
   {
     "slug": "lambda-infra",
     "name": "AWS Lambda deployment",
     "category": "Infrastructure",
-    "summary": "Follow a push from GitHub to three functions.",
     "alt": "A GitHub push goes through GitHub Actions. The Lambda action updates three functions in AWS.",
     "keywords": "lambda infra cloud ci cd deployment infrastructure",
     "source": "https://github.com/appleboy/lambda-action/blob/d4434f34826940fafd5f24545385f3b458fff7ac/images/infra.d2"
   },
   {
-    "slug": "terraform-resources",
-    "name": "Terraform resources",
-    "category": "Infrastructure",
-    "summary": "See which environments, jobs and projects depend on each other.",
-    "alt": "The dbt Cloud resource map links projects to environments, environments to jobs, and jobs to notifications and webhooks.",
-    "keywords": "dbt cloud project jobs environments",
-    "source": "https://github.com/dbt-labs/terraform-provider-dbtcloud/blob/64d953f5643d221263cb10e065439114cab8c73b/terraform_resources.d2"
+    "slug": "weekly-deploys",
+    "name": "Weekly deploys",
+    "category": "Grid",
+    "alt": "Deploy counts from Monday to Sunday are 3, 4, 5, 2, 6, 3 and 1 per day. Friday has the most deploys.",
+    "keywords": "bar chart column graph data visualization histogram deployments frequency weekdays dashboard grid map spans"
   },
   {
-    "slug": "golang-queue",
-    "name": "Go worker queue",
-    "category": "Architecture",
-    "summary": "Follow a task from a producer to a pool of workers.",
-    "alt": "Requests enter a task queue through a producer. A consumer retrieves stored tasks and dispatches them to workers.",
-    "keywords": "golang queue worker pool database architecture diagram system design",
-    "source": "https://github.com/golang-queue/queue/blob/14d8b998f26a728feed7bdd8acdf73d5cbc34ac4/images/flow-01.d2"
+    "slug": "event-bus",
+    "name": "Event bus",
+    "category": "Cycle",
+    "alt": "An event bus publishes to six subscribers arranged around it. Search, Catalog, Billing, Shipping, Alerts and Archive each receive a copy.",
+    "keywords": "hub and spoke radial star fan out fanout pub sub publish subscribe architecture event driven messaging network"
   },
   {
     "slug": "llm-framework-architecture",
     "name": "LLM prompt comparison",
     "category": "Architecture",
-    "summary": "Try two prompts with the same model and test set.",
     "alt": "The same test set goes to a baseline prompt and a candidate prompt. Both use Model A. Their answers are compared.",
     "keywords": "llm framework architecture ai experiment language model dataset evaluation gen atomic"
+  },
+  {
+    "slug": "application-stack",
+    "name": "Application stack",
+    "category": "Grid",
+    "alt": "Web, mobile and API clients share an application layer above authentication, orders and search. A cache and a database form the bottom layer.",
+    "keywords": "architecture 3d three dimensional block diagram layers services software infrastructure stack grid"
+  },
+  {
+    "slug": "tournament-bracket",
+    "name": "Tournament bracket",
+    "category": "Grid",
+    "alt": "The Lynx beat the Owls, and the Comets beat the Orcas. The Comets then beat the Lynx in the final.",
+    "keywords": "sports game tree tournament knockout competition bracket playoffs grid map"
   },
   {
     "slug": "game-state-sequence",
     "name": "Game turn",
     "category": "Sequence",
-    "summary": "Trace a player action through a game session and Lua.",
     "alt": "The user starts a fight. The game session sets up state, runs Lua callbacks and updates the session at the end of the turn.",
     "keywords": "game state sequence lua session player self call",
     "source": "https://github.com/BigJk/end_of_eden/blob/bdfd8e319f654ebda836199853fbfbb2afd6558b/docs/diagrams/fight.d2"
   },
   {
+    "slug": "memory-allocation",
+    "name": "Memory allocation",
+    "category": "Grid",
+    "alt": "Nine allocations labeled A through I occupy a 32-block heap. The striped gaps mark ten free blocks.",
+    "keywords": "memory map allocator fragmentation blocks ram free heap contiguous spans fill pattern"
+  },
+  {
+    "slug": "golang-queue",
+    "name": "Go worker queue",
+    "category": "Architecture",
+    "alt": "Requests enter a task queue through a producer. A consumer retrieves stored tasks and dispatches them to workers.",
+    "keywords": "golang queue worker pool database architecture diagram system design",
+    "source": "https://github.com/golang-queue/queue/blob/14d8b998f26a728feed7bdd8acdf73d5cbc34ac4/images/flow-01.d2"
+  },
+  {
+    "slug": "feedback-loop",
+    "name": "Feedback loop",
+    "category": "Cycle",
+    "alt": "Four steps form a clockwise loop. Planning leads to building, testing and learning, then back to planning.",
+    "keywords": "iteration product development process flowchart animated arrows ring continuous improvement circular loop"
+  },
+  {
+    "slug": "stripe",
+    "name": "Cross-border payments",
+    "category": "Flowchart",
+    "alt": "A customer pays a US company. The companies exchange goods, services and royalties. Expenses branch from each company.",
+    "keywords": "stripe payments money commerce flowchart finance",
+    "source": "https://github.com/d2lang/d2-docs/blob/a8aa56218b8dd82cfe9cc60393cebc0dccfbba76/ci/examples/examples.txtar#L711"
+  },
+  {
+    "slug": "terraform-resources",
+    "name": "Terraform resources",
+    "category": "Infrastructure",
+    "alt": "The dbt Cloud resource map links projects to environments, environments to jobs, and jobs to notifications and webhooks.",
+    "keywords": "dbt cloud project jobs environments",
+    "source": "https://github.com/dbt-labs/terraform-provider-dbtcloud/blob/64d953f5643d221263cb10e065439114cab8c73b/terraform_resources.d2"
+  },
+  {
     "slug": "udp-tunnel",
     "name": "UDP tunnel",
     "category": "Sequence",
-    "summary": "Trace the request and reply across four servers.",
     "alt": "A local server opens an SSH session. A packet crosses the SSH and local servers to the backend. Its reply returns along the reverse path.",
     "keywords": "ssh network packet tunnel login server messages",
     "source": "https://github.com/Crtrpt/Twinkle/blob/8e1ab8a5efd3fc1afee69ab5b9ce4da8017435f0/flow_udp_tunnel.d2"
@@ -108,18 +191,8 @@
     "slug": "bank-securities",
     "name": "Bank systems",
     "category": "Architecture",
-    "summary": "Track data exchanged between departments.",
     "alt": "Applications are grouped by department. Labeled links show which systems exchange data across business units.",
     "keywords": "bank securities dependencies services data map architecture diagram",
     "source": "https://github.com/judepayne/dictim.cookbook/blob/1ed5477a1674c66ea8fed221e83379bdc23cd8ec/samples/in.d2"
-  },
-  {
-    "slug": "stripe",
-    "name": "Cross-border payments",
-    "category": "Flowchart",
-    "summary": "Follow money and goods between two companies.",
-    "alt": "A customer pays a US company. The companies exchange goods, services and royalties. Expenses branch from each company.",
-    "keywords": "stripe payments money commerce flowchart finance",
-    "source": "https://github.com/d2lang/d2-docs/blob/a8aa56218b8dd82cfe9cc60393cebc0dccfbba76/ci/examples/examples.txtar#L711"
   }
 ]

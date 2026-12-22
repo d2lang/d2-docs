@@ -8,7 +8,6 @@
   --tint: var(--blue-050);
   --blue: var(--blue-600);
   --selected: var(--steel-900);
-  --shadow: 0 8px 24px #223b860d;
   color: var(--ink);
   margin: 1.75rem auto 2rem;
   max-width: 1180px;
@@ -22,21 +21,16 @@
     --tint: #223258;
     --blue: var(--blue-300);
     --selected: var(--blue-600);
-    --shadow: none;
   }
 
   h1 {
-    font-size: clamp(2rem, 4.3vw, 3rem);
+    font-size: clamp(2rem, 4.3vw, 2.55rem);
     letter-spacing: -0.04em;
     line-height: 1.08;
-    margin: 0 0 0.6rem;
+    margin: 0;
     text-wrap: balance;
   }
 
-  p {
-    margin: 0;
-    color: var(--muted);
-  }
   a,
   button {
     color: inherit;
@@ -52,7 +46,7 @@
     cursor: pointer;
     padding: 0;
   }
-  :is(button, a, input, summary, [tabindex]):focus-visible {
+  :is(button, a, input, [tabindex]):focus-visible {
     outline: 3px solid var(--blue);
     outline-offset: 3px;
   }
@@ -67,30 +61,21 @@
 
 .intro,
 .tools,
-.meta,
-.paneHeader,
-.actions,
 .trail,
-.viewerControls,
-.embed > div {
+.paneHeader,
+.viewerControls {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem;
 }
-
 .intro {
-  align-items: end;
   flex-wrap: wrap;
-
-  p {
-    font-size: 1.15rem;
-  }
 }
 
 .search {
   position: relative;
-  width: min(100%, 20rem);
+  width: min(100%, 17rem);
   flex-shrink: 0;
   svg {
     position: absolute;
@@ -129,7 +114,7 @@
   select {
     display: none;
   }
-  margin: 1.85rem 0 1.25rem;
+  margin: 1.25rem 0 1rem;
   color: var(--muted);
   span {
     white-space: nowrap;
@@ -163,100 +148,48 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   list-style: none;
-  gap: 1.5rem;
+  gap: 1.35rem;
   padding: 0;
-  margin: 1.4rem 0;
+  margin: 0;
 }
 .grid .card {
   margin: 0;
-  position: relative;
   border: 1px solid var(--outline);
-  border-radius: 0.9rem;
+  border-radius: 0.8rem;
   background: var(--surface);
-  box-shadow: 0 2px 5px #162a5505;
+
+  a {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    transition: none;
+    border-radius: inherit;
+  }
   &:hover,
   &:focus-within {
-    border-color: var(--blue-400);
-    box-shadow: var(--shadow);
-    h2 a {
-      color: var(--blue);
-    }
+    border-color: var(--blue);
+    box-shadow: 0 0 0 1px var(--blue);
+    color: var(--blue);
   }
-  &:focus-within {
-    outline: 2px solid var(--blue);
-    outline-offset: 3px;
+  h2 {
+    margin: 0;
+    font-size: 1.16rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: inherit;
+    padding: 0.85rem 1rem;
   }
 }
 .thumbnail {
-  height: 13rem;
+  height: 13.5rem;
   padding: 1rem;
   background: #fff;
   border-bottom: 1px solid var(--outline);
-  border-radius: 0.9rem 0.9rem 0 0;
+  border-radius: 0.75rem 0.75rem 0 0;
   img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-  }
-}
-.caption {
-  padding: 1rem 1.2rem 1.3rem;
-  h2 {
-    margin: 0 0 0.28rem;
-    font-size: 1.43rem;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-    a {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      justify-content: space-between;
-      &:after {
-        content: "";
-        position: absolute;
-        inset: 0;
-      }
-      &:focus-visible {
-        outline: none;
-      }
-    }
-    svg {
-      color: var(--blue);
-    }
-  }
-  p {
-    font-size: 1.01rem;
-    line-height: 1.38;
-  }
-}
-.meta {
-  font-weight: 600;
-  font-size: 0.88rem;
-  color: var(--muted);
-  margin: 0 0 0.55rem;
-  span:first-child {
-    display: flex;
-    align-items: center;
-    gap: 0.43rem;
-  }
-  span:first-child::before {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 2px;
-    background: var(--dot, #5076ea);
-  }
-  [data-topic="Sequence"] {
-    --dot: #9a71e9;
-  }
-  [data-topic="Infrastructure"] {
-    --dot: #e78441;
-  }
-  [data-topic="Database"] {
-    --dot: #1fad89;
-  }
-  [data-topic="Flowchart"] {
-    --dot: #ddab2b;
   }
 }
 .empty {
@@ -265,107 +198,66 @@
   text-align: center;
   border-radius: 0.8rem;
   h2 {
-    margin: 0 0 0.5rem;
-  }
-  button {
-    margin-top: 1rem;
+    margin: 0 0 1rem;
   }
 }
-.gallery .contribute {
-  text-align: center;
-  margin: 2.5rem auto 1rem;
-  a {
+.gallery button.primary,
+.detail .primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  color: white;
+  background: var(--blue-600);
+  border-radius: 0.5rem;
+  &:hover {
+    background: var(--blue-700);
+  }
+}
+.trail {
+  margin-bottom: 1.3rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+  a:first-child {
+    color: var(--blue);
+    font-weight: 600;
+  }
+}
+.trail a,
+.paneHeader a,
+.paneHeader button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  &:hover {
     color: var(--blue);
     text-decoration: underline;
   }
 }
-
-.detail {
-  margin-bottom: 1.75rem;
-  .summary {
-    font-size: 1.18rem;
-  }
-  ~ :is(h2, p) {
-    margin-left: max(0px, (100% - 1180px) / 2);
-    max-width: 76ch;
-    text-wrap: pretty;
-    a {
-      text-decoration: underline;
-      text-underline-offset: 0.16em;
-    }
-  }
-}
-.status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  clip-path: inset(50%);
-  overflow: hidden;
-}
-.trail {
-  justify-content: flex-start;
-  font-weight: 600;
-  margin-bottom: 1.45rem;
-  color: var(--muted);
-  > a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    color: var(--blue);
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-  span {
-    padding-left: 0.85rem;
-    border-left: 1px solid var(--outline);
-  }
-}
-
 .workspace {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  --height: clamp(24rem, 60vh, 42rem);
   border: 1px solid var(--outline);
-  border-radius: 0.9rem;
+  border-radius: 0.8rem;
   overflow: hidden;
-  box-shadow: var(--shadow);
-  margin-top: 1.6rem;
+  margin-top: 1.5rem;
   background: var(--surface);
 }
-.pair {
-  display: grid;
-  grid-template-columns: 42% 58%;
-  --height: clamp(22rem, 48vh, 33rem);
-  &[data-starter="true"] {
-    --height: clamp(19rem, 34vh, 22rem);
-  }
-}
 .paneHeader {
-  height: 3.25rem;
+  min-height: 3rem;
   padding: 0 1rem;
-  font-size: 0.95rem;
   background: var(--wash);
+  font-size: 0.95rem;
+  color: var(--blue);
   font-weight: 600;
   border-bottom: 1px solid var(--outline);
-  button,
-  span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
 }
 .source {
   min-width: 0;
   border-right: 1px solid var(--outline);
-  .paneHeader span:first-child {
-    font: 0.86rem var(--ifm-font-family-monospace);
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    display: block;
-  }
-  button {
-    color: var(--blue);
-    flex-shrink: 0;
-  }
 }
 .code {
   pre > span[aria-hidden] {
@@ -383,113 +275,22 @@
     padding: 1.35rem 1.1rem;
     overscroll-behavior-x: contain;
   }
-  &[data-changed="true"] pre > span:last-of-type {
-    background: var(--tint);
-    box-shadow: 0 0 0 3px var(--tint);
-  }
 }
-.diagram {
-  display: block;
-  cursor: zoom-in;
-  .paneHeader span {
-    color: var(--blue);
-  }
+.output {
+  position: relative;
   img {
     background: white;
     width: 100%;
     object-fit: contain;
     height: var(--height);
-    padding: 1.1rem;
-  }
-  &:hover .paneHeader span {
-    text-decoration: underline;
+    padding: 1rem;
   }
 }
-.actions {
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  padding: 0.95rem 1rem;
-  border-top: 1px solid var(--outline);
-  color: var(--muted);
-  a,
-  button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-weight: 600;
-    padding: 0.5rem 0.2rem;
-    &:hover {
-      color: var(--blue);
-    }
-  }
-  .edit {
-    background: var(--tint);
-    color: var(--blue);
-    padding: 0.6rem 0.9rem;
-    border-radius: 0.5rem;
-    &:hover {
-      box-shadow: inset 0 0 0 1px var(--blue-400);
-    }
-  }
-  .primary {
-    margin-left: auto;
-  }
-}
-.gallery .primary,
-.actions a.primary {
-  padding: 0.65rem 1.12rem;
-  font-weight: 600;
-  color: white;
-  background: var(--blue-600);
-  border-radius: 0.5rem;
-  &:hover {
-    background: var(--blue-700);
-    color: white;
-  }
-}
-
-.detail .embed {
-  margin: 1rem 0 0;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  box-shadow: none;
-  background: transparent;
-  color: var(--ink);
-  summary {
-    color: var(--blue);
-    font-weight: 600;
-    cursor: pointer;
-  }
-  p {
-    margin: 0.8rem 0;
-  }
-  a {
-    text-decoration: underline;
-  }
-  pre {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    margin: 0.8rem 0;
-    background: var(--wash);
-  }
-  div,
-  label,
-  button {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-  button {
-    color: var(--blue);
-    font-weight: 600;
-  }
-  input {
-    margin: 0;
-    width: 1rem;
-    height: 1rem;
-  }
+.enlarge::after {
+  content: "";
+  position: absolute;
+  inset: 3rem 0 0;
+  cursor: zoom-in;
 }
 .viewer {
   width: min(96vw, 1800px);
@@ -542,89 +343,35 @@
     max-width: none;
   }
 }
+
 @media (max-width: 1050px) {
   .gallery .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .tools {
-    align-items: flex-start;
-  }
-}
-@media (min-width: 901px) {
-  .pair[data-starter="true"] {
-    .code pre {
-      height: auto;
-      min-height: var(--height);
-    }
-    // Leave space for the new line so the undo button stays under the pointer.
-    .code[data-changed="false"] pre::after {
-      content: "";
-      display: block;
-      height: 1lh;
-    }
-    .diagram {
-      display: grid;
-      grid-template-rows: auto 1fr;
-    }
-    .diagram img {
-      contain: size;
-      height: 100%;
-    }
-  }
 }
 @media (max-width: 900px) {
   .workspace {
-    display: grid;
     grid-template-columns: 100%;
   }
-  .pair {
-    display: contents;
+  .output {
+    grid-row: 1;
   }
-  .actions {
-    grid-row: 2;
+  .output img {
+    height: clamp(14rem, 54vw, 22rem);
+    padding: 0.6rem;
   }
   .source {
-    grid-row: 3;
     border: 0;
     border-top: 1px solid var(--outline);
   }
-  .diagram {
-    grid-row: 1;
-  }
-  .diagram img {
-    height: clamp(13rem, 42vw, 20rem);
-    padding: 0.5rem;
-  }
   .code pre {
     height: auto;
-  }
-  .pair[data-starter="false"] .code pre {
-    max-height: 20rem !important;
-  }
-  .search {
-    width: 100%;
-  }
-}
-@media (max-width: 650px) {
-  .gallery,
-  .detail {
-    margin-top: 1rem;
-  }
-  .gallery .grid {
-    grid-template-columns: 100%;
-    gap: 1.1rem;
-  }
-  .intro p,
-  .detail .summary {
-    font-size: 1.03rem;
-    line-height: 1.42;
+    max-height: 25rem !important;
   }
   .tools {
-    margin: 0.75rem 0 0;
-    align-items: center;
     select {
       display: block;
-      padding: 0.45rem 0.7rem;
+      padding: 0.45rem 0.65rem;
       color: var(--ink);
       background: var(--wash);
       border-radius: 0.5rem;
@@ -636,39 +383,44 @@
   .filters {
     display: none;
   }
+}
+@media (max-width: 650px) {
+  .gallery,
+  .detail {
+    margin-top: 0.7rem;
+  }
   .gallery .grid {
-    margin-top: 1rem;
-  }
-  .trail {
-    margin-bottom: 1rem;
-  }
-  .workspace {
-    margin-top: 1.1rem;
+    grid-template-columns: 100%;
+    gap: 1rem;
   }
   .thumbnail {
     height: 11.5rem;
   }
-  .actions {
-    gap: 0.4rem 0.9rem;
-    padding: 0.75rem;
-    font-size: 0.96rem;
-    .primary {
-      width: 100%;
-      justify-content: center;
-    }
-    .edit {
-      margin-right: auto;
-      padding: 0.5rem 0.6rem;
-    }
+  .workspace {
+    margin-top: 1.1rem;
+  }
+  .search {
+    width: 100%;
+  }
+  .tools {
+    margin: 0.8rem 0 1rem;
+  }
+  .trail {
+    margin-bottom: 0.8rem;
+    gap: 0.4rem;
+    font-size: 0.9rem;
   }
   .paneHeader {
     padding: 0 0.75rem;
-    font-size: 0.9rem;
     gap: 0.45rem;
   }
   .code pre {
     font-size: 0.8rem;
     padding: 0.85rem;
+  }
+  .detail .primary {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.95rem;
   }
   .viewerControls {
     padding: 0 0.5rem;
@@ -676,15 +428,6 @@
     line-height: 1.2;
     button {
       flex-shrink: 0;
-    }
-  }
-}
-@media (max-width: 380px) {
-  .actions {
-    justify-content: center;
-    .edit {
-      width: 100%;
-      justify-content: center;
     }
   }
 }
