@@ -1,6 +1,6 @@
 ---
 title: Reverse proxy
-description: A proxy forwards a GET request from the client to the app and returns the app’s HTTP 200 response to the client.
+description: The proxy terminates TLS and routes /api to a load balancer, /static to an S3-backed cache, and /ws to a WebSocket service backed by Redis.
 image: /img/examples/cards/reverse-proxy.jpg
 hide_title: true
 hide_table_of_contents: true

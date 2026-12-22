@@ -5,10 +5,52 @@ vars: {
   }
 }
 
+layout: hierarchical
 direction: right
-source: "CSV file" {shape: page}
-source -> Validate
-Validate -> table: valid
-Validate -> errors: rejected
-table: Warehouse {shape: cylinder}
-errors: Errors {shape: page}
+
+source: Upload {
+  direction: down
+  csv: Orders.csv {shape: page}
+  csv -> Parse
+}
+
+validate: Validate rows {
+  direction: down
+  types: Check types
+  keys: Check IDs
+  valid: "Valid?" {shape: diamond}
+  types -> keys -> valid
+}
+
+load: Warehouse {
+  direction: right
+  stage: Staging {shape: cylinder}
+  orders: Orders {shape: cylinder}
+  stage -> Upsert -> orders
+}
+
+review: Rejected rows {
+  direction: right
+  errors: Errors.csv {shape: page}
+  errors -> Correct -> retry
+  retry: Reupload
+}
+
+source.Parse -> validate.types
+validate.valid -> load.stage: yes
+validate.valid -> review.errors: no
+review.retry -> source.Parse: fixed rows
+
+*.style: {
+  fill: "#FFE7D7"
+  stroke: "#E78E6F"
+}
+validate.style.fill: "#FFDEEA"
+load.style.fill: "#D7EBDD"
+load.style.stroke: "#70A98B"
+review.style.fill: "#FFE1DC"
+validate.valid.style.fill: "#FFF3AE"
+(** -> **)[*].style: {
+  font-size: 22
+  bold: true
+}

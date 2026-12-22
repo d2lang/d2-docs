@@ -1,6 +1,6 @@
 ---
-title: Worker pool
-description: An event queue feeds three workers in parallel. All three write to the same results store.
+title: Worker pools
+description: A dispatcher routes jobs from an API and scheduler to two priority workers or three batch workers. A collector stores files, updates Postgres and emits events.
 image: /img/examples/cards/worker-pool.jpg
 hide_title: true
 hide_table_of_contents: true

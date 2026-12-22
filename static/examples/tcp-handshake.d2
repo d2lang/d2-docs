@@ -1,4 +1,29 @@
-layout: sequence
-Client -> Server: SYN
-Server -> Client: SYN-ACK
-Client -> Server: ACK
+layout: sequence {
+  numbered: false
+  vertical-gap: 8
+}
+
+app: Client app
+local: Client TCP
+peer: Server TCP
+service: Server app
+
+app -> local: connect()
+
+handshake: Three-way handshake {
+  shape: edge-group
+  local -> peer: SYN seq=100
+  peer -> local: SYN-ACK seq=400 ack=101
+  local -> peer: ACK ack=401
+}
+
+local -> app: connected
+peer -> service: accept() returns
+
+transfer: First 32 bytes of data {
+  shape: edge-group
+  app -> local: write 32 bytes
+  local -> peer: DATA seq=101 len=32
+  peer -> local: ACK ack=133
+  peer -> service: read 32 bytes
+}

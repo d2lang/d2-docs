@@ -24,9 +24,9 @@
   {
     "slug": "api-keys",
     "name": "API key schema",
-    "topics": ["Database"],
-    "alt": "Each API key has a hash and an expiration time. Its user_id references the id of a user with a unique email address.",
-    "keywords": "Dark Mauve theme rendering SQL ERD entity relationship database tables foreign key authentication users tokens",
+    "topics": ["Database", "Large"],
+    "alt": "A grant links an API key to a scope. Each key belongs to a membership connecting a user to an organization.",
+    "keywords": "Dark Mauve theme rendering SQL ERD entity relationship database tables foreign key authentication users tokens ER diagram API keys access scopes grants organizations memberships permissions",
     "render": {
       "theme": 200,
       "background": "#1e1e2e"
@@ -55,10 +55,10 @@
   },
   {
     "slug": "worker-pool",
-    "name": "Worker pool",
-    "topics": ["Architecture"],
-    "alt": "An event queue feeds three workers in parallel. All three write to the same results store.",
-    "keywords": "sketch hand drawn Grape Soda theme rendering job processing fan out concurrency parallelism wildcard glob queue",
+    "name": "Worker pools",
+    "topics": ["Architecture", "Large"],
+    "alt": "A dispatcher routes jobs from an API and scheduler to two priority workers or three batch workers. A collector stores files, updates Postgres and emits events.",
+    "keywords": "sketch hand drawn Grape Soda theme rendering job processing fan out concurrency parallelism wildcard glob queue dispatcher priority batch results postgres workers",
     "render": {
       "theme": 6,
       "sketch": true
@@ -96,9 +96,9 @@
   {
     "slug": "process-tree",
     "name": "Linux process tree",
-    "topics": ["Hierarchy", "Infrastructure"],
-    "alt": "Systemd starts nginx and Postgres. Nginx starts two workers. Postgres starts a checkpointer and a WAL writer.",
-    "keywords": "terminal theme rendering systemd processes hierarchical server postgres nginx parent child",
+    "topics": ["Hierarchy", "Infrastructure", "Large"],
+    "alt": "Under systemd, supervisord runs nginx and Gunicorn with two workers each. Postgres starts its writers, autovacuum processes and checkpointer.",
+    "keywords": "terminal theme rendering systemd processes hierarchical server postgres nginx parent child supervisord python gunicorn autovacuum background workers",
     "render": {
       "theme": 300
     }
@@ -129,9 +129,9 @@
   {
     "slug": "tcp-handshake",
     "name": "TCP handshake",
-    "topics": ["Sequence"],
-    "alt": "The client sends SYN, the server replies with SYN-ACK, and the client finishes the TCP handshake with ACK.",
-    "keywords": "ascii rendering plain text network connection protocol three way client server",
+    "topics": ["Sequence", "Large"],
+    "alt": "The two TCP stacks complete a three-way handshake. The client sends 32 bytes starting at sequence number 101. The server replies with ACK 133.",
+    "keywords": "ascii rendering plain text network connection protocol three way client server sockets packets sequence number transfer acknowledgement",
     "render": {
       "ascii": true
     }
@@ -182,9 +182,9 @@
   {
     "slug": "csv-import",
     "name": "CSV import",
-    "topics": ["Flowchart", "Database"],
-    "alt": "A validator checks the rows in a CSV file. Valid rows go to the warehouse and rejected rows go to an error file.",
-    "keywords": "sketch hand drawn Shirley Temple theme rendering data pipeline warehouse ETL validation errors",
+    "topics": ["Flowchart", "Database", "Large"],
+    "alt": "Valid rows pass type and ID checks and enter a staging table before an upsert into Orders. Rejected rows go to Errors.csv for correction and reupload.",
+    "keywords": "sketch hand drawn Shirley Temple theme rendering data pipeline warehouse ETL validation errors orders corrections upsert rejected rows recovery",
     "render": {
       "theme": 102,
       "sketch": true
@@ -230,9 +230,9 @@
   {
     "slug": "reverse-proxy",
     "name": "Reverse proxy",
-    "topics": ["Architecture", "Infrastructure"],
-    "alt": "A proxy forwards a GET request from the client to the app and returns the app’s HTTP 200 response to the client.",
-    "keywords": "ascii rendering plain text GET HTTP server request response network",
+    "topics": ["Architecture", "Infrastructure", "Large"],
+    "alt": "The proxy terminates TLS and routes /api to a load balancer, /static to an S3-backed cache, and /ws to a WebSocket service backed by Redis.",
+    "keywords": "ascii rendering plain text GET HTTP server request response network load balancer routing application servers API websocket cache S3 storage redis TLS backend",
     "render": {
       "ascii": true
     }

@@ -1,6 +1,6 @@
 ---
 title: API key schema
-description: Each API key has a hash and an expiration time. Its user_id references the id of a user with a unique email address.
+description: A grant links an API key to a scope. Each key belongs to a membership connecting a user to an organization.
 image: /img/examples/cards/api-keys.jpg
 hide_title: true
 hide_table_of_contents: true

@@ -1,6 +1,6 @@
 ---
 title: CSV import
-description: A validator checks the rows in a CSV file. Valid rows go to the warehouse and rejected rows go to an error file.
+description: Valid rows pass type and ID checks and enter a staging table before an upsert into Orders. Rejected rows go to Errors.csv for correction and reupload.
 image: /img/examples/cards/csv-import.jpg
 hide_title: true
 hide_table_of_contents: true

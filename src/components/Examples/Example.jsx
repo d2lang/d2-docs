@@ -5,7 +5,7 @@ import useIsBrowser from "@docusaurus/useIsBrowser";
 import CodeBlock from "@theme/CodeBlock";
 import playgroundURL from "@site/src/playground.cjs";
 import { examples } from "./model.cjs";
-import Ascii, { asciiText } from "./Ascii";
+import { asciiText } from "./Ascii";
 import Icon from "./Icon";
 import Viewer from "./Viewer";
 import styles from "./styles.module.scss";
@@ -45,6 +45,7 @@ export default function Example({ source }) {
   } = examples.find((item) => metadata.id === `examples/${item.slug}`);
   const play = useMemo(() => playgroundURL(source, "tala", render), [source, render]);
   const text = render?.ascii ? asciiText(slug) : null;
+  const src = render?.ascii ? `/examples/ascii/${slug}.txt` : `/img/examples/${slug}.svg`;
   return (
     <div className={styles.detail} style={{ "--diagram-bg": render?.background }}>
       <div className={styles.trail}>
@@ -93,23 +94,9 @@ export default function Example({ source }) {
             </CodeBlock>
           </div>
         </div>
-        {render?.ascii ? (
-          <div className={styles.output}>
-            <div className={styles.paneHeader}>
-              <a
-                href={`/examples/ascii/${slug}.txt`}
-                download={`${slug}.txt`}
-                aria-label="Download ASCII output as TXT"
-              >
-                <Icon name="download" /> TXT
-              </a>
-              {ready && <Copy text={text} label="Copy ASCII output" />}
-            </div>
-            <Ascii text={text} alt={alt} />
-          </div>
-        ) : (
-          <Viewer slug={slug} src={`/img/examples/${slug}.svg`} name={name} alt={alt} />
-        )}
+        <Viewer slug={slug} src={src} name={name} alt={alt} text={text}>
+          {ready && text && <Copy text={text} label="Copy ASCII output" />}
+        </Viewer>
       </div>
     </div>
   );

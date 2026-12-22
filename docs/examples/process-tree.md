@@ -1,6 +1,6 @@
 ---
 title: Linux process tree
-description: Systemd starts nginx and Postgres. Nginx starts two workers. Postgres starts a checkpointer and a WAL writer.
+description: Under systemd, supervisord runs nginx and Gunicorn with two workers each. Postgres starts its writers, autovacuum processes and checkpointer.
 image: /img/examples/cards/process-tree.jpg
 hide_title: true
 hide_table_of_contents: true

@@ -102,7 +102,10 @@ export default function Gallery() {
         </span>
       </div>
       {visible.length ? (
-        <ul className={styles.grid} data-large={selectedTopic === "Large"}>
+        <ul
+          className={styles.grid}
+          data-large={visible.every((item) => item.topics.includes("Large"))}
+        >
           {visible.map((item) => (
             <Card item={item} key={item.slug} />
           ))}

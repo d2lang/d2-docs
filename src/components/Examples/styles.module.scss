@@ -216,7 +216,9 @@
     font-family: ui-monospace, Menlo, Consolas, monospace;
     font-variant-ligatures: none;
     // Fit both axes using a character width of about 0.6em.
-    font-size: min(1.6rem, calc(155cqw / var(--columns)), calc(85cqh / var(--rows)));
+    font-size: calc(
+      var(--zoom, 1) * min(1.6rem, 155cqw / var(--columns), 85cqh / var(--rows))
+    );
     line-height: 1.12;
     letter-spacing: normal;
     overflow: visible;
@@ -372,6 +374,16 @@
   overflow: auto;
   height: calc(100% - 3.5rem);
   overscroll-behavior: contain;
+  .ascii {
+    // Let the drawing size itself against the viewport and scroll as text.
+    display: contents;
+    pre {
+      flex: none;
+      margin: auto;
+      width: max-content;
+      max-width: none;
+    }
+  }
   img {
     flex: none;
     margin: auto;

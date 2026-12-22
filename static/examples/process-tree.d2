@@ -4,17 +4,49 @@ vars: {
   }
 }
 
-direction: down
+layout: hierarchical
+
 init: systemd
-http: HTTP {
+
+web: Web tier {
+  direction: right
   layout: hierarchical
-  nginx -> "Worker 1"
-  nginx -> "Worker 2"
+  supervisor: supervisord
+  http: HTTP {
+    direction: down
+    layout: hierarchical
+    nginx -> "Worker 1"
+    nginx -> "Worker 2"
+  }
+  app: Python {
+    direction: down
+    layout: hierarchical
+    gunicorn -> "Worker 1"
+    gunicorn -> "Worker 2"
+  }
+  supervisor -> http.nginx
+  supervisor -> app.gunicorn
 }
-db: Database {
+
+db: PostgreSQL {
+  direction: right
   layout: hierarchical
   postgres -> Checkpointer
-  postgres -> "WAL writer"
+  io: Writers {
+    direction: down
+    wal: WAL writer
+    bg: Background writer
+  }
+  vacuum: Autovacuum {
+    direction: down
+    Launcher
+    Worker
+  }
+  postgres -> io.wal
+  postgres -> io.bg
+  postgres -> vacuum.Launcher
+  postgres -> vacuum.Worker
 }
-init -> http.nginx
+
+init -> web.supervisor
 init -> db.postgres

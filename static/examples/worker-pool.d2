@@ -5,13 +5,50 @@ vars: {
   }
 }
 
+layout: hierarchical
 direction: right
-events: Events {shape: queue}
-pool: Worker pool {
-  w1: Worker 1
-  w2: Worker 2
-  w3: Worker 3
+
+intake: Job submission {
+  direction: right
+  API -> Dispatcher
+  Scheduler -> Dispatcher
 }
-events -> pool.*
-pool.* -> results
-results: Results {shape: cylinder}
+
+pools: Worker pools {
+  batch: Batch jobs {
+    direction: right
+    jobs: Batch {shape: queue}
+    w1: Worker 1
+    w2: Worker 2
+    w3: Worker 3
+    jobs -> w*
+  }
+  fast: Priority jobs {
+    direction: right
+    jobs: Priority {shape: queue}
+    w1: Worker 4
+    w2: Worker 5
+    jobs -> w*
+  }
+}
+
+output: Results {
+  direction: right
+  Collector -> files
+  Collector -> state
+  Collector -> events
+  files: Object store {shape: cylinder}
+  state: Postgres {shape: cylinder}
+  events: Events {shape: queue}
+}
+
+intake.Dispatcher -> pools.*.jobs
+pools.*.w* -> output.Collector
+
+*.label.near: top-center
+pools.*.label.near: top-center
+
+intake.style.fill: "#D7C6FF"
+output.style.fill: "#D7C6FF"
+output.Collector.style.fill: "#F6E2A9"
+intake.Dispatcher.style.fill: "#F6E2A9"

@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import Ascii from "./Ascii";
 import Icon from "./Icon";
 import styles from "./styles.module.scss";
 
@@ -8,11 +9,12 @@ function centerFraction(scroll, visible, total) {
   return Math.abs(center - total / 2) < 1 ? 0.5 : center / total;
 }
 
-export default function Viewer({ slug, src, alt, name }) {
+export default function Viewer({ slug, src, alt, name, text, children }) {
+  const format = text ? "TXT" : "SVG";
   const dialog = useRef(null);
   const viewport = useRef(null);
   const diagram = useRef(null);
-  const [zoom, setZoom] = useState(1);
+  const [zoom, setZoom] = useState(null);
 
   function open(event) {
     if (
@@ -33,7 +35,7 @@ export default function Viewer({ slug, src, alt, name }) {
     const x = centerFraction(el.scrollLeft, el.clientWidth, el.scrollWidth);
     const y = centerFraction(el.scrollTop, el.clientHeight, el.scrollHeight);
     const image = diagram.current;
-    if (image.naturalHeight) {
+    if (image?.naturalHeight) {
       el.style.setProperty("--aspect", image.naturalWidth / image.naturalHeight);
     }
     setZoom(next);
@@ -47,19 +49,30 @@ export default function Viewer({ slug, src, alt, name }) {
     <>
       <div className={styles.output}>
         <div className={styles.paneHeader}>
-          <a href={src} download={`${slug}.svg`} aria-label="Download SVG">
-            <Icon name="download" /> SVG
+          <a
+            href={src}
+            download={`${slug}.${format.toLowerCase()}`}
+            aria-label={text ? "Download ASCII output as TXT" : "Download SVG"}
+          >
+            <Icon name="download" /> {format}
           </a>
-          <a href={src} onClick={open} aria-haspopup="dialog" className={styles.enlarge}>
+          {children}
+          <a
+            href={src}
+            onClick={open}
+            aria-haspopup="dialog"
+            className={text ? undefined : styles.enlarge}
+          >
             <Icon name="expand" /> Enlarge
           </a>
         </div>
-        <img src={src} alt={alt} />
+        {text ? <Ascii text={text} alt={alt} /> : <img src={src} alt={alt} />}
       </div>
       <dialog
         ref={dialog}
         aria-label={name}
         className={styles.viewer}
+        onClose={() => setZoom(null)}
         onClick={(event) => {
           if (event.target === dialog.current) dialog.current.close();
         }}
@@ -75,7 +88,7 @@ export default function Viewer({ slug, src, alt, name }) {
             <Icon name="minus" />
           </button>
           <button type="button" onClick={() => scale(1)} aria-label="Fit diagram">
-            {zoom === 1 ? "Fit" : `${zoom}×`}
+            {zoom <= 1 ? "Fit" : `${zoom}×`}
           </button>
           <button
             type="button"
@@ -92,11 +105,17 @@ export default function Viewer({ slug, src, alt, name }) {
         <div
           ref={viewport}
           className={styles.viewport}
+          style={{ "--zoom": zoom }}
           role="region"
           tabIndex={0}
           aria-label="Diagram"
         >
-          <img ref={diagram} src={src} alt={alt} style={{ "--zoom": zoom }} />
+          {zoom &&
+            (text ? (
+              <Ascii text={text} alt={alt} />
+            ) : (
+              <img ref={diagram} src={src} alt={alt} />
+            ))}
         </div>
       </dialog>
     </>
