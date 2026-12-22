@@ -345,6 +345,9 @@
 }
 
 @media (max-width: 1050px) {
+  .filters button {
+    padding-inline: 0.55rem;
+  }
   .gallery .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

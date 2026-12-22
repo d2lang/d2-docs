@@ -10,8 +10,9 @@ source free of layout engine settings.
 1. Put a standalone, formatted D2 file in `static/examples/<slug>.d2`.
    Use a short, descriptive slug with hyphens. Keep it stable so links to
    the page and downloads continue to work.
-2. Add the slug, name, category, alternative text and search keywords to
-   `static/examples/manifest.json`. The array sets the gallery order.
+2. Add the slug, name, topics, alternative text and search keywords to
+   `static/examples/manifest.json`. List the examples in gallery order.
+   Each example appears under every filter in its `topics` array.
    Describe the content of the diagram in the alternative text. The SVG
    uses it as its accessible description.
 3. Copy [job-queue.md](../../docs/examples/job-queue.md) to
@@ -27,8 +28,9 @@ source free of layout engine settings.
 ## Render and check
 
 Use a D2 build with TALA and SVG title and description support on your
-`PATH`. Bundling icons for the AWS Lambda and Go examples needs network
-access. From the repository root, render selected examples or the full set.
+`PATH`. Bundling the icons for AWS Lambda, the Go worker queue and the
+release bot needs network access. From the repository root, render selected
+examples or the full set.
 
 ```sh
 ci/examples/examples.sh job-queue orders-erd
@@ -45,3 +47,7 @@ Check the thumbnail on `/examples/overview/` and the enlarged diagram at
 phone width. The source on the page, in the D2 download, on the clipboard,
 in the Playground and in `/examples/<slug>.md` should agree. Old links
 ending in `#example-<slug>` should still open the corresponding example.
+
+The old Stripe image shows a different diagram from the webhook example.
+Keep its redirect pointed at the archived SVG so existing embeds still
+show the original content.

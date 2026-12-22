@@ -14,9 +14,10 @@ function words(text) {
   );
 }
 
-function matches(example, query) {
-  const { name, category, alt, keywords } = example;
-  const terms = words([name, category, alt, keywords, "diagram"].join(" "));
+function matches(example, query, topic = "All") {
+  if (topic !== "All" && !example.topics.includes(topic)) return false;
+  const { name, topics, alt, keywords } = example;
+  const terms = words([name, ...topics, alt, keywords, "diagram"].join(" "));
   return words(query).every((word) =>
     terms.some(
       (term) =>

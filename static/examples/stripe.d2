@@ -1,110 +1,26 @@
-👤 Customer -> US Company: '$'
-Customer action: |md
-  *Customers buy iPhone cases\
-  from the US company*
-| {
-  near: 👤 Customer
+layout: sequence {numbered: tinted}
+Stripe
+Webhook
+Inbox
+
+Stripe -> Webhook: Payment event
+Webhook -> Webhook: Verify signature
+Webhook -> Inbox: Insert if new
+Inbox -> Webhook: Stored {style.stroke-dash: 3}
+Webhook -> Stripe: 200 OK {style.stroke-dash: 3}
+
+Stripe.style: {
+  fill: "#5640CF"
+  stroke: "#5640CF"
+  font-color: white
 }
-
-US Company -> Hong Kong Company: Royalties + price\n of cases
-Hong Kong Company -> US Company: Cases, services,\n and IP
-US and HK action: |md
-  *US company buys cases, services,\
-  and IP from Hong Kong company*
-| {
-  near: Income (US)
+Webhook.style: {
+  fill: "#D8F6EC"
+  stroke: "#269772"
+  font-color: "#124E45"
 }
-
-US Company -> Expenses (US): '$'
-US Company -> Income (US): '$'
-Income (US) -> Tax (US): '$'
-Income action: |md
-  *US Company pays\
-  taxes on US income*
-| {
-  near: Income (US)
-}
-
-Hong Kong Company -> Expenses (HK): '$'
-Hong Kong Company -> Wages: '$'
-Hong Kong Company -> Income (Hong Kong): '$'
-Income (Hong Kong) -> Tax (Hong Kong): '$'
-
-style: {
-  fill: "#F6F9FC"
-  stroke: "#CBD6E0"
-  stroke-width: 2
-  border-radius: 12
-}
-
-US Company: {
-  style.fill: "#fff"
-  style.stroke-width: 0
-  style.border-radius: 6
-  style.shadow: true
-  style.font-color: "#6772E5"
-}
-
-Hong Kong Company: {
-  style.fill: "#fff"
-  style.stroke-width: 0
-  style.border-radius: 6
-  style.shadow: true
-  style.font-color: "#6772E5"
-}
-
-👤 Customer: {
-  style.fill: "#E6EBF1"
-  style.stroke-width: 0
-  style.border-radius: 20
-  style.font-color: "#525F7F"
-}
-
-Expenses (US): {
-  style.fill: "#FFE0F5"
-  style.stroke-width: 0
-  style.border-radius: 20
-  style.font-color: "#7939A8"
-}
-
-Wages: {
-  style.fill: "#FFE0F5"
-  style.stroke-width: 0
-  style.border-radius: 20
-  style.font-color: "#7939A8"
-}
-
-Expenses (HK): {
-  style.fill: "#FFE0F5"
-  style.stroke-width: 0
-  style.border-radius: 20
-  style.font-color: "#7939A8"
-}
-
-Income (Hong Kong): {
-  style.fill: "#FFF9C9"
-  style.stroke-width: 0
-  style.border-radius: 20
-  style.font-color: "#9D341E"
-}
-
-Income (US): {
-  style.fill: "#FFF9C9"
-  style.stroke-width: 0
-  style.border-radius: 20
-  style.font-color: "#9D341E"
-}
-
-Tax (US): {
-  style.fill: "#FFE7CB"
-  style.stroke-width: 0
-  style.border-radius: 20
-  style.font-color: "#9E2146"
-}
-
-Tax (Hong Kong): {
-  style.fill: "#FFE7CB"
-  style.stroke-width: 0
-  style.border-radius: 20
-  style.font-color: "#9E2146"
+Inbox.style: {
+  fill: "#D9E7FD"
+  stroke: "#779DE8"
+  font-color: "#273B6A"
 }

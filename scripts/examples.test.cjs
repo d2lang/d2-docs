@@ -38,6 +38,8 @@ test("the gallery, docs, downloads and rendered diagrams agree", () => {
   const images = [];
   for (const example of examples) {
     const { slug, name } = example;
+    assert.ok(Array.isArray(example.topics) && example.topics.length, slug);
+    assert.equal(new Set(example.topics).size, example.topics.length, slug);
     assert.match(slug, /^[a-z0-9]+(-[a-z0-9]+)*$/);
     assert.ok(
       index.includes(`[${name}](https://d2lang.com/examples/${slug}/)`),
@@ -92,6 +94,16 @@ test("old gallery titles and fragment links still find the same projects", () =>
   assert.equal(fromFragment("#something-else"), undefined);
 });
 
+test("the original Stripe embed still serves its archived diagram", () => {
+  const { redirects } = JSON.parse(read("vercel.json"));
+  const original = redirects.find(
+    ({ source }) => source === "/img/examples/example-stripe-tala-tala.svg2",
+  );
+  assert.equal(original.destination, "/img/examples/legacy/stripe.svg");
+  assert.match(read("static" + original.destination), /<svg\b/);
+  assert.ok(read("static/examples/NOTICE.txt").includes(original.destination));
+});
+
 test("filter by task, including acronyms, plurals and punctuation", () => {
   for (const [query, slug] of [
     ["ER diagram", "orders-erd"],
@@ -102,10 +114,17 @@ test("filter by task, including acronyms, plurals and punctuation", () => {
     ["AWS Lambda", "lambda-infra"],
     ["sequence diagrams", "checkout-sequence"],
     ["Go queue", "golang-queue"],
-    ["grid map", "subway-map"],
-    ["cycles", "circle-of-fifths"],
-    ["ports", "audio-mixer"],
-    ["state machine", "playback-states"],
+    ["grid map", "feature-flags"],
+    ["cycles", "replication-rings"],
+    ["ports", "service-ports"],
+    ["state machine", "circuit-breaker"],
+    ["hierarchy", "component-tree"],
+    ["hierarchical", "ci-pipeline"],
+    ["package dependencies", "package-dependencies"],
+    ["UML class", "storage-interface"],
+    ["webhook", "stripe"],
+    ["k8s", "kubernetes-service"],
+    ["sql query", "query-plan"],
     ["3D", "canary-deployment"],
     ["git graph", "git-branches"],
   ]) {
@@ -116,4 +135,12 @@ test("filter by task, including acronyms, plurals and punctuation", () => {
   }
   assert.ok(examples.every((item) => matches(item, "")));
   assert.ok(!examples.some((item) => matches(item, "no such example")));
+});
+
+test("combine a topic with search across examples in multiple topics", () => {
+  const plan = examples.find((item) => item.slug === "query-plan");
+  assert.ok(matches(plan, "SQL", "Hierarchy"));
+  assert.ok(matches(plan, "hierarchical", "Database"));
+  assert.ok(!matches(plan, "SQL", "Sequence"));
+  assert.ok(!matches(plan, "kafka", "Hierarchy"));
 });

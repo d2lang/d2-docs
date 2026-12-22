@@ -1,0 +1,42 @@
+direction: right
+service: API {
+  http: ":8080" {shape: port {side: left}}
+  metrics: ":9090" {shape: port {side: left}}
+  sql: SQL {shape: port {side: right}}
+  events: AMQP {shape: port {side: right}}
+}
+Gateway -> service.http
+Prometheus -> service.metrics
+service.sql -> Postgres
+service.events -> RabbitMQ
+
+Postgres.shape: cylinder
+RabbitMQ.shape: queue
+*.style: {
+  fill: "#E9ECFF"
+  stroke: "#8290D7"
+  font-color: "#293568"
+  border-radius: 11
+  bold: true
+}
+service.style: {
+  fill: "#21264D"
+  stroke: "#21264D"
+  font-color: white
+}
+service.*.style: {
+  font-color: white
+  stroke: white
+}
+RabbitMQ.style: {
+  fill: "#FFE8CB"
+  stroke: "#DD8F44"
+  font-color: "#863D09"
+}
+Postgres.style: {
+  fill: "#BDEEDF"
+  stroke: "#269C82"
+  font-color: "#0B5749"
+}
+(service.sql -> Postgres)[0].style.stroke: "#269C82"
+(service.events -> RabbitMQ)[0].style.stroke: "#DD8F44"

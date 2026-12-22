@@ -1,6 +1,6 @@
 ---
-title: Cross-border payments
-description: A customer pays a US company. The companies exchange goods, services and royalties. Expenses branch from each company.
+title: Stripe webhook
+description: The webhook verifies the signature on a Stripe payment event, saves the event if it is new and replies with 200 OK.
 image: /img/examples/cards/stripe.jpg
 hide_title: true
 hide_table_of_contents: true

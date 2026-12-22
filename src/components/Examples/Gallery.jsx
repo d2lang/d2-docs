@@ -5,8 +5,7 @@ import Icon from "./Icon";
 import { examples, fromFragment, matches } from "./model.cjs";
 import styles from "./styles.module.scss";
 
-const topics = [...new Set(examples.map(({ category }) => category))];
-const filters = ["All", ...topics];
+const filters = ["All", ...new Set(examples.flatMap((item) => item.topics))];
 
 function Card({ item: { slug, name, alt } }) {
   return (
@@ -26,7 +25,8 @@ export default function Gallery() {
   const location = useLocation();
   const ready = useIsBrowser();
   const params = new URLSearchParams(ready ? location.search : "");
-  const category = filters.find((f) => f.toLowerCase() === params.get("topic")) || "All";
+  const selectedTopic =
+    filters.find((f) => f.toLowerCase() === params.get("topic")) || "All";
   const query = params.get("q") || "";
 
   // Docusaurus forwards the fragment from legacy gallery links to this page.
@@ -44,9 +44,7 @@ export default function Gallery() {
     history.replace({ pathname: location.pathname, search: next.toString() });
   }
 
-  const visible = examples.filter(
-    (item) => (category === "All" || category === item.category) && matches(item, query)
-  );
+  const visible = examples.filter((item) => matches(item, query, selectedTopic));
 
   return (
     <div className={styles.gallery} data-ready={ready}>
@@ -59,7 +57,7 @@ export default function Gallery() {
             aria-label="Search examples"
             placeholder="Search examples"
             value={query}
-            onChange={(event) => filter(category, event.target.value)}
+            onChange={(event) => filter(selectedTopic, event.target.value)}
           />
         </label>
       </div>
@@ -69,7 +67,7 @@ export default function Gallery() {
             <button
               key={name}
               type="button"
-              aria-pressed={name === category}
+              aria-pressed={name === selectedTopic}
               onClick={() => filter(name, query)}
             >
               {name}
@@ -78,7 +76,7 @@ export default function Gallery() {
         </div>
         <select
           aria-label="Filter examples"
-          value={category}
+          value={selectedTopic}
           onChange={(e) => filter(e.target.value, query)}
         >
           {filters.map((name) => (

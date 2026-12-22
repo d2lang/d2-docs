@@ -1,5 +1,5 @@
 ---
-title: Game turn
+title: Lua game callbacks
 description: The user starts a fight. The game session sets up state, runs Lua callbacks and updates the session at the end of the turn.
 image: /img/examples/cards/game-state-sequence.jpg
 hide_title: true

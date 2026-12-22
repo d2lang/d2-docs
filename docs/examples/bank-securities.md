@@ -1,5 +1,5 @@
 ---
-title: Bank systems
+title: Bank application dependencies
 description: Applications are grouped by department. Labeled links show which systems exchange data across business units.
 image: /img/examples/cards/bank-securities.jpg
 hide_title: true

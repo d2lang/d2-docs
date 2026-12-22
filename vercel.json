@@ -12,7 +12,7 @@
     },
     {
       "source": "/img/examples/example-stripe-tala-tala.svg2",
-      "destination": "/img/examples/stripe.svg",
+      "destination": "/img/examples/legacy/stripe.svg",
       "permanent": true
     },
     {
