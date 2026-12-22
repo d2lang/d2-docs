@@ -36,8 +36,9 @@ test("the gallery, docs, downloads and rendered diagrams agree", () => {
   );
   const notices = read("static/examples/NOTICE.txt");
   const images = [];
+  const drawings = [];
   for (const example of examples) {
-    const { slug, name } = example;
+    const { slug, name, render = {} } = example;
     assert.ok(Array.isArray(example.topics) && example.topics.length, slug);
     assert.equal(new Set(example.topics).size, example.topics.length, slug);
     assert.match(slug, /^[a-z0-9]+(-[a-z0-9]+)*$/);
@@ -48,7 +49,6 @@ test("the gallery, docs, downloads and rendered diagrams agree", () => {
     const doc = read(`docs/examples/${slug}.md`);
     const exported = inlineExamples(doc, root);
     assert.ok(exported.includes(source.trimEnd()), slug);
-    assert.ok(exported.includes(`/img/examples/${slug}.svg`), slug);
     assert.ok(doc.includes(`image: /img/examples/cards/${slug}.jpg`), slug);
     if (example.source) {
       assert.ok(exported.includes(example.source), slug);
@@ -58,6 +58,15 @@ test("the gallery, docs, downloads and rendered diagrams agree", () => {
     const { searchParams } = new URL(href);
     assert.equal(searchParams.get("layout"), "tala");
     assert.equal(
+      searchParams.get("theme"),
+      render.theme?.toString() ?? null,
+      slug,
+    );
+    assert.equal(searchParams.get("sketch"), render.sketch ? "1" : null, slug);
+    assert.equal(searchParams.get("ascii"), render.ascii ? "1" : null, slug);
+    assert.equal(/\btheme\s*:/.test(source), render.theme != null, slug);
+    assert.equal(/\bsketch\s*:\s*true/.test(source), !!render.sketch, slug);
+    assert.equal(
       inflateRawSync(
         Buffer.from(searchParams.get("script"), "base64url"),
       ).toString(),
@@ -65,14 +74,29 @@ test("the gallery, docs, downloads and rendered diagrams agree", () => {
       slug,
     );
     assert.doesNotMatch(source, /\blayout-engine\s*:/, slug);
+    const imagePath = `/img/examples/${slug}.svg`;
+    assert.equal(exported.includes(imagePath), !render.ascii, slug);
+    if (render.ascii) {
+      drawings.push(`${slug}.txt`);
+      const text = read(`static/examples/ascii/${slug}.txt`);
+      assert.ok(text.trim().length, slug);
+      assert.ok(exported.includes("```text\n" + text + "```"), slug);
+      assert.ok(exported.includes(example.alt), slug);
+      continue;
+    }
     images.push(`${slug}.svg`);
     const svg = read(`static/img/examples/${slug}.svg`);
+    if (render.background) {
+      const [, fill] = svg.match(/<rect\b[^>]* fill="([^"]+)"/);
+      assert.equal(fill.toLowerCase(), render.background, slug);
+    }
     assert.match(svg, /<svg [^>]*role="img"/);
     assert.match(svg, /<title\b[^>]*>[^<]+<\/title>/);
     assert.match(svg, /<desc\b[^>]*>[^<]+<\/desc>/);
     assert.doesNotMatch(svg, /<image\b[^>]*href="https?:/);
   }
   assert.deepEqual(files("static/img/examples", ".svg"), images.sort());
+  assert.deepEqual(files("static/examples/ascii", ".txt"), drawings.sort());
 });
 
 test("old gallery titles and fragment links still find the same projects", () => {
@@ -132,6 +156,10 @@ test("filter by task, including acronyms, plurals and punctuation", () => {
     ["foreign key", "tenant-schema"],
     ["Cython", "audio-effects"],
     ["BLE", "bluetooth-sequence"],
+    ["dark theme", "api-keys"],
+    ["terminal", "process-tree"],
+    ["sketch", "worker-pool"],
+    ["ASCII", "tcp-handshake"],
   ]) {
     assert.ok(
       examples.some((item) => item.slug === slug && matches(item, query)),

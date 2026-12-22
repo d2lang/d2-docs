@@ -1,0 +1,17 @@
+vars: {
+  d2-config: {
+    theme: Grape Soda
+    sketch: true
+  }
+}
+
+direction: right
+events: Events {shape: queue}
+pool: Worker pool {
+  w1: Worker 1
+  w2: Worker 2
+  w3: Worker 3
+}
+events -> pool.*
+pool.* -> results
+results: Results {shape: cylinder}

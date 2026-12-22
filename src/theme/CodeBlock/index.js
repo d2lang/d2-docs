@@ -176,7 +176,10 @@ function D2CodeBlock(props) {
         <button
           className="PlaygroundLink"
           onClick={() => {
-            window.open(playgroundURL(code, props.layout, props.ascii), "_blank");
+            window.open(
+              playgroundURL(code, props.layout, { ascii: props.ascii }),
+              "_blank"
+            );
           }}
         >
           <div className="PlaygroundLink--Tooltip">{"Open in Playground"}</div>

@@ -22,6 +22,17 @@
     "source": "https://github.com/edspencer/herdctl/blob/ee07e03326f031116db41f96744ee54415d21584/docs/d2/websocket-event-relay.d2"
   },
   {
+    "slug": "api-keys",
+    "name": "API key schema",
+    "topics": ["Database"],
+    "alt": "Each API key has a hash and an expiration time. Its user_id references the id of a user with a unique email address.",
+    "keywords": "Dark Mauve theme rendering SQL ERD entity relationship database tables foreign key authentication users tokens",
+    "render": {
+      "theme": 200,
+      "background": "#1e1e2e"
+    }
+  },
+  {
     "slug": "canary-deployment",
     "name": "Canary deployment",
     "topics": ["Infrastructure"],
@@ -41,6 +52,17 @@
     "topics": ["Architecture"],
     "alt": "DiskStore and ObjectStore implement the read and write methods of Store. One has a root path and the other has a bucket.",
     "keywords": "UML classes class interface implementation object oriented OOP methods inheritance storage adapter domain model"
+  },
+  {
+    "slug": "worker-pool",
+    "name": "Worker pool",
+    "topics": ["Architecture"],
+    "alt": "An event queue feeds three workers in parallel. All three write to the same results store.",
+    "keywords": "sketch hand drawn Grape Soda theme rendering job processing fan out concurrency parallelism wildcard glob queue",
+    "render": {
+      "theme": 6,
+      "sketch": true
+    }
   },
   {
     "slug": "tenant-schema",
@@ -72,6 +94,16 @@
     "keywords": "er diagram entity relationship erd relational sql tables many to many join table foreign key authorization schema"
   },
   {
+    "slug": "process-tree",
+    "name": "Linux process tree",
+    "topics": ["Hierarchy", "Infrastructure"],
+    "alt": "Systemd starts nginx and Postgres. Nginx starts two workers. Postgres starts a checkpointer and a WAL writer.",
+    "keywords": "terminal theme rendering systemd processes hierarchical server postgres nginx parent child",
+    "render": {
+      "theme": 300
+    }
+  },
+  {
     "slug": "linux-io",
     "name": "epoll and io_uring",
     "topics": ["Architecture", "Large"],
@@ -93,6 +125,16 @@
     "alt": "A React client calls the Node.js API, exchanges events over WebSocket and sends media to a peer over WebRTC. Redis tracks presence and MongoDB stores messages.",
     "keywords": "messaging browser web app node real time video calls socket io cache backend mongo notifications Sarcastic-Soul/ChatApp",
     "source": "https://github.com/Sarcastic-Soul/ChatApp/blob/b2940b67eb02c31d092375cd574ab3e3617fdb4c/docs/architecture.d2"
+  },
+  {
+    "slug": "tcp-handshake",
+    "name": "TCP handshake",
+    "topics": ["Sequence"],
+    "alt": "The client sends SYN, the server replies with SYN-ACK, and the client finishes the TCP handshake with ACK.",
+    "keywords": "ascii rendering plain text network connection protocol three way client server",
+    "render": {
+      "ascii": true
+    }
   },
   {
     "slug": "ci-pipeline",
@@ -138,6 +180,17 @@
     "keywords": "Kafka broker workers topic partitions distributed stream event consumer group producer messaging"
   },
   {
+    "slug": "csv-import",
+    "name": "CSV import",
+    "topics": ["Flowchart", "Database"],
+    "alt": "A validator checks the rows in a CSV file. Valid rows go to the warehouse and rejected rows go to an error file.",
+    "keywords": "sketch hand drawn Shirley Temple theme rendering data pipeline warehouse ETL validation errors",
+    "render": {
+      "theme": 102,
+      "sketch": true
+    }
+  },
+  {
     "slug": "checkout-sequence",
     "name": "Checkout sequence",
     "topics": ["Sequence"],
@@ -175,6 +228,16 @@
     "keywords": "github tag release automation webhook golang postgres postgresql slack notification integration icons"
   },
   {
+    "slug": "reverse-proxy",
+    "name": "Reverse proxy",
+    "topics": ["Architecture", "Infrastructure"],
+    "alt": "A proxy forwards a GET request from the client to the app and returns the app’s HTTP 200 response to the client.",
+    "keywords": "ascii rendering plain text GET HTTP server request response network",
+    "render": {
+      "ascii": true
+    }
+  },
+  {
     "slug": "replication-rings",
     "name": "Replication rings",
     "topics": ["Cycle", "Infrastructure"],
@@ -186,7 +249,10 @@
     "name": "LLM prompt comparison",
     "topics": ["Architecture"],
     "alt": "The same test set goes to a baseline prompt and a candidate prompt. Both use Model A. Their answers are compared.",
-    "keywords": "llm framework architecture ai experiment language model dataset evaluation gen atomic"
+    "keywords": "llm framework architecture ai experiment language model dataset evaluation gen atomic sketch hand drawn",
+    "render": {
+      "sketch": true
+    }
   },
   {
     "slug": "payflow-cluster",

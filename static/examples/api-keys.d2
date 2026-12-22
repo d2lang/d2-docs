@@ -1,0 +1,20 @@
+vars: {
+  d2-config: {
+    theme: Dark Mauve
+  }
+}
+
+users: {
+  shape: sql-table
+  id: uuid {constraint: primary-key}
+  name: text
+  email: text {constraint: unique}
+}
+api_keys: {
+  shape: sql-table
+  id: uuid {constraint: primary-key}
+  user_id: uuid {constraint: foreign-key}
+  key_hash: text
+  expires_at: timestamp
+}
+api_keys.user_id -> users.id

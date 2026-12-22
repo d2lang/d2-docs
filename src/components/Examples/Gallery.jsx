@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { useHistory, useLocation } from "@docusaurus/router";
 import useIsBrowser from "@docusaurus/useIsBrowser";
+import Ascii, { asciiText } from "./Ascii";
 import Icon from "./Icon";
 import { examples, fromFragment, matches } from "./model.cjs";
 import styles from "./styles.module.scss";
@@ -9,14 +10,23 @@ const filters = [
   ...new Set(["All", "Large", ...examples.flatMap((item) => item.topics)]),
 ];
 
-function Card({ item: { slug, name, alt } }) {
+function Card({ item: { slug, name, alt, render } }) {
   return (
     <li className={styles.card}>
-      <a href={`/examples/${slug}/`} aria-labelledby={`title-${slug}`}>
-        <span className={styles.thumbnail}>
-          <img src={`/img/examples/${slug}.svg`} alt={alt} loading="lazy" />
-        </span>
-        <h2 id={`title-${slug}`}>{name}</h2>
+      <a href={`/examples/${slug}/`} aria-describedby={`preview-${slug}`}>
+        <div
+          id={`preview-${slug}`}
+          aria-hidden="true"
+          className={styles.thumbnail}
+          style={{ "--diagram-bg": render?.background }}
+        >
+          {render?.ascii ? (
+            <Ascii text={asciiText(slug)} alt={alt} />
+          ) : (
+            <img src={`/img/examples/${slug}.svg`} alt={alt} loading="lazy" />
+          )}
+        </div>
+        <h2>{name}</h2>
       </a>
     </li>
   );

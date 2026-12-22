@@ -16,14 +16,23 @@ source free of layout engine settings.
    Put the primary topic first. Include `Large` for detailed diagrams
    that benefit from the wider cards at `/examples/overview/?topic=large`.
    Describe the content of the diagram in the alternative text. The SVG
-   uses it as its accessible description.
+   uses it as its accessible description. The ASCII view uses it as the
+   accessible name of the text drawing.
+
+   For a themed or sketched SVG, set `theme` or `sketch` in the source's
+   `vars.d2-config` and mirror the settings in the manifest for the Playground.
+   For example, use `"render": {"theme": 6, "sketch": true}` for a Grape Soda
+   sketch. Run `d2 themes` to look up theme IDs. For a nonwhite canvas, set
+   `render.background` to the SVG background color, e.g. `"#1e1e2e"`.
+   Use `"render": {"ascii": true}` for text output. This is an output format
+   and doesn't require any changes to the D2 source.
 3. Copy [job-queue.md](../../docs/examples/job-queue.md) to
    `docs/examples/<slug>.md`. Update the title, description, image and
    source import. The component supplies the heading and controls.
 4. For an external project, link to a fixed revision in the manifest's
    `source` field. Check permission to share the example and keep its
    notices in `static/examples/NOTICE.txt`.
-5. Render the SVG and add a 1200 × 630 link preview to
+5. Render the diagram and add a 1200 × 630 link preview to
    `static/img/examples/cards/<slug>.jpg`. Commit both files with the
    source and page. Site builds use the checked-in assets.
 
@@ -41,9 +50,12 @@ node --test scripts/*.test.cjs
 yarn prod
 ```
 
-The script writes to `static/img/examples/` after every selected render
-succeeds. To render a download with the same layout and padding, run
-`d2 --layout=tala --pad=18 job-queue.d2 job-queue.svg`.
+The script writes SVGs to `static/img/examples/` and ASCII drawings to
+`static/examples/ascii/` after every selected render succeeds. Reproduce
+each format with `d2 --layout=tala --pad=18 job-queue.d2 job-queue.svg` or
+`d2 --layout=tala --stdout-format=ascii tcp-handshake.d2 -`.
+The ASCII view uses D2's default Unicode box drawing characters. Check
+that copying the drawing preserves its spacing and matches the TXT download.
 
 Check the thumbnail on `/examples/overview/` and the enlarged diagram at
 phone width. Zoom in and pan to a corner, then check that Fit restores the

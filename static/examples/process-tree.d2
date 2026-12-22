@@ -1,0 +1,20 @@
+vars: {
+  d2-config: {
+    theme: Terminal
+  }
+}
+
+direction: down
+init: systemd
+http: HTTP {
+  layout: hierarchical
+  nginx -> "Worker 1"
+  nginx -> "Worker 2"
+}
+db: Database {
+  layout: hierarchical
+  postgres -> Checkpointer
+  postgres -> "WAL writer"
+}
+init -> http.nginx
+init -> db.postgres

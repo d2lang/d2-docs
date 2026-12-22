@@ -1,0 +1,14 @@
+vars: {
+  d2-config: {
+    theme: Shirley Temple
+    sketch: true
+  }
+}
+
+direction: right
+source: "CSV file" {shape: page}
+source -> Validate
+Validate -> table: valid
+Validate -> errors: rejected
+table: Warehouse {shape: cylinder}
+errors: Errors {shape: page}

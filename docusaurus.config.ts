@@ -274,6 +274,10 @@ const config: Config = {
               type: "asset/source",
             },
             {
+              test: /[\\/]examples[\\/]ascii[\\/][^\\/]+\.txt$/,
+              type: "asset/source",
+            },
+            {
               test: /\.ebnf$/,
               type: "asset/source",
             },

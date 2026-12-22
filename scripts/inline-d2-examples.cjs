@@ -3,11 +3,18 @@ const path = require("node:path");
 const playgroundURL = require("../src/playground.cjs");
 const examples = require("../static/examples/manifest.json");
 
-function codeFence(source) {
+function codeFence(source, language = "d2") {
   const runs = source.match(/`+/g) || [];
   const length = runs.reduce((n, run) => Math.max(n, run.length + 1), 3);
   const fence = "`".repeat(length);
-  return fence + "d2\n" + source + (source.endsWith("\n") ? "" : "\n") + fence;
+  return (
+    fence +
+    language +
+    "\n" +
+    source +
+    (source.endsWith("\n") ? "" : "\n") +
+    fence
+  );
 }
 
 // Only edit prose between Markdown fences. Keep every original line ending.
@@ -190,10 +197,13 @@ module.exports = function transform(
         );
         if (!example) throw new Error(`Missing example for ${file}`);
         const source = read(file);
-        const image = `${siteUrl}/img/examples/${example.slug}.svg`;
+        const { slug, alt, render } = example;
+        const diagram = render?.ascii
+          ? [alt, codeFence(read(`examples/ascii/${slug}.txt`), "text")]
+          : [`![${alt}](${siteUrl}/img/examples/${slug}.svg)`];
         value = [
-          `![${example.alt}](${image})`,
-          `[Open in Playground](${playgroundURL(source, "tala")})`,
+          ...diagram,
+          `[Open in Playground](${playgroundURL(source, "tala", render)})`,
           codeFence(source),
           ...(example.source
             ? [
