@@ -1,4 +1,5 @@
 ---
+description: "Split a D2 diagram into boards. Use layers to show detail, scenarios to compare alternatives and steps to show change over time."
 pagination_next: tour/layers
 ---
 

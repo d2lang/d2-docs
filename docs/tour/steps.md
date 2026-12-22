@@ -1,3 +1,7 @@
+---
+description: "Show how a diagram changes over time. Each D2 step inherits the preceding board so you only describe what changes."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import Chicken from '@site/static/bespoke-d2/chicken.d2';
 

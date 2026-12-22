@@ -1,3 +1,7 @@
+---
+description: "Add single-line and block comments to D2 source so you can explain a diagram without changing its output."
+---
+
 # Comments
 
 D2 has line comments and block comments.

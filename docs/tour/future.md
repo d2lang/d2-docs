@@ -1,3 +1,7 @@
+---
+description: "See the priorities for D2 and browse feature requests under discussion on GitHub."
+---
+
 # Roadmap
 
 import WebPImage from '@site/src/components/WebPImage';

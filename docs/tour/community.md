@@ -1,3 +1,7 @@
+---
+description: "Ask a question about D2 on Discord, report a bug on GitHub or discuss a language proposal with the community."
+---
+
 # Getting help & community
 
 - We have a Discord channel here, <a

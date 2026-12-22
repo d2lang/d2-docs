@@ -1,3 +1,7 @@
+---
+description: "Use custom fonts in the D2 CLI. Supply TrueType files and choose fonts for regular text, code and hand-drawn diagrams."
+---
+
 # Fonts
 
 D2 uses 4 font families:

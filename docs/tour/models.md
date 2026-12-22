@@ -1,3 +1,7 @@
+---
+description: "Define objects and relationships once. Use D2 to show a subset of a model or focus on connections to one object."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import Suspend from '@site/static/d2/suspend.d2';
 import Suspend2 from '@site/static/d2/suspend-2.d2';

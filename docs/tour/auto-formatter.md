@@ -1,3 +1,7 @@
+---
+description: "Format a D2 file with d2 fmt. Compare the source before and after formatting and see how the formatter rewrites spacing and arrows."
+---
+
 # Autoformat
 
 Running `d2 file.d2` reads the diagram source and writes `file.svg`.

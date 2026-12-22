@@ -1,3 +1,7 @@
+---
+description: "Explain a diagram’s symbols with a D2 legend. Add entries, hide shapes and change the legend title."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import Legend from '@site/static/d2/legend.d2';
 import LegendHidden from '@site/static/d2/legend-hidden.d2';

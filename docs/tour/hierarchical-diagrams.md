@@ -1,3 +1,7 @@
+---
+description: "Arrange D2 shapes in levels. Use a hierarchical layout for a tree or CI pipeline and choose the direction of the diagram."
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import DiagramExample from '@site/src/components/DiagramExample';

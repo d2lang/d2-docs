@@ -1,3 +1,7 @@
+---
+description: "Install the D2 plugin for Vim to get syntax highlighting and automatic indentation for diagram source."
+---
+
 # Vim plugin
 
 D2 has an official, creator-maintained plugin for Vim. You can use any plugin manager to

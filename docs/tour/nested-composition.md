@@ -1,3 +1,7 @@
+---
+description: "Split a large D2 diagram across files. Link a system overview to more detailed diagrams of services and data."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import ImportsNested from '@site/static/bespoke-d2/imports-nested.d2';
 import ServiceB from '@site/static/bespoke-d2/serviceB.d2';

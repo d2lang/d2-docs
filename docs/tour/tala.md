@@ -1,4 +1,5 @@
 ---
+description: "See how TALA, the built-in D2 layout engine, positions shapes and routes connections in software diagrams."
 displayed_sidebar: tourSidebar
 ---
 # TALA

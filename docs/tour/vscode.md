@@ -1,4 +1,5 @@
 ---
+description: "Install the official D2 extension for VS Code and set up diagram previews as you edit D2 files."
 pagination_next: tour/vim
 ---
 # VS Code extension

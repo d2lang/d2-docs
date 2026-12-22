@@ -1,3 +1,7 @@
+---
+description: "Create and label D2 shapes, from rectangles and cylinders to clouds and documents. See the full shape reference."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import Shapes1 from '@site/static/d2/shapes-1.d2';
 import Shapes2 from '@site/static/d2/shapes-2.d2';

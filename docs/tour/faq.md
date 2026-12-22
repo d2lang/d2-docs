@@ -1,3 +1,7 @@
+---
+description: "Compare D2 with other diagramming tools and find answers about browser support, telemetry, layouts and interactive SVGs."
+---
+
 # Frequently asked questions (FAQ)
 
 * [General](#general)

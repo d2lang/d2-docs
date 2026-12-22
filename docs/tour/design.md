@@ -1,3 +1,7 @@
+---
+description: "Read the design decisions behind D2, with examples of how the language balances concise syntax, readability and reuse."
+---
+
 # Design decisions
 
 import WebPImage from '@site/src/components/WebPImage';

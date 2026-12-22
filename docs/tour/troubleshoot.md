@@ -1,3 +1,7 @@
+---
+description: "Fix D2 errors with labels and reserved words, improve crowded connections and troubleshoot interactive SVGs in HTML."
+---
+
 # Troubleshooting
 
 * [It won't compile a specific label or value](#it-wont-compile-a-specific-label-or-value)

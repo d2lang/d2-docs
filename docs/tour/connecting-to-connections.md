@@ -1,3 +1,7 @@
+---
+description: "Connect a shape to an existing arrow in D2, link two connections or refer to a connection inside a container."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import DiagramPreview from '@site/src/components/DiagramPreview';
 import Escrow from '@site/static/bespoke-d2/connection-escrow.d2.txt';

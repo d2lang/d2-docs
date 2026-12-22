@@ -1,3 +1,7 @@
+---
+description: "Group shapes inside containers, nest services in a network and connect objects across container boundaries in D2."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import Containers1 from '@site/static/d2/containers-1.d2';
 import Containers2 from '@site/static/d2/containers-2.d2';

@@ -1,3 +1,7 @@
+---
+description: "Match multiple D2 shapes and connections with one rule. Apply styles across containers and include or exclude specific matches."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import GlobsIntro from '@site/static/d2/globs-intro.d2';
 import GlobsLazy from '@site/static/d2/globs-lazy.d2';

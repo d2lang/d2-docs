@@ -1,4 +1,5 @@
 ---
+description: "Install the D2 command-line tool on macOS, Windows or Linux. Run your first diagram and set up D2 in GitHub Actions."
 pagination_next: tour/hello-world
 ---
 # Install
@@ -102,7 +103,7 @@ go install github.com/d2lang/d2@latest
 You can also download a binary for your OS from
 [GitHub Releases](https://github.com/d2lang/d2/releases).
 
-# Try it out
+## Try it out
 
 ```shell
 echo 'x -> y' > input.d2

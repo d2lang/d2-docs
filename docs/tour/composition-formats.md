@@ -1,4 +1,8 @@
-# Export formats
+---
+description: "Export a diagram with multiple boards as linked SVGs, an animation, a video, a PDF or a PowerPoint presentation."
+---
+
+# Exporting multiple boards
 
 Since a diagram composed of multiple boards can't be represented as a single image, the
 export options are different.

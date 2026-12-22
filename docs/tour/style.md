@@ -1,3 +1,7 @@
+---
+description: "Change colors, borders, fills and text in D2. Style individual shapes and connections and see examples of each property."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import StylesOpacity from '@site/static/d2/styles-opacity.d2';
 import StylesStroke from '@site/static/d2/styles-stroke.d2';
@@ -23,8 +27,8 @@ import StylesRoot from '@site/static/d2/styles-root.d2';
 
 # Styles
 
-If you'd like to customize the style of a shape, the following reserved keywords can be
-set under the `style` field.
+Use `style` to set colors, borders and text on shapes and connections.
+For colors, start with [stroke](#stroke), [fill](#fill) or [font color](#font-color).
 
 Below is a catalog of all valid styles, applied individually to this baseline diagram.
 

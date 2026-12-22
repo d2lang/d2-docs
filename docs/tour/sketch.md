@@ -1,3 +1,7 @@
+---
+description: "Give a D2 diagram a hand-drawn appearance with sketch mode in the CLI or the Playground."
+---
+
 # Sketch (Hand-drawn)
 
 D2 can render diagrams to give the aesthetic of a hand-drawn sketch.

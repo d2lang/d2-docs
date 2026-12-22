@@ -1,3 +1,7 @@
+---
+description: "Name a connection point on the edge of a D2 shape. Declare a port, attach an arrow and customize its appearance."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import DiagramPreview from '@site/src/components/DiagramPreview';
 import Anatomy from '@site/static/bespoke-d2/anatomy.d2';

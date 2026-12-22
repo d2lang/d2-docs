@@ -1,4 +1,5 @@
 ---
+description: "Draw two shapes and a labeled arrow in one line of D2. Open the example in the Playground to change the diagram."
 pagination_next: tour/shapes
 ---
 import CodeBlock from '@theme/CodeBlock';

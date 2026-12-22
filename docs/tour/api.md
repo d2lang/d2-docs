@@ -1,4 +1,5 @@
 ---
+description: "Edit D2 source from Go with d2oracle. Create, rename, move and delete shapes and track changes to their IDs."
 pagination_next: tour/man
 ---
 

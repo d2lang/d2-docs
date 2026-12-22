@@ -1,3 +1,7 @@
+---
+description: "Install the D2 plugin for Obsidian and render diagrams offline in notes on desktop and mobile."
+---
+
 # Obsidian plugin
 
 In **Settings → Community plugins → Browse**, search for **D2**, then install

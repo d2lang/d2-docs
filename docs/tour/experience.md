@@ -1,4 +1,5 @@
 ---
+description: "See how writing diagrams as text changes the way engineers create, edit and maintain software documentation."
 sidebar_label: Dev tool vs design tool
 ---
 # A diagramming dev tool

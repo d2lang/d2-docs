@@ -1,3 +1,7 @@
+---
+description: "Connect an AI assistant to D2 through the MCP server. Set up the Claude Code plugin or install the D2 agent skill."
+---
+
 # MCP server & AI tools
 
 D2's MCP server lets your AI assistant look up syntax, check your D2 and render diagrams in chat.

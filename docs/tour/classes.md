@@ -1,3 +1,7 @@
+---
+description: "Define a class once and reuse its styles on multiple D2 shapes and connections. Combine classes and control which attributes win."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import StyleClasses1 from '@site/static/d2/style-classes-1.d2';
 import StyleClasses2 from '@site/static/d2/style-classes-2.d2';

@@ -1,4 +1,5 @@
 ---
+description: "Add icons to D2 diagrams. Place an image inside a shape, use a standalone icon and position its label."
 sidebar_label: Icons & Images
 ---
 import CodeBlock from '@theme/CodeBlock';

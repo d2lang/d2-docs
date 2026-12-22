@@ -1,14 +1,18 @@
+---
+description: "Draw a UML class diagram in D2. Define fields and methods, show visibility and connect related classes."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import DiagramExample from '@site/src/components/DiagramExample';
 import Classes1 from '@site/static/d2/classes-1.d2';
 import Classes2 from '@site/static/d2/classes-2.d2';
 import Classes3 from '@site/static/bespoke-d2/classes-3.d2';
 
-# UML Classes
+# UML class diagrams
 
-## Basics
+## Fields and methods {#basics}
 
-D2 fully supports UML Class diagrams. Here's a minimal example:
+Use `shape: class` to draw a UML class diagram.
 
 <CodeBlock className="language-d2">
     {Classes1}
