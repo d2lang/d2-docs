@@ -1,3 +1,7 @@
+---
+description: "Set the width and height of D2 shapes in pixels and see how containers and grid cells affect the result."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import Dimensions from '@site/static/d2/dimensions.d2';
 

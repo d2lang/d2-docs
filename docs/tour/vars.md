@@ -1,3 +1,7 @@
+---
+description: "Define variables in D2 and reuse them in labels and styles. Learn how nested variables, substitutions and scope work."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import VarsIntro from '@site/static/d2/vars-intro.d2';
 import VarsNested from '@site/static/d2/vars-nested.d2';

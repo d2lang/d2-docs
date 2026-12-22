@@ -1,3 +1,7 @@
+---
+description: "Contribute to D2. Find the contributor guide and projects that need help, including editor plugins and integrations."
+---
+
 # Contributing
 
 Contributions are welcome! Please see the full doc on contributing on D2's Github:

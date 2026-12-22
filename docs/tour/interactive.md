@@ -1,3 +1,7 @@
+---
+description: "Add tooltips and clickable links to shapes in D2. Try an interactive SVG and learn when those interactions are available."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import WebPImage from '@site/src/components/WebPImage';
 import Tooltip from '@site/static/d2/tooltip.d2';

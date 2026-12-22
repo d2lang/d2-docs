@@ -1,3 +1,7 @@
+---
+description: "Animate a D2 diagram. Show traffic on a connection, play boards in order and set the timing of each transition."
+---
+
 import AnimationExample from '@site/src/components/AnimationExample';
 import CodeBlock from '@theme/CodeBlock';
 import CacheStampede from '@site/static/bespoke-d2/cache-stampede.d2';

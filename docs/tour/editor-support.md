@@ -1,3 +1,7 @@
+---
+description: "Find the D2 extensions for VS Code and Vim. Compare support for syntax highlighting, formatting and previews."
+---
+
 # Editor Support
 
 D2 maintains extensions for VS Code and Vim.

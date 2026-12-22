@@ -1,3 +1,7 @@
+---
+description: "Arrange D2 shapes in rows and columns. Place items by name, size cells and adjust gaps in a grid."
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import GridExample from '@site/src/components/DiagramExample';

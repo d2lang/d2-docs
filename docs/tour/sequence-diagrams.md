@@ -1,3 +1,7 @@
+---
+description: "Create a D2 sequence diagram with actors, messages, branches and notes. Control timing, parallel messages and spacing."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import OrionTickets from '@site/static/bespoke-d2/orion-tickets.d2';
 import Payment from '@site/static/d2/sequence-diagrams-1.d2';

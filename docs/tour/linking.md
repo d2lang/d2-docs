@@ -1,3 +1,7 @@
+---
+description: "Make a shape open another board in the same D2 diagram. Use internal links to move between views."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import Cat from '@site/static/bespoke-d2/cat.d2';
 import LOTR from '@site/static/bespoke-d2/lotr.d2';

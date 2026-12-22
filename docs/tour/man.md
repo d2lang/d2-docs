@@ -1,4 +1,5 @@
 ---
+description: "Look up D2 command-line flags, environment variables and examples for rendering, watching and exporting diagrams."
 pagination_next: tour/exports
 ---
 

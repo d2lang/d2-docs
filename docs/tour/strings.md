@@ -1,4 +1,5 @@
 ---
+description: "Write labels and keys with spaces, quotes and special characters. See how D2 handles quoted strings and indentation."
 pagination_next: tour/vars
 ---
 import CodeBlock from '@theme/CodeBlock';

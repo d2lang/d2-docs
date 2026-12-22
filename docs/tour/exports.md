@@ -1,3 +1,7 @@
+---
+description: "Export D2 diagrams as SVG, PNG, PDF, PowerPoint, video, GIF or ASCII. Learn how to embed an interactive SVG in HTML."
+---
+
 # Exports
 
 import WebPImage from '@site/src/components/WebPImage';

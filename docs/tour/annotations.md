@@ -1,3 +1,7 @@
+---
+description: "Mark up a D2 diagram with arrows, circles, highlights and notes. Add captions and change annotations from one step to the next."
+---
+
 import AnnotationExample from '@site/src/components/AnnotationExample';
 
 # Annotations

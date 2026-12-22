@@ -1,3 +1,7 @@
+---
+description: "Arrange D2 shapes in a circle with a cycle layout. Choose the order of nodes or add a central hub."
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import CycleExample from '@site/src/components/DiagramExample';

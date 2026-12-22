@@ -1,4 +1,5 @@
 ---
+description: "Compare two versions of a database schema by importing the old and new D2 models into one diagram."
 pagination_next: tour/imported-template
 ---
 import CodeBlock from '@theme/CodeBlock';

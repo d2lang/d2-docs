@@ -1,4 +1,5 @@
 ---
+description: "Choose how D2 arranges a diagram. Combine layouts inside containers and control the direction of connections."
 pagination_next: tour/sequence-diagrams
 sidebar_label: Overview
 ---

@@ -1,3 +1,7 @@
+---
+description: "Change an existing D2 shape or connection. Use null to remove a shape, an edge or a single attribute."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import Overrides1 from '@site/static/d2/overrides-1.d2';
 import Overrides2 from '@site/static/d2/overrides-2.d2';

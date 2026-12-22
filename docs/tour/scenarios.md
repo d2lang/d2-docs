@@ -1,3 +1,7 @@
+---
+description: "Compare alternative views of a D2 diagram. Inherit the base layer and change just the shapes and connections that differ."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import Animated from '@site/static/bespoke-d2/animated.d2';
 

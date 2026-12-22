@@ -1,3 +1,7 @@
+---
+description: "Position D2 shapes, labels and icons with near. Pin a shape to a specific location with top and left."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import WebPImage from '@site/src/components/WebPImage';
 import NearConstant from '@site/static/d2/near-constant.d2';

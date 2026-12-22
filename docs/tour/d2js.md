@@ -1,4 +1,5 @@
 ---
+description: "Render D2 diagrams in a browser or Node.js. Install the JavaScript package, create an SVG and reuse a layout."
 sidebar_label: Getting started
 pagination_next: tour/d2js-imports
 ---

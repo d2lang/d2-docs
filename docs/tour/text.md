@@ -1,4 +1,5 @@
 ---
+description: "Add multiline labels, Markdown, syntax-highlighted code and LaTeX to D2 diagrams. Use block strings to preserve formatting."
 sidebar_label: Text & Code
 pagination_next: tour/icons
 ---
@@ -29,6 +30,17 @@ If you want to set a Markdown label on a shape, you must explicitly declare the 
 </CodeBlock>
 
 <div style={{width: 300, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/markdown-label.svg?inline')}}></div>
+
+## Multiline labels
+
+Use `\n` inside a double-quoted label to start a new line. This arrow shows
+“SELECT” above “users”.
+
+```d2
+web -> db: "SELECT\nusers"
+```
+
+For longer text, use a [block string](#advanced-block-strings).
 
 ## Most languages are supported
 

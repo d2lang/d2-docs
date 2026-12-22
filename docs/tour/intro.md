@@ -1,4 +1,5 @@
 ---
+description: "Turn text into a diagram with D2. Run the CLI, see the SVG it creates and watch the diagram update as you edit the source."
 sidebar_label: What is D2
 pagination_next: tour/experience
 ---

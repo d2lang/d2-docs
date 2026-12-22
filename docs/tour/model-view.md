@@ -1,4 +1,5 @@
 ---
+description: "Define a system in one D2 file and import it into separate views that show access rules and SSH connections."
 pagination_next: tour/modular-classes
 ---
 import CodeBlock from '@theme/CodeBlock';

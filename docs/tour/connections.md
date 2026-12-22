@@ -1,3 +1,7 @@
+---
+description: "Draw arrows between D2 shapes. Add labels, change arrowheads, chain connections and refer to a specific edge."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import Connections1 from '@site/static/d2/connections-1.d2';
 import Connections2 from '@site/static/d2/connections-2.d2';
@@ -12,9 +16,9 @@ import ConnectionsReference from '@site/static/d2/connections-reference.d2';
 Connections define relationships between shapes. You can also
 [connect to another connection](./connecting-to-connections.md).
 
-## Basics
+## Arrows and lines {#basics}
 
-Hyphens/arrows in between shapes define a connection.
+Use `->` or `<-` for a one-way arrow, `<->` for arrows at both ends, and `--` for a line without arrows.
 
 ```d2
 Write Replica Canada <-> Write Replica Australia
