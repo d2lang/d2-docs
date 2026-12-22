@@ -15,7 +15,7 @@ First, let's define the models and relationships.
     {Suspend}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/suspend.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/suspend.svg?inline')}}></div>
 
 We will use this as the example for multiple views of the same model. How do we treat
 these as models and not just ordinary shapes and connections? We use the following
@@ -45,7 +45,7 @@ If you haven't yet, please familiarize yourself with [globs](globs.md).
     {Suspend2}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/suspend-2.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/suspend-2.svg?inline')}}></div>
 
 ## Show only connection to X
 
@@ -53,7 +53,7 @@ If you haven't yet, please familiarize yourself with [globs](globs.md).
     {Suspend3}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/suspend-3.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/suspend-3.svg?inline')}}></div>
 
 ## Show only likes
 
@@ -61,7 +61,7 @@ If you haven't yet, please familiarize yourself with [globs](globs.md).
     {Suspend4}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/suspend-4.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/suspend-4.svg?inline')}}></div>
 
 ## Utilizing imports
 

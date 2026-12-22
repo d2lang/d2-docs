@@ -10,7 +10,7 @@ can grow to fit its children.
     {Dimensions}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/dimensions.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/dimensions.svg?inline')}}></div>
 
 In a [grid](./grid-diagrams.md#gap-size), shapes fill their cells by default.
 Use `width: fit` or `height: fit` to keep a shape at its natural size along that axis.

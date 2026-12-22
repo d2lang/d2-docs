@@ -18,7 +18,7 @@ import Latex from '@site/static/d2/latex.d2';
     {Markdown}
 </CodeBlock>
 
-<div style={{width: 300, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/markdown.svg2')}}></div>
+<div style={{width: 300, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/markdown.svg?inline')}}></div>
 
 ## Markdown label
 
@@ -28,14 +28,14 @@ If you want to set a Markdown label on a shape, you must explicitly declare the 
     {MarkdownLabel}
 </CodeBlock>
 
-<div style={{width: 300, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/markdown-label.svg2')}}></div>
+<div style={{width: 300, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/markdown-label.svg?inline')}}></div>
 
 ## Most languages are supported
 
 D2 most likely supports any language you want to use, including non-Latin ones like
 Chinese, Japanese, Korean, even emojis!
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/unicode.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/unicode.svg?inline')}}></div>
 
 ## LaTeX
 
@@ -45,7 +45,7 @@ You can use `latex` or `tex` to specify a LaTeX language block.
     {Text2}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/text-2.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/text-2.svg?inline')}}></div>
 
 A few things to note about LaTeX blocks:
 
@@ -76,7 +76,7 @@ Change `md` to a programming language for code blocks
     {Code2}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/code-2.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/code-2.svg?inline')}}></div>
 
 :::info Supported syntax highlighting languages
 See the [Chroma library](https://github.com/alecthomas/chroma?tab=readme-ov-file#supported-languages) for a full list of supported languages.
@@ -103,7 +103,7 @@ Just set `shape: text`.
     {NonMarkdownText}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/non-markdown-text.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/non-markdown-text.svg?inline')}}></div>
 
 ## Advanced: Block strings
 
@@ -144,4 +144,4 @@ D2 includes the following LaTeX plugins:
     {Latex}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/latex.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/latex.svg?inline')}}></div>

@@ -5,7 +5,7 @@
 
 :root {
   --ifm-color-primary: var(--blue-600);
-  --ifm-font-family-base: SourceSansPro, sans-serif;
+  --ifm-font-family-base: SourceSansPro, SourceSansFallback, sans-serif;
 }
 
 strong {

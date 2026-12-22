@@ -32,7 +32,7 @@ Let's explore some use cases:
     {NearConstant}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-constant.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-constant.svg?inline')}}></div>
 
 ### Creating a legend
 
@@ -40,7 +40,7 @@ Let's explore some use cases:
     {NearContainer}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-container.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-container.svg?inline')}}></div>
 
 ### Longform description or explanation
 
@@ -48,7 +48,7 @@ Let's explore some use cases:
     {NearExplanation}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-explanation.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-explanation.svg?inline')}}></div>
 
 ## Label and icon positioning
 
@@ -58,7 +58,7 @@ The `near` can be nested to `label` and `icon` to specify their positions.
     {NearLabelIcon}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-label-icon.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-label-icon.svg?inline')}}></div>
 
 ### Outside and border
 
@@ -81,7 +81,7 @@ You can also add `border-x` prefix to specify the label being on the border.
     {BorderLabel}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/border-label.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/border-label.svg?inline')}}></div>
 
 ## Tooltip near
 
@@ -92,7 +92,7 @@ permanently show.
     {TooltipNear}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tooltip-near.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tooltip-near.svg?inline')}}></div>
 
 ## Near objects
 

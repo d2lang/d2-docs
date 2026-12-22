@@ -65,7 +65,7 @@ To connect to a specific point on a shape, give it a [port](./ports.md).
     {Connections1}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-1.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-1.svg?inline')}}></div>
 
 ## Repeated connections
 
@@ -76,7 +76,7 @@ existing one, [reference it by index](#referencing-connections).
     {Connections2}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-2.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-2.svg?inline')}}></div>
 
 ## Connection chaining
 
@@ -86,7 +86,7 @@ You can chain multiple connections on one line.
     {Connections3}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-3.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-3.svg?inline')}}></div>
 
 ## Array connections
 
@@ -129,7 +129,7 @@ to 32 destinations uses the full limit.
     {Connections4}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-4.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-4.svg?inline')}}></div>
 
 To arrange the shapes in a circle, use [`layout: cycle`](./cycle-diagrams.md).
 
@@ -141,7 +141,7 @@ To override the default arrowhead shape or give a label next to arrowheads, defi
     {Connections5}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-5.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-5.svg?inline')}}></div>
 
 :::info Arrowhead options
 - `triangle` (default)
@@ -192,7 +192,7 @@ D2 counts matching connections in the order you declared them.
     {ConnectionsReference}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-reference.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-reference.svg?inline')}}></div>
 
 Even if there's only one connection, you still need the index.
 Use `[*]` to select them all.

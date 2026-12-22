@@ -12,7 +12,7 @@ Classes let you reuse a set of attributes across shapes and connections.
     {StyleClasses1}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/style-classes-1.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/style-classes-1.svg?inline')}}></div>
 
 ## Connection classes
 
@@ -37,7 +37,7 @@ The rest of the class still applies.
     {StyleClasses2}
 </CodeBlock>
 
-<div style={{width: 100, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/style-classes-2.svg2')}}></div>
+<div style={{width: 100, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/style-classes-2.svg?inline')}}></div>
 
 Use a [glob](./globs.md) to set the default fill for all shapes.
 The class overrides the glob, even if the glob comes last.
@@ -64,7 +64,7 @@ Use an array to apply multiple classes.
     {MultipleClasses}
 </CodeBlock>
 
-<div style={{width: 200, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/multiple-classes.svg2')}}></div>
+<div style={{width: 200, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/multiple-classes.svg?inline')}}></div>
 
 ### Order matters
 
@@ -74,7 +74,7 @@ If two classes set the same attribute, the last one in the array wins.
     {OrderedClasses}
 </CodeBlock>
 
-<div style={{width: 200, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/ordered-classes.svg2')}}></div>
+<div style={{width: 200, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/ordered-classes.svg?inline')}}></div>
 
 ## Advanced: Using classes as tags
 

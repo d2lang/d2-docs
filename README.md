@@ -87,5 +87,8 @@ to render standalone SVGs with TALA.
 Run `ci/render.sh` to regenerate the tour diagrams. For examples that use unreleased
 features, put a development build of D2 from `master` on your `PATH` first.
 
-Many tour renders are saved as `.svg2` because I don't know how to override Docusaurus's
-SVG loader that uses SVGGo which is causing a bug during compression (removing a class).
+Save D2 diagrams as `.svg`. Link to the file directly for downloads and images.
+For inline diagrams, import the markup with `?inline`, for example
+`require('@site/static/img/generated/tables-1.svg?inline')`. This keeps D2’s
+classes and links intact while sharing fonts across the page. The standalone
+file still embeds its fonts.

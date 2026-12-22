@@ -1,10 +1,10 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const inlineSvgFonts = require("./inline-svg-fonts.cjs");
+const inlineSvg = require("./inline-svg.cjs");
 
 function render(svg, emitFiles = true) {
   const files = new Map();
-  const output = inlineSvgFonts.call(
+  const output = inlineSvg.call(
     {
       getOptions: () => ({ baseUrl: "/docs/", emitFiles }),
       emitFile: (file, bytes) => files.set(file, bytes),
@@ -58,5 +58,33 @@ test("leaves unrelated resources and unsupported font sources as supplied", () =
     `@font-face{src:url(data:font/woff2;base64,dW5rbm93bg==)}</style></svg>`;
   const { output, files } = render(svg);
   assert.equal(output, svg);
+  assert.equal(files.size, 0);
+});
+
+test("large bitmaps shared between frames use one asset on the server and client", () => {
+  const bytes = Buffer.alloc(9000, 127);
+  const src = "data:image/jpeg;base64," + bytes.toString("base64");
+  const frame = (url) =>
+    `<svg><image href="${url}" width="15"/><image xlink:href='${url}'/></svg>`;
+  const { output, files } = render(frame(src));
+  assert.equal(files.size, 1);
+  const [file] = files.keys();
+  assert.match(file, /^assets\/d2-images\/[a-f0-9]{64}\.jpeg$/);
+  assert.deepEqual(files.get(file), bytes);
+  assert.equal(output, frame("/docs/" + file));
+  const server = render(frame(src), false);
+  assert.equal(server.output, output);
+  assert.equal(server.files.size, 0);
+});
+
+test("small icons, links, nested SVGs and invalid data remain untouched", () => {
+  const big = "A".repeat(9000);
+  const input = `<svg><image href="data:image/png;base64,aWNvbg=="/>
+    <image href="data:image/svg+xml;base64,${big}"/>
+    <image href="data:image/png;base64,${big}A"/>
+    <a href="data:image/png;base64,${big}"/>
+    <image data-href="data:image/webp;base64,${big}"/></svg>`;
+  const { output, files } = render(input);
+  assert.equal(output, input);
   assert.equal(files.size, 0);
 });

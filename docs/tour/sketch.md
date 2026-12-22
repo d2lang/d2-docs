@@ -2,7 +2,7 @@
 
 D2 can render diagrams to give the aesthetic of a hand-drawn sketch.
 
-<div style={{width:'30%'}} dangerouslySetInnerHTML={{__html: require('@site/static/blog/sketch/animated.svg2')}}></div>
+<div style={{width:'30%'}} dangerouslySetInnerHTML={{__html: require('@site/static/blog/sketch/animated.svg?inline')}}></div>
 
 - If you're using the CLI, enable this with the `--sketch` flag.
 - [https://play.d2lang.com](https://play.d2lang.com/?script=qlDQtVOo5AIEAAD__w%3D%3D&sketch=1)

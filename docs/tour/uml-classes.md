@@ -14,7 +14,7 @@ D2 fully supports UML Class diagrams. Here's a minimal example:
     {Classes1}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/classes-1.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/classes-1.svg?inline')}}></div>
 
 Each key of a `class` shape defines either a field or a method.
 
@@ -54,7 +54,7 @@ Here's an example with differing visibilities and more complex types:
     {Classes2}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/classes-2.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/classes-2.svg?inline')}}></div>
 
 ## Full example
 

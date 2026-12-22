@@ -63,7 +63,7 @@ function expandElk(block, read) {
     .join("\n\n");
 }
 
-// The site serves static/ from its root, including the original .svg2 files.
+// The site serves static/ from its root. Only the bundler needs ?inline.
 function mediaMarkdown(block, siteUrl) {
   const requiredPath =
     /(?:\bsrc=\{|__html:\s*)require\(['"]@site\/static\/([^'"]+)['"]\)/.exec(
@@ -74,14 +74,16 @@ function mediaMarkdown(block, siteUrl) {
   if (!src) return block;
   const url = new URL(src, siteUrl);
   const ext = path.extname(url.pathname).toLowerCase();
+  const inlineSvg = requiredPath && ext === ".svg" && url.search === "?inline";
+  if (inlineSvg) url.search = "";
   const alt = /\balt="([^"]*)"/.exec(block)?.[1];
   const name = path.basename(url.pathname, ext).replace(/[-_]/g, " ");
   const label = (alt || name).replace(/[\\\[\]]/g, "\\$&");
   const dest = url.href.replace(/\(/g, "%28").replace(/\)/g, "%29");
   if (ext === ".pdf") return "[" + label + " (PDF)](" + dest + ")";
-  if (block.startsWith("<video"))
+  if (block.startsWith("<video") || block.startsWith("<ScreenCast"))
     return "[" + label + " (video)](" + dest + ")";
-  if (ext === ".svg2") return "[" + label + " (SVG)](" + dest + ")";
+  if (inlineSvg) return "[" + label + " (SVG)](" + dest + ")";
   return "![" + label + "](" + dest + ")";
 }
 
@@ -129,7 +131,7 @@ module.exports = function transform(
   // Consume each anchor as a unit so an image inside it keeps its link.
   // Skip inline code showing literal HTML. Block code is excluded by proseRanges.
   const mediaAndLinks =
-    /(`+)[^\n]*?\1|(<a\b[^>]*>[\s\S]*?<\/a>)|^[ \t]*(<(?:WebPImage|img|embed)\b[^>]*\/>|<video\b[^>]*>[\s\S]*?<\/video>|<div\b[^>]*\bdangerouslySetInnerHTML=[^>]*>\s*<\/div>)/gm;
+    /(`+)[^\n]*?\1|(<a\b[^>]*>[\s\S]*?<\/a>)|^[ \t]*(<(?:WebPImage|ScreenCast|img|embed)\b[^>]*\/>|<video\b[^>]*>[\s\S]*?<\/video>|<div\b[^>]*\bdangerouslySetInnerHTML=[^>]*>\s*<\/div>)/gm;
   for (const [start, end] of ranges) {
     const text = markdown.slice(start, end);
     for (const match of text.matchAll(mediaAndLinks)) {

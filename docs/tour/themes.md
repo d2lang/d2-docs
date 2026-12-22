@@ -23,11 +23,11 @@ both select theme 200 (`theme-id` and `dark-theme-id` also remain accepted).
 
 # Rendered with theme "Grape soda"
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/theme-table.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/theme-table.svg?inline')}}></div>
 
 # Rendered with theme "Vanilla nitro cola"
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/theme-table-2.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/theme-table-2.svg?inline')}}></div>
 
 ## Setting theme on the CLI
 
@@ -94,7 +94,7 @@ default:
 - `fill-pattern` set to `dots` for all containers
 - Most outer container has `double-border` set to `true`
 
-<div style={{width: "100%", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/terminal-theme.svg2')}}></div>
+<div style={{width: "100%", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/terminal-theme.svg?inline')}}></div>
 
 You can write the labels in lowercase. `Terminal` capitalizes them for you.
 
@@ -136,7 +136,7 @@ vars: {
 }
 ```
 
-<div style={{width: "100%", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/theme-override.svg2')}}></div>
+<div style={{width: "100%", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/theme-override.svg?inline')}}></div>
 
 ### Color codes
 

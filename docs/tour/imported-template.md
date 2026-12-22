@@ -24,4 +24,4 @@ This use case will be made much more powerful when D2 finishes glob (`*`) suppor
 
 ## Render of `diagram.d2`
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-template.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-template.svg?inline')}}></div>

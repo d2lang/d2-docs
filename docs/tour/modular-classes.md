@@ -16,4 +16,4 @@ This pattern mirrors web development, separating HTML and CSS.
     {ImportsClassesMain}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-classes-main.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-classes-main.svg?inline')}}></div>

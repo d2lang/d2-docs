@@ -6,7 +6,7 @@ import styles from "./styles.module.css";
 export default function ElkOptionExample({ source, variants }) {
   const sourceRoot = useBaseUrl("/d2/");
   const diagrams = variants.map(({ file, ...variant }) => {
-    const svg = require(`@site/static/img/generated/elk-${file}.svg2`);
+    const svg = require(`@site/static/img/generated/elk-${file}.svg?inline`);
     const viewBox = svg.match(/\bviewBox="([^"]+)"/)[1];
     return { ...variant, file, svg, width: Number(viewBox.split(/\s+/)[2]) };
   });
