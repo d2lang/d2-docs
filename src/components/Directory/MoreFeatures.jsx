@@ -20,7 +20,7 @@ const moreFeatures = [
     title: "VS Code and Vim",
     description: "Install d2lang for VS Code or the official D2 plugin for Vim.",
     icon: "vscode.svg",
-    href: "/tour/extensions/#official",
+    href: "/tour/editor-support/",
   },
   {
     title: "Online playground",
@@ -95,7 +95,7 @@ const moreFeatures = [
     title: "Class shape",
     description: "UML Class diagrams are fully supported",
     icon: "classes.svg",
-    href: "/tour/classes/",
+    href: "/tour/uml-classes/",
   },
   {
     title: "Sequence diagrams",

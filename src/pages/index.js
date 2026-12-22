@@ -23,23 +23,18 @@ export default function Home() {
         <img
           className="Directory__Banner--Circles"
           src="/img/directory/circles.svg"
-          alt="Decorative circles"
+          alt=""
         />
         <img
           className="Directory__Banner--Icon"
           src="/img/d2_graphic.svg"
-          alt="D2 logo"
+          alt=""
         />
         <h1>D2: Declarative Diagramming</h1>
         <p>A modern language that turns text to diagrams</p>
-        <button
-          className="Directory__Banner--Button"
-          onClick={() => {
-            window.location.href = "/tour/intro/";
-          }}
-        >
+        <a className="Directory__Banner--Button" href="/tour/intro/">
           Explore docs
-        </button>
+        </a>
       </div>
     );
   };
@@ -75,16 +70,16 @@ export default function Home() {
       keywords={siteConfig.customFields.keywords}
       metaImage={useBaseUrl("img/opengraph.png")}
     >
-      <div className="Directory">
+      <main className="Directory">
         {renderDirectoryBanner()}
         {renderExample()}
-        <h1>Feature highlights</h1>
+        <h2>Feature highlights</h2>
         <FeatureHighlights />
-        <h1>More features</h1>
+        <h2>More features</h2>
         <MoreFeatures />
-        <h1>Get involved</h1>
+        <h2>Get involved</h2>
         <GetInvolved />
-      </div>
+      </main>
     </Layout>
   );
 }
