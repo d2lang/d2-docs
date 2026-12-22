@@ -46,3 +46,13 @@ test("check generated heading targets and their accessible names before hydratio
     /damaged/
   );
 });
+
+test("reject cached SVG markup that inserts headings into the search index", () => {
+  const label =
+    '<svg><foreignObject><div class="md"><h1>Label</h1></div></foreignObject></svg>';
+  assert.throws(() => checkHeadings(label, "guide"), /diagram labels/);
+  assert.equal(
+    checkHeadings("<h1>Guide</h1>" + label.replaceAll("h1", "div"), "guide"),
+    0
+  );
+});

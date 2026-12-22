@@ -5,8 +5,11 @@ const { load } = require("cheerio");
 // Check the actual static output. Hydration can repair a damaged link in the
 // browser while leaving it broken for direct visits and search crawlers.
 function checkHeadings(html, filename) {
-  if (!html.includes("hash-link")) return 0;
+  if (!html.includes("hash-link") && !html.includes("<foreignObject")) return 0;
   const $ = load(html);
+  if ($("svg .md").find("h1, h2, h3, h4, h5, h6").length) {
+    throw new Error(`${filename} has diagram labels in the page outline`);
+  }
   const ids = new Set(
     $("[id]")
       .map((_, el) => el.attribs.id)
