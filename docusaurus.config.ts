@@ -266,7 +266,7 @@ const config: Config = {
         // Inline D2 markup needs its original classes, links and animations.
         // Match before SVGR so the two loaders never process the same SVG.
         const svg = config.module.rules.find(
-          (rule) => String(rule.test) === String(/\.svg$/i),
+          (rule) => String(rule.test) === String(/\.svg$/i)
         );
         if (!svg?.oneOf) {
           throw new Error("Expected Docusaurus to configure an SVG rule with SVGR");

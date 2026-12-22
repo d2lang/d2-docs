@@ -25,11 +25,7 @@ export default function Home() {
           src="/img/directory/circles.svg"
           alt=""
         />
-        <img
-          className="Directory__Banner--Icon"
-          src="/img/d2_graphic.svg"
-          alt=""
-        />
+        <img className="Directory__Banner--Icon" src="/img/d2_graphic.svg" alt="" />
         <h1>D2: Declarative Diagramming</h1>
         <p>A modern language that turns text to diagrams</p>
         <a className="Directory__Banner--Button" href="/tour/intro/">
