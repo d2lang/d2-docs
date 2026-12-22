@@ -94,7 +94,9 @@ default:
 - `fill-pattern` set to `dots` for all containers
 - Most outer container has `double-border` set to `true`
 
+<DiagramZoom name="Terminal theme">
 <div style={{width: "100%", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/terminal-theme.svg?inline')}}></div>
+</DiagramZoom>
 
 You can write the labels in lowercase. `Terminal` capitalizes them for you.
 
@@ -136,7 +138,9 @@ vars: {
 }
 ```
 
+<DiagramZoom name="Custom theme colors">
 <div style={{width: "100%", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/theme-override.svg?inline')}}></div>
+</DiagramZoom>
 
 ### Color codes
 

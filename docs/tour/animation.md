@@ -20,6 +20,7 @@ The default duration is `0`, so boards change instantly.
 
 This example is an animated SVG you can embed in a GitHub README.
 
+<DiagramZoom name="Cache stampede">
 <img
   src="/img/generated/cache-stampede.svg"
   alt="Pulses travel along connections as grid cells appear and disappear."
@@ -27,6 +28,7 @@ This example is an animated SVG you can embed in a GitHub README.
   height="472"
   style={{height: 'auto'}}
 />
+</DiagramZoom>
 
 <details>
 <summary>View D2 source</summary>

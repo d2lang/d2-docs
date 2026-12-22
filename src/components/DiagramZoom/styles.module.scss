@@ -1,0 +1,131 @@
+.diagram {
+  position: relative;
+  margin-bottom: 1rem;
+  max-width: 100%;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 0.35rem;
+    color: inherit;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    &:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--blue-500);
+      outline-offset: 2px;
+    }
+  }
+
+  .opener {
+    margin-left: auto;
+    padding: 0.25rem 0.1rem;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--ifm-link-color);
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      cursor: zoom-in;
+    }
+    &:hover {
+      text-decoration: underline;
+    }
+    &:disabled {
+      visibility: hidden;
+    }
+    svg {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+}
+.preview {
+  display: flow-root;
+  > img {
+    display: block;
+  }
+  > img,
+  > :global(.embedSVG) {
+    margin-bottom: 0;
+  }
+}
+
+:global(html):has(.viewer[open]) {
+  overflow: hidden;
+}
+.viewer {
+  width: min(96vw, 1800px);
+  max-width: 96vw;
+  height: 94dvh;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  background: white;
+  color: #14213f;
+  border-radius: 0.75rem;
+  border: 0;
+  &::backdrop {
+    background: #050c23b8;
+  }
+}
+.tools {
+  display: flex;
+  align-items: center;
+  height: 3.5rem;
+  border-bottom: 1px solid #dee1eb;
+  font-size: 0.94rem;
+  padding: 0 0.6rem 0 1rem;
+  gap: 0.25rem;
+  strong {
+    margin-right: auto;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  button {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    font-weight: 600;
+    &:hover {
+      background: var(--blue-050);
+    }
+  }
+}
+
+.viewport {
+  display: flex;
+  container-type: size;
+  height: calc(100% - 3.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  &:focus-visible {
+    outline: 2px solid var(--blue-500);
+    outline-offset: -2px;
+  }
+}
+.image {
+  flex: none;
+  margin: auto;
+  width: calc(min(100cqw, 100cqh * var(--ratio)) * var(--zoom));
+  aspect-ratio: var(--ratio);
+  // Some articles limit the size of the preview with an inline style.
+  > div,
+  > div > svg,
+  > img {
+    display: block;
+    margin: 0;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    max-height: none !important;
+  }
+}

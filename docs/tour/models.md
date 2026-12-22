@@ -15,7 +15,9 @@ First, let's define the models and relationships.
     {Suspend}
 </CodeBlock>
 
+<DiagramZoom name="Restaurants and diners">
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/suspend.svg?inline')}}></div>
+</DiagramZoom>
 
 We will use this as the example for multiple views of the same model. How do we treat
 these as models and not just ordinary shapes and connections? We use the following

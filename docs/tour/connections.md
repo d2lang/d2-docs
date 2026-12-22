@@ -65,7 +65,9 @@ To connect to a specific point on a shape, give it a [port](./ports.md).
     {Connections1}
 </CodeBlock>
 
+<DiagramZoom name="Database replication">
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-1.svg?inline')}}></div>
+</DiagramZoom>
 
 ## Repeated connections
 
@@ -141,7 +143,9 @@ To override the default arrowhead shape or give a label next to arrowheads, defi
     {Connections5}
 </CodeBlock>
 
+<DiagramZoom name="Arrowheads">
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/connections-5.svg?inline')}}></div>
+</DiagramZoom>
 
 :::info Arrowhead options
 - `triangle` (default)

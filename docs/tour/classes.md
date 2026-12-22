@@ -12,7 +12,9 @@ Classes let you reuse a set of attributes across shapes and connections.
     {StyleClasses1}
 </CodeBlock>
 
+<DiagramZoom name="Load balancer and APIs">
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/style-classes-1.svg?inline')}}></div>
+</DiagramZoom>
 
 ## Connection classes
 

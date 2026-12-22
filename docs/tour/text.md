@@ -35,7 +35,9 @@ If you want to set a Markdown label on a shape, you must explicitly declare the 
 D2 most likely supports any language you want to use, including non-Latin ones like
 Chinese, Japanese, Korean, even emojis!
 
+<DiagramZoom name="Unicode labels">
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/unicode.svg?inline')}}></div>
+</DiagramZoom>
 
 ## LaTeX
 
@@ -76,7 +78,9 @@ Change `md` to a programming language for code blocks
     {Code2}
 </CodeBlock>
 
+<DiagramZoom name="Go code">
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/code-2.svg?inline')}}></div>
+</DiagramZoom>
 
 :::info Supported syntax highlighting languages
 See the [Chroma library](https://github.com/alecthomas/chroma?tab=readme-ov-file#supported-languages) for a full list of supported languages.
@@ -144,4 +148,6 @@ D2 includes the following LaTeX plugins:
     {Latex}
 </CodeBlock>
 
+<DiagramZoom name="LaTeX examples">
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/latex.svg?inline')}}></div>
+</DiagramZoom>
