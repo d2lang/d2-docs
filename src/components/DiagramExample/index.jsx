@@ -40,6 +40,7 @@ export default function DiagramExample({ src, source, alt, width, height, wide, 
               </label>
             )}
             <a
+              data-d2-scope={appearance ? "source.d2" : undefined}
               href={`data:text/plain;charset=utf-8,${encodeURIComponent(source)}`}
               download={`${name}.d2`}
             >
@@ -54,7 +55,7 @@ export default function DiagramExample({ src, source, alt, width, height, wide, 
               {styled ? source : diagram.trimEnd()}
             </CodeBlock>
           ) : (
-            <pre>{diagram.trimEnd()}</pre>
+            <pre data-d2-scope="source.d2">{diagram.trimEnd()}</pre>
           )}
         </div>
       </div>

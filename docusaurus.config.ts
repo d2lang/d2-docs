@@ -220,6 +220,7 @@ const config: Config = {
 
   clientModules: [require.resolve("./src/prefetch.mjs")],
   plugins: [
+    require.resolve("./scripts/code-colors.cjs"),
     [require.resolve("./scripts/llms.cjs"), { ruleNotes }],
     "docusaurus-plugin-sass",
     [
