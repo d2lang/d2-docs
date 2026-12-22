@@ -2,6 +2,7 @@ import * as React from "react";
 import clsx from "clsx";
 
 import * as docusaurusThemeCommon from "@docusaurus/theme-common";
+import { useLocation } from "@docusaurus/router";
 import useIsBrowser from "@docusaurus/useIsBrowser";
 import PrismCodeBlock from "@theme-original/CodeBlock";
 
@@ -11,8 +12,8 @@ import onigWasm from "vscode-oniguruma/release/onig.wasm";
 
 import d2Grammar from "@site/src/d2-vscode/syntaxes/d2.tmLanguage.json";
 import markdownGrammar from "@site/src/d2-vscode/syntaxes/markdown.tmLanguage.json";
-import lightTheme from "@site/src/d2-vscode/themes/light-color-theme.json";
-import darkTheme from "@site/src/d2-vscode/themes/dark-color-theme.json";
+import themes from "./themes.cjs";
+import findColors from "./find-colors.cjs";
 import Clipboard from "@site/static/icons/clipboard.svg";
 import CheckCircle from "@site/static/icons/checkcircle.svg";
 import ExternalLink from "@site/static/icons/externallink.svg";
@@ -28,19 +29,6 @@ import yamlGrammar from "shiki/languages/yaml.tmLanguage.json";
 import playgroundURL from "@site/src/playground.cjs";
 
 import "./CodeBlock.scss";
-
-// TextMate reads VS Code's tokenColors as settings. Keep both imported
-// themes intact and brighten escape sequences against the dark background.
-const themes = {
-  light: { ...lightTheme, settings: lightTheme.tokenColors },
-  dark: {
-    ...darkTheme,
-    settings: [
-      ...darkTheme.tokenColors,
-      { scope: "constant.character.escape", settings: { foreground: "#469A51" } },
-    ],
-  },
-};
 
 const grammarScopes = new Map([
   ["language-d2", "source.d2"],
@@ -66,7 +54,25 @@ export default function CodeBlock(props) {
   return <D2CodeBlock key={props.className} {...props} />;
 }
 
+// A route can contain many code examples. Share one request across all
+// visible blocks. The exact source check also covers stale caches and edits.
+let lastPage;
+async function preparedColors(pathname, scope, code) {
+  if (process.env.NODE_ENV !== "production") return;
+  const url = pathname.replace(/\/?$/, "/code-colors.json");
+  if (lastPage?.url !== url) {
+    lastPage = {
+      url,
+      data: fetch(url)
+        .then((r) => r.json())
+        .catch(() => null),
+    };
+  }
+  return findColors(await lastPage.data, scope, code);
+}
+
 function D2CodeBlock(props) {
+  const { pathname } = useLocation();
   const isBrowser = useIsBrowser();
   const isAscii = props.className === "language-ascii";
   const scope = grammarScopes.get(props.className);
@@ -77,7 +83,9 @@ function D2CodeBlock(props) {
   };
   const container = React.useRef(null);
   const [loaded, setLoaded] = React.useState(null);
-  const tmGrammar = loaded?.scope === scope && loaded?.grammar;
+  const result =
+    loaded && loaded.scope === scope && loaded.code === props.children ? loaded : null;
+  const tmGrammar = result?.grammar;
   const [message, setMessage] = React.useState("");
   const code = props.children;
   const showPlayground = props.className === "language-d2" && !props.hidePlaygroundLink;
@@ -110,8 +118,12 @@ function D2CodeBlock(props) {
     let active = true;
     const load = async () => {
       try {
-        const grammar = await initTextMateGrammar(scope);
-        if (active) setLoaded({ scope, grammar });
+        const colors = await preparedColors(pathname, scope, code);
+        if (!active) return;
+        // Development, a missing file or a new example can still use
+        // the existing grammar loader in the browser.
+        const grammar = colors ? null : await initTextMateGrammar(scope);
+        if (active) setLoaded({ scope, code, colors, grammar });
       } catch (e) {
         console.error(e);
       }
@@ -135,7 +147,7 @@ function D2CodeBlock(props) {
       active = false;
       observer?.disconnect();
     };
-  }, [scope]);
+  }, [pathname, scope, code]);
 
   let preStyle = {
     position: "relative",
@@ -148,6 +160,7 @@ function D2CodeBlock(props) {
   };
   const { colorMode } = docusaurusThemeCommon.useColorMode();
   const theme = themes[colorMode];
+  const prepared = result?.colors?.[colorMode];
   const frame = {
     border: colorMode === "light" ? "solid #dee1eb 1px" : "solid #606770 1px",
     backgroundColor: theme.colors["editor.background"],
@@ -188,7 +201,13 @@ function D2CodeBlock(props) {
     );
 
     children.push(
-      <span key={`line-${i}`}>{tmGrammar ? highlightLine(tmGrammar, line) : line}</span>
+      <span key={`line-${i}`}>
+        {prepared
+          ? renderTokens(line, prepared.lines[i], prepared.colors)
+          : tmGrammar
+          ? highlightLine(tmGrammar, line)
+          : line}
+      </span>
     );
 
     if (i < lines.length - 1) {
@@ -251,7 +270,12 @@ function D2CodeBlock(props) {
           </span>
         </div>
       )}
-      <pre style={preStyle} tabIndex={props.tabIndex} aria-label={props["aria-label"]}>
+      <pre
+        data-d2-scope={scope}
+        style={preStyle}
+        tabIndex={props.tabIndex}
+        aria-label={props["aria-label"]}
+      >
         {plain ? code : children}
       </pre>
       {props.expandeable && (
@@ -342,19 +366,23 @@ const fontStyles = {
 };
 
 function highlightLine(tmGrammar, line) {
-  const children = [];
   const colorMap = tmRegistry.getColorMap();
   const res = tmGrammar.tokenizeLine2(line, tmRegistry.ruleStack);
+  tmRegistry.ruleStack = res.ruleStack;
+  return renderTokens(line, res.tokens, colorMap);
+}
 
-  for (let j = 0; j < res.tokens.length; j += 2) {
+function renderTokens(line, tokens, colorMap) {
+  const children = [];
+  for (let j = 0; j < tokens.length; j += 2) {
     let style = {};
-    const tokenStart = res.tokens[j];
-    const tokenMeta = res.tokens[j + 1];
+    const tokenStart = tokens[j];
+    const tokenMeta = tokens[j + 1];
 
     let tokenEnd = line.length;
-    if (j + 2 < res.tokens.length) {
+    if (j + 2 < tokens.length) {
       // The token ends at the beginning of the next token.
-      tokenEnd = res.tokens[j + 2];
+      tokenEnd = tokens[j + 2];
     }
 
     const token = line.substring(tokenStart, tokenEnd);
@@ -386,6 +414,5 @@ function highlightLine(tmGrammar, line) {
       </span>
     );
   }
-  tmRegistry.ruleStack = res.ruleStack;
   return children;
 }

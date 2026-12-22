@@ -43,6 +43,7 @@
     ]
   },
   "devDependencies": {
+    "cheerio": "1.0.0-rc.12",
     "docusaurus-plugin-llms": "0.6.2",
     "mdast-util-from-markdown": "^2.1.0",
     "minimatch": "9.0.9"
