@@ -14,7 +14,11 @@ const ruleNames = new Set(allRules.map(({ name }) => name));
 const initialRule = "keyPath";
 
 function diagramName(hash) {
-  if (hash.startsWith("#diagram-") && ruleNames.has(hash.slice(9))) return hash.slice(9);
+  // Search indexes the heading inside the panel. Both fragments must select
+  // the rule before hydration removes the contents of inactive panels.
+  if (!hash.startsWith("#diagram-")) return;
+  const name = hash.slice(9).replace(/-title$/, "");
+  if (ruleNames.has(name)) return name;
 }
 
 const Drawing = memo(ProductionDiagram);
@@ -87,7 +91,10 @@ function RulePanel({ rule, group, current, ready, previous, goBack }) {
 export default function RuleAtlas() {
   const { collectAnchor } = useBrokenLinks();
   collectAnchor("atlas");
-  for (const rule of allRules) collectAnchor("diagram-" + rule.name);
+  for (const rule of allRules) {
+    collectAnchor("diagram-" + rule.name);
+    collectAnchor("diagram-" + rule.name + "-title");
+  }
 
   const [ready, setReady] = useState(false);
   const [path, setPath] = useState([initialRule]);

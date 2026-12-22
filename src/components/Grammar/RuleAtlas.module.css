@@ -138,7 +138,10 @@
 
 /* Native fragment links also select a single panel before hydration or without JS. */
 .atlas:not([data-ready]) .panel:target,
-.atlas:not([data-ready]) .panels:not(:has(> :target)) > [data-default],
+.atlas:not([data-ready]) .panel:has(> .title:target),
+.atlas:not([data-ready])
+  .panels:not(:has(> :target, > .panel > .title:target))
+  > [data-default],
 .atlas[data-ready] .panel[data-active] {
   display: block;
 }
@@ -170,6 +173,7 @@
 }
 
 .panel .title {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
   margin: 0.3rem 0;
   overflow-wrap: anywhere;
   font: 500 1.5rem/1.25 var(--ifm-font-family-monospace);
