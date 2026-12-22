@@ -3,6 +3,7 @@ sidebar_label: What is D2
 pagination_next: tour/experience
 ---
 import CodeBlock from '@theme/CodeBlock';
+import ScreenCast from '@site/src/components/ScreenCast';
 import Example from '@site/static/bespoke-d2/terminal-theme.d2';
 
 # D2 Tour
@@ -26,8 +27,14 @@ d2 --dark-theme=200 --pad 0 input.d2
 
 ## Using the CLI watch mode
 
-<img className="screenCap" width="100%" src={require('@site/static/img/screenshots/cli.gif').default}
-alt="D2 CLI"/>
+<ScreenCast
+  alt="D2 CLI watch mode updates the diagram as you edit the source"
+  src={require('@site/static/img/screenshots/cli.mp4').default}
+  webm={require('@site/static/img/screenshots/cli.webm').default}
+  poster={require('@site/static/img/screenshots/cli.webp').default}
+  width={1440}
+  height={802}
+/>
 
 You can finish this tour in about 5-10 minutes, and at the end, there's a cheat sheet you
 can download and refer to. If you want just the bare essentials, <a

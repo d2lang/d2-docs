@@ -18,3 +18,15 @@ test("ordinary SVG images keep their URL and alt text", () => {
     "![D2 logo](https://d2lang.com/logo.svg?theme=dark)",
   );
 });
+
+test("the CLI demo in Markdown links to the playable video", () => {
+  const input = `<ScreenCast
+  alt="D2 watch mode"
+  src={require('@site/static/img/screenshots/cli.mp4').default}
+  webm={require('@site/static/img/screenshots/cli.webm').default}
+/>`;
+  assert.equal(
+    transform(input, __dirname),
+    "[D2 watch mode (video)](https://d2lang.com/img/screenshots/cli.mp4)",
+  );
+});

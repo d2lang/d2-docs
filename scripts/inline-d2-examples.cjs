@@ -81,7 +81,7 @@ function mediaMarkdown(block, siteUrl) {
   const label = (alt || name).replace(/[\\\[\]]/g, "\\$&");
   const dest = url.href.replace(/\(/g, "%28").replace(/\)/g, "%29");
   if (ext === ".pdf") return "[" + label + " (PDF)](" + dest + ")";
-  if (block.startsWith("<video"))
+  if (block.startsWith("<video") || block.startsWith("<ScreenCast"))
     return "[" + label + " (video)](" + dest + ")";
   if (inlineSvg) return "[" + label + " (SVG)](" + dest + ")";
   return "![" + label + "](" + dest + ")";
@@ -131,7 +131,7 @@ module.exports = function transform(
   // Consume each anchor as a unit so an image inside it keeps its link.
   // Skip inline code showing literal HTML. Block code is excluded by proseRanges.
   const mediaAndLinks =
-    /(`+)[^\n]*?\1|(<a\b[^>]*>[\s\S]*?<\/a>)|^[ \t]*(<(?:WebPImage|img|embed)\b[^>]*\/>|<video\b[^>]*>[\s\S]*?<\/video>|<div\b[^>]*\bdangerouslySetInnerHTML=[^>]*>\s*<\/div>)/gm;
+    /(`+)[^\n]*?\1|(<a\b[^>]*>[\s\S]*?<\/a>)|^[ \t]*(<(?:WebPImage|ScreenCast|img|embed)\b[^>]*\/>|<video\b[^>]*>[\s\S]*?<\/video>|<div\b[^>]*\bdangerouslySetInnerHTML=[^>]*>\s*<\/div>)/gm;
   for (const [start, end] of ranges) {
     const text = markdown.slice(start, end);
     for (const match of text.matchAll(mediaAndLinks)) {
