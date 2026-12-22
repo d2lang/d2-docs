@@ -1,5 +1,12 @@
+// Do not request a full face just to look for an unsupported symbol.
+// These ranges cover the original character maps, including non-Latin text.
+$coverage: U+0000-04FF, U+1D00-2193, U+21E7, U+2200-23FF, U+25A0-25CC, U+2610-2611, U+266A,
+  U+2713, U+2752, U+27E6-27E7, U+2E00-2EFF, U+A7B5, U+AB53, U+FB00-FB04, U+FEFF,
+  U+1F16A-1F16B;
+
 @font-face {
-  font-family: "SourceSansPro";
+  font-family: "D2DocsSans";
+  unicode-range: $coverage;
   font-display: swap;
   src: url("../../static/fonts/SourceSansPro/SourceSansPro-ExtraLight.woff2")
     format("woff2");
@@ -7,7 +14,8 @@
 }
 
 @font-face {
-  font-family: "SourceSansPro";
+  font-family: "D2DocsSans";
+  unicode-range: $coverage;
   font-display: swap;
   src: url("../../static/fonts/SourceSansPro/SourceSansPro-ExtraLightItalic.woff2")
     format("woff2");
@@ -16,14 +24,16 @@
 }
 
 @font-face {
-  font-family: "SourceSansPro";
+  font-family: "D2DocsSans";
+  unicode-range: $coverage;
   font-display: swap;
   src: url("../../static/fonts/SourceSansPro/SourceSansPro-Light.woff2") format("woff2");
   font-weight: 300;
 }
 
 @font-face {
-  font-family: "SourceSansPro";
+  font-family: "D2DocsSans";
+  unicode-range: $coverage;
   font-display: swap;
   src: url("../../static/fonts/SourceSansPro/SourceSansPro-LightItalic.woff2")
     format("woff2");
@@ -32,14 +42,16 @@
 }
 
 @font-face {
-  font-family: "SourceSansPro";
+  font-family: "D2DocsSans";
+  unicode-range: $coverage;
   font-display: swap;
   src: url("../../static/fonts/SourceSansPro/SourceSansPro-Regular.woff2") format("woff2");
   font-weight: 400;
 }
 
 @font-face {
-  font-family: "SourceSansPro";
+  font-family: "D2DocsSans";
+  unicode-range: $coverage;
   font-display: swap;
   src: url("../../static/fonts/SourceSansPro/SourceSansPro-Italic.woff2") format("woff2");
   font-weight: 400;
@@ -47,7 +59,8 @@
 }
 
 @font-face {
-  font-family: "SourceSansPro";
+  font-family: "D2DocsSans";
+  unicode-range: $coverage;
   font-display: swap;
   src: url("../../static/fonts/SourceSansPro/SourceSansPro-SemiBold.woff2")
     format("woff2");
@@ -55,7 +68,8 @@
 }
 
 @font-face {
-  font-family: "SourceSansPro";
+  font-family: "D2DocsSans";
+  unicode-range: $coverage;
   font-display: swap;
   src: url("../../static/fonts/SourceSansPro/SourceSansPro-SemiBoldItalic.woff2")
     format("woff2");
@@ -64,14 +78,16 @@
 }
 
 @font-face {
-  font-family: "SourceSansPro";
+  font-family: "D2DocsSans";
+  unicode-range: $coverage;
   font-display: swap;
   src: url("../../static/fonts/SourceSansPro/SourceSansPro-Bold.woff2") format("woff2");
   font-weight: 700;
 }
 
 @font-face {
-  font-family: "SourceSansPro";
+  font-family: "D2DocsSans";
+  unicode-range: $coverage;
   font-display: swap;
   src: url("../../static/fonts/SourceSansPro/SourceSansPro-BoldItalic.woff2")
     format("woff2");
@@ -80,14 +96,16 @@
 }
 
 @font-face {
-  font-family: "SourceSansPro";
+  font-family: "D2DocsSans";
+  unicode-range: $coverage;
   font-display: swap;
   src: url("../../static/fonts/SourceSansPro/SourceSansPro-Black.woff2") format("woff2");
   font-weight: 800;
 }
 
 @font-face {
-  font-family: "SourceSansPro";
+  font-family: "D2DocsSans";
+  unicode-range: $coverage;
   font-display: swap;
   src: url("../../static/fonts/SourceSansPro/SourceSansPro-BlackItalic.woff2")
     format("woff2");
@@ -127,4 +145,28 @@
   ascent-override: 107.8%;
   descent-override: 29.9%;
   line-gap-override: 0%;
+}
+
+// Prefer a small download for site text. The full faces above stay
+// available for other characters, including text typed into search.
+@each $name, $weight in (Regular: 400, SemiBold: 600, Bold: 700) {
+  @each $style in (normal, italic) {
+    $file: $name;
+    @if $style == italic {
+      $file: "#{$name}Italic";
+      @if $weight == 400 {
+        $file: "Italic";
+      }
+    }
+    @font-face {
+      font-family: "D2DocsSans";
+      font-weight: $weight;
+      font-style: $style;
+      font-display: swap;
+      src: url("../../static/fonts/SourceSansPro/D2DocsSans-#{$file}.woff2")
+        format("woff2");
+      unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+FEFF,
+        U+FFFD;
+    }
+  }
 }

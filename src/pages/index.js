@@ -2,6 +2,7 @@ import React from "react";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 
+import Link from "@docusaurus/Link";
 import Layout from "@theme/Layout";
 
 import "./Directory.scss";
@@ -28,9 +29,9 @@ export default function Home() {
         <img className="Directory__Banner--Icon" src="/img/d2_graphic.svg" alt="" />
         <h1>D2: Declarative Diagramming</h1>
         <p>A modern language that turns text to diagrams</p>
-        <a className="Directory__Banner--Button" href="/tour/intro/">
+        <Link className="Directory__Banner--Button" to="/tour/intro/">
           Explore docs
-        </a>
+        </Link>
       </div>
     );
   };
