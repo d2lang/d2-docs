@@ -1,0 +1,90 @@
+vars: {
+  d2-config: {
+    theme: Dark Mauve
+  }
+}
+
+direction: right
+
+iam: Identity {
+  layout: hierarchical
+  orgs: organizations {
+    shape: sql-table
+    id: uuid {constraint: primary-key}
+    slug: text {constraint: unique}
+    name: text
+    plan: text
+    created_at: timestamp
+  }
+  users: {
+    shape: sql-table
+    id: uuid {constraint: primary-key}
+    email: text {constraint: unique}
+    name: text
+    verified_at: timestamp
+    created_at: timestamp
+  }
+  members: memberships {
+    shape: sql-table
+    id: uuid {constraint: primary-key}
+    org_id: uuid {
+      constraint: foreign-key
+    }
+    user_id: uuid {
+      constraint: foreign-key
+    }
+    role: text
+    joined_at: timestamp
+  }
+  members.org_id -> orgs.id
+  members.user_id -> users.id
+}
+
+auth: API access {
+  direction: right
+  keys: api_keys {
+    shape: sql-table
+    id: uuid {constraint: primary-key}
+    prefix: text
+    member_id: uuid {
+      constraint: foreign-key
+    }
+    key_hash: text {constraint: unique}
+    expires_at: timestamp
+    revoked_at: timestamp
+  }
+  grants: {
+    shape: sql-table
+    key_id: uuid {
+      constraint: [primary-key; foreign-key]
+    }
+    scope_id: uuid {
+      constraint: [primary-key; foreign-key]
+    }
+    granted_at: timestamp
+  }
+  scopes: {
+    shape: sql-table
+    id: uuid {constraint: primary-key}
+    name: text {constraint: unique}
+    resource: text
+    action: text
+  }
+  grants.key_id -> keys.id
+  grants.scope_id -> scopes.id
+}
+
+auth.keys.member_id -> iam.members.id
+
+*.style: {
+  fill: "#24243A"
+  stroke: "#585879"
+  font-color: "#E2E2FB"
+  border-radius: 14
+}
+iam.*.style.fill: "#89B4FA"
+auth.*.style.fill: "#CBA6F7"
+(** -> **)[*].style: {
+  stroke: "#C5BEF7"
+  stroke-width: 2.5
+}

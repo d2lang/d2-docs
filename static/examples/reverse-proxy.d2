@@ -1,0 +1,25 @@
+layout: hierarchical
+
+edge: Reverse proxy {
+  TLS -> Router
+}
+
+static: Assets {
+  label.near: bottom-center
+  Cache -> S3
+}
+
+api: API pool {
+  label.near: bottom-center
+  Balancer -> "App A"
+  Balancer -> "App B"
+}
+
+live: Realtime {
+  label.near: bottom-center
+  WebSocket -> Redis
+}
+
+edge.Router -> static.Cache: /static
+edge.Router -> api.Balancer: /api
+edge.Router -> live.WebSocket: /ws

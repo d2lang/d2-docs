@@ -1,0 +1,34 @@
+layout: hierarchical
+direction: right
+
+Push -> Lint -> Package
+Push -> Tests -> Package
+Push -> Scan -> Package
+Package -> Deploy
+
+*.style: {
+  fill: "#E8EFFF"
+  stroke: "#96AFEE"
+  font-color: "#193D88"
+  border-radius: 10
+  bold: true
+}
+Push.style: {
+  fill: "#192D58"
+  stroke: "#192D58"
+  font-color: white
+}
+Package.style: {
+  fill: "#FFEDB4"
+  stroke: "#E6A743"
+  font-color: "#643F10"
+}
+Deploy.style: {
+  fill: "#B7F8E5"
+  stroke: "#29AB8D"
+  font-color: "#075D50"
+}
+(* -> *)[*].style: {
+  stroke: "#5069BA"
+  stroke-width: 2.5
+}

@@ -5,7 +5,7 @@ import ElkOptionExample from '@site/src/components/ElkOptionExample';
 
 # ELK
 
-**[🔗 Gallery](/examples/elk)**
+See the [diagram examples](/examples/overview/).
 
 ELK is a mature layout engine, actively maintained by an academic research group at
 [Christian Albrechts University in

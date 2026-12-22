@@ -1,0 +1,33 @@
+vars: {
+  d2-config: {
+    sketch: true
+  }
+  model: Model A
+}
+
+direction: right
+cases: Test set {
+  shape: cylinder
+}
+baseline: Baseline {
+  direction: right
+  prompt: Prompt v1
+  llm: ${model}
+  prompt -> llm
+  style.fill: "#E8EEFF"
+}
+candidate: Candidate {
+  direction: right
+  prompt: Prompt v2
+  llm: ${model}
+  prompt -> llm
+  style.fill: "#D8F6EF"
+}
+score: Compare answers {
+  style.fill: "#FFE9BB"
+}
+
+cases -> baseline.prompt
+cases -> candidate.prompt
+baseline.llm -> score
+candidate.llm -> score

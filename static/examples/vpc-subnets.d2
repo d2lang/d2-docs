@@ -1,0 +1,45 @@
+vpc: VPC {
+  public: Public subnet {
+    LB: Load balancer
+    style: {
+      fill: "#E5EBFF"
+      stroke: "#809BD6"
+      border-radius: 12
+    }
+    LB.style: {
+      fill: "#3151BC"
+      stroke: "#3151BC"
+      font-color: white
+      bold: true
+    }
+  }
+  private: Private subnet {
+    API -> Store
+    Store: Postgres {shape: cylinder}
+    style: {
+      fill: "#DAF9EF"
+      stroke: "#62B69E"
+      border-radius: 12
+    }
+    *.style: {
+      fill: "#B0EFD9"
+      stroke: "#128066"
+      font-color: "#0D5347"
+      bold: true
+    }
+  }
+  public.LB -> private.API
+  direction: right
+  style: {
+    fill: "#F7FAFF"
+    stroke: "#C8D3ED"
+    border-radius: 18
+    font-color: "#263969"
+    bold: true
+  }
+  *.style: {
+    font-size: 19
+    font-color: "#233864"
+    bold: true
+  }
+}

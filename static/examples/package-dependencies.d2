@@ -1,0 +1,25 @@
+layout: hierarchical {orthogonal: false}
+
+Web -> Client
+CLI -> Client
+CLI -> Config
+Server -> Config
+Client -> Types
+Config -> Types
+Server -> Types
+
+*.shape: package
+*.style: {
+  fill: "#DDF4FF"
+  stroke: "#68A7D4"
+  font-color: "#143F73"
+  bold: true
+}
+Client.style.fill: "#CBF7EA"
+Config.style.fill: "#CBF7EA"
+Types.style: {
+  fill: "#2849B6"
+  stroke: "#2849B6"
+  font-color: white
+}
+(* -> *)[*].style.stroke: "#3863BF"

@@ -1,0 +1,40 @@
+layout: grid {
+  gap: 33
+  map: |
+    t1  _   _   p1  _   _   _   _
+    t2  m1  m2  _   m3  _   m4  m5
+    t3  _   _   f1  f2  f3  _   _
+  |
+}
+t*.shape: text
+t*.style: {bold: true; font-size: 18}
+t1: fix {style.font-color: "#C43A5C"}
+t2: main {style.font-color: "#4836BF"}
+t3: feature {style.font-color: "#007B62"}
+
+m1 -- m2 -- m3 -- m4 -- m5
+m2 -- p1 -- m3
+m2 -- f1 -- f2 -- f3 -- m4
+
+classes.commit: {
+  shape: circle
+  label: ""
+  width: 23
+  style: {fill: white; stroke-width: 4}
+}
+m*.class: commit
+f*.class: commit
+p1.class: commit
+m*.style.stroke: "#5D4BEA"
+f*.style.stroke: "#00A583"
+p1.style.stroke: "#F45674"
+m3.style.fill: "#5D4BEA"
+m4.style.fill: "#5D4BEA"
+(* -- *)[*].style: {
+  stroke: "#5D4BEA"
+  stroke-width: 4
+}
+(* -- f*)[*].style.stroke: "#00A583"
+(f3 -- m4)[0].style.stroke: "#00A583"
+(m2 -- p1)[0].style.stroke: "#F45674"
+(p1 -- m3)[0].style.stroke: "#F45674"

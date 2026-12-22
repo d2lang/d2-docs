@@ -1,0 +1,39 @@
+direction: right
+Ingress -> app.Service
+app: Payments {
+  Service -> pod1
+  Service -> pod2
+  Service -> pod3
+  pod1: Pod A
+  pod2: Pod B
+  pod3: Pod C
+  pod*.style: {
+    fill: "#D8E8FF"
+    stroke: "#6192DE"
+    font-color: "#1C417C"
+    border-radius: 12
+  }
+  Service.style: {
+    fill: "#326CE5"
+    stroke: "#2752C6"
+    font-color: white
+    border-radius: 12
+    bold: true
+  }
+  style: {
+    fill: "#F4F8FF"
+    stroke: "#A5B9E2"
+    font-color: "#334475"
+    border-radius: 18
+    stroke-dash: 4
+    font-size: 18
+    bold: true
+  }
+}
+Ingress.style: {
+  fill: "#182752"
+  stroke: "#182752"
+  font-color: white
+  border-radius: 12
+  bold: true
+}

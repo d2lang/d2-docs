@@ -1,0 +1,30 @@
+direction: up
+Store: {
+  shape: class
+  read(key): bytes
+  write(key, data): void
+}
+DiskStore: {
+  shape: class
+  -root: path
+  read(key): bytes
+  write(key, data): void
+}
+ObjectStore: {
+  shape: class
+  -bucket: string
+  read(key): bytes
+  write(key, data): void
+}
+DiskStore -> Store
+ObjectStore -> Store
+(* -> Store)[*]: {
+  target-arrowhead: {
+    shape: triangle
+    style.filled: false
+  }
+  style.stroke-dash: 4
+}
+Store.style.fill: "#403489"
+DiskStore.style.fill: "#205570"
+ObjectStore.style.fill: "#205570"

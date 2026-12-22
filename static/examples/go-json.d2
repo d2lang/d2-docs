@@ -1,0 +1,14 @@
+direction: down
+record: |go
+  type Build struct {
+    ID    int    `json:"id"`
+    State string `json:"state"`
+  }
+|
+payload: |json
+  {
+    "id": 57,
+    "state": "ready"
+  }
+|
+record -> payload: Marshal

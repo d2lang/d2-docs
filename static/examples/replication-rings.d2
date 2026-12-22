@@ -1,0 +1,51 @@
+direction: right
+classes.region: {
+  layout: cycle
+  style: {
+    fill: "#EAF1FF"
+    stroke: "#7196EA"
+    border-radius: 18
+    font-color: "#1C4080"
+    bold: true
+  }
+}
+
+west: West {
+  class: region
+  w1 -> w2 -> w3 -> w1
+}
+east: East {
+  class: region
+  e1 -> e2 -> e3 -> e1
+}
+west.w2 <-> east.e1: Sync
+
+*.*.shape: circle
+*.*.style: {
+  fill: white
+  stroke: "#335DBB"
+  font-color: "#1D3A77"
+  font-size: 19
+  bold: true
+}
+*.(* -> *)[*].style: {
+  stroke: "#335DBB"
+  stroke-width: 2.5
+}
+east.style: {
+  fill: "#DFF9F2"
+  stroke: "#58BCAC"
+  font-color: "#17574D"
+}
+east.*.style: {
+  stroke: "#0B8A79"
+  font-color: "#08554A"
+}
+east.(* -> *)[*].style.stroke: "#0B8A79"
+(west.w2 <-> east.e1)[0].style: {
+  stroke: "#DC573E"
+  font-color: "#8A3A26"
+  font-size: 19
+  stroke-width: 3
+  stroke-dash: 5
+}

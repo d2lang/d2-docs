@@ -1,0 +1,32 @@
+layout: hierarchical
+direction: right
+Orders -> Filter -> Join
+Customers -> Index -> Join
+Join -> Aggregate
+Filter: "paid = true"
+Index: Index scan
+Join: Hash join
+Aggregate: Sum by city
+Orders.shape: cylinder
+Customers.shape: cylinder
+
+*.style: {
+  fill: "#F4EFFF"
+  stroke: "#9F85D8"
+  font-color: "#403473"
+  bold: true
+  border-radius: 8
+}
+Orders.style.fill: "#D7CAFC"
+Customers.style.fill: "#D7CAFC"
+Join.style: {
+  fill: "#5534BC"
+  stroke: "#5534BC"
+  font-color: white
+}
+Aggregate.style: {
+  fill: "#FFD473"
+  stroke: "#EFAC45"
+  font-color: "#643809"
+}
+(* -> *)[*].style.stroke: "#7954CA"

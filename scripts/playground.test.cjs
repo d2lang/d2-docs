@@ -36,7 +36,7 @@ for (const [page, sourceFile, image] of [
 
 test("Playground links preserve Unicode, optional layout and ASCII mode", () => {
   const source = "台北 -> São Paulo";
-  const url = new URL(playgroundURL(source, undefined, true));
+  const url = new URL(playgroundURL(source, undefined, { ascii: true }));
   assert.equal(decode(url), source);
   assert.equal(url.searchParams.has("layout"), false);
   assert.equal(url.searchParams.get("ascii"), "1");

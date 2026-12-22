@@ -4,7 +4,7 @@ unlisted: true
 
 # Dagre
 
-**[🔗 Gallery](/examples/dagre)**
+See the [diagram examples](/examples/overview/).
 
 To use Dagre, run `d2 --layout=dagre input.d2`.
 See [Layouts](./layouts.md) to arrange shapes within a container.

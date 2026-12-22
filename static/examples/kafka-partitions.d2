@@ -1,0 +1,51 @@
+direction: right
+topic: orders {
+  p0: Partition 0
+  p1: Partition 1
+  p2: Partition 2
+  p*.shape: queue
+  style: {
+    fill: "#EAF0FF"
+    stroke: "#90A6D7"
+    border-radius: 12
+    font-color: "#233560"
+    bold: true
+  }
+  p*.style: {
+    fill: "#B8CCFF"
+    stroke: "#476BCC"
+    font-color: "#142E6C"
+  }
+}
+group: Consumer group {
+  a: Worker A
+  b: Worker B
+  style: {
+    fill: "#E4F9F2"
+    stroke: "#72B1A8"
+    border-radius: 12
+    font-color: "#174B45"
+    bold: true
+  }
+  *.style: {
+    fill: "#B1E8D3"
+    stroke: "#289879"
+    font-color: "#0C594A"
+    border-radius: 8
+  }
+}
+Producer -> topic.p0
+Producer -> topic.p1
+Producer -> topic.p2
+topic.p0 -> group.a
+topic.p1 -> group.a
+topic.p2 -> group.b
+
+Producer.style: {
+  fill: "#202A4F"
+  stroke: "#202A4F"
+  font-color: white
+  bold: true
+  border-radius: 10
+}
+(* -> *)[*].style.stroke: "#4261AF"

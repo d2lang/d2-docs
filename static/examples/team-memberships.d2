@@ -1,0 +1,26 @@
+direction: down
+users: {
+  shape: sql-table
+  id: uuid {constraint: primary-key}
+  email: text {constraint: unique}
+}
+memberships: {
+  shape: sql-table {
+    primary-key: [user_id; team_id]
+  }
+  user_id: uuid {constraint: foreign-key}
+  team_id: uuid {constraint: foreign-key}
+  role: text
+}
+teams: {
+  shape: sql-table
+  id: uuid {constraint: primary-key}
+  name: text
+}
+
+memberships.user_id -> users.id
+memberships.team_id -> teams.id
+
+users.style.fill: "#174364"
+teams.style.fill: "#174364"
+memberships.style.fill: "#5A3ABD"

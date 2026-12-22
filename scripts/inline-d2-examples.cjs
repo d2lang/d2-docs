@@ -1,12 +1,20 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const playgroundURL = require("../src/playground.cjs");
+const examples = require("../static/examples/manifest.json");
 
-function codeFence(source) {
+function codeFence(source, language = "d2") {
   const runs = source.match(/`+/g) || [];
   const length = runs.reduce((n, run) => Math.max(n, run.length + 1), 3);
   const fence = "`".repeat(length);
-  return fence + "d2\n" + source + (source.endsWith("\n") ? "" : "\n") + fence;
+  return (
+    fence +
+    language +
+    "\n" +
+    source +
+    (source.endsWith("\n") ? "" : "\n") +
+    fence
+  );
 }
 
 // Only edit prose between Markdown fences. Keep every original line ending.
@@ -51,26 +59,6 @@ function expandElk(block, read) {
         JSON.parse(alt) +
         "\n\n" +
         codeFence(read("d2/elk-" + file + ".d2")),
-    )
-    .join("\n\n");
-}
-
-function expandGrid(block) {
-  // ci/examples/examples.sh writes one quoted title and one JSON string per example.
-  const entries = [
-    ...block.matchAll(
-      /^\s*name:\s*'([^'\n]+)',\s*svgContent:[^\n]+\n\s*code:\s*("(?:\\.|[^"\\])*")/gm,
-    ),
-  ];
-  if (
-    !entries.length ||
-    entries.length !== (block.match(/^\s*name:/gm) || []).length
-  ) {
-    throw new Error("Unrecognized ExampleGrid entries");
-  }
-  return entries
-    .map(
-      ([, name, code]) => "## " + name + "\n\n" + codeFence(JSON.parse(code)),
     )
     .join("\n\n");
 }
@@ -127,7 +115,7 @@ module.exports = function transform(
   const read = (file) =>
     fs.readFileSync(path.join(siteDir, "static", file), "utf8");
   const importLine =
-    /^import\s+([\w$]+)\s+from\s+['"]@site\/static\/((?:bespoke-d2|d2)\/[\w.-]+\.d2(?:\.txt)?)['"];?[ \t]*(?:\r?\n|$)/gm;
+    /^import\s+([\w$]+)\s+from\s+['"]@site\/static\/((?:bespoke-d2|d2|examples)\/[\w.-]+\.d2(?:\.txt)?)['"];?[ \t]*(?:\r?\n|$)/gm;
   const ranges = proseRanges(markdown);
   const replacements = [];
   for (const [start, end] of ranges) {
@@ -137,7 +125,7 @@ module.exports = function transform(
   }
 
   const components =
-    /^<CodeBlock\b[^>]*>\s*\{([\w$]+)\}\s*<\/CodeBlock>|^<(AnimationExample|AnnotationExample|CycleExample|GridExample|DiagramExample|DiagramPreview|ElkOptionExample|ExampleGrid|DonorList)\b[\s\S]*?\/>[ \t]*(?=\r?$)/gm;
+    /^<CodeBlock\b[^>]*>\s*\{([\w$]+)\}\s*<\/CodeBlock>|^<(AnimationExample|AnnotationExample|CycleExample|GridExample|DiagramExample|DiagramPreview|ElkOptionExample|Gallery|Example|DonorList)\b[\s\S]*?\/>[ \t]*(?=\r?$)/gm;
   // Consume each anchor as a unit so an image inside it keeps its link.
   // Skip inline code showing literal HTML. Block code is excluded by proseRanges.
   const mediaAndLinks =
@@ -197,8 +185,32 @@ module.exports = function transform(
         value = expandElk(block, read);
       } else if (component === "DonorList") {
         value = `[View the current donor list](${siteUrl}/donors/)`;
-      } else {
-        value = expandGrid(block);
+      } else if (component === "Gallery") {
+        value = examples
+          .map(({ slug, name }) => `- [${name}](${siteUrl}/examples/${slug}/)`)
+          .join("\n");
+      } else if (component === "Example") {
+        const alias = /\bsource=\{([\w$]+)\}/.exec(block)?.[1];
+        const file = imports.get(alias);
+        const example = examples.find(
+          ({ slug }) => file === `examples/${slug}.d2`,
+        );
+        if (!example) throw new Error(`Missing example for ${file}`);
+        const source = read(file);
+        const { slug, alt, render } = example;
+        const diagram = render?.ascii
+          ? [alt, codeFence(read(`examples/ascii/${slug}.txt`), "text")]
+          : [`![${alt}](${siteUrl}/img/examples/${slug}.svg)`];
+        value = [
+          ...diagram,
+          `[Open in Playground](${playgroundURL(source, "tala", render)})`,
+          codeFence(source),
+          ...(example.source
+            ? [
+                `[Original project](${example.source}) · [Notices](${siteUrl}/examples/NOTICE.txt)`,
+              ]
+            : []),
+        ].join("\n\n");
       }
       replacements.push({
         at: start + match.index,

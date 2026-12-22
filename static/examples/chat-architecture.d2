@@ -1,0 +1,63 @@
+# Adapted from Sarcastic-Soul/ChatApp (MIT).
+
+direction: right
+
+user: User {shape: person}
+browser: Browser {
+  layout: hierarchical
+  direction: down
+  spa: React app
+  crypto: Web Crypto
+  cache: "IndexedDB\nCache and outbox" {shape: cylinder}
+  worker: Service worker
+  rtc: WebRTC
+  spa -> crypto: messages
+  spa -> cache: offline copy
+  spa -> rtc: calls
+}
+web: Web server {
+  static: Vite bundle
+  proxy: "/api/* proxy"
+}
+backend: Node.js {
+  layout: hierarchical
+  direction: down
+  api: Express API
+  sockets: Socket.IO
+  store: Encrypt messages
+  api -> store
+  api -> sockets: new events
+}
+peer: "Peer browser\nWebRTC"
+relay: "STUN / TURN"
+push: Push service
+uploads: Cloudinary
+redis: Redis {shape: cylinder}
+mongo: MongoDB {shape: cylinder}
+groq: "Groq API"
+
+user -> browser.spa
+browser.spa -> web.static: load
+browser.spa -> web.proxy: HTTPS
+web.proxy -> backend.api
+browser.spa <-> backend.sockets: WebSocket
+browser.spa -> uploads: upload
+backend.api -> uploads: sign upload
+backend.store -> mongo: ciphertext
+backend.sockets -> mongo
+backend.api -> groq: suggest reply
+browser.rtc <-> peer: media
+browser.rtc -> relay
+peer -> relay
+backend.api -> push -> browser.worker: notification
+backend.sockets <-> redis: presence
+
+*.style: {fill: "#F3F6FE"; stroke: "#869FCC"; font-color: "#1B3F72"; border-radius: 10}
+*.*.style: {fill: white; stroke: "#6A8DC5"; font-color: "#173B70"; border-radius: 7}
+browser.spa.style: {fill: "#2A589F"; stroke: "#2A589F"; font-color: white}
+backend.style: {fill: "#D9F3EB"; stroke: "#459985"; font-color: "#165A4A"}
+backend.*.style.stroke: "#459985"
+redis.style.fill: "#FFE0CD"
+mongo.style.fill: "#C3F0DF"
+(** -> **)[*].style.stroke: "#48668C"
+(** <-> **)[*].style: {stroke: "#237265"; stroke-width: 3}

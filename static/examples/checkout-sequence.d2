@@ -1,0 +1,6 @@
+layout: sequence
+Buyer -> Shop: Checkout
+Shop -> Bank: Authorize
+Bank -> Shop: Approved {
+  style.stroke-dash: 3
+}
