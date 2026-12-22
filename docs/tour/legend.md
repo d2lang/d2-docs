@@ -10,7 +10,7 @@ Use a special variable, `d2-legend`, to declare a legend.
     {Legend}
 </CodeBlock>
 
-<div style={{width: "100%"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/legend.svg2')}}></div>
+<div style={{width: "100%"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/legend.svg?inline')}}></div>
 
 ## Hiding shapes
 
@@ -22,7 +22,7 @@ of shapes to exclude them from the legend.
     {LegendHidden}
 </CodeBlock>
 
-<div style={{width: "100%"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/legend-hidden.svg2')}}></div>
+<div style={{width: "100%"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/legend-hidden.svg?inline')}}></div>
 
 ## Rename "legend"
 

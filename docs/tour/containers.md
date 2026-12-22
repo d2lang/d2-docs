@@ -12,7 +12,7 @@ Use a dot to put one shape inside another, e.g. `server.process`.
     {Containers1}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-1.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-1.svg?inline')}}></div>
 
 ## Nested syntax
 
@@ -22,7 +22,7 @@ You can avoid repeating containers by creating nested maps.
     {Containers2}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-2.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-2.svg?inline')}}></div>
 
 ## Container labels
 
@@ -51,7 +51,7 @@ gcloud: {
     {Containers3}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-3.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-3.svg?inline')}}></div>
 
 You can give a container its own [layout](./layouts.md#mix-and-match).
 To connect to an input or output on its border, use a [port](./ports.md).
@@ -64,4 +64,4 @@ To connect to something outside the container, use `_` to refer to its parent.
     {ContainersUnderscore}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-underscore.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-underscore.svg?inline')}}></div>

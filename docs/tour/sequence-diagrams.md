@@ -39,7 +39,7 @@ In a sequence diagram, shapes are called **actors** and connections are **messag
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Payment}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="Shop sends step 1, Authorize $40. After two seconds Bank replies with step 2, Approved." style={{maxWidth: 249}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-1.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="Shop sends step 1, Authorize $40. After two seconds Bank replies with step 2, Approved." style={{maxWidth: 249}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-1.svg?inline')}}></div>
 
 Actors appear from left to right in the order you first use them.
 To put `Bank` on the left, declare it before the first message.
@@ -54,7 +54,7 @@ e.g. `API.read`. This creates a **span**, also called an activation.
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Concurrent}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="Mobile starts Save while Read is still running. Two bars share the API lane and each returns to its own caller." style={{maxWidth: 452}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-3.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="Mobile starts Save while Read is still running. Two bars share the API lane and each returns to its own caller." style={{maxWidth: 452}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-3.svg?inline')}}></div>
 
 Give concurrent calls different keys. You can also nest spans, e.g. `API.read.lookup`.
 
@@ -65,7 +65,7 @@ input and output separately with [arrowheads](./connections.md#arrowheads).
 
 <CodeBlock className="language-d2">{Audit}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="Shop sends an ID to its own audit operation. The return reaches the audit bar, which sends Authorize to Bank." style={{maxWidth: 292}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-self.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="Shop sends an ID to its own audit operation. The return reaches the audit bar, which sends Authorize to Bank." style={{maxWidth: 292}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-self.svg?inline')}}></div>
 
 ## Groups
 
@@ -74,7 +74,7 @@ input and output separately with [arrowheads](./connections.md#arrowheads).
 
 <CodeBlock className="language-d2">{Seats}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="Orders and Stock belong to Shop. The Reserve seats frame contains their two messages. App sits outside both groups." style={{maxWidth: 436}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-scope.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="Orders and Stock belong to Shop. The Reserve seats frame contains their two messages. App sits outside both groups." style={{maxWidth: 436}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-scope.svg?inline')}}></div>
 
 ### Branches {#options-and-branched-groups}
 
@@ -83,7 +83,7 @@ and put each outcome in its own container.
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Outcome}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="Shop asks Bank to pay at step 1. Buyer gets a receipt at 3a or a request to try another card at 3b. Both paths resume at step 4." style={{maxWidth: 375}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-group.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="Shop asks Bank to pay at step 1. Buyer gets a receipt at 3a or a request to try another card at 3b. Both paths resume at step 4." style={{maxWidth: 375}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-group.svg?inline')}}></div>
 
 Use `numbered: true` on the frame to number the alternatives `2a`, `2b`, etc.
 D2 resumes numbering after the longest branch.
@@ -96,7 +96,7 @@ partway through, send a message to `Worker.create`. Send one to
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Worker}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="A new source starts a worker, runs a scan and retires it. No worker exists in the Blank field branch." style={{maxWidth: 453}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-worker.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="A new source starts a worker, runs a scan and retires it. No worker exists in the Blank field branch." style={{maxWidth: 453}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-worker.svg?inline')}}></div>
 
 If the worker only exists in one branch, create and delete it in that branch.
 
@@ -108,7 +108,7 @@ after the first.
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Expiry}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="One expiry note spans Shop and Bank between the hold and the reply to App." style={{maxWidth: 415}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-note.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="One expiry note spans Shop and Bank between the hold and the reply to App." style={{maxWidth: 415}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-note.svg?inline')}}></div>
 
 To attach a note to a message, use an [annotation](./annotations.md).
 
@@ -121,7 +121,7 @@ waiting, connect it to itself, e.g. `App -- App: Retry in 5s`.
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Wait}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="A local wait on App shares a row with the Build report self-call. The wait takes no step number." style={{maxWidth: 433}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-wait.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="A local wait on App shares a row with the Build report self-call. The wait takes no step number." style={{maxWidth: 433}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-wait.svg?inline')}}></div>
 
 ### Slanted messages
 
@@ -132,7 +132,7 @@ To send another message before it arrives, set a negative `vertical-gap`.
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Crossed}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="Store sends Shipped first. Buyer sends Cancel before receiving Shipped. The two arrows cross and Store replies Too late." style={{maxWidth: 313}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-crossing.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="Store sends Shipped first. Buyer sends Cancel before receiving Shipped. The two arrows cross and Store replies Too late." style={{maxWidth: 313}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-crossing.svg?inline')}}></div>
 
 `vertical-gap` is measured from when the message **arrives**.
 
@@ -151,7 +151,7 @@ e.g. `height: 80` and `vertical-gap: -80`.
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Race}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="App fetches from Origin and CDN at once. The cached copy arrives first. App immediately acknowledges it while the origin response is still in flight." style={{maxWidth: 394}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-race.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="App fetches from Origin and CDN at once. The cached copy arrives first. App immediately acknowledges it while the origin response is still in flight." style={{maxWidth: 394}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-race.svg?inline')}}></div>
 
 ### Out-of-order delivery
 
@@ -161,7 +161,7 @@ same frame and branch. D2 numbers them in send order.
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Parts}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="Part A leaves first. Part B crosses it, arrives first, and Store replies only after both parts arrive." style={{maxWidth: 334}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-overtake.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="Part A leaves first. Part B crosses it, arrives first, and Store replies only after both parts arrive." style={{maxWidth: 334}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-overtake.svg?inline')}}></div>
 
 ### Events
 
@@ -170,7 +170,7 @@ To mark an event like a timeout, add a shape to the actor's
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Timeout}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="The timeout diamond on Client appears halfway down the Result arrow. Client discards the late result after delivery." style={{maxWidth: 356}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-timeout.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="The timeout diamond on Client appears halfway down the Result arrow. Client discards the late result after delivery." style={{maxWidth: 356}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-timeout.svg?inline')}}></div>
 
 ### Lost messages
 
@@ -179,7 +179,7 @@ Use `target-arrowhead.shape: cross` to mark a message as lost. Set
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Lost}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="The 201 response stops short of Client. Client times out, retries and learns that Server already saved the order." style={{maxWidth: 275}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-lost.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="The 201 response stops short of Client. Client times out, retries and learns that Server already saved the order." style={{maxWidth: 275}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-lost.svg?inline')}}></div>
 
 For a reverse arrow (`Client <- Server`), use `source-arrowhead.shape: cross`.
 
@@ -190,7 +190,7 @@ For a reverse arrow (`Client <- Server`), use `source-arrowhead.shape: cross`.
 D2 numbers messages by default and skips waits. To turn numbering off,
 use `layout: sequence {numbered: false}`.
 
-<div className="embedSVG overflow" role="img" aria-label="In paired mode the reply has an outline. Filled uses two solid markers, tinted uses lighter markers, and inline puts the number in the text." style={{maxWidth: 508}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-numbers.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="In paired mode the reply has an outline. Filled uses two solid markers, tinted uses lighter markers, and inline puts the number in the text." style={{maxWidth: 508}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-numbers.svg?inline')}}></div>
 
 <details>
 <summary>View D2 source</summary>
@@ -217,7 +217,7 @@ back up to see who's who.
 
 <CodeBlock className="language-d2">{Headers}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="Buyer and Shop repeat after the hold and at the bottom. Shop has a solid teal lifeline." style={{maxWidth: 254}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-lifeline.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="Buyer and Shop repeat after the hold and at the bottom. Shop has a solid teal lifeline." style={{maxWidth: 254}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-lifeline.svg?inline')}}></div>
 
 | To repeat | Use |
 | --- | --- |
@@ -232,7 +232,7 @@ For example, you can include the actual request and response bodies.
 
 <CodeBlock className="language-d2" hidePlaygroundLink>{Payload}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="App posts an order for two units of TEA-42 to /orders. API replies with a JSON status of created." style={{maxWidth: 462}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-4.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="App posts an order for two units of TEA-42 to /orders. API replies with a JSON status of created." style={{maxWidth: 462}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-4.svg?inline')}}></div>
 
 ### Spacing
 
@@ -263,7 +263,7 @@ connect to its actors from outside.
 
 <CodeBlock className="language-d2">{Checkout}</CodeBlock>
 
-<div className="embedSVG overflow" role="img" aria-label="The Shop participant in Checkout connects to an external email queue. Only Buy and Receipt are numbered." style={{maxWidth: 496}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-2.svg2')}}></div>
+<div className="embedSVG overflow" role="img" aria-label="The Shop participant in Checkout connects to an external email queue. Only Buy and Receipt are numbered." style={{maxWidth: 496}} dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/sequence-diagrams-2.svg?inline')}}></div>
 
 ### Editing messages
 

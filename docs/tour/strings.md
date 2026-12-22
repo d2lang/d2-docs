@@ -24,7 +24,7 @@ Leading and trailing whitespace is trimmed.
             Switch   ->   Office Bulb
 ```
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/strings-1.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/strings-1.svg?inline')}}></div>
 
 Unquoted strings may not contain certain characters that are used elsewhere in the
 language. The syntax highlighting will make it clear if you're using a forbidden symbol.
@@ -37,7 +37,7 @@ If you need to use such symbols, you can use single or double quoted strings:
     {Strings2}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/strings-2.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/strings-2.svg?inline')}}></div>
 
 :::info
 You would use double quotes if your text contains single quotes, and vice-versa. If it includes both, use double quotes and simply `\` escape as you would in other languages.

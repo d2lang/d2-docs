@@ -29,7 +29,7 @@ all keys ending in `mini`.
     {GlobsIntro}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-intro.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-intro.svg?inline')}}></div>
 
 ## Globs apply backwards and forwards
 
@@ -39,7 +39,7 @@ It doesn't matter whether you declare a shape before or after the glob.
     {GlobsLazy}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-lazy.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-lazy.svg?inline')}}></div>
 
 ## Globs are case insensitive
 
@@ -47,7 +47,7 @@ It doesn't matter whether you declare a shape before or after the glob.
     {GlobsCasing}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-casing.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-casing.svg?inline')}}></div>
 
 ## Globs can appear multiple times
 
@@ -55,7 +55,7 @@ It doesn't matter whether you declare a shape before or after the glob.
     {GlobsMultiple}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-multiple.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-multiple.svg?inline')}}></div>
 
 ## Select a path or create a child
 
@@ -92,7 +92,7 @@ other shape, skipping self-connections.
     {GlobsConnections}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-connections.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-connections.svg?inline')}}></div>
 
 To edit all matching connections, use the
 [`[*]` index](./connections.md#referencing-connections).
@@ -101,7 +101,7 @@ To edit all matching connections, use the
     {GlobsIndexedConnections}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-indexed-connections.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-indexed-connections.svg?inline')}}></div>
 
 ## Scoped globs
 
@@ -111,7 +111,7 @@ Put a glob inside a [container](./containers.md) to limit it to that container.
     {GlobsScope}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-scope.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-scope.svg?inline')}}></div>
 
 ## Recursive globs
 
@@ -138,7 +138,7 @@ It skips reserved keys like `classes` and `vars`.
     {GlobsRecursive}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-recursive.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-recursive.svg?inline')}}></div>
 
 As a connection endpoint, `**` only matches shapes without children.
 
@@ -146,7 +146,7 @@ As a connection endpoint, `**` only matches shapes without children.
     {GlobsRecursive2}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-recursive-2.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-recursive-2.svg?inline')}}></div>
 
 ## Filters
 
@@ -158,7 +158,7 @@ like `&layout.numbered: true`.
     {GlobsFilter}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter.svg?inline')}}></div>
 
 ### Filters and classes
 
@@ -193,7 +193,7 @@ Use `false` for the opposite.
     {GlobsFilter3}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-3.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-3.svg?inline')}}></div>
 
 ### Filters on array values
 
@@ -203,7 +203,7 @@ For arrays, any one matching element is enough.
     {GlobsFilter2}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-2.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-2.svg?inline')}}></div>
 
 ### Globs as filter values
 
@@ -214,7 +214,7 @@ For example, `&link: *` matches any shape with a link.
     {GlobsFilterGlobValue}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-glob-value.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-glob-value.svg?inline')}}></div>
 
 ### AND filter
 
@@ -224,7 +224,7 @@ If you specify several filters, all of them must match.
     {GlobsFilterAnd}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-and.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-and.svg?inline')}}></div>
 
 ### Connection endpoint filters
 
@@ -234,7 +234,7 @@ Use `&src` and `&dst` to filter by either endpoint's attributes.
     {GlobsFilterEndpoints}
 </CodeBlock>
 
-<div style={{maxWidth: 180, margin: "0 auto"}} className="embedSVG" role="img" aria-label="Arrows from a are dashed, arrows to c are cyan, and the arrow from b to c is thicker." dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-endpoints.svg2')}}></div>
+<div style={{maxWidth: 180, margin: "0 auto"}} className="embedSVG" role="img" aria-label="Arrows from a are dashed, arrows to c are cyan, and the arrow from b to c is thicker." dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-endpoints.svg?inline')}}></div>
 
 You can also filter by ID. Use the full path, e.g. `&src: a.c`,
 even inside `a`.
@@ -247,7 +247,7 @@ Use `!&` to exclude matches.
     {GlobsInverseFilter}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-inverse-filter.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-inverse-filter.svg?inline')}}></div>
 
 ## Nested globs
 
@@ -258,7 +258,7 @@ the same shape? Nest one glob inside another.
     {GlobsNested}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-nested.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-nested.svg?inline')}}></div>
 
 ## Global globs
 
@@ -297,4 +297,4 @@ on a shape or connection.
     {Defaults}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/defaults.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/defaults.svg?inline')}}></div>

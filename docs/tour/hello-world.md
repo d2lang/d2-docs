@@ -11,6 +11,6 @@ import HelloWorld from '@site/static/d2/hello-world.d2';
 </CodeBlock>
 
 <div
-className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/hello-world.svg2')}}></div>
+className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/hello-world.svg?inline')}}></div>
 
 This declares a connection between two shapes, `x` and `y`, with the label, `hello world`.

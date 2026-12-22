@@ -36,7 +36,7 @@ git checkout tags/v0.1 users.d2
 mv users.d2 users-v0.1.d2
 ```
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-vv-history.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-vv-history.svg?inline')}}></div>
 
 ## Compare
 

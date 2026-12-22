@@ -2,13 +2,13 @@ import React from "react";
 
 import Features from "@site/src/components/Features/Features";
 
-import Sketch from "@site/static/blog/sketch/main.svg2";
-import Animations from "@site/static/img/generated/johnwick.svg2";
-import Latex from "@site/static/img/generated/text-2.svg2";
-import Language from "@site/static/img/generated/language.svg2";
-import Code from "@site/static/img/generated/code.svg2";
+import Sketch from "@site/static/blog/sketch/main.svg?inline";
+import Animations from "@site/static/img/generated/johnwick.svg?inline";
+import Latex from "@site/static/img/generated/text-2.svg?inline";
+import Language from "@site/static/img/generated/language.svg?inline";
+import Code from "@site/static/img/generated/code.svg?inline";
 import Markdown from "@site/static/img/screenshots/markdown-2.png";
-import Tables from "@site/static/img/generated/tables-3.svg2";
+import Tables from "@site/static/img/generated/tables-3.svg?inline";
 
 import Themes from "@site/static/img/screenshots/themes/theme_overview.png";
 

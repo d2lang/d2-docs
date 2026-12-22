@@ -22,7 +22,7 @@ Use `shape: sql-table` to draw a database table.
     {Tables1}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tables-1.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tables-1.svg?inline')}}></div>
 
 Each key of a SQL Table shape defines a row. The primary value (the thing after the colon)
 of each row defines its type.
@@ -73,7 +73,7 @@ Connect the two columns by their keys, e.g. `objects.disk -> disks.id`.
     {Tables2}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tables-2.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tables-2.svg?inline')}}></div>
 
 You can also connect to a column from [another connection](/tour/cycle-diagrams/?distribution=connection-cycle-row#combine-a-ring-and-spokes).
 
@@ -86,4 +86,4 @@ to them from other shapes. Here's an example:
     {Tables3}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tables-3.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tables-3.svg?inline')}}></div>

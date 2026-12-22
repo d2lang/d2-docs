@@ -15,7 +15,7 @@ referenced with the substitution syntax: `${}`.
     {VarsIntro}
 </CodeBlock>
 
-<div style={{maxWidth: 400}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/vars-intro.svg2')}}></div>
+<div style={{maxWidth: 400}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/vars-intro.svg?inline')}}></div>
 
 ## Variables can be nested
 
@@ -25,7 +25,7 @@ Use `.` to refer to nested variables.
     {VarsNested}
 </CodeBlock>
 
-<div style={{maxWidth: 200}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/vars-nested.svg2')}}></div>
+<div style={{maxWidth: 200}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/vars-nested.svg?inline')}}></div>
 
 ## Variables are scoped
 
@@ -37,7 +37,7 @@ scopes, the one closer to the substitution is used.
     {VarsScoped}
 </CodeBlock>
 
-<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/vars-scoped.svg2')}}></div>
+<div style={{maxWidth: 600}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/vars-scoped.svg?inline')}}></div>
 
 ## Single quotes bypass substitutions
 
@@ -45,7 +45,7 @@ scopes, the one closer to the substitution is used.
     {VarsEscaped}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/vars-escaped.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/vars-escaped.svg?inline')}}></div>
 
 ## Spread substitutions
 
@@ -56,7 +56,7 @@ or an array.
     {VarsSpread}
 </CodeBlock>
 
-<div style={{maxWidth: 400}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/vars-spread.svg2')}}></div>
+<div style={{maxWidth: 400}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/vars-spread.svg?inline')}}></div>
 
 ## Configuration variables
 
@@ -72,7 +72,7 @@ Without `vars.d2-config`, you'd pass the same options on the command line.
 d2 --theme=4 --dark-theme=200 --pad=0 --sketch --center input.d2
 ```
 
-<div style={{maxWidth: 400}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/vars-config.svg2')}}></div>
+<div style={{maxWidth: 400}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/vars-config.svg?inline')}}></div>
 
 Flags and environment variables override top-level settings. For example,
 run `D2_PAD=2 d2 --theme=1 input.d2` to change just the padding and theme for one export.

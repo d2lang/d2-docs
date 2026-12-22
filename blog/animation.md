@@ -6,7 +6,7 @@ date: 2023-04-01
 
 This is a single SVG file created purely through D2 text:
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/animated.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/animated.svg?inline')}}></div>
 
 > D2 source to reproduce this is here: [here](https://github.com/d2lang/d2-docs/blob/master/static/bespoke-d2/animated.d2), rendered with [these parameters](https://github.com/d2lang/d2-docs/blob/master/ci/render.sh#L12).
 
@@ -33,7 +33,7 @@ together the deltas.
 Instead, you can overlay and switch back and forth in place, making that process much
 easier and clarifying the differences.
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tax.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tax.svg?inline')}}></div>
 
 Showing **versions** is a form of showing change. An example of this is conveyed in the
 first example above.
@@ -42,11 +42,11 @@ first example above.
 
 Take the viewer through a sequence of steps
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/johnwick.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/johnwick.svg?inline')}}></div>
 
 Or a journey to build up to something.
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/pizza.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/pizza.svg?inline')}}></div>
 
 ## Ergonomics will be better soon
 

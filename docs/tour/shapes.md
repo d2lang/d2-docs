@@ -12,7 +12,7 @@ You can declare shapes like so:
     {Shapes1}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/shapes-1.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/shapes-1.svg?inline')}}></div>
 
 You can also use semicolons to define multiple shapes on the same line:
 
@@ -39,7 +39,7 @@ Cloud.shape: cloud
     {Shapes2}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/shapes-2.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/shapes-2.svg?inline')}}></div>
 
 :::info
 Keys are case-insensitive, so `postgresql` and `postgreSQL` will reference the same shape.
@@ -47,7 +47,7 @@ Keys are case-insensitive, so `postgresql` and `postgreSQL` will reference the s
 
 :::info Shape catalog
 
-<div className="embedSVG overflow" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/shapes-3.svg2')}}></div>
+<div className="embedSVG overflow" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/shapes-3.svg?inline')}}></div>
 
 Some shapes have their own syntax, e.g. [SQL tables](./sql-tables.md),
 [classes](./uml-classes.md), [images](./icons.md) and [ports](./ports.md).

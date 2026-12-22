@@ -10,7 +10,7 @@ import GetInvolved from "@site/src/components/Directory/GetInvolved/GetInvolved"
 import FeatureHighlights from "@site/src/components/Directory/FeatureHighlights";
 import MoreFeatures from "@site/src/components/Directory/MoreFeatures";
 import D2CodeBlock from "@theme/CodeBlock";
-import Example from "@site/static/img/generated/terminal-theme.svg2";
+import Example from "@site/static/img/generated/terminal-theme.svg?inline";
 import ExampleCode from "@site/static/bespoke-d2/terminal-theme.d2";
 
 export default function Home() {

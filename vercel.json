@@ -6,6 +6,16 @@
   "outputDirectory": "build",
   "redirects": [
     {
+      "source": "/img/generated/:name.svg2",
+      "destination": "/img/generated/:name.svg",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:topic(sketch|dark_mode)/:name.svg2",
+      "destination": "/blog/:topic/:name.svg",
+      "permanent": true
+    },
+    {
       "source": "/examples/:engine(tala|dagre|elk).md",
       "destination": "/examples/overview.md",
       "permanent": true

@@ -28,7 +28,7 @@ set under the `style` field.
 
 Below is a catalog of all valid styles, applied individually to this baseline diagram.
 
-<div style={{maxWidth: 400, margin: "20px auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-base.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "20px auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-base.svg?inline')}}></div>
 
 :::note
 The following SVGs are rendered with `direction: right`, but omitted from the shown scripts for
@@ -68,7 +68,7 @@ Float between `0` and `1`.
     {StylesOpacity}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-opacity.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-opacity.svg?inline')}}></div>
 
 ## Stroke
 
@@ -78,14 +78,14 @@ CSS color name, hex code, or a subset of CSS gradient strings.
     {StylesStroke}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-stroke.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-stroke.svg?inline')}}></div>
 
 <br/>
 
 For `sql-table`s and `class`es, `stroke` is applied as `fill` to the body (since `fill` is
 already used to control header's `fill`).
 
-<div style={{maxWidth: 600, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-table-stroke.svg2')}}></div>
+<div style={{maxWidth: 600, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-table-stroke.svg?inline')}}></div>
 
 ## Fill
 
@@ -95,13 +95,13 @@ CSS color name, hex code, or a subset of CSS gradient strings.
     {StylesFill}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-fill.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-fill.svg?inline')}}></div>
 
 <br/>
 
 For `sql-table`s and `class`es, `fill` is applied to the header.
 
-<div style={{maxWidth: 600, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-table-fill.svg2')}}></div>
+<div style={{maxWidth: 600, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-table-fill.svg?inline')}}></div>
 
 Want transparent?
 
@@ -109,7 +109,7 @@ Want transparent?
     {StylesFillTransparent}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-fill-transparent.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-fill-transparent.svg?inline')}}></div>
 
 ## Fill Pattern
 
@@ -124,7 +124,7 @@ Available patterns:
     {StylesFillPattern}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-fill-pattern.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-fill-pattern.svg?inline')}}></div>
 
 For `dots` and `lines`, you can customize the pattern color with `style.fill-pattern.color`
 or a map under `style.fill-pattern`:
@@ -145,7 +145,7 @@ connections default to `1.5`, and containers default to `1` at `30%` border opac
     {StylesStrokeWidth}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-stroke-width.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-stroke-width.svg?inline')}}></div>
 
 ## Stroke Dash
 
@@ -155,7 +155,7 @@ Integer between `0` and `10`.
     {StylesStrokeDash}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-stroke-dash.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-stroke-dash.svg?inline')}}></div>
 
 ## Border Radius
 
@@ -168,7 +168,7 @@ SQL tables, classes and the Terminal, Terminal Grayscale and Origami themes use 
     {StylesBorderRadius}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-border-radius.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-border-radius.svg?inline')}}></div>
 
 You can [draw a port as a dot](./ports.md#draw-a-port-as-a-dot) or
 give a rectangle a high radius to make a pill.
@@ -177,7 +177,7 @@ give a rectangle a high radius to make a pill.
     {Pill}
 </CodeBlock>
 
-<div style={{maxWidth: 200, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/pill.svg2')}}></div>
+<div style={{maxWidth: 200, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/pill.svg?inline')}}></div>
 
 ## Shadow
 
@@ -187,7 +187,7 @@ give a rectangle a high radius to make a pill.
     {StylesShadow}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-shadow.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-shadow.svg?inline')}}></div>
 
 ## 3D
 
@@ -197,7 +197,7 @@ give a rectangle a high radius to make a pill.
     {Styles3d}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-3d.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-3d.svg?inline')}}></div>
 
 ## Multiple
 
@@ -207,7 +207,7 @@ give a rectangle a high radius to make a pill.
     {StylesMultiple}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-multiple.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-multiple.svg?inline')}}></div>
 
 ## Double Border
 
@@ -217,7 +217,7 @@ give a rectangle a high radius to make a pill.
     {StylesDoubleBorder}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-double-border.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-double-border.svg?inline')}}></div>
 
 ## Font
 
@@ -228,7 +228,7 @@ diagram's regular font.
     {StylesFont}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-font.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-font.svg?inline')}}></div>
 
 ## Font Size
 
@@ -238,7 +238,7 @@ Integer between `8` and `100`.
     {StylesFontSize}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-font-size.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-font-size.svg?inline')}}></div>
 
 ## Font Color
 
@@ -248,14 +248,14 @@ CSS color name, hex code, or a subset of CSS gradient strings.
     {StylesFontColor}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-font-color.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-font-color.svg?inline')}}></div>
 
 <br/>
 
 For `sql-table`s and `class`es, `font-color` is applied to the header text only (theme
 controls other colors in the body).
 
-<div style={{maxWidth: 600, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-table-color.svg2')}}></div>
+<div style={{maxWidth: 600, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-table-color.svg?inline')}}></div>
 
 ## Animated
 
@@ -265,7 +265,7 @@ controls other colors in the body).
     {StylesAnimated}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-animated.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-animated.svg?inline')}}></div>
 
 ## Bold, italic, underline
 
@@ -275,7 +275,7 @@ controls other colors in the body).
     {StylesTextDecoration}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-text-decoration.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-text-decoration.svg?inline')}}></div>
 
 ## Text transform
 
@@ -290,7 +290,7 @@ controls other colors in the body).
     {StylesTextTransform}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-text-transform.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-text-transform.svg?inline')}}></div>
 
 ## Root
 
@@ -310,7 +310,7 @@ Currently the set of supported keywords are:
     {StylesRoot}
 </CodeBlock>
 
-<div style={{maxWidth: 400, margin: "20px auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-root.svg2')}}></div>
+<div style={{maxWidth: 400, margin: "20px auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/styles-root.svg?inline')}}></div>
 
 :::info
 All diagrams in this documentation are rendered with `pad=0`. If you're using `stroke` to

@@ -10,7 +10,7 @@ Use steps to show a diagram at successive moments.
 The first step inherits from its parent board. Each later step inherits from
 the one before it. Write only the changes in each step.
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/chicken.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/chicken.svg?inline')}}></div>
 
 <CodeBlock className="language-d2-incomplete">
     {Chicken}

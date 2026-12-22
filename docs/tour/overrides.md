@@ -15,7 +15,7 @@ If you redeclare a shape, the new declaration is merged with the previous declar
     {Overrides1}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/overrides-1.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/overrides-1.svg?inline')}}></div>
 
 The latest explicit setting of the label takes priority.
 
@@ -25,7 +25,7 @@ Here's a more complex example of overrides involving containers:
     {Overrides2}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/overrides-2.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/overrides-2.svg?inline')}}></div>
 
 ## Null
 
@@ -35,7 +35,7 @@ You may override with the value `null` to delete the shape/connection/attribute.
     {NullBasic}
 </CodeBlock>
 
-<div style={{width: 200}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/null-basic.svg2')}}></div>
+<div style={{width: 200}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/null-basic.svg?inline')}}></div>
 
 When is this useful?
 - [Import](/tour/imports/) a diagram from a colleague and remove the things you don't want.
@@ -50,7 +50,7 @@ When is this useful?
     {NullConnection}
 </CodeBlock>
 
-<div style={{width: 200}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/null-connection.svg2')}}></div>
+<div style={{width: 200}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/null-connection.svg?inline')}}></div>
 
 ### Nulling an attribute
 
@@ -58,7 +58,7 @@ When is this useful?
     {NullAttribute}
 </CodeBlock>
 
-<div style={{width: 200}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/null-attribute.svg2')}}></div>
+<div style={{width: 200}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/null-attribute.svg?inline')}}></div>
 
 
 ### Implicit nulls
@@ -70,7 +70,7 @@ connection in D2 needs an endpoint).
     {NullImplicitConnection}
 </CodeBlock>
 
-<div style={{width: 200}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/null-implicit-connection.svg2')}}></div>
+<div style={{width: 200}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/null-implicit-connection.svg?inline')}}></div>
 
 If you null a shape with descendents, those descendants are also nulled.
 
@@ -78,4 +78,4 @@ If you null a shape with descendents, those descendants are also nulled.
     {NullImplicitDescendant}
 </CodeBlock>
 
-<div style={{width: 200}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/null-implicit-descendant.svg2')}}></div>
+<div style={{width: 200}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/null-implicit-descendant.svg?inline')}}></div>

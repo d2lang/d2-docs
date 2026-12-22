@@ -261,47 +261,57 @@ const config: Config = {
       },
     ],
     (ctx) => ({
-      name: "wasm",
-      configureWebpack: (_config, isServer) => ({
-        module: {
-          rules: [
+      name: "d2-assets",
+      configureWebpack(config, isServer) {
+        // Inline D2 markup needs its original classes, links and animations.
+        // Match before SVGR so the two loaders never process the same SVG.
+        const svg = config.module.rules.find(
+          (rule) => String(rule.test) === String(/\.svg$/i),
+        );
+        if (!svg?.oneOf) {
+          throw new Error("Expected Docusaurus to configure an SVG rule with SVGR");
+        }
+        svg.oneOf.unshift({
+          resourceQuery: /^\?inline$/,
+          type: "asset/source",
+          use: [
             {
-              test: /\.wasm$/,
-              type: "asset",
-            },
-            {
-              test: /\.d2/,
-              type: "asset/source",
-            },
-            {
-              test: /[\\/]examples[\\/]ascii[\\/][^\\/]+\.txt$/,
-              type: "asset/source",
-            },
-            {
-              test: /\.ebnf$/,
-              type: "asset/source",
-            },
-            {
-              test: new RegExp(`d2-vscode/syntaxes/.*\.json$`),
-              type: "asset",
-            },
-            {
-              test: new RegExp(`shiki/languages/.*\.json$`),
-              type: "asset",
-            },
-            {
-              test: /\.svg2$/,
-              type: "asset/source",
-              use: [
-                {
-                  loader: require.resolve("./scripts/inline-svg-fonts.cjs"),
-                  options: { baseUrl: ctx.baseUrl, emitFiles: !isServer },
-                },
-              ],
+              loader: require.resolve("./scripts/inline-svg-fonts.cjs"),
+              options: { baseUrl: ctx.baseUrl, emitFiles: !isServer },
             },
           ],
-        },
-      }),
+        });
+        return {
+          module: {
+            rules: [
+              {
+                test: /\.wasm$/,
+                type: "asset",
+              },
+              {
+                test: /\.d2/,
+                type: "asset/source",
+              },
+              {
+                test: /[\\/]examples[\\/]ascii[\\/][^\\/]+\.txt$/,
+                type: "asset/source",
+              },
+              {
+                test: /\.ebnf$/,
+                type: "asset/source",
+              },
+              {
+                test: new RegExp(`d2-vscode/syntaxes/.*\.json$`),
+                type: "asset",
+              },
+              {
+                test: new RegExp(`shiki/languages/.*\.json$`),
+                type: "asset",
+              },
+            ],
+          },
+        };
+      },
     }),
   ],
 
