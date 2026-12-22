@@ -29,6 +29,19 @@ import playgroundURL from "@site/src/playground.cjs";
 
 import "./CodeBlock.scss";
 
+// TextMate reads VS Code's tokenColors as settings. Keep both imported
+// themes intact and brighten escape sequences against the dark background.
+const themes = {
+  light: { ...lightTheme, settings: lightTheme.tokenColors },
+  dark: {
+    ...darkTheme,
+    settings: [
+      ...darkTheme.tokenColors,
+      { scope: "constant.character.escape", settings: { foreground: "#469A51" } },
+    ],
+  },
+};
+
 const grammarScopes = new Map([
   ["language-d2", "source.d2"],
   ["language-d2-incomplete", "source.d2"],
@@ -81,7 +94,6 @@ function D2CodeBlock(props) {
     return () => (setTMGrammar = undefined);
   }, []);
 
-  let theme;
   let preStyle = {
     position: "relative",
     lineHeight: isAscii ? 1.1 : "25px",
@@ -91,22 +103,12 @@ function D2CodeBlock(props) {
     transition: "max-height 1s ease",
   };
   const { colorMode } = docusaurusThemeCommon.useColorMode();
-  switch (colorMode) {
-    case "light":
-      theme = lightTheme;
-      preStyle.border = "solid #dee1eb 1px";
-      break;
-    case "dark":
-      theme = darkTheme;
-      preStyle.border = "solid #606770 1px";
-      break;
-  }
+  const theme = themes[colorMode];
+  preStyle.border = colorMode === "light" ? "solid #dee1eb 1px" : "solid #606770 1px";
   preStyle.backgroundColor = theme.colors["editor.background"];
 
   const children = [];
   if (tmGrammar) {
-    // vscode-textmate expects "tokenColors" as "settings".
-    theme.settings = theme.tokenColors;
     tmRegistry.setTheme(theme);
     tmRegistry.ruleStack = vscTextMate.INITIAL;
   }
