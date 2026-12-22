@@ -25,6 +25,7 @@
   // Keep the controls beside short lines. When the source needs the
   // full width, give it a line of its own and let it scroll independently.
   &.with-actions {
+    container: code-block / inline-size;
     display: flex;
     flex-flow: row-reverse wrap;
     align-items: flex-start;
@@ -97,7 +98,7 @@
 
 // A long line keeps its line number, even when it wraps. Preserve
 // whitespace and the original line breaks in the clipboard source.
-@media (max-width: 640px) {
+@mixin narrow-code {
   .CodeBlock.with-actions:not(.ascii) > pre {
     --code-line-height: 1.6;
     font-size: 0.85rem;
@@ -126,6 +127,17 @@
     > span:not([aria-hidden]) {
       max-width: 100%;
     }
+  }
+}
+
+// A code block can be narrow on a wide page, e.g. next to a diagram.
+@container code-block (max-width: 640px) {
+  @include narrow-code;
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 640px) {
+    @include narrow-code;
   }
 }
 

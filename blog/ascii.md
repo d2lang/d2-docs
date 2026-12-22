@@ -71,7 +71,7 @@ using some placeholder is the right choice is tbd.
   a little icon for what it's supposed to represent in the top-left. These are subject to
 change. For now we recommend rendering without custom shapes.
 
-```txt
+```ascii
                                                       ┌────────┐         ***
                   ╱‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾╱   ╱‾‾‾‾‾‾‾‾‾╱╲    │callout │     ****   ****     ╱‾‾‾‾‾‾‾‾‾╲
  ┌──────────┐    ╱               ╱   │         │  │   └────────┘  ***  diamond  *** ╱           ╲
