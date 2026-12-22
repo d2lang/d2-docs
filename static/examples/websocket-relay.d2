@@ -1,0 +1,49 @@
+# Adapted from edspencer/herdctl (MIT).
+
+direction: right
+fleet: FleetManager {
+  agents: "agent:started\nagent:stopped"
+  jobs: "job:created\njob:completed\njob:failed\njob:cancelled"
+  schedules: "schedule:triggered"
+  output: "job:output"
+  chat: "chat:response\nchat:tool_call\nchat:complete"
+}
+
+bridge: FleetBridge {
+  all: broadcast()
+  subscribers: broadcastToSubscribers()
+  one: sendToClient()
+}
+
+clients: "WebSocket clients /ws" {
+  all: "All clients\nLifecycle events"
+  subscribed: "Subscribers\nOutput for one agent"
+  sender: "Requesting client\nChat events"
+}
+
+fleet.agents -> bridge.all
+fleet.jobs -> bridge.all
+fleet.schedules -> bridge.all
+fleet.output -> bridge.subscribers: high volume
+fleet.chat -> bridge.one
+bridge.all -> clients.all
+bridge.subscribers -> clients.subscribed: by agent
+bridge.one -> clients.sender: by session
+
+clients.subscribed -> bridge.subscribers: subscribe {style.stroke-dash: 4}
+clients.sender -> bridge.one: "chat:send" {style.stroke-dash: 4}
+bridge.one -> fleet.chat: "chat:send" {style.stroke-dash: 4}
+
+*.style: {fill: "#F3F6FC"; stroke: "#91A8C9"; font-color: "#183259"; border-radius: 14}
+*.*.style: {fill: "#D9E9FF"; stroke: "#4979BE"; font-color: "#154279"; border-radius: 8}
+classes: {
+  stream: {style: {fill: "#CEF4E9"; stroke: "#2B947E"; font-color: "#075F51"}}
+  direct: {style: {fill: "#EAE0FF"; stroke: "#8964CA"; font-color: "#57348C"}}
+}
+fleet.output.class: stream
+bridge.subscribers.class: stream
+clients.subscribed.class: stream
+fleet.chat.class: direct
+bridge.one.class: direct
+clients.sender.class: direct
+(** -> **)[*].style.stroke: "#476089"

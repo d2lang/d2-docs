@@ -127,6 +127,11 @@ test("filter by task, including acronyms, plurals and punctuation", () => {
     ["sql query", "query-plan"],
     ["3D", "canary-deployment"],
     ["git graph", "git-branches"],
+    ["websocket", "websocket-relay"],
+    ["io_uring", "linux-io"],
+    ["foreign key", "tenant-schema"],
+    ["Cython", "audio-effects"],
+    ["BLE", "bluetooth-sequence"],
   ]) {
     assert.ok(
       examples.some((item) => item.slug === slug && matches(item, query)),
@@ -143,4 +148,10 @@ test("combine a topic with search across examples in multiple topics", () => {
   assert.ok(matches(plan, "hierarchical", "Database"));
   assert.ok(!matches(plan, "SQL", "Sequence"));
   assert.ok(!matches(plan, "kafka", "Hierarchy"));
+
+  const schema = examples.find((item) => item.slug === "tenant-schema");
+  assert.ok(matches(schema, "SQL", "Database"));
+  assert.ok(matches(schema, "SQL", "Large"));
+  assert.ok(!matches(schema, "SQL", "Hierarchy"));
+  assert.ok(!matches(plan, "SQL", "Large"));
 });

@@ -5,7 +5,9 @@ import Icon from "./Icon";
 import { examples, fromFragment, matches } from "./model.cjs";
 import styles from "./styles.module.scss";
 
-const filters = ["All", ...new Set(examples.flatMap((item) => item.topics))];
+const filters = [
+  ...new Set(["All", "Large", ...examples.flatMap((item) => item.topics)]),
+];
 
 function Card({ item: { slug, name, alt } }) {
   return (
@@ -90,7 +92,7 @@ export default function Gallery() {
         </span>
       </div>
       {visible.length ? (
-        <ul className={styles.grid}>
+        <ul className={styles.grid} data-large={selectedTopic === "Large"}>
           {visible.map((item) => (
             <Card item={item} key={item.slug} />
           ))}

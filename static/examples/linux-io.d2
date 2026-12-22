@@ -1,0 +1,58 @@
+# Adapted from EtaCassiopeia/gmf (Apache-2.0).
+# Shortened labels and restyled the two I/O paths to compare submission and completion.
+
+direction: down
+
+epoll: epoll {
+  app: Userspace {
+    wait: epoll_wait()
+    read: read(fd)
+    process: Process data
+    write: write(fd)
+  }
+  kernel: Kernel {
+    wait: Check readiness
+    read: Copy to user buffer
+    write: Copy from user buffer
+  }
+  app.wait -> kernel.wait: wait
+  kernel.wait -> app.wait: ready {style.stroke-dash: 4}
+  app.wait -> app.read
+  app.read -> kernel.read: read
+  kernel.read -> app.process: data {style.stroke-dash: 4}
+  app.process -> app.write
+  app.write -> kernel.write: write
+}
+
+uring: io_uring {
+  app: Userspace {
+    read: Read request
+    write: Write request
+    next: Read request 2
+    submit: io_uring_enter()
+    reap: Read completions
+  }
+  rings: Shared memory {
+    sq: Submission queue {shape: queue}
+    cq: Completion queue {shape: queue}
+  }
+  kernel: Kernel {
+    process: Process batch
+  }
+  app.read -> rings.sq
+  app.write -> rings.sq
+  app.next -> rings.sq
+  app.submit -> kernel.process: submit batch
+  rings.sq -> kernel.process: requests
+  kernel.process -> rings.cq: results
+  rings.cq -> app.reap
+}
+
+**.style: {fill: white; stroke: "#8499BC"; font-color: "#183958"; border-radius: 8}
+epoll.style: {fill: "#FFF4E2"; stroke: "#D78F39"; font-color: "#863B14"}
+epoll.*.style: {fill: "#FFE3BB"; stroke: "#D78F39"}
+uring.style: {fill: "#E2F7F1"; stroke: "#368D7F"; font-color: "#155348"}
+uring.*.style: {fill: "#B7EADB"; stroke: "#368D7F"}
+uring.rings.*.style: {fill: "#1A7167"; stroke: "#1A7167"; font-color: white}
+(epoll.** -> epoll.**)[*].style.stroke: "#A5521E"
+(uring.** -> uring.**)[*].style.stroke: "#206F66"

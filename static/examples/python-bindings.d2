@@ -1,0 +1,54 @@
+# Adapted from shakfu/cyllama (MIT).
+
+direction: right
+app: Python application
+frameworks: Frameworks {
+  agents: Agents
+  rag: "Retrieval\nand embeddings"
+  integrations: "OpenAI API\nLangChain"
+  servers: "Python and\nembedded servers"
+}
+api: High-level API {
+  llm: "api.py\ncomplete() · chat()"
+  batch: "batching.py\nbatch_generate()"
+  memory: "memory.py\nGPU estimates"
+}
+cython: Cython bindings {
+  llama: llama_cpp.pyx
+  mtmd: "mtmd.pxi\nMultimodal"
+  whisper: whisper_cpp.pyx
+  sd: stable_diffusion.pyx
+}
+cpp: Native engines {
+  llama: llama.cpp
+  whisper: whisper.cpp
+  sd: stable-diffusion.cpp
+}
+hardware: Hardware backends {
+  Metal
+  CUDA
+  Vulkan
+  CPU
+}
+
+app -> api
+app -> frameworks
+api -> cython
+frameworks.agents -> api.llm
+frameworks.integrations -> api.llm
+frameworks.rag -> cython.llama
+frameworks.servers -> cython.llama
+cython.llama -> cpp.llama
+cython.mtmd -> cpp.llama
+cython.whisper -> cpp.whisper
+cython.sd -> cpp.sd
+cpp -> hardware
+
+*.style: {fill: "#EBF1FC"; stroke: "#8BA2C6"; font-color: "#223D67"; border-radius: 12}
+*.*.style: {fill: white; stroke: "#7F95B8"; font-color: "#223D67"; border-radius: 6}
+app.style: {fill: "#254581"; stroke: "#254581"; font-color: white}
+frameworks.style: {fill: "#FFF1DF"; stroke: "#DCA260"; font-color: "#743D15"}
+api.style: {fill: "#D6F5EC"; stroke: "#61B19A"; font-color: "#135340"}
+cython.style: {fill: "#ECE4FF"; stroke: "#927ACA"; font-color: "#452A88"}
+cpp.style: {fill: "#FFE1E5"; stroke: "#CA7384"; font-color: "#823548"}
+(** -> **)[*].style.stroke: "#445D86"

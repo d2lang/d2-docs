@@ -1,0 +1,94 @@
+# Adapted from Kingspor/esp32-BusyLight (MIT).
+
+direction: right
+
+first_run: First connection {
+  layout: sequence
+  app: BusyLight
+  windows_ble: Windows BLE
+  device: ESP32
+  settings: Settings
+
+  app -> app: "Load settings\nNo saved device"
+  app -> app: "Open device picker"
+
+  app -> windows_ble: "Active scan (10 s)"
+  device -> windows_ble: "Advertise device name"
+  windows_ble -> app: "Name and address"
+
+  app -> app: "Choose device"
+  app -> settings: "Save name and address"
+
+  app -> app: "StartBleService(address)"
+}
+
+known_device: Known device {
+  layout: sequence
+  app: BusyLight
+  windows_ble: Windows BLE
+  device: ESP32
+
+  app -> app: "Load saved name and address"
+  app -> app: "StartBleService(targetAddress)"
+  app -> windows_ble: "Watch for a fresh advertisement"
+
+  device -> windows_ble: "Advertisement received"
+  windows_ble -> app: "Address matches"
+
+  app -> windows_ble: "StopWatcher()"
+  app -> windows_ble: "FromBluetoothAddressAsync(address)"
+  windows_ble -> device: "GATT connect"
+  device -> windows_ble: "Connected"
+  windows_ble -> app: "BluetoothLEDevice"
+
+  app -> windows_ble: "Get service by UUID"
+  windows_ble -> app: "GattService"
+  app -> windows_ble: "Get characteristic by UUID"
+  windows_ble -> app: "GattCharacteristic (WRITE)"
+
+  app -> app: "ConnectionChanged(Connected)"
+  app -> device: "Write color, brightness, mode and speed"
+}
+
+reconnect: Automatic reconnect {
+  layout: sequence
+  app: BusyLight
+  windows_ble: Windows BLE
+  device: ESP32
+
+  device -> windows_ble: "Device powers off / out of range"
+  windows_ble -> app: "ConnectionStatusChanged(Disconnected)"
+  app -> app: "Clear connection state"
+
+  app -> app: "Retry timer fires"
+  app -> windows_ble: "StartWatcher() again"
+  app -> app: "ConnectionChanged(Searching)"
+
+  device -> windows_ble: "Advertise again"
+  windows_ble -> app: "OnAdvertisementReceived"
+  app -> app: "Reconnect to known device"
+  app -> device: "Restore light state"
+}
+
+rescan: Choose a different device {
+  layout: sequence
+  app: BusyLight
+  windows_ble: Windows BLE
+  device: ESP32
+  settings: Settings
+
+  app -> app: "Stop old BleService"
+  app -> app: "Open device picker"
+  app -> windows_ble: "Active scan (10 s)"
+  device -> windows_ble: "Advertise devices"
+  windows_ble -> app: "Names and addresses"
+  app -> app: "User picks new device"
+  app -> settings: "Save new device"
+  app -> app: "StartBleService(new address)"
+}
+
+*.style: {fill: "#F4F8FF"; stroke: "#8AA8D0"; border-radius: 12}
+*.app.style.fill: "#C8DFFF"
+*.windows_ble.style.fill: "#E0D4FF"
+*.device.style.fill: "#A7E9DC"
+*.settings.style.fill: "#FFDF9C"

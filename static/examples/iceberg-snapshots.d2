@@ -1,0 +1,51 @@
+# Adapted from gAmUssA/flink-trino-superset-pipeline (MIT).
+
+direction: down
+checkpoints: Flink checkpoints {
+  a: "09:00:00\n100 rows"
+  b: "09:00:30\n150 rows"
+  c: "09:01:00\n150 rows"
+  a -> b -> c
+}
+table: Iceberg {
+  label.near: top-left
+  a: "First append\n100 rows"
+  b: "Second append\n250 rows"
+  c: "Current snapshot\n400 rows"
+  a -> b -> c
+}
+files: Parquet data files {
+  a: "001.parquet\n100 rows"
+  b: "002.parquet\n150 rows"
+  c: "003.parquet\n150 rows"
+}
+queries: Time travel {
+  first: As of 09:00:00
+  second: At the second snapshot
+  latest: Latest
+}
+
+checkpoints.a -> table.a: commit
+checkpoints.b -> table.b: commit
+checkpoints.c -> table.c: commit
+queries.first -> table.a
+queries.second -> table.b
+queries.latest -> table.c
+
+table.a -> files.a
+table.b -> files.a
+table.b -> files.b
+table.c -> files.a
+table.c -> files.b
+table.c -> files.c
+
+*.style: {fill: "#F5F7FD"; stroke: "#96A9C8"; font-color: "#20365C"; border-radius: 12}
+*.*.style: {fill: white; stroke: "#6981B0"; font-color: "#20365C"}
+checkpoints.*.shape: step
+checkpoints.*.style.fill: "#DCE9FF"
+files.*.shape: page
+table.*.style: {fill: "#CAEFE6"; stroke: "#339684"; font-color: "#075E52"; border-radius: 9}
+queries.*.style: {fill: "#F2E7FF"; stroke: "#9568C7"; font-color: "#522E82"; border-radius: 8}
+(** -> **)[*].style.stroke: "#466498"
+(table.* -> files.*)[*].style: {stroke: "#288271"; stroke-dash: 4}
+(queries.* -> table.*)[*].style.stroke: "#8453B6"

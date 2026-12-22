@@ -2,9 +2,16 @@ import React, { useRef, useState } from "react";
 import Icon from "./Icon";
 import styles from "./styles.module.scss";
 
+function centerFraction(scroll, visible, total) {
+  // Rounding to a half pixel on each step can move the center at high zoom.
+  const center = scroll + visible / 2;
+  return Math.abs(center - total / 2) < 1 ? 0.5 : center / total;
+}
+
 export default function Viewer({ slug, src, alt, name }) {
   const dialog = useRef(null);
   const viewport = useRef(null);
+  const diagram = useRef(null);
   const [zoom, setZoom] = useState(1);
 
   function open(event) {
@@ -23,9 +30,12 @@ export default function Viewer({ slug, src, alt, name }) {
 
   function scale(next) {
     const el = viewport.current;
-    // Keep the center of the visible area stable across zoom levels.
-    const x = (el.scrollLeft + el.clientWidth / 2) / el.scrollWidth;
-    const y = (el.scrollTop + el.clientHeight / 2) / el.scrollHeight;
+    const x = centerFraction(el.scrollLeft, el.clientWidth, el.scrollWidth);
+    const y = centerFraction(el.scrollTop, el.clientHeight, el.scrollHeight);
+    const image = diagram.current;
+    if (image.naturalHeight) {
+      el.style.setProperty("--aspect", image.naturalWidth / image.naturalHeight);
+    }
     setZoom(next);
     requestAnimationFrame(() => {
       el.scrollLeft = x * el.scrollWidth - el.clientWidth / 2;
@@ -86,11 +96,7 @@ export default function Viewer({ slug, src, alt, name }) {
           tabIndex={0}
           aria-label="Diagram"
         >
-          <img
-            src={src}
-            alt={alt}
-            style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }}
-          />
+          <img ref={diagram} src={src} alt={alt} style={{ "--zoom": zoom }} />
         </div>
       </dialog>
     </>

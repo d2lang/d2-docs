@@ -131,7 +131,7 @@
     font-weight: 600;
     line-height: 1.3;
     color: var(--muted);
-    padding: 0.48rem 0.87rem;
+    padding: 0.48rem 0.75rem;
     border-radius: 2rem;
     &:hover {
       background: var(--tint);
@@ -151,6 +151,14 @@
   gap: 1.35rem;
   padding: 0;
   margin: 0;
+  @media (min-width: 651px) {
+    &[data-large="true"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      .thumbnail {
+        height: clamp(16rem, 33vw, 24rem);
+      }
+    }
+  }
 }
 .grid .card {
   margin: 0;
@@ -335,18 +343,26 @@
   }
 }
 .viewport {
+  display: flex;
+  container-type: size;
   overflow: auto;
   height: calc(100% - 3.5rem);
   overscroll-behavior: contain;
   img {
+    flex: none;
+    margin: auto;
     object-fit: contain;
-    max-width: none;
+    width: calc(100% * var(--zoom));
+    height: calc(100% * var(--zoom));
+    // Only the scaled drawing should scroll, even for very wide or tall diagrams.
+    max-width: calc(100cqh * var(--aspect) * var(--zoom));
+    max-height: calc(100cqw / var(--aspect) * var(--zoom));
   }
 }
 
 @media (max-width: 1050px) {
   .filters button {
-    padding-inline: 0.55rem;
+    padding-inline: 0.4rem;
   }
   .gallery .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -398,6 +414,10 @@
   }
   .thumbnail {
     height: 11.5rem;
+  }
+  .grid[data-large="true"] .thumbnail {
+    height: clamp(14rem, 68vw, 22rem);
+    padding: 0.75rem;
   }
   .workspace {
     margin-top: 1.1rem;

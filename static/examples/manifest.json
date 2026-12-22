@@ -14,6 +14,14 @@
     "keywords": "network backend HTTP metrics monitoring interfaces ports postgres queue broker SQL AMQP"
   },
   {
+    "slug": "websocket-relay",
+    "name": "WebSocket event relay",
+    "topics": ["Architecture", "Large"],
+    "alt": "FleetBridge sends lifecycle events to every client, job output to subscribers and chat replies to the requesting client.",
+    "keywords": "pub sub publish subscribe routing realtime broadcast events message broker fleet websocket sockets fanout edspencer/herdctl",
+    "source": "https://github.com/edspencer/herdctl/blob/ee07e03326f031116db41f96744ee54415d21584/docs/d2/websocket-event-relay.d2"
+  },
+  {
     "slug": "canary-deployment",
     "name": "Canary deployment",
     "topics": ["Infrastructure"],
@@ -33,6 +41,14 @@
     "topics": ["Architecture"],
     "alt": "DiskStore and ObjectStore implement the read and write methods of Store. One has a root path and the other has a bucket.",
     "keywords": "UML classes class interface implementation object oriented OOP methods inheritance storage adapter domain model"
+  },
+  {
+    "slug": "tenant-schema",
+    "name": "Tenant database schema",
+    "topics": ["Database", "Large"],
+    "alt": "Twelve tables connect users, sessions and projects to notebooks, cell templates and their inputs. Arrows run from foreign keys to referenced columns.",
+    "keywords": "ER ERD relational SQL tables multi tenant data model relationships foreign keys notebooks projects accounts lucaschultz/datadive",
+    "source": "https://github.com/lucaschultz/datadive/blob/9b9919c1534bc0dbee30058e90ea7a068438a6d3/thesis/img/diagrams/tenant-database-schema.d2"
   },
   {
     "slug": "cache-aside",
@@ -56,11 +72,27 @@
     "keywords": "er diagram entity relationship erd relational sql tables many to many join table foreign key authorization schema"
   },
   {
+    "slug": "linux-io",
+    "name": "epoll and io_uring",
+    "topics": ["Architecture", "Large"],
+    "alt": "The epoll example checks readiness before reading and writing. The io_uring example submits a batch through shared queues and reads the completions.",
+    "keywords": "linux kernel userspace async IO read write system calls event loop queues file descriptors syscall epoll io uring EtaCassiopeia/gmf",
+    "source": "https://github.com/EtaCassiopeia/gmf/blob/d534f939869deca193199609b21e89fd6b1377dd/docs/diagrams/io-uring.d2"
+  },
+  {
     "slug": "circuit-breaker",
     "name": "Circuit breaker",
     "topics": ["Cycle"],
     "alt": "Repeated failures open the circuit. After a timeout it enters half-open. A successful probe closes it and a failed probe reopens it.",
     "keywords": "state machine states transition finite automaton fsm resilience availability fault tolerance retry timeouts loop"
+  },
+  {
+    "slug": "chat-architecture",
+    "name": "Chat application",
+    "topics": ["Architecture", "Infrastructure", "Large"],
+    "alt": "A React client calls the Node.js API, exchanges events over WebSocket and sends media to a peer over WebRTC. Redis tracks presence and MongoDB stores messages.",
+    "keywords": "messaging browser web app node real time video calls socket io cache backend mongo notifications Sarcastic-Soul/ChatApp",
+    "source": "https://github.com/Sarcastic-Soul/ChatApp/blob/b2940b67eb02c31d092375cd574ab3e3617fdb4c/docs/architecture.d2"
   },
   {
     "slug": "ci-pipeline",
@@ -75,6 +107,14 @@
     "topics": ["Infrastructure", "Architecture"],
     "alt": "Ingress forwards requests to a Service in the Payments namespace. The Service distributes them across three pods.",
     "keywords": "k8s kubernetes cluster service pod routing ingress load balancing cloud networking container"
+  },
+  {
+    "slug": "audio-effects",
+    "name": "Audio effect classes",
+    "topics": ["Hierarchy", "Architecture", "Large"],
+    "alt": "The audio API uses Python subclasses of Effect and Cython bindings for files, signal metadata and effect chains. Hollow triangles point to base classes.",
+    "keywords": "UML class diagram hierarchy inheritance hierarchical Python native library Cython SoX audio binding methods shakfu/cysox",
+    "source": "https://github.com/shakfu/cysox/blob/f0bb3da62cdd5d79903c96af96619b0896056b2a/docs/assets/diagrams/class-hierarchy.d2"
   },
   {
     "slug": "feature-flags",
@@ -105,11 +145,27 @@
     "keywords": "transaction request response payment message bank buyer shop authorize"
   },
   {
+    "slug": "bluetooth-sequence",
+    "name": "Bluetooth reconnect",
+    "topics": ["Sequence", "Large"],
+    "alt": "Four Bluetooth exchanges show how the app discovers an ESP32, connects to a known device, recovers after disconnection and switches devices.",
+    "keywords": "BLE bluetooth low energy sequence diagram GATT startup retry discovery reconnect wireless device windows esp32 Kingspor/esp32-BusyLight",
+    "source": "https://github.com/Kingspor/esp32-BusyLight/blob/6e9961bffed9f3e0274d97cd6a79c61acf8bd1aa/docs/ble-flow.d2"
+  },
+  {
     "slug": "vpc-subnets",
     "name": "VPC subnets",
     "topics": ["Infrastructure", "Architecture"],
     "alt": "A load balancer in the public subnet forwards requests to an API in the private subnet. Only the API connects to Postgres.",
     "keywords": "vpc cloud network private public subnet nested containers architecture database load balancer"
+  },
+  {
+    "slug": "event-model",
+    "name": "Event-driven domains",
+    "topics": ["Architecture", "Hierarchy", "Large"],
+    "alt": "Session, to-do, analytics and workspace domains publish to a Zenoh event bus. Each domain maps commands to aggregates, events and read models.",
+    "keywords": "DDD bounded contexts event sourcing CQRS domain driven design command query publishing hierarchy hierarchical dashboard analytics sciexp/ironstar",
+    "source": "https://github.com/sciexp/ironstar/blob/b9356bc39364b7013c113fa455e14b3b16f3ca69/docs/notes/event-modeling/d2/bounded-contexts.d2"
   },
   {
     "slug": "release-bot",
@@ -133,6 +189,14 @@
     "keywords": "llm framework architecture ai experiment language model dataset evaluation gen atomic"
   },
   {
+    "slug": "payflow-cluster",
+    "name": "Payment API cluster",
+    "topics": ["Infrastructure", "Architecture", "Large"],
+    "alt": "An ingress controller sends requests through a Kubernetes Service to autoscaled API pods. The pods use PostgreSQL, Redis and Kafka.",
+    "keywords": "payments Kubernetes k8s cluster replicas deployment horizontal scaling HPA availability service autoscaler database ingress shashankch/payflow-api",
+    "source": "https://github.com/shashankch/payflow-api/blob/a8b2e6ec742a0fd7150e1677583d911299804e24/docs/diagrams/kubernetes-deployment-topology.d2"
+  },
+  {
     "slug": "query-plan",
     "name": "SQL query plan",
     "topics": ["Database", "Hierarchy"],
@@ -145,6 +209,14 @@
     "topics": ["Database"],
     "alt": "The customer_id column of orders references the id column of customers. Several orders can refer to one customer.",
     "keywords": "er diagram erd entity relationship database schema sql tables foreign primary key"
+  },
+  {
+    "slug": "iceberg-snapshots",
+    "name": "Iceberg time travel",
+    "topics": ["Database", "Large"],
+    "alt": "Three Flink checkpoints create Iceberg snapshots of 100, 250 and 400 rows. Queries select snapshots that reference different sets of Parquet files.",
+    "keywords": "lakehouse stream processing database history versions data pipeline storage commits Apache Flink time travel snapshots gAmUssA/flink-trino-superset-pipeline",
+    "source": "https://github.com/gAmUssA/flink-trino-superset-pipeline/blob/708fcca9f01e6b88a84f22c38d89bbde19a1c45e/docs/diagrams/time-travel.d2"
   },
   {
     "slug": "lambda-infra",
@@ -162,11 +234,27 @@
     "keywords": "hierarchical hierarchies monorepo module imports package dependency graph dag build system library software"
   },
   {
+    "slug": "cline-extension",
+    "name": "VS Code extension",
+    "topics": ["Architecture", "Hierarchy", "Large"],
+    "alt": "The Cline extension starts a task loop that selects prompts, calls model providers and dispatches tools. The loop communicates with the webview and MCP hub.",
+    "keywords": "VSCode editor extensions plugins Cline coding assistant agent LLM tools providers architecture hierarchical prompts controller NeuZhou/awesome-ai-anatomy",
+    "source": "https://github.com/NeuZhou/awesome-ai-anatomy/blob/0b1b137f48618aa260e82ba1490fb9ee9c186005/cline/architecture.d2"
+  },
+  {
     "slug": "job-queue",
     "name": "Job queue",
     "topics": ["Architecture"],
     "alt": "The API accepts a job, the queue passes it to a worker and the worker writes the result to a database.",
     "keywords": "async background task message broker system design service architecture API storage worker database"
+  },
+  {
+    "slug": "resource-reconciler",
+    "name": "Resource reconciliation",
+    "topics": ["Sequence", "Infrastructure", "Database", "Large"],
+    "alt": "A reconciler compares desired and observed cloud resources, applies changes and reports back. The data layer shows the resource and request tables and a driver interface.",
+    "keywords": "infrastructure as code controller control loop reconcile drift cloud API resource graph sequence diagram SQL tables class driver GuanceCloud/iacker",
+    "source": "https://github.com/GuanceCloud/iacker/blob/ac889ed3a7301f4056cd65dc9c30f687fe94c938/proposals/A004_images/reconciler.d2"
   },
   {
     "slug": "go-json",
@@ -186,15 +274,23 @@
   {
     "slug": "golang-queue",
     "name": "Go worker queue",
-    "topics": ["Architecture"],
+    "topics": ["Architecture", "Large"],
     "alt": "Requests enter a task queue through a producer. A consumer retrieves stored tasks and dispatches them to workers.",
     "keywords": "golang queue worker pool database architecture diagram system design",
     "source": "https://github.com/golang-queue/queue/blob/14d8b998f26a728feed7bdd8acdf73d5cbc34ac4/images/flow-01.d2"
   },
   {
+    "slug": "python-bindings",
+    "name": "Python inference stack",
+    "topics": ["Architecture", "Large"],
+    "alt": "Python frameworks and a high-level API call Cython bindings for language, audio and image models. The native engines run on Metal, CUDA, Vulkan or a CPU.",
+    "keywords": "model inference machine learning LLM Python C++ Cython GPU hardware backend llama.cpp whisper language bindings shakfu/cyllama",
+    "source": "https://github.com/shakfu/cyllama/blob/d0628fead15f6fba6f9153d86a9a41d8312effe0/docs/assets/architecture.d2"
+  },
+  {
     "slug": "terraform-resources",
     "name": "Terraform resources",
-    "topics": ["Infrastructure"],
+    "topics": ["Infrastructure", "Large"],
     "alt": "The dbt Cloud resource map links projects to environments, environments to jobs, and jobs to notifications and webhooks.",
     "keywords": "dbt cloud project jobs environments",
     "source": "https://github.com/dbt-labs/terraform-provider-dbtcloud/blob/64d953f5643d221263cb10e065439114cab8c73b/terraform_resources.d2"
@@ -210,7 +306,7 @@
   {
     "slug": "bank-securities",
     "name": "Bank application dependencies",
-    "topics": ["Architecture"],
+    "topics": ["Architecture", "Large"],
     "alt": "Applications are grouped by department. Labeled links show which systems exchange data across business units.",
     "keywords": "bank securities dependencies services data map architecture diagram",
     "source": "https://github.com/judepayne/dictim.cookbook/blob/1ed5477a1674c66ea8fed221e83379bdc23cd8ec/samples/in.d2"

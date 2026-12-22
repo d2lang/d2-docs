@@ -13,6 +13,8 @@ source free of layout engine settings.
 2. Add the slug, name, topics, alternative text and search keywords to
    `static/examples/manifest.json`. List the examples in gallery order.
    Each example appears under every filter in its `topics` array.
+   Put the primary topic first. Include `Large` for detailed diagrams
+   that benefit from the wider cards at `/examples/overview/?topic=large`.
    Describe the content of the diagram in the alternative text. The SVG
    uses it as its accessible description.
 3. Copy [job-queue.md](../../docs/examples/job-queue.md) to
@@ -44,7 +46,8 @@ succeeds. To render a download with the same layout and padding, run
 `d2 --layout=tala --pad=18 job-queue.d2 job-queue.svg`.
 
 Check the thumbnail on `/examples/overview/` and the enlarged diagram at
-phone width. The source on the page, in the D2 download, on the clipboard,
+phone width. Zoom in and pan to a corner, then check that Fit restores the
+whole diagram. The source on the page, in the D2 download, on the clipboard,
 in the Playground and in `/examples/<slug>.md` should agree. Old links
 ending in `#example-<slug>` should still open the corresponding example.
 
