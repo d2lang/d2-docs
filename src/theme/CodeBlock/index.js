@@ -75,24 +75,46 @@ function D2CodeBlock(props) {
   const toggleExpand = () => {
     setIsExpanded((prev) => !prev);
   };
-  let [tmGrammar, setTMGrammar] = React.useState(getTextMateGrammar(scope));
+  const container = React.useRef(null);
+  const [loaded, setLoaded] = React.useState(null);
+  const tmGrammar = loaded?.scope === scope && loaded?.grammar;
   const [clipboardTooltipText, setClipboardTooltipText] =
     React.useState("Copy to clipboard");
 
   React.useEffect(() => {
-    if (!scope || tmGrammar) {
-      return;
-    }
-    (async () => {
+    if (!scope) return;
+
+    // Keep the source readable and searchable, but avoid fetching WASM or
+    // tokenizing code in closed disclosures or far below the viewport.
+    let active = true;
+    const load = async () => {
       try {
-        const g = await initTextMateGrammar(scope);
-        setTMGrammar && setTMGrammar(g);
+        const grammar = await initTextMateGrammar(scope);
+        if (active) setLoaded({ scope, grammar });
       } catch (e) {
         console.error(e);
       }
-    })();
-    return () => (setTMGrammar = undefined);
-  }, []);
+    };
+    let observer;
+    if (window.IntersectionObserver) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            observer.disconnect();
+            load();
+          }
+        },
+        { rootMargin: "400px 0px" }
+      );
+      observer.observe(container.current);
+    } else {
+      load();
+    }
+    return () => {
+      active = false;
+      observer?.disconnect();
+    };
+  }, [scope]);
 
   let preStyle = {
     position: "relative",
@@ -152,6 +174,7 @@ function D2CodeBlock(props) {
 
   return (
     <section
+      ref={container}
       className={clsx("CodeBlock", props.containerClassName, {
         ascii: isAscii,
         expanded: isExpanded,
@@ -203,14 +226,6 @@ function D2CodeBlock(props) {
 
 const tmGrammars = new Map();
 let tmRegistry;
-
-function getTextMateGrammar(scope) {
-  const g = tmGrammars.get(scope);
-  if (g && !(g instanceof Promise)) {
-    return g;
-  }
-  return undefined;
-}
 
 async function initTextMateGrammar(scope) {
   let g = tmGrammars.get(scope);
