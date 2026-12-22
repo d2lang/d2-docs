@@ -1,9 +1,18 @@
+---
+sidebar_label: SQL Tables
+description: Draw an entity-relationship diagram (ERD) in D2. Define SQL tables, mark primary and foreign keys, and connect columns.
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import Tables1 from '@site/static/d2/tables-1.d2';
 import Tables2 from '@site/static/d2/tables-2.d2';
 import Tables3 from '@site/static/d2/tables-3.d2';
 
-# SQL Tables
+# SQL tables and ER diagrams
+
+To draw an ER diagram (ERD), connect a foreign key to the primary key it
+references. In [Customers and orders](/examples/orders-erd/),
+`orders.customer_id -> customers.id` links each order to its customer.
 
 ## Basics
 
