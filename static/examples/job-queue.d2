@@ -1,0 +1,9 @@
+vars.d2-config.layout-engine: tala
+
+direction: right
+API -> Queue: submit
+Queue -> Worker: deliver
+Worker -> DB: save
+
+Queue.shape: queue
+DB.shape: cylinder

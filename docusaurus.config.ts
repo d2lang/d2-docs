@@ -152,8 +152,8 @@ const config: Config = {
           position: "left",
         },
         {
-          type: "doc",
-          docId: "examples/overview",
+          to: "/examples/overview/",
+          activeBasePath: "/examples/",
           position: "left",
           label: "Examples",
         },
@@ -231,6 +231,24 @@ const config: Config = {
           `/zh-cn${existingPath}`,
         ],
         redirects: [
+          {
+            to: "/examples/overview/",
+            // These pages also had translated and HTML aliases. The redirect
+            // forwards old #example-... fragments to the gallery.
+            from: [
+              "/examples",
+              ...["tala", "dagre", "elk"].flatMap((engine) => {
+                const page = `/examples/${engine}`;
+                return [
+                  page,
+                  `${page}.html`,
+                  `${page}.htm`,
+                  `/ko${page}`,
+                  `/zh-cn${page}`,
+                ];
+              }),
+            ],
+          },
           {
             to: "/blog/tala-is-open-source/",
             from: ["/blog/tala-layouts/"],

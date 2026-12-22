@@ -1,0 +1,109 @@
+vars.d2-config.layout-engine: tala
+
+*.style.font-size: 22
+*.*.style.font-size: 22
+
+title: |md
+  # Terraform resources (v1.0.0)
+| {near: top-center}
+
+direction: right
+
+project_connection: {
+  style: {
+    fill: "#C5C6C7"
+    stroke: grey
+  }
+}
+
+privatelink_endpoint: {tooltip: Datasource only}
+group
+group_partial_permissions
+service_token
+job: {
+  style: {
+    fill: "#ACE1AF"
+    stroke: green
+  }
+}
+
+conns: Connections (will be removed in the future,\nuse global_connection) {
+  bigquery_connection
+  fabric_connection
+  connection
+
+  bigquery_connection.style.fill: "#C5C6C7"
+  fabric_connection.style.fill: "#C5C6C7"
+  connection.style.fill: "#C5C6C7"
+}
+conns.style.fill: "#C5C6C7"
+
+env_creds: Environment Credentials {
+  layout: grid {columns: 2}
+  athena_credential
+  databricks_credential
+  snowflake_credential
+  bigquery_credential
+  fabric_credential
+  postgres_credential: {tooltip: Is used for Redshift as well}
+  teradata_credential
+}
+
+service_token -- project: can scope to {
+  style: {
+    stroke-dash: 3
+  }
+}
+group -- project
+group_partial_permissions -- project
+user_groups -- group
+user_groups -- group_partial_permissions
+project -- environment
+project -- snowflake_semantic_layer_credential
+job -- environment
+job -- environment_variable_job_override
+notification -- job
+partial_notification -- job
+
+webhook -- job: triggered by {
+  style: {
+    stroke-dash: 3
+  }
+}
+environment -- global_connection
+environment -- conns
+global_connection -- privatelink_endpoint
+global_connection -- oauth_configuration
+
+environment -- env_creds
+conns -- privatelink_endpoint
+project -- project_repository
+lineage_integration -- project
+project_repository -- repository
+environment -- environment_variable
+environment -- partial_environment_variable
+environment -- extended_attributes
+environment -- semantic_layer_configuration
+model_notifications -- environment
+
+project -- project_connection: {
+  style: {
+    stroke: "#C5C6C7"
+  }
+}
+project_connection -- conns: {
+  style: {
+    stroke: "#C5C6C7"
+  }
+}
+
+(job -- *)[*].style.stroke: green
+(* -- job)[*].style.stroke: green
+
+account_level_settings: "Account level settings" {
+  account_features
+  ip_restrictions_rule
+  license_map
+  partial_license_map
+}
+account_level_settings.style.fill-pattern: dots

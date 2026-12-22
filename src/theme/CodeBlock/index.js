@@ -132,6 +132,7 @@ function D2CodeBlock(props) {
           width: lines.length > 9 ? "20px" : undefined,
           display: "inline-block",
         }}
+        aria-hidden="true"
         key={`ln-${i}`}
       >
         {i + 1}
@@ -155,18 +156,20 @@ function D2CodeBlock(props) {
         expandeable: props.expandeable,
       })}
     >
-      <button
-        className="Copy"
-        onMouseLeave={() => setClipboardTooltipText("Copy to clipboard")}
-        onClick={() => {
-          navigator.clipboard.writeText(code);
-          setClipboardTooltipText("Copied");
-        }}
-      >
-        <div className="Copy--Tooltip">{clipboardTooltipText}</div>
-        <div className="Copy--Arrow"></div>
-        {clipboardTooltipText === "Copied" ? <CheckCircle /> : <Clipboard />}
-      </button>
+      {!props.hideCopyButton && (
+        <button
+          className="Copy"
+          onMouseLeave={() => setClipboardTooltipText("Copy to clipboard")}
+          onClick={() => {
+            navigator.clipboard.writeText(code);
+            setClipboardTooltipText("Copied");
+          }}
+        >
+          <div className="Copy--Tooltip">{clipboardTooltipText}</div>
+          <div className="Copy--Arrow"></div>
+          {clipboardTooltipText === "Copied" ? <CheckCircle /> : <Clipboard />}
+        </button>
+      )}
       {props.className === "language-d2" && !props.hidePlaygroundLink && (
         <button
           className="PlaygroundLink"
@@ -179,7 +182,9 @@ function D2CodeBlock(props) {
           <ExternalLink />
         </button>
       )}
-      <pre style={preStyle}>{plain ? code : children}</pre>
+      <pre style={preStyle} tabIndex={props.tabIndex} aria-label={props["aria-label"]}>
+        {plain ? code : children}
+      </pre>
       {props.expandeable && (
         <div className="ExpandToggleWrapper">
           <button className="ExpandToggle" onMouseDown={toggleExpand}>

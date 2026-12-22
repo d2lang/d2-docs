@@ -12,7 +12,7 @@ d2 --layout=tala input.d2
 
 You can [mix layouts](./layouts.md#mix-and-match) in the same diagram
 or [pin individual shapes](./positions.md#top-and-left).
-See the [gallery](/examples/tala/) for examples.
+Browse [examples rendered with TALA](/examples/overview/).
 
 ## Hierarchies
 

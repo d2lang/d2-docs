@@ -1,19 +1,12 @@
 ---
-sidebar_label: Overview
-pagination_next: examples/dagre
+title: D2 diagram examples
+description: Browse diagrams with editable D2 source. Start with a flowchart, sequence diagram or database schema, or explore projects built with Terraform, AWS and Go.
+image: /img/examples/cards/overview.jpg
+hide_title: true
+hide_table_of_contents: true
+displayed_sidebar: null
 ---
 
-# D2 examples
+import Gallery from '@site/src/components/Examples/Gallery';
 
-Click a diagram to see its D2 source. You can also open it in the Playground
-and make your own changes.
-
-The [TALA](./tala.md), [Dagre](./dagre.md) and [ELK](./elk.md) galleries
-start with the same examples so you can compare the results.
-
-Each example fits in a single file. You can also [import](../tour/imports.md)
-parts of a diagram from other files or [mix layouts](../tour/layouts.md#mix-and-match)
-in one diagram.
-
-Have a diagram you'd like to share?
-[Contributions are welcome](https://github.com/d2lang/d2-docs/tree/master/ci/examples).
+<Gallery />

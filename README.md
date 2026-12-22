@@ -81,8 +81,11 @@ are managed separately in `d2lang/infra`.
 
 ### Note
 
-Run `ci/render.sh` to regenerate the diagrams. For examples that use unreleased
+The [Examples gallery](ci/examples/README.md) uses `ci/examples/examples.sh`
+to render standalone SVGs with TALA.
+
+Run `ci/render.sh` to regenerate the tour diagrams. For examples that use unreleased
 features, put a development build of D2 from `master` on your `PATH` first.
 
-Renders are currently saved as `.svg2` because I don't know how to override Docusaurus's
+Many tour renders are saved as `.svg2` because I don't know how to override Docusaurus's
 SVG loader that uses SVGGo which is causing a bug during compression (removing a class).

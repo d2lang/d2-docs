@@ -4,6 +4,23 @@
   "installCommand": "npx --yes --package=yarn@1.22.22 -- yarn install --frozen-lockfile",
   "buildCommand": "DOCUSAURUS_IGNORE_SSG_WARNINGS=true npx --yes --package=yarn@1.22.22 -- yarn run prod",
   "outputDirectory": "build",
+  "redirects": [
+    {
+      "source": "/examples/:engine(tala|dagre|elk).md",
+      "destination": "/examples/overview.md",
+      "permanent": true
+    },
+    {
+      "source": "/img/examples/example-stripe-tala-tala.svg2",
+      "destination": "/img/examples/stripe.svg",
+      "permanent": true
+    },
+    {
+      "source": "/img/examples/example-:slug-:engine(tala|dagre|elk).svg2",
+      "destination": "/img/examples/:slug.svg",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/install.sh", "destination": "https://raw.githubusercontent.com/d2lang/d2/master/install.sh" },
     { "source": "/js/script.js", "destination": "https://plausible.io/js/script.js" },
