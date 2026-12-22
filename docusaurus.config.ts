@@ -276,7 +276,7 @@ const config: Config = {
           type: "asset/source",
           use: [
             {
-              loader: require.resolve("./scripts/inline-svg-fonts.cjs"),
+              loader: require.resolve("./scripts/inline-svg.cjs"),
               options: { baseUrl: ctx.baseUrl, emitFiles: !isServer },
             },
           ],
