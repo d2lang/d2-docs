@@ -4,22 +4,23 @@ import "./Features.scss";
 
 export const Features = (props) => {
   const renderFeatureImage = (feature) => {
-    if (!feature.img) {
+    if (!feature.svg && !feature.src) {
       return null;
     }
     return (
       <div className="Features__Item--Top">
         <div className="Features__Item--ImageContainer">
-          {!feature.img.endsWith("png") && (
+          {feature.svg && (
             <div
               className="Features__Item--Image"
-              dangerouslySetInnerHTML={{ __html: feature.img }}
+              dangerouslySetInnerHTML={{ __html: feature.svg }}
             ></div>
           )}
-          {feature.img.endsWith("png") && (
+          {feature.src && (
             <img
               className="Features__Item--Image"
-              src={feature.img}
+              src={feature.src}
+              loading="lazy"
               alt={feature.title}
             />
           )}
@@ -49,6 +50,7 @@ export const Features = (props) => {
                   className="Features__Item--Icon"
                   src={require("@site/static/features/icons/" + feature.icon).default}
                   alt={feature.title + " icon"}
+                  loading="lazy"
                 />
               )}
               <span className="Features__Item--Title">{feature.title}</span>
