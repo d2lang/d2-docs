@@ -230,7 +230,7 @@ Uses Unicode box-drawing characters for cleaner output:
 d2 in.d2 out.txt
 ```
 
-```
+```ascii
 ┌───────┐       ┌───────┐
 │ Hello │──────▶│ World │
 └───────┘       └───────┘
@@ -243,7 +243,7 @@ Uses basic ASCII characters for maximum compatibility:
 d2 --ascii-mode standard in.d2 out.txt
 ```
 
-```
+```ascii
 +-------+       +-------+
 | Hello |------>| World |
 +-------+       +-------+
