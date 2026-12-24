@@ -43,6 +43,11 @@ export const ruleNotes = {
     description: "An ampersand adds a condition to a glob. Use !& to negate it.",
     example: "api1: preview\napi2: stable\napi*: { &label: pre*; style.fill: blue }",
   },
+  ShapeArray: {
+    description:
+      "Declare each shape in the array with its own copy of the value. A path after the array sets a property of each one.",
+    example: "[Apple; Pear]: Fruit\n[Apple; Pear].style.fill: honeydew",
+  },
   EntryKey: {
     description:
       "The subject of an entry is a key path, a chain of connections, or a grouped connection.",

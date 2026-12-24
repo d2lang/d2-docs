@@ -1,0 +1,7 @@
+Fruit -> [Apple; Pear; Fig]
+
+[Apple; Pear; Fig]: {
+  shape: circle
+  style.fill: honeydew
+}
+Fig.style.fill: plum
