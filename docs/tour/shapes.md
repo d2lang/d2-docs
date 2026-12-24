@@ -5,6 +5,7 @@ description: "Create and label D2 shapes, from rectangles and cylinders to cloud
 import CodeBlock from '@theme/CodeBlock';
 import Shapes1 from '@site/static/d2/shapes-1.d2';
 import Shapes2 from '@site/static/d2/shapes-2.d2';
+import ShapesArray from '@site/static/bespoke-d2/shapes-array.d2.txt';
 
 # Shapes
 
@@ -67,6 +68,37 @@ a `package` can contain a [hierarchy](./hierarchical-diagrams.md#inside-a-contai
 To put its label in the tab, use `label.near: top-left` or `top-center`.
 The label has to fit.
 :::
+
+## Shape arrays
+
+:::warning[AI DRAFT]
+These examples require a D2 build with [shape arrays](https://github.com/d2lang/d2/pull/3535).
+In D2 0.12, write each shape and connection on its own line.
+:::
+
+To give several shapes the same properties, put their keys in square brackets.
+Separate them with semicolons or line breaks.
+
+<CodeBlock className="language-text" hidePlaygroundLink>{ShapesArray}</CodeBlock>
+
+<img src="/img/generated/shapes-array.svg" loading="lazy" width="270" height="359" style={{height: "auto"}} alt="Fruit has arrows to Fig, Pear and Apple. All three are circles. Pear and Apple are light green and Fig is purple." />
+
+Each shape gets its own copy of the label, style and contents.
+
+- `[Apple; Pear]: Fruit` gives both shapes the label Fruit.
+- `[Apple; Pear].style.fill: honeydew` sets one property.
+- `[Apple; Pear]: null` [removes](./overrides.md#null) both shapes.
+
+To change one of the shapes, set its property after the array, as with
+`Fig` above.
+
+An array has to come first in a key. For shapes in a container, write
+`Basket: {[Apple; Pear]}` or `[Basket.Apple; Basket.Pear]`.
+
+As in [array connections](./connections.md#array-connections), a comma is part
+of a name, so `[Apple, Pear]` is a single shape.
+
+To reuse a style in different parts of a diagram, define a [class](./classes.md).
 
 ## 1:1 Ratio shapes
 

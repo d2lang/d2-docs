@@ -30,7 +30,7 @@ _bespoke() {
   # Check these examples with the development build used to draw them.
   sh_c d2 fmt --check ./static/bespoke-d2/animate-grid-map.d2.txt
   sh_c d2 --omit-version --pad 8 ./static/bespoke-d2/animate-grid-map.d2.txt "$output_dir/animate-grid-map.svg"
-  for source in ./static/bespoke-d2/connection-*.d2.txt ./static/bespoke-d2/grid-tour-*.d2.txt \
+  for source in ./static/bespoke-d2/connection-*.d2.txt ./static/bespoke-d2/shapes-*.d2.txt ./static/bespoke-d2/grid-tour-*.d2.txt \
     ./static/bespoke-d2/layouts-*.d2.txt ./static/bespoke-d2/hierarchy-*.d2.txt; do
     file=${source##*/}
     sh_c d2 fmt --check "$source"
