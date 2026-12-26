@@ -17,7 +17,8 @@ SYNOPSIS
      d2 [--watch false] [--theme theme] [--salt string]
 	[--sequence-width pixels] file.d2
 	[file.svg | file.png | file.pdf |
-	file.pptx | file.gif | file.apng | file.mp4 | file.webm | file.txt]
+	file.pptx | file.gif | file.apng |
+	file.mp4 | file.webm | file.txt | file.json]
      d2 layout [name]
      d2 fmt [--check] [--diff] file.d2 | file.md | - ...
      d2 play file.d2
@@ -30,13 +31,20 @@ SYNOPSIS
 
 DESCRIPTION
      d2 compiles and renders file.d2 to file.svg | file.png | file.pdf |
-     file.pptx | file.gif | file.apng | file.mp4 | file.webm | file.txt.
+     file.pptx | file.gif | file.apng | file.mp4 | file.webm | file.txt |
+     file.json.
 
      It defaults to file.svg if no output path is passed.  The second path
      names the output, even with --watch.  To protect source files, d2 rejects
      output paths ending in .d2 regardless of case.
 
      Pass - to have d2 read from stdin or write to stdout.
+
+     JSON exports contain the laid-out diagram, including shape positions,
+     styling and connection routes.  By default, one document contains all
+     boards.  Use --target to select a board or subtree.  For example, d2
+     input.d2 --stdout-format=json - writes the layout to standard output.
+     Use d2 validate --json input.d2 for diagnostics.
 
      PNG exports support up to 32768 pixels per dimension, subject to
      rendering resource limits.
@@ -422,9 +430,10 @@ OPTIONS
 		 Print version information and exit.
 
      --stdout-format string
-		 Set the output format when writing to stdout. Supported
-		 formats are: png, svg, ascii, txt, pdf, pptx, gif, apng, mp4,
-		 webm. Only used when output is set to stdout (-).
+		 Set the output format to png, svg, ascii, txt, pdf, pptx,
+		 gif, apng, mp4, webm or json.	An explicit flag also
+		 overrides a named file's extension.  The environment variable
+		 D2_STDOUT_FORMAT applies only to standard output.
 
      --no-xml-tag false
 		 Omit XML tag (<?xml ...?>) from output SVG files. Useful when
@@ -446,6 +455,11 @@ OPTIONS
 		 name.	Set with D2_DESCRIPTION or vars.d2-config.description.
 		 The flag takes precedence over the environment, which takes
 		 precedence over the file.
+
+     --background transparent
+		 Export SVG and PNG with a transparent canvas.	An explicit
+		 root style.fill takes precedence.  Set with D2_BACKGROUND or
+		 vars.d2-config.background.
 
      --ascii-mode extended
 		 ASCII rendering mode for text outputs. Options: 'standard'
@@ -643,6 +657,9 @@ ENVIRONMENT VARIABLES
 
      D2_DESCRIPTION
 	     See --description flag.
+
+     D2_BACKGROUND
+	     See --background flag.
 
 AUTHORS
      D2 contributors

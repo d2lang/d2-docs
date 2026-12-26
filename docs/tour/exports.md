@@ -1,5 +1,5 @@
 ---
-description: "Export D2 diagrams as SVG, PNG, PDF, PowerPoint, video, GIF, APNG or ASCII. Learn how to embed an interactive SVG in HTML."
+description: "Export D2 diagrams as SVG, PNG, PDF, PowerPoint, video, GIF, APNG, ASCII or JSON. Learn how to embed an interactive SVG in HTML."
 ---
 
 # Exports
@@ -16,6 +16,7 @@ On the CLI, you may export `.d2` into
 * [APNG](#apng)
 * [MP4](#mp4)
 * [ASCII](#ascii)
+* [JSON](#json)
 * [Stdout](#stdout)
 * [HTTP server](#http-server)
 
@@ -125,6 +126,20 @@ d2 in.d2 out.png
 
 PNG exports have no external dependencies. D2 renders them directly, unlike Mermaid,
 which uses a headless browser like Chromium to render diagrams and take screenshots.
+
+### Transparent backgrounds
+
+Use a transparent canvas to let the page or slide behind your diagram show
+through. This works for both SVG and PNG.
+
+```shell
+d2 --background transparent in.d2 out.svg
+d2 --background transparent in.d2 out.png
+```
+
+Set `vars.d2-config.background: transparent` in the diagram or
+`D2_BACKGROUND=transparent` in your environment to use the same setting
+across exports. An explicit `style.fill` on the root takes precedence.
 
 ## PDF
 
@@ -274,6 +289,23 @@ d2 --ascii-mode standard in.d2 out.txt
 - Many styles are moot in ASCII, such as shadow or multiple or animated. It's best to keep
   it as simple box and arrow type diagrams.
 
+## JSON
+
+Export the laid-out diagram to use its geometry in another program. Each entry
+in `shapes` includes the shape's `id`, position (`pos`), `width` and `height`.
+Each entry in `connections` includes the points along its `route`.
+
+```shell
+d2 in.d2 out.json
+d2 in.d2 --stdout-format=json - | jq '.shapes[] | {id, pos, width, height}'
+```
+
+The output contains all boards in one document. Use `--target` to select a
+board or subtree. For example, `d2 --target layers.detail in.d2 detail.json`
+exports the layer named `detail`.
+
+For validation diagnostics, run `d2 validate --json in.d2`.
+
 ## Stdout
 
 D2 accepts `-` in place of the input and/or output arguments. SVG is the default format
@@ -291,7 +323,7 @@ For image, document, or text output, select the format the same way. For example
 echo "x -> y" | d2 --stdout-format=png - - > example.png
 ```
 
-Supported formats are `svg`, `png`, `pdf`, `pptx`, `gif`, `apng`, `mp4`, `webm`, and `ascii` (`txt` also works).
+Supported formats are `svg`, `png`, `pdf`, `pptx`, `gif`, `apng`, `mp4`, `webm`, `json`, and `ascii` (`txt` also works).
 
 ## HTTP server
 
