@@ -20,11 +20,7 @@ import ExternalLink from "@site/static/icons/externallink.svg";
 
 import metadataConsts from "./metadata-consts";
 
-import goGrammar from "shiki/languages/go.tmLanguage.json";
-import jsGrammar from "shiki/languages/javascript.tmLanguage.json";
-import shGrammar from "shiki/languages/shellscript.tmLanguage.json";
-import jsonGrammar from "shiki/languages/json.tmLanguage.json";
-import yamlGrammar from "shiki/languages/yaml.tmLanguage.json";
+import loadGrammar from "./load-grammar.cjs";
 
 import playgroundURL from "@site/src/playground.cjs";
 
@@ -323,23 +319,13 @@ async function newTextMateRegistry() {
     onigLib: vscOniguruma,
     loadGrammar: async (scope) => {
       switch (scope) {
-        case "source.json":
-          return parseRawGrammar(jsonGrammar);
-        case "source.yaml":
-          return parseRawGrammar(yamlGrammar);
-        case "source.js":
-          return parseRawGrammar(jsGrammar);
-        case "source.go":
-          return parseRawGrammar(goGrammar);
-        case "source.shell":
-          return parseRawGrammar(shGrammar);
         case "source.d2":
           return parseRawGrammar(d2Grammar);
         case "text.html.markdown.d2":
           return parseRawGrammar(markdownGrammar);
       }
 
-      return undefined;
+      return loadGrammar(scope);
     },
   });
 }

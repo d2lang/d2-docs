@@ -18,17 +18,17 @@
     "@docusaurus/plugin-client-redirects": "^3.10.2",
     "@docusaurus/preset-classic": "^3.10.2",
     "@mdx-js/react": "^3.1.1",
+    "@shikijs/langs": "^4.8.2",
     "clsx": "^2.0.0",
     "docusaurus-plugin-sass": "^0.2.7",
-    "pako": "^2.2.0",
-    "prettier": "^3.10.2",
+    "pako": "^3.0.3",
+    "prettier": "^3.10.3",
     "prism-react-renderer": "^2.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sass": "^1.109.0",
-    "shiki": "^0.10.1",
-    "vscode-oniguruma": "^1.6.2",
-    "vscode-textmate": "^7.0.1"
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
   },
   "browserslist": {
     "production": [
@@ -43,9 +43,9 @@
     ]
   },
   "devDependencies": {
-    "cheerio": "1.0.0-rc.12",
-    "docusaurus-plugin-llms": "0.6.2",
+    "cheerio": "1.2.0",
+    "docusaurus-plugin-llms": "0.7.0",
     "mdast-util-from-markdown": "^2.1.0",
-    "minimatch": "9.0.9"
+    "minimatch": "11.0.27"
   }
 }

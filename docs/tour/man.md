@@ -5,7 +5,7 @@ pagination_next: tour/exports
 
 # CLI manual
 
-This manual covers D2 v0.12.0. Run `man d2` to see the manual for your installed version.
+This manual covers D2 v0.12.1. Run `man d2` to see the manual for your installed version.
 
 To connect an AI client, see [MCP server & AI tools](/tour/mcp/).
 
@@ -17,7 +17,7 @@ SYNOPSIS
      d2 [--watch false] [--theme theme] [--salt string]
 	[--sequence-width pixels] file.d2
 	[file.svg | file.png | file.pdf |
-	file.pptx | file.gif | file.mp4 | file.webm | file.txt]
+	file.pptx | file.gif | file.apng | file.mp4 | file.webm | file.txt]
      d2 layout [name]
      d2 fmt [--check] [--diff] file.d2 | file.md | - ...
      d2 play file.d2
@@ -30,7 +30,7 @@ SYNOPSIS
 
 DESCRIPTION
      d2 compiles and renders file.d2 to file.svg | file.png | file.pdf |
-     file.pptx | file.gif | file.mp4 | file.webm | file.txt.
+     file.pptx | file.gif | file.apng | file.mp4 | file.webm | file.txt.
 
      It defaults to file.svg if no output path is passed.  The second path
      names the output, even with --watch.  To protect source files, d2 rejects
@@ -142,8 +142,8 @@ OPTIONS
 
      --animate-interval 0
 		 Set the minimum time each board is displayed in an animated
-		 SVG, GIF, MP4, or WebM. The flag takes milliseconds.  Set the
-		 same interval in D2 source with vars: {d2-config:
+		 SVG, GIF, APNG, MP4, or WebM. The flag takes milliseconds.
+		 Set the same interval in D2 source with vars: {d2-config:
 		 {animate-interval: 800ms}}.  A positive interval plays the
 		 exported boards in order, including linked layers.  The
 		 source value accepts integer milliseconds or a duration such
@@ -201,45 +201,47 @@ OPTIONS
 
      --animate-progress
 		 Show elapsed playback time as a thin line at the bottom of an
-		 animated SVG, GIF, MP4, or WebM.  The full track is visible
-		 from the first frame, with gaps at board changes.  The line
-		 stays fixed during camera moves and uses the RGB inverse of
-		 its background.  If the inverse has less than 3:1 contrast,
-		 D2 uses whichever of black or white has higher contrast.  The
-		 unplayed track shows that color at 24% opacity.  Its height
-		 is 1% of the shorter canvas dimension, rounded to the nearest
-		 pixel and limited to two through six pixels (one on a single-
-		 row canvas).  The line sits at least eight pixels below the
-		 diagram's padded area.  An explicit --video-size includes
-		 this space within the requested dimensions.  The line appears
-		 by default when the effective --animate-interval or source
-		 interval is positive.	Set --animate-progress=false to hide
-		 it.  GIF and video exports using their built-in interval show
-		 the line only when explicitly enabled.  Set the default with
-		 D2_ANIMATE_PROGRESS or vars.d2-config.animate-progress.  The
-		 flag takes precedence over the environment, which takes
-		 precedence over the file.
+		 animated SVG, GIF, APNG, MP4, or WebM.  The full track is
+		 visible from the first frame, with gaps at board changes.
+		 The line stays fixed during camera moves and uses the RGB
+		 inverse of its background.  If the inverse has less than 3:1
+		 contrast, D2 uses whichever of black or white has higher
+		 contrast.  The unplayed track shows that color at 24%
+		 opacity.  Its height is 1% of the shorter canvas dimension,
+		 rounded to the nearest pixel and limited to two through six
+		 pixels (one on a single-row canvas).  The line sits at least
+		 eight pixels below the diagram's padded area.	An explicit
+		 --video-size includes this space within the requested
+		 dimensions.  The line appears by default when the effective
+		 --animate-interval or source interval is positive.  Set
+		 --animate-progress=false to hide it.  GIF and video exports
+		 using their built-in interval show the line only when
+		 explicitly enabled.  Set the default with D2_ANIMATE_PROGRESS
+		 or vars.d2-config.animate-progress.  The flag takes
+		 precedence over the environment, which takes precedence over
+		 the file.
 
      --animate-progress-color color
 		 Override the color of the elapsed portion of the progress
-		 line in animated SVG, GIF, MP4, and WebM exports.  Use an
-		 opaque named color or a three- or six-digit hex color.  The
-		 explicit color applies to both light and dark themes.	Set
-		 the color with D2_ANIMATE_PROGRESS_COLOR or
+		 line in animated SVG, GIF, APNG, MP4, and WebM exports.  Use
+		 an opaque named color or a three- or six-digit hex color.
+		 The explicit color applies to both light and dark themes.
+		 Set the color with D2_ANIMATE_PROGRESS_COLOR or
 		 vars.d2-config.animate-progress-color.  The flag takes
 		 precedence over the environment, which takes precedence over
 		 the file.
 
      --video-duration duration
-		 Set the total length of an MP4 or WebM export, for example
-		 --video-duration=10s.	By default, a video plays the selected
-		 boards once.  A shorter duration trims the tour and a longer
-		 duration repeats it.  For a single board, independent effects
-		 animate throughout the clip.  Motion is sampled at 60 frames
-		 per second.  Still frames retain their playback duration.
-		 Durations round up to the next 1/60 second.  Encoding
-		 requires ffmpeg version 5.1 or newer on PATH with libx264 for
-		 MP4 or libvpx-vp9 for WebM.
+		 Set the total length of an MP4, WebM, or APNG export, for
+		 example --video-duration=10s.	By default, a video plays the
+		 selected boards once.	A shorter duration trims the tour and
+		 a longer duration repeats it.	For a single board,
+		 independent effects animate throughout the clip.  Motion is
+		 sampled at 60 frames per second.  Still frames retain their
+		 playback duration.  Durations round up to the next 1/60
+		 second.  Encoding requires ffmpeg version 5.1 or newer on
+		 PATH with libx264 for MP4 or libvpx-vp9 for WebM.  APNG is
+		 encoded losslessly by d2 itself and loops forever.
 
      --video-size WIDTHxHEIGHT
 		 Render into an exact canvas, preserving the diagram's aspect
@@ -247,11 +249,11 @@ OPTIONS
 		 3840x2160 or 1080x1920.  The default uses the diagram
 		 dimensions and scale.	An explicit video size overrides the
 		 diagram's scale.  Choose either a video size or a positive
-		 --scale on the command line.  Each dimension must be even and
-		 at least 48 pixels.  Both formats use the same canvas limits.
-		 The coded width is at most 4096 pixels and the height at most
-		 2304, subject to the H.264 Level 5.2 macroblock limit at 60
-		 fps.
+		 --scale on the command line.  The option also applies to
+		 APNG.	Each dimension must be even and at least 48 pixels.
+		 All three formats use the same canvas limits. The coded width
+		 is at most 4096 pixels and the height at most 2304, subject
+		 to the H.264 Level 5.2 macroblock limit at 60 fps.
 
      --video-quality low|medium|high|best
 		 Select the encoding quality for MP4 or WebM.  The default is
@@ -421,27 +423,29 @@ OPTIONS
 
      --stdout-format string
 		 Set the output format when writing to stdout. Supported
-		 formats are: png, svg, ascii, txt, pdf, pptx, gif, mp4, webm.
-		 Only used when output is set to stdout (-).
+		 formats are: png, svg, ascii, txt, pdf, pptx, gif, apng, mp4,
+		 webm. Only used when output is set to stdout (-).
 
      --no-xml-tag false
 		 Omit XML tag (<?xml ...?>) from output SVG files. Useful when
 		 generating SVGs for direct HTML embedding.
 
      --omit-version false
-		 Omit the D2 version marker from static and animated SVGs.
+		 Omit the data-d2-version attribute from static and animated
+		 SVGs.
 
      --title string
-		 Accessible title emitted as the root SVG <title> element with
-		 role="img" and aria-labelledby.  Set with D2_TITLE or
-		 vars.d2-config.title.	The flag takes precedence over the
-		 environment, which takes precedence over the file.
+		 Use the SVG <title> as the accessible name of the image.  Set
+		 with D2_TITLE or vars.d2-config.title.  The flag takes
+		 precedence over the environment, which takes precedence over
+		 the file.
 
      --description string
-		 Accessible description emitted as the root SVG <desc> element
-		 with role="img" and aria-labelledby.  Set with D2_DESCRIPTION
-		 or vars.d2-config.description.  The flag takes precedence
-		 over the environment, which takes precedence over the file.
+		 Use the SVG <desc> as the accessible description of the
+		 image.  Without a title, this text supplies the accessible
+		 name.	Set with D2_DESCRIPTION or vars.d2-config.description.
+		 The flag takes precedence over the environment, which takes
+		 precedence over the file.
 
      --ascii-mode extended
 		 ASCII rendering mode for text outputs. Options: 'standard'
@@ -516,19 +520,19 @@ SUBCOMMANDS
 
      serve	 Runs an HTTP server responding to /healthz and /render/*
 		 requests (for example /render/svg, /render/png, /render/txt,
-		 /render/ascii, /render/gif, /render/pdf, and /render/pptx).
-		 Send raw D2 source in a POST request body, or pass URL-
-		 encoded compressed D2 source via GET with ?script=<urlenc>.
-		 Render options can be overridden per request via query
-		 parameters (such as layout, theme, dark-theme, sketch, pad,
-		 center, scale, target, bundle, force-appendix,
-		 animate-interval, animate-duration, animate-progress,
-		 animate-progress-color, title, description, ascii, and
-		 ascii-mode).  Local-file reads and host system-font fallback
-		 remain disabled by default unless --allow-local-files or
-		 D2_ALLOW_LOCAL_FILES is explicitly enabled, and --timeout
-		 controls the per-request render deadline (1 to 600 seconds,
-		 default 120).
+		 /render/ascii, /render/gif, /render/apng, /render/pdf, and
+		 /render/pptx).  Send raw D2 source in a POST request body, or
+		 pass URL-encoded compressed D2 source via GET with
+		 ?script=<urlenc>.  Render options can be overridden per
+		 request via query parameters (such as layout, theme,
+		 dark-theme, sketch, pad, center, scale, target, bundle,
+		 force-appendix, animate-interval, animate-duration,
+		 animate-progress, animate-progress-color, title, description,
+		 ascii, and ascii-mode).  Local-file reads and host system-
+		 font fallback remain disabled by default unless
+		 --allow-local-files or D2_ALLOW_LOCAL_FILES is explicitly
+		 enabled, and --timeout controls the per-request render
+		 deadline (1 to 600 seconds, default 120).
 
 ENVIRONMENT VARIABLES
      Many flags can also be set with environment variables.

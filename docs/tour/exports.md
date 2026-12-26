@@ -1,5 +1,5 @@
 ---
-description: "Export D2 diagrams as SVG, PNG, PDF, PowerPoint, video, GIF or ASCII. Learn how to embed an interactive SVG in HTML."
+description: "Export D2 diagrams as SVG, PNG, PDF, PowerPoint, video, GIF, APNG or ASCII. Learn how to embed an interactive SVG in HTML."
 ---
 
 # Exports
@@ -13,6 +13,7 @@ On the CLI, you may export `.d2` into
 * [PPTX](#pptx)
 * [WebM](#webm)
 * [GIF](#gif)
+* [APNG](#apng)
 * [MP4](#mp4)
 * [ASCII](#ascii)
 * [Stdout](#stdout)
@@ -53,7 +54,7 @@ d2 --no-xml-tag --salt=detail orders.d2 detail.svg
 
 Consider using `<img>` in either of these cases.
 
-- In D2 0.12, some styles, gradients and shadows can still conflict with
+- In D2 0.12.0, some styles, gradients and shadows can still conflict with
   the page even with different salts.
 - If the page's Content Security Policy blocks `<style>` elements or `style`
   attributes, labels can move or change appearance.
@@ -69,7 +70,7 @@ Generated paint IDs and element order may change between renders.
 ### Reading the D2 version
 
 Check the outer SVG for `data-d2-version`. Board animations exported by
-D2 0.12 use `d2Version` in SVG files, which HTML parsers lowercase to `d2version`.
+D2 0.12.0 use `d2Version` in SVG files, which HTML parsers lowercase to `d2version`.
 To read both formats, use
 
 ```js
@@ -100,8 +101,8 @@ both static and animated diagrams. The title names the image (`aria-labelledby`)
 and the description supplies the details (`aria-describedby`). If you supply
 only a description, it becomes the image name.
 
-D2 0.12 includes both fields in the name when you set both. Re-exporting with
-a newer build separates them.
+D2 0.12.0 included both fields in the name. Re-export with D2 0.12.1 or
+later to separate them.
 
 For some sequence diagrams with a title, D2 can generate a description from
 the messages. A description you write takes precedence.
@@ -190,6 +191,19 @@ For example, show two Scenarios, show a couple of steps. Something that the audi
 digest in a loop that lasts a couple of seconds without needing to flip through it
 manually.
 
+## APNG
+
+Use an animated PNG for a looping [animation](./animation.md) with lossless
+color. D2 encodes it at 60 frames per second without FFmpeg.
+
+```shell
+d2 in.d2 out.apng
+d2 --video-duration=6s --video-size=1280x720 in.d2 out.apng
+```
+
+Each frame stores only the pixels that changed. For a diagram with a lot of
+stationary content, an APNG can be smaller than a GIF.
+
 ## MP4
 
 Use a `.mp4` output filename to play the boards once
@@ -277,7 +291,7 @@ For image, document, or text output, select the format the same way. For example
 echo "x -> y" | d2 --stdout-format=png - - > example.png
 ```
 
-Supported formats are `svg`, `png`, `pdf`, `pptx`, `gif`, `mp4`, `webm`, and `ascii` (`txt` also works).
+Supported formats are `svg`, `png`, `pdf`, `pptx`, `gif`, `apng`, `mp4`, `webm`, and `ascii` (`txt` also works).
 
 ## HTTP server
 
@@ -288,7 +302,7 @@ d2 serve --host localhost --port 8080
 curl -X POST --data-binary @in.d2 "http://localhost:8080/render/svg?layout=tala&theme=0" -o out.svg
 ```
 
-Endpoints include `/healthz` and `/render/*` (`svg`, `png`, `txt`, `ascii`, `gif`, `pdf`,
+Endpoints include `/healthz` and `/render/*` (`svg`, `png`, `txt`, `ascii`, `gif`, `apng`, `pdf`,
 and `pptx`). Send raw D2 source in a `POST` body or compressed source via `GET ?script=...`,
 and override render options with query parameters (`layout`, `theme`, `dark-theme`, `sketch`,
 `pad`, `center`, `scale`, `target`, `bundle`, `force-appendix`, `animate-interval`,

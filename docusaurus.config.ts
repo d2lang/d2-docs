@@ -315,11 +315,6 @@ const config: Config = {
                 type: "asset",
                 generator: { filename: "assets/syntax/[contenthash][ext]" },
               },
-              {
-                test: new RegExp(`shiki/languages/.*\.json$`),
-                type: "asset",
-                generator: { filename: "assets/syntax/[contenthash][ext]" },
-              },
             ],
           },
         };
