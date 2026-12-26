@@ -1,6 +1,6 @@
 ---
 title: Migrating to D2 1.0
-description: "Update sequence diagrams, grids, hierarchy, SQL tables and themes before moving from D2 0.x to 1.0."
+description: "Migrate layout engines, sequence diagrams, grids, SQL tables and themes before moving from D2 0.x to 1.0."
 ---
 
 # Migrating to D2 1.0
@@ -9,6 +9,30 @@ Before upgrading, save a rendering of your diagram. With D2 v0.12.1,
 run `d2 validate diagram.d2` to find deprecated spellings, then check
 the new rendering alongside the original. The warning for flat grid keys
 was added after v0.12.1, so check grids even if validation is quiet.
+
+## Layout engines
+
+TALA is the only built-in engine in D2 1.0. Check the command that runs D2
+as well as the diagram itself.
+
+| Where to look | What to change |
+| --- | --- |
+| CLI, build scripts and editor settings | Remove `--layout=dagre`, `--layout=elk` or their `-l` equivalents. Use `--layout=tala` to choose TALA explicitly. |
+| Environment | Unset `D2_LAYOUT` or set it to `tala`. |
+| `vars.d2-config.layout-engine` | Replace `dagre` or `elk` with `tala`, or omit the setting. |
+| Spacing and routing | Remove `--dagre-nodesep`, `--dagre-edgesep` and `--elk-*` flags. Remove the corresponding engine settings from `vars.d2-config.data`. Keep your own metadata. |
+
+With the 1.0 CLI, `d2 fmt --diff diagram.d2` previews how formatting will
+replace literal engine selections. Check the diff before applying it with
+`d2 fmt diagram.d2`. The formatter leaves engine-specific data, variables
+and the syntax changes below for you to review. D2 rejects old Dagre spacing
+keys and warns about recognized ELK settings it ignores.
+
+Compare the new output with your saved rendering. For a tree, try
+`layout: hierarchical`. To arrange a particular set of children in rows,
+use `layout: grid` on their container. These [layouts](./layouts.md) can
+coexist in one diagram. They have different spacing and routing rules from
+the old engines.
 
 ## Sequence diagrams
 
@@ -129,7 +153,8 @@ Use lowercase, hyphenated spellings for built-in names. Keep your own
 identifiers, labels, URLs and custom constraints as written. For instance,
 `stored_data.shape: stored-data` keeps the identifier `stored_data`.
 
-Look in imported files, classes and [glob filters](./globs.md). A selector
+Check imported files, unused classes and [glob filters](./globs.md), even
+when a selector matches nothing in the current diagram. A selector
 such as `&shape: hierarchy` becomes `&layout: hierarchical`. Check which
 objects it selects, especially where a class sets a layout. The source
 changes leave JavaScript options such as `themeID` and `darkThemeID` alone.

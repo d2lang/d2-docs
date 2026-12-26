@@ -5,7 +5,7 @@ pagination_next: tour/exports
 
 # CLI manual
 
-This manual covers D2 v0.12.1. Run `man d2` to see the manual for your installed version.
+This manual covers D2 1.0. Run `man d2` to see the manual for your installed version.
 
 To connect an AI client, see [MCP server & AI tools](/tour/mcp/).
 
@@ -134,12 +134,12 @@ OPTIONS
 
      --pad pixels
 		 Set the padding around the rendered diagram.  The default is
-		 24 pixels for a standalone sequence-diagram and 100 pixels
+		 24 pixels for a standalone sequence diagram and 100 pixels
 		 otherwise.
 
      --sequence-width pixels
 		 Wrap plain messages and auto-sized page notes in a standalone
-		 sequence-diagram to fit a positive width, including padding,
+		 sequence diagram to fit a positive width, including padding,
 		 before scaling.  Selecting a single sequence board with
 		 --target also enables width fitting and the default 24-pixel
 		 margin.  Subtree and multi-board exports retain the shared
@@ -272,96 +272,27 @@ OPTIONS
 		 Browser executable that watch opens. Setting to 0 opens no
 		 browser.
 
-     -l, --layout dagre
-		 Set the diagram layout engine to the passed string. For a
-		 list of available options, run layout.  The flag selects the
-		 engine for the entire document.  In the source, use layout on
-		 the board or inside a container to arrange its children.  The
-		 default is auto.  Use layout: grid for rows and columns or
-		 layout: sequence for ordered messages.  The modes
-		 hierarchical, orthogonal and cycle select TALA unless an
-		 incompatible engine is explicitly selected.  Use layout:
-		 cycle to arrange children clockwise on the board or in a
-		 container.  Set layout.center: hub to put the child named hub
-		 in the middle.  Use layout.start: left to keep the first peer
-		 on the left.
+     -l, --layout engine
+		 Select the layout engine. TALA is the only built-in engine.
+		 The flag selects the engine for the entire document.  In the
+		 source, use layout on the board or inside a container to
+		 arrange its children.	The default is auto.  Use layout: grid
+		 for rows and columns or layout: sequence for ordered
+		 messages.  D2 1.0 requires grid options inside layout: grid.
+		 For example, replace grid-rows: 2 with layout: grid {rows:
+		 2}.  When migrating shape: sequence_diagram, mark message
+		 groups with shape: edge-group and notes with shape: page.
+		 The modes hierarchical, orthogonal and cycle are TALA
+		 placement modes.  Use layout: cycle to arrange children
+		 clockwise on the board or in a container.  Set layout.center:
+		 hub to put the child named hub in the middle.	Use
+		 layout.start: left to keep the first peer on the left.
 
      --tala-seeds list
 		 Give TALA a comma-separated list of starting seeds, for
 		 example 7,11.	TALA keeps the best completed layout.  The
 		 diagram setting vars.d2-config.data.tala-seeds: [7; 11] takes
 		 precedence over this flag.
-
-     --dagre-nodesep pixels
-		 Set the spacing between nodes in a Dagre rank.
-
-     --dagre-edgesep pixels
-		 Set the spacing between edges in a Dagre layout.  Both Dagre
-		 settings accept nonnegative whole pixels.  Values in the
-		 diagram take precedence over the corresponding flags, for
-		 example vars: {d2-config: {data: {dagre-nodesep: 200;
-		 dagre-edgesep: 30}}}.
-
-     --elk-algorithm algorithm
-		 Select the ELK layout algorithm. The default is layered.
-		 Other choices for connected diagrams are force, stress,
-		 mrtree and radial.
-
-     --elk-forceModel model
-		 Use the fruchterman_reingold (default) or eades force model.
-
-     --elk-forceRepulsion strength
-		 Set repulsion between unconnected nodes in the eades force
-		 model. The default is 5.
-
-     --elk-stressDesiredEdgeLength distance
-		 Set the target center-to-center distance between connected
-		 nodes in stress layout. The default is 100.
-
-     --elk-mrtreeSearchOrder order
-		 Build the spanning tree depth-first (dfs, the default) or
-		 breadth-first (bfs).
-
-     --elk-mrtreeWeighting order
-		 Order sibling branches by model_order (the default),
-		 descendants or fan.
-
-     --elk-radialRadius distance
-		 Set the initial spacing between tree levels in radial layout.
-		 The default, 0, chooses it automatically.
-
-     --elk-radialWedgeCriteria criterion
-		 Divide angular space between radial branches by node_size
-		 (the default) or leaf_number.
-
-     --elk-radialCompactor mode
-		 Pack radial rings with radial_compaction or individual
-		 branches with wedge_compaction. The default is none.
-
-     --elk-nodeNode, --elk-edgeNode, --elk-edgeEdge distance
-		 Minimum spacing between nodes, between edges and nodes, or
-		 between edges in the same ELK layer.
-
-     --elk-edgeRouting style
-		 Route ELK edges with orthogonal or polyline segments.
-
-     --elk-wrappingStrategy strategy
-		 Wrap a long ELK pipeline with single_edge or multi_edge. The
-		 default is off.
-
-     --elk-forceNodeModelOrder
-		 Preserve the declaration order of nodes within layers at the
-		 root of the diagram.
-
-     --elk-feedbackEdges
-		 Route backward connections around the main flow.
-
-     --elk-mergeEdges
-		 Share attachment points for ordinary incoming or outgoing
-		 edges.  Set these options in a diagram with the flag name
-		 inside vars.d2-config.data.  Diagram settings take precedence
-		 over the CLI.	Set elk-layer-constraint on a shape to first,
-		 last or none.	These option values are case-insensitive.
 
      -b, --bundle true
 		 Bundle all assets and layers into the output svg.
@@ -556,6 +487,9 @@ ENVIRONMENT VARIABLES
 
      D2_LAYOUT
 	     See -l[ayout] flag.
+
+     D2_TALA_SEEDS
+	     See --tala-seeds flag.
 
      D2_THEME
 	     See -t[heme] flag.
