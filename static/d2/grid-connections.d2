@@ -1,7 +1,4 @@
-grid-rows: 4
-grid-columns: 5
-horizontal-gap: 20
-vertical-gap: 5
+layout: grid {rows: 4; columns: 5; horizontal-gap: 20; vertical-gap: 5}
 
 *.class: [text; blue]
 
@@ -53,9 +50,7 @@ vertical-gap: 5
 3,4: ""
 
 4,0: "" {
-  grid-rows: 3
-  grid-columns: 1
-  grid-gap: 0
+  layout: grid {rows: 3; widths: fit 1; flow: column; gap: 0}
 
   class: []
 

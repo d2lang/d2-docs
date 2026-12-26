@@ -9,7 +9,7 @@ teleport -> identity provider
 teleport <- identity provider
 
 users: "" {
-  grid-columns: 1
+  layout: grid {columns: 1; padding: 60}
 
   Engineers: {
     shape: circle
@@ -22,7 +22,7 @@ users: "" {
 }
 
 via: "" {
-  grid-columns: 1
+  layout: grid {columns: 1; padding: 60}
 
   https: "HTTPS://"
   kubectl: "> kubectl"
@@ -32,8 +32,6 @@ via: "" {
 }
 
 teleport: Teleport {
-  grid-rows: 2
-
   inp: |md
     # Identity Native Proxy
   | {
@@ -42,10 +40,18 @@ teleport: Teleport {
 
   Audit Log.icon: https://icons.d2lang.com/tech%2Flaptop.svg
   Cert Authority.icon: https://icons.d2lang.com/azure%2FWeb%20Service%20Color%2FApp%20Service%20Certificates.svg
+
+  layout: grid {
+    padding: 60
+    map: |
+      inp          inp
+      "Audit Log"  "Cert Authority"
+    |
+  }
 }
 
 jita: "Just-in-time Access via" {
-  grid-rows: 1
+  layout: grid {rows: 1; padding: 60}
 
   Slack.icon: https://icons.d2lang.com/dev%2Fslack.svg
   Mattermost
@@ -55,7 +61,7 @@ jita: "Just-in-time Access via" {
 }
 
 infra: Infrastructure {
-  grid-rows: 2
+  layout: grid {rows: 2; padding: 60}
 
   ssh.icon: https://icons.d2lang.com/essentials%2F112-server.svg
   Kubernetes.icon: https://icons.d2lang.com/azure%2F_Companies%2FKubernetes.svg
