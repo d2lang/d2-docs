@@ -11,7 +11,7 @@ _normal() {
 _bespoke() {
   sh_c d2 --omit-version --dark-theme=200 -c --pad 0 ./static/bespoke-d2/terminal-theme.d2 ${output_dir}/terminal-theme.svg
   sh_c d2 --omit-version --dark-theme=200 -c --pad 0 ./static/bespoke-d2/theme-override.d2 ${output_dir}/theme-override.svg
-  sh_c d2 --omit-version --animate-interval=1400 -l elk -c --pad 0 ./static/bespoke-d2/animated.d2 ${output_dir}/animated.svg
+  sh_c d2 --omit-version --animate-interval=1400 -l tala -c --pad 0 ./static/bespoke-d2/animated.d2 ${output_dir}/animated.svg
   sh_c d2 --omit-version --animate-interval=1400 -c --pad 0 ./static/bespoke-d2/chicken.d2 ${output_dir}/chicken.svg
   sh_c d2 --omit-version ./static/bespoke-d2/cache-stampede.d2 ${output_dir}/cache-stampede.svg
   sh_c d2 --omit-version --pad 8 ./static/bespoke-d2/animation-recovery.d2 ${output_dir}/animation-recovery.svg
@@ -46,9 +46,9 @@ _bespoke() {
 
   sh_c d2 --omit-version --pad 50 ./static/bespoke-d2/c4-code.d2 ${output_dir}/c4.pdf
 
-  sh_c d2 --omit-version --animate-interval=1600 -c --pad 50 -l elk ./static/bespoke-d2/tax.d2 ${output_dir}/tax.svg
-  sh_c d2 --omit-version --animate-interval=1600 -c --pad 0 -l elk ./static/bespoke-d2/pizza.d2 ${output_dir}/pizza.svg
-  sh_c d2 --omit-version --animate-interval=1600 -c --pad 0 -l elk ./static/bespoke-d2/johnwick.d2 ${output_dir}/johnwick.svg
+  sh_c d2 --omit-version --animate-interval=1600 -c --pad 50 -l tala ./static/bespoke-d2/tax.d2 ${output_dir}/tax.svg
+  sh_c d2 --omit-version --animate-interval=1600 -c --pad 0 -l tala ./static/bespoke-d2/pizza.d2 ${output_dir}/pizza.svg
+  sh_c d2 --omit-version --animate-interval=1600 -c --pad 0 -l tala ./static/bespoke-d2/johnwick.d2 ${output_dir}/johnwick.svg
 
   sh_c d2 --omit-version --animate-interval=400 -c --pad 0 ./static/bespoke-d2/grid-row-dominant.d2 ${output_dir}/grid-row-dominant.svg
   sh_c d2 --omit-version --animate-interval=400 -c --pad 0 ./static/bespoke-d2/grid-column-dominant.d2 ${output_dir}/grid-column-dominant.svg
@@ -75,24 +75,42 @@ main() {
     temp_output_dir=$(mktemp -d)
     trap "rm -rf $temp_output_dir" EXIT
     output_dir="$temp_output_dir"
+    # The MCP example is a saved tool result and has no CLI input here.
+    cp ./static/img/generated/mcp-job-queue.png "$output_dir/"
   else
     output_dir="./static/img/generated"
   fi
 
+  pending=0
   for ex in ./static/d2/*.d2; do
     ex=${ex#./static/d2/}
     ex=${ex%.d2}
+    # Keep the 0.x ELK reference and its downloads at their existing URLs.
+    # Re-rendering with TALA would invalidate the option comparisons.
+    case "$ex" in
+      elk-*)
+        if [ $# -eq 0 ]; then
+          cp "./static/img/generated/$ex.svg" "$output_dir/$ex.svg"
+        fi
+        continue
+        ;;
+    esac
     export JOBNAME=$ex
     if ! _runjob_filter; then
       continue
     fi
 
     bigheader "$ex"
-    runjob _normal &
+    runjob_bg _normal
+    pending=$((pending + 1))
+    if [ "$pending" -eq 8 ]; then
+      waitjobs
+      pending=0
+    fi
   done
   export JOBNAME='bespoke'
-  if  _runjob_filter; then
-    runjob _bespoke &
+  if _runjob_filter; then
+    runjob_bg _bespoke
   fi
   waitjobs
 

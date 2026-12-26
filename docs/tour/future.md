@@ -78,30 +78,21 @@ hierarchical? Rarely, and laying it out that way changes the semantics.
 - Semantic: Turing test -- can you tell the layout was the work of an algorithm vs your
   coworker?
 
-D2 uses Dagre by default. Though it is among the best open-source layout engines (used by
-MermaidJS, perhaps the most popular text-to-diagram tool currently), it still leaves much
-to be desired. Dagre is unfortunately unmaintained, and only produces hierarchical
-layouts. Even if it were to be revived, the research papers it's based off of will not
-evolve out of hierarchical layouts. It also doesn't support containers, which is a
-non-starter for software architecture diagrams (D2 has shimmed support for it [2]).
+D2 uses [TALA](./tala.md) to lay out software architecture diagrams.
+For example, a system can contain a request sequence and a grid of
+services. Each container can use its own [layout](./layouts.md).
 
 ### Plan
 
-1. Integrate with special-purpose layout engines which are "solved". For example, there's
-no improvements to be made to a sequence diagram layout engine. Likewise for a git-commit
-timeline, or radial layouts, among others.
-1. We are developing a new general-purpose layout engine from scratch [3], testing
-exclusively on software architecture diagrams. It can support multiple sub-types in one
-diagram, e.g. part of the diagram is a tree, but not all of it has to be. It handles
-containers and clusters very well, moves labels and icons to avoid collisions, and much
-more.
+Improve how D2 places containers and routes connections between them.
+Keep labels, icons and paths readable as the diagram grows.
 
 ## Aesthetics
 
 Documentation is only useful if it's consumed, and beautiful diagrams are consumed far
 more than ugly ones. For algorithm-generated diagrams to be a suitable replacement to
 hand-made, it must be at least as aesthetic. To be consistently preferable to hand-made
-ones [4], it must be aesthetic out of the box. Customization should then be graduated
+ones [2], it must be aesthetic out of the box. Customization should then be graduated
 levels of how much effort you want to expend. Least effort: choose from pre-made themes
 designed by professional designers. More effort: make and edit your own themes. Most
 effort: custom-style everything. Most engineers are satisfied at the first and second
@@ -161,7 +152,7 @@ unforeseen ones for the infinite workflows out there.
 - Is it flexible and extendible enough to be used in unforeseen ways?
 
 Completeness: I could not tell you any improvement to Vim's Go plugin if you asked me to
-name one [5]. It feels complete. However, there are plenty of plugins/extensions I've used
+name one [3]. It feels complete. However, there are plenty of plugins/extensions I've used
 which felt lacking, e.g. the syntax highlighting only identified some basic tokens and
 stopped there.
 
@@ -192,13 +183,8 @@ diagrams. Other domains like biology, the majority of diagrams are custom-drawn.
 translucent blueprint of an airplane and overlay shapes and lines on specific parts. Good
 GUI diagram-makers will always be necessary.
 
-[2] MermaidJS seems to have implemented support for containers as well, but it's not
-widely released and their live editor still won't allow it.
-
-[3] [TALA](/tour/tala) is open-source and bundled with D2 as of v0.9.0.
-
-[4] If you still miss the hand-drawn aesthetic, D2 has just the thing:
+[2] If you still miss the hand-drawn aesthetic, D2 has just the thing:
 https://github.com/d2lang/d2/pull/492
 
-[5] Actually, gopls single-handedly brings my machine back to 2005 speeds with how much
+[3] Actually, gopls single-handedly brings my machine back to 2005 speeds with how much
 CPU it consumes. Not the fault of vim-go though!

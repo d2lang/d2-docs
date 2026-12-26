@@ -2,22 +2,24 @@
 unlisted: true
 ---
 
-# Dagre
+# Dagre in D2 0.x
 
-See the [diagram examples](/examples/overview/).
-
-To use Dagre, run `d2 --layout=dagre input.d2`.
-See [Layouts](./layouts.md) to arrange shapes within a container.
+D2 1.0 uses [TALA](./tala.md). If an older script sets `--layout=dagre`,
+remove that flag and any Dagre spacing options. See
+[Migrating to D2 1.0](./migrating-to-1-0.md#layout-engines) for the
+configuration keys and a way to check your files.
 
 ## Reference
 
-[https://github.com/dagrejs/dagre](https://github.com/dagrejs/dagre)
+The settings below describe the [Dagre engine](https://github.com/dagrejs/dagre)
+bundled with D2 v0.12.1. To reproduce an old rendering, use that version
+with `--layout=dagre`.
 
 ## Spacing
 
-You can set Dagre spacing in `vars.d2-config.data`.
+D2 v0.12.1 accepted Dagre spacing in `vars.d2-config.data`.
 
-```d2
+```text
 vars: {
   d2-config: {
     data: {
@@ -38,21 +40,12 @@ over its corresponding CLI flag, `--dagre-nodesep` or `--dagre-edgesep`.
 
 ## Pros
 
-- Very fast.
-- Battle tested (thanks to MermaidJS, which exclusively uses Dagre for its flowcharts).
-- Generally good results.
-- Theory behind algorithms are the papers that power Graphviz.
-- Renders hierarchical layouts well.
+Dagre provided fast hierarchical layouts. In D2 1.0, use
+[`layout: hierarchical`](./hierarchical-diagrams.md) to arrange children
+in ranks.
 
 ## Cons
 
-- Unmaintained. Development stopped in 2018.
-- Makes some inexplicable edge routing decisions occasionally
-  ([https://github.com/dagrejs/dagre/issues/256](https://github.com/dagrejs/dagre/issues/256)).
-- Layout algorithm is strictly hierarchical, even if underlying diagram is not
-  hierarchical.
-- Container child to another container (or another container child) is not natively
-  supported by dagre. D2 has added a shim to make it work, but there's some core algorithm
-  considerations that are missed due to the shim.
-- Multi-segment edge routes are curved, instead of orthogonal. Can result in unaesthetic
-  squiggly lines.
+Dagre used curved, multi-segment edges. D2 handled containers separately,
+so moving a diagram to TALA can change connection paths and spacing. Review
+connections that cross a container boundary.

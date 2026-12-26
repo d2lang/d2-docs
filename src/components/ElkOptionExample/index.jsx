@@ -44,7 +44,7 @@ export default function ElkOptionExample({ source, variants }) {
           </figure>
         ))}
       </div>
-      <CodeBlock className="language-d2" layout="elk">
+      <CodeBlock className="language-d2" hidePlaygroundLink>
         {source}
       </CodeBlock>
     </>
