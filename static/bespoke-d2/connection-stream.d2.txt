@@ -3,3 +3,5 @@ Satellite -> Station: Telemetry
 Satellite -> Station: Images
 
 (Satellite -> Station)[1] -> Frame counter
+
+vars.d2-config.layout-engine: tala

@@ -1,3 +1,7 @@
+---
+description: "Explain a diagram’s symbols with a D2 legend. Add entries, hide shapes and change the legend title."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import Legend from '@site/static/d2/legend.d2';
 import LegendHidden from '@site/static/d2/legend-hidden.d2';
@@ -10,7 +14,7 @@ Use a special variable, `d2-legend`, to declare a legend.
     {Legend}
 </CodeBlock>
 
-<div style={{width: "100%"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/legend.svg2')}}></div>
+<div style={{width: "100%"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/legend.svg?inline')}}></div>
 
 ## Hiding shapes
 
@@ -22,7 +26,7 @@ of shapes to exclude them from the legend.
     {LegendHidden}
 </CodeBlock>
 
-<div style={{width: "100%"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/legend-hidden.svg2')}}></div>
+<div style={{width: "100%"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/legend-hidden.svg?inline')}}></div>
 
 ## Rename "legend"
 

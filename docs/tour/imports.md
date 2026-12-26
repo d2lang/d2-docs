@@ -1,15 +1,16 @@
 ---
+description: "Import a D2 file, reuse part of a diagram or merge definitions into the current scope with a spread import."
 pagination_next: tour/imports-use-cases
 ---
 import CodeBlock from '@theme/CodeBlock';
 import ImportsTargeted from '@site/static/d2/imports-targeted.d2';
 import People from '@site/static/d2/people.d2';
 
-# Syntax
+# Import syntax
 
 There are two ways to import. These two examples both have the same result:
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-normal.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-normal.svg?inline')}}></div>
 
 > Result of running both types of imports below
 
@@ -103,7 +104,7 @@ use string quotes.
 
 ### Render of donut-flowchart.d2
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-targeted.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-targeted.svg?inline')}}></div>
 
 ## Relative imports
 

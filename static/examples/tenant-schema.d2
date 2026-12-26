@@ -1,0 +1,143 @@
+# Adapted from lucaschultz/datadive (MIT).
+
+cell_template: {
+  shape: sql-table
+  id: text {constraint: primary-key}
+  title: text {constraint: unique}
+  description: text
+  code: text
+  created_at: timestamp
+  updated_at: timestamp
+  deleted_at: timestamp
+}
+
+cell_template_input: {
+  shape: sql-table
+  id: text {constraint: primary-key}
+  cell_template_id: text {constraint: foreign-key}
+  input_id: text {constraint: foreign-key}
+  placeholder: text
+  "label": text
+  description: text
+  required: boolean
+  created_at: timestamp
+  updated_at: timestamp
+  deleted_at: timestamp
+}
+
+collaborator: {
+  shape: sql-table
+  id: text {constraint: primary-key}
+  user_id: text {constraint: foreign-key}
+  project_id: text {constraint: foreign-key}
+  created_at: timestamp
+  updated_at: timestamp
+  deleted_at: timestamp
+}
+
+email_verification_code: {
+  shape: sql-table
+  id: text {constraint: primary-key}
+  code: text
+  user_id: text {constraint: foreign-key}
+  email: text
+  expires_at: timestamp
+  created_at: timestamp
+  updated_at: timestamp
+}
+
+input: {
+  shape: sql-table
+  id: text {constraint: primary-key}
+  title: text
+  description: text
+  type: text {constraint: foreign-key}
+  created_at: timestamp
+  updated_at: timestamp
+  deleted_at: timestamp
+}
+
+input_type: {
+  shape: sql-table
+  id: text {constraint: primary-key}
+}
+
+notebook: {
+  shape: sql-table
+  id: text {constraint: primary-key}
+  title: text
+  path: text
+  project_id: text {constraint: foreign-key}
+  status: text {constraint: foreign-key}
+  created_at: timestamp
+  updated_at: timestamp
+  deleted_at: timestamp
+}
+
+notebook_status: {
+  shape: sql-table
+  id: text {constraint: primary-key}
+}
+
+password_reset_token: {
+  shape: sql-table
+  id: text {constraint: primary-key}
+  token_hash: text
+  user_id: text {constraint: foreign-key}
+  expires_at: timestamp
+  created_at: timestamp
+  updated_at: timestamp
+}
+
+project: {
+  shape: sql-table
+  id: text {constraint: primary-key}
+  title: text
+  owner_id: text {constraint: foreign-key}
+  created_at: timestamp
+  updated_at: timestamp
+  deleted_at: timestamp
+}
+
+session: {
+  shape: sql-table
+  id: text {constraint: primary-key}
+  user_id: text {constraint: foreign-key}
+  expires_at: integer
+  created_at: timestamp
+  updated_at: timestamp
+}
+
+user: {
+  shape: sql-table
+  id: text {constraint: primary-key}
+  username: text {constraint: unique}
+  email: text {constraint: unique}
+  email_verified: boolean
+  password_hash: text
+  first_name: text
+  last_name: text
+  created_at: timestamp
+  updated_at: timestamp
+  deleted_at: timestamp
+}
+
+cell_template_input.cell_template_id -> cell_template.id
+cell_template_input.input_id -> input.id
+collaborator.project_id -> project.id
+collaborator.user_id -> user.id
+email_verification_code.user_id -> user.id
+input.type -> input_type.id
+notebook.project_id -> project.id
+notebook.status -> notebook_status.id
+password_reset_token.user_id -> user.id
+project.owner_id -> user.id
+session.user_id -> user.id
+
+*.style.fill: "#214176"
+notebook*.style.fill: "#086B67"
+project.style.fill: "#086B67"
+collaborator.style.fill: "#086B67"
+cell_template*.style.fill: "#674797"
+input*.style.fill: "#674797"
+(** -> **)[*].style.stroke: "#4663AA"

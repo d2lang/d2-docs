@@ -1,3 +1,7 @@
+---
+description: "Mark up a D2 diagram with arrows, circles, highlights and notes. Add captions and change annotations from one step to the next."
+---
+
 import AnnotationExample from '@site/src/components/AnnotationExample';
 
 # Annotations
@@ -89,7 +93,7 @@ A connection takes `trace`, `cross`, `highlight` or `arrow`. `trace` is the defa
 `near` takes `top-center`, `bottom-center`, `center-left` or `center-right`.
 Without it, the note goes where it covers the least.
 
-<AnnotationExample name="near" width={904} height={203} alt="Four ringed shapes, each with its note on a different side: left, above, below and right." open />
+<AnnotationExample name="near" width={844} height={172} alt="Four ringed shapes, each with its note on a different side: left, above, below and right." open />
 
 ### No note
 
@@ -127,7 +131,7 @@ every board.
 With [`animate-duration`](./animation.md#configuration), a step's marks are drawn
 and the previous step's are erased. Each step is held long enough to read its text.
 
-<AnnotationExample name="binary-search" width={744} height={228} alt="A binary search over ten sorted numbers. A yellow pen rings each middle element in turn and the half that is ruled out dims, until the answer is boxed." />
+<AnnotationExample name="binary-search" width={744} height={238} alt="A binary search over ten sorted numbers. A yellow pen rings each middle element in turn and the half that is ruled out dims, until the answer is boxed." />
 
 ## Sketch
 

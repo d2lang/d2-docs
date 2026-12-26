@@ -1,3 +1,7 @@
+---
+description: "Animate a D2 diagram. Show traffic on a connection, play boards in order and set the timing of each transition."
+---
+
 import AnimationExample from '@site/src/components/AnimationExample';
 import CodeBlock from '@theme/CodeBlock';
 import CacheStampede from '@site/static/bespoke-d2/cache-stampede.d2';
@@ -20,6 +24,7 @@ The default duration is `0`, so boards change instantly.
 
 This example is an animated SVG you can embed in a GitHub README.
 
+<DiagramZoom name="Cache stampede">
 <img
   src="/img/generated/cache-stampede.svg"
   alt="Pulses travel along connections as grid cells appear and disappear."
@@ -27,6 +32,7 @@ This example is an animated SVG you can embed in a GitHub README.
   height="472"
   style={{height: 'auto'}}
 />
+</DiagramZoom>
 
 <details>
 <summary>View D2 source</summary>
@@ -140,11 +146,11 @@ and sketch mode.
 
 ### Border radius
 
-<AnimationExample name="border-radius" width={273} height={144} alt="A square upload stays fixed while its matching profile avatar rounds into a circle." />
+<AnimationExample name="border-radius" width={272} height={144} alt="A square upload stays fixed while its matching profile avatar rounds into a circle." />
 
 ### Font size
 
-<AnimationExample name="font-size" width={288} height={173} alt="A numeric label grows while a second label stays the same size." />
+<AnimationExample name="font-size" width={248} height={173} alt="A numeric label grows while a second label stays the same size." />
 
 ### Width
 
@@ -250,14 +256,13 @@ in the step moves the shape immediately.
 
 ## Grid animations
 
-When a grid changes, D2 matches cells by ID. Cells that keep their IDs can move
-to new slots. New cells grow into place, and removed cells shrink away.
+D2 matches cells by ID. Keep the same ID to move a cell, or give it a
+new one to replace it.
 
 ### Reorder cells
 
-With a [grid map](./grid-diagrams.md#connections), change `layout.map` in
-the step. Here the four services move one position clockwise. **API**
-keeps its dark fill as it moves from the top left to the top right.
+With a [grid map](./grid-diagrams.md#connections), just rearrange the names
+in `layout.map` in the next [step](./steps.md).
 
 <img src="/img/generated/animate-grid-map.svg" loading="lazy" width="235" height="204" style={{height: "auto", backgroundColor: "#fff"}} alt="API, DB, Logs and Auth move clockwise around a two-by-two grid." />
 
@@ -268,11 +273,10 @@ keeps its dark fill as it moves from the top left to the top right.
 
 </details>
 
-Without a map, the grid fills in [declaration order](./grid-diagrams.md#dominant-direction).
-To move a cell later in that order, remove it with `null` and redeclare the
-same ID in the same step.
+Without a map, cells go in [declaration order](./grid-diagrams.md#dominant-direction).
+To move one to the end, remove it with `null` and redeclare it in the same step.
 
-<AnimationExample name="grid-restore" width={478} height={161} backgroundColor="#fff" alt="Grid cells slide into new slots as one cell leaves and two enter." />
+<AnimationExample name="grid-restore" width={477} height={160} backgroundColor="#fff" alt="Grid cells slide into new slots as one cell leaves and two enter." />
 
 ### Add or remove a row or column
 
@@ -283,20 +287,14 @@ cells in the same relative order. The row or column grows or shrinks as a group.
 
 ### Replace a cell in place
 
-In a grid with at least two cells, replace one plain rectangle with a new ID
-in the same slot. Keep its size and style, and leave its neighbors in place.
-Use centered, single-line labels. The label rolls inside the outline.
-Equal-length monospace labels can keep a shared prefix in place.
+To roll a label inside a cell, replace the shape with a new one in the
+same slot. Use plain rectangles of the same size and style with centered,
+single-line labels. If the text lengths differ, set the same `width` on both.
 
-Without a map, D2 appends new cells after the surviving cells. In a
-two-column grid, declare the fixed cell first and the cell to replace second.
-The replacement then lands in the second slot. If you replace the first cell,
-its neighbor moves into that slot and the new cell grows in the second slot.
-A lone cell also shrinks away and its replacement grows into place. If the new
-label would resize the box, give the old cell and its replacement the same
-explicit width.
+Keep the other cells in place. Without a map, declare the cell you plan
+to replace last, since D2 appends new cells to the end of the grid.
 
-<AnimationExample name="grid-consumers" width={754} height={295} backgroundColor="#fff" alt="The end of a label rolls to a new value inside a fixed cell." />
+<AnimationExample name="grid-consumers" width={650} height={231} backgroundColor="#fff" alt="The end of a label rolls to a new value inside a fixed cell." />
 
 ### Expand or collapse a cell
 

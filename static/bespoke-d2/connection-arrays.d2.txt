@@ -1,0 +1,1 @@
+Fruit -> [Apple; Pear]

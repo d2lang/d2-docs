@@ -1,5 +1,6 @@
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
+import type { Experiments as RspackExperiments } from "@rspack/core";
 import { themes } from "prism-react-renderer";
 import { ruleNotes } from "./src/components/Grammar/ruleNotes";
 
@@ -158,8 +159,8 @@ const config: Config = {
           position: "left",
         },
         {
-          type: "doc",
-          docId: "examples/overview",
+          to: "/examples/overview/",
+          activeBasePath: "/examples/",
           position: "left",
           label: "Examples",
         },
@@ -225,7 +226,9 @@ const config: Config = {
   } satisfies Preset.ThemeConfig,
 
   themes: editing ? [require.resolve("./scripts/editor/plugin.cjs")] : [],
+  clientModules: [require.resolve("./src/prefetch.mjs")],
   plugins: [
+    require.resolve("./scripts/code-colors.cjs"),
     [require.resolve("./scripts/llms.cjs"), { ruleNotes }],
     "docusaurus-plugin-sass",
     [
@@ -239,6 +242,24 @@ const config: Config = {
         ],
         redirects: [
           {
+            to: "/examples/overview/",
+            // These pages also had translated and HTML aliases. The redirect
+            // forwards old #example-... fragments to the gallery.
+            from: [
+              "/examples",
+              ...["tala", "dagre", "elk"].flatMap((engine) => {
+                const page = `/examples/${engine}`;
+                return [
+                  page,
+                  `${page}.html`,
+                  `${page}.htm`,
+                  `/ko${page}`,
+                  `/zh-cn${page}`,
+                ];
+              }),
+            ],
+          },
+          {
             to: "/blog/tala-is-open-source/",
             from: ["/blog/tala-layouts/"],
           },
@@ -250,43 +271,66 @@ const config: Config = {
       },
     ],
     (ctx) => ({
-      name: "wasm",
-      configureWebpack: (_config, isServer) => ({
-        module: {
-          rules: [
+      name: "d2-assets",
+      configureWebpack(config, isServer) {
+        // Inline D2 markup needs its original classes, links and animations.
+        // Match before SVGR so the two loaders never process the same SVG.
+        const svg = config.module.rules.find(
+          (rule) => String(rule.test) === String(/\.svg$/i)
+        );
+        if (!svg?.oneOf) {
+          throw new Error("Expected Docusaurus to configure an SVG rule with SVGR");
+        }
+        const inlineSvg = require.resolve("./scripts/inline-svg.cjs");
+        // Rspack can reuse the previous SVG markup when only the loader changes.
+        const cache = (config.experiments as RspackExperiments | undefined)?.cache;
+        if (typeof cache === "object" && cache?.type === "persistent") {
+          (cache.buildDependencies ??= []).push(inlineSvg);
+        }
+        svg.oneOf.unshift({
+          resourceQuery: /^\?inline$/,
+          type: "asset/source",
+          use: [
             {
-              test: /\.wasm$/,
-              type: "asset",
-            },
-            {
-              test: /\.d2/,
-              type: "asset/source",
-            },
-            {
-              test: /\.ebnf$/,
-              type: "asset/source",
-            },
-            {
-              test: new RegExp(`d2-vscode/syntaxes/.*\.json$`),
-              type: "asset",
-            },
-            {
-              test: new RegExp(`shiki/languages/.*\.json$`),
-              type: "asset",
-            },
-            {
-              test: /\.svg2$/,
-              type: "asset/source",
-              use: [
-                {
-                  loader: require.resolve("./scripts/inline-svg-fonts.cjs"),
-                  options: { baseUrl: ctx.baseUrl, emitFiles: !isServer },
-                },
-              ],
+              loader: inlineSvg,
+              options: { baseUrl: ctx.baseUrl, emitFiles: !isServer },
             },
           ],
-        },
-      }),
+        });
+        return {
+          module: {
+            rules: [
+              {
+                test: /\.wasm$/,
+                type: "asset",
+                generator: { filename: "assets/syntax/[contenthash][ext]" },
+              },
+              {
+                test: /\.d2/,
+                type: "asset/source",
+              },
+              {
+                test: /[\\/]examples[\\/]ascii[\\/][^\\/]+\.txt$/,
+                type: "asset/source",
+              },
+              {
+                test: /\.ebnf$/,
+                type: "asset/source",
+              },
+              {
+                test: new RegExp(`d2-vscode/syntaxes/.*\.json$`),
+                type: "asset",
+                generator: { filename: "assets/syntax/[contenthash][ext]" },
+              },
+              {
+                test: new RegExp(`shiki/languages/.*\.json$`),
+                type: "asset",
+                generator: { filename: "assets/syntax/[contenthash][ext]" },
+              },
+            ],
+          },
+        };
+      },
     }),
   ],
 

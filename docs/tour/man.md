@@ -1,10 +1,11 @@
 ---
+description: "Look up D2 command-line flags, environment variables and examples for rendering, watching and exporting diagrams."
 pagination_next: tour/exports
 ---
 
 # CLI manual
 
-This is the CLI manual for D2 v0.12.0. Run `man d2` to see the manual for your installed version.
+This manual covers D2 v0.12.0. Run `man d2` to see the manual for your installed version.
 
 To connect an AI client, see [MCP server & AI tools](/tour/mcp/).
 
@@ -409,11 +410,9 @@ OPTIONS
 		 input.  Combine with --check to fail if changes are needed.
 
      --salt string
-		 Add a salt value to ensure the output uses unique IDs. This
-		 is useful when generating multiple identical diagrams to be
-		 included in the same HTML doc, so that duplicate id's do not
-		 cause invalid HTML. The salt value is a string that will be
-		 appended to IDs in the output..
+		 Use a different salt for each inline SVG on the same page.
+		 The salt is mixed into the diagram hash used for generated
+		 IDs and styles.
 
      -h, --help  Print usage information and exit.
 
@@ -430,7 +429,7 @@ OPTIONS
 		 generating SVGs for direct HTML embedding.
 
      --omit-version false
-		 omit D2 version from generated image.
+		 Omit the D2 version marker from static and animated SVGs.
 
      --title string
 		 Accessible title emitted as the root SVG <title> element with

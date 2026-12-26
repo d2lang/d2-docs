@@ -1,0 +1,28 @@
+vars.d2-config: {layout-engine: tala; pad: 18}
+
+layout: grid {
+  map: |
+    Web     Mobile    Kiosk     _
+    API     API       API       Logs
+    Orders  Payments  Shipping  Logs
+    Events  Events    Events    Logs
+  |
+}
+
+Web -> API
+Mobile -> API
+Kiosk -> API
+API -> Orders -> Events
+API -> Payments -> Events
+API -> Shipping -> Events
+API -> Logs
+Shipping -> Logs
+Events -> Logs
+
+# Appearance
+*.style: {fill: "#EAF0FF"; stroke: "#88A1E5"; font-color: "#183E8B"; font-size: 20; bold: true; border-radius: 9; stroke-width: 2}
+API.style: {fill: "#254694"; stroke: "#254694"; font-color: white}
+Events.style: {fill: "#DBF6EE"; stroke: "#44A78C"; font-color: "#06584E"}
+Logs.style: {fill: "#FFF0D6"; stroke: "#D7A04F"; font-color: "#72430D"}
+(* -> *)[*].style: {stroke: "#35518A"; stroke-width: 2}
+(* -> Logs)[*].style.stroke: "#B3701B"

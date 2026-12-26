@@ -1,8 +1,9 @@
 ---
+description: "Explore ways to split D2 diagrams across files, from shared styles and templates to multiple views of the same system."
 pagination_next: tour/model-view
 ---
 
-# Overview
+# Ways to use imports
 
 The following are examples of some popular use cases for imports. Fundamentally, D2
 imports behave just like dependencies in other programming languages, so it is flexible

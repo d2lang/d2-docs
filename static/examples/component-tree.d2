@@ -1,0 +1,31 @@
+layout: hierarchical {orthogonal: false}
+
+App -> Sidebar
+App -> Workspace
+Sidebar -> Search
+Sidebar -> Files
+Workspace -> Editor
+Workspace -> Preview
+
+*.style: {
+  stroke-width: 0
+  fill: "#E0E7FF"
+  font-color: "#30246A"
+  border-radius: 9
+  bold: true
+}
+App.style: {fill: "#24214F"; font-color: white}
+Sidebar.style: {
+  fill: "#6354D5"
+  font-color: white
+}
+Workspace.style: {
+  fill: "#126D69"
+  font-color: white
+}
+Editor.style.fill: "#ADFAE3"
+Preview.style.fill: "#ADFAE3"
+(* -> *)[*].style: {
+  stroke: "#6D67AC"
+  stroke-width: 2
+}

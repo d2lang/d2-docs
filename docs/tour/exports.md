@@ -1,3 +1,7 @@
+---
+description: "Export D2 diagrams as SVG, PNG, PDF, PowerPoint, video, GIF or ASCII. Learn how to embed an interactive SVG in HTML."
+---
+
 # Exports
 
 import WebPImage from '@site/src/components/WebPImage';
@@ -20,51 +24,97 @@ On the CLI, you may export `.d2` into
 d2 in.d2 out.svg
 ```
 
-SVG is the default export format on the CLI. If you don't specify an output, the export
-file will be the input name as an SVG file.
+`d2 in.d2` produces `in.svg` by default. To change the name or format,
+give D2 a second path, e.g. `d2 in.d2 diagram.png`.
 
-For example, `d2 in.d2` will produce a file named `in.svg`.
+The second path is always the output, even with `--watch`. D2 won't write
+over a `.d2` file.
 
-The second path is always the output, even with `--watch`. D2 rejects
-output paths ending in `.d2` in any letter case to protect your source.
+Use `-` for the input to read from stdin or for the output to write to
+[stdout](#stdout).
 
-The resulting SVG has CSS injected into it. You can open it in your browser or embed it
-onto a webpage. Different SVG viewers may handle CSS and fonts differently.
+You can open the SVG in your browser or embed it in a webpage. D2 includes
+the CSS in the file. Support for CSS and fonts varies by SVG viewer.
 
-On the CLI, if you pass in `-`
-- for the input, it reads D2 from stdin
-- for the output, it writes SVG to stdout by default
+### Embedding SVGs in HTML
 
-:::info Technical details on SVG exports This information might be useful if you're
-planning on doing post-processing on the SVG exports.
+Use `<img src="orders.svg" alt="Order flow">` to show a diagram as an image.
+You can reuse the same file anywhere on the page. To keep links and tooltips
+interactive, insert trusted SVG markup directly into the page.
 
-**Element IDs**: All shape elements get CSS classes with base64-encoded IDs for safe CSS
-targeting. For example, a shape with ID `my-shape` gets class `bXktc2hhcGU` (base64
-encoding of "my-shape").
+For inline SVG, give each placement its own `--salt`, even when you render
+the same source twice. D2 mixes the salt into the diagram hash used for
+generated IDs and styles. Copying one export twice also copies all its IDs.
 
-**Unique identifiers**: Each diagram gets a deterministic hash prefix (e.g.,
-`d2-1234567890`) used for clip paths, gradients, and other SVG elements to prevent
-conflicts when multiple diagrams are on the same page.
+```sh
+d2 --no-xml-tag --salt=overview orders.d2 overview.svg
+d2 --no-xml-tag --salt=detail orders.d2 detail.svg
+```
+
+Consider using `<img>` in either of these cases.
+
+- In D2 0.12, some styles, gradients and shadows can still conflict with
+  the page even with different salts.
+- If the page's Content Security Policy blocks `<style>` elements or `style`
+  attributes, labels can move or change appearance.
+
+:::info Targeting a shape
+Give a shape an explicit class, such as `my-shape: {class: customer-facing}`.
+From the diagram's SVG element, use `svg.querySelector(".customer-facing")`.
+D2 also emits a URL-safe Base64 class for the object ID. For `my-shape`,
+use `svg.querySelector('[class~="bXktc2hhcGU="]')`, including the final `=`.
+Generated paint IDs and element order may change between renders.
 :::
+
+### Reading the D2 version
+
+Check the outer SVG for `data-d2-version`. Board animations exported by
+D2 0.12 use `d2Version` in SVG files, which HTML parsers lowercase to `d2version`.
+To read both formats, use
+
+```js
+const version = svg.getAttribute("data-d2-version")
+  ?? svg.getAttribute("d2Version")
+  ?? svg.getAttribute("d2version");
+```
+
+The marker is optional. `--omit-version` removes it and `--no-xml-tag`
+removes the XML declaration independently.
 
 ### Accessible metadata
 
-Set `vars.d2-config.title` and `vars.d2-config.description` (or `--title` / `--description`
-and `D2_TITLE` / `D2_DESCRIPTION`) to emit `role="img"`, `aria-labelledby`, and
-diagram-scoped `<title>` / `<desc>` elements on static and animated SVGs.
+Give the diagram a short title. Use the description to explain what a reader
+should learn from the diagram.
 
 ```d2
-vars: {
-  d2-config: {
-    title: Payment Pipeline
-    description: Checkout API writes ledger entries and fans out events through an outbox queue.
-  }
+vars.d2-config: {
+  title: Payment pipeline
+  description: Checkout records each payment in the ledger before queuing an event.
 }
 
-api -> ledger -> outbox
+Checkout -> Ledger -> Outbox
 ```
 
-Flags take precedence over environment variables, which take precedence over `vars.d2-config`.
+If either field has text, D2 adds `role="img"` to the outer SVG. This works for
+both static and animated diagrams. The title names the image (`aria-labelledby`)
+and the description supplies the details (`aria-describedby`). If you supply
+only a description, it becomes the image name.
+
+D2 0.12 includes both fields in the name when you set both. Re-exporting with
+a newer build separates them.
+
+For some sequence diagrams with a title, D2 can generate a description from
+the messages. A description you write takes precedence.
+
+The `--title` and `--description` flags override `D2_TITLE` and `D2_DESCRIPTION`,
+which override `vars.d2-config.title` and `vars.d2-config.description`.
+
+When embedding an SVG with `<img>`, provide `alt` on the HTML element too.
+The page uses that text as the image name.
+
+```html
+<img src="payment.svg" alt="Checkout records each payment before queuing an event.">
+```
 
 ## PNG
 
@@ -180,7 +230,7 @@ Uses Unicode box-drawing characters for cleaner output:
 d2 in.d2 out.txt
 ```
 
-```
+```ascii
 ┌───────┐       ┌───────┐
 │ Hello │──────▶│ World │
 └───────┘       └───────┘
@@ -193,7 +243,7 @@ Uses basic ASCII characters for maximum compatibility:
 d2 --ascii-mode standard in.d2 out.txt
 ```
 
-```
+```ascii
 +-------+       +-------+
 | Hello |------>| World |
 +-------+       +-------+

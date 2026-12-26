@@ -2,6 +2,7 @@ import React from "react";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 
+import Link from "@docusaurus/Link";
 import Layout from "@theme/Layout";
 
 import "./Directory.scss";
@@ -10,7 +11,7 @@ import GetInvolved from "@site/src/components/Directory/GetInvolved/GetInvolved"
 import FeatureHighlights from "@site/src/components/Directory/FeatureHighlights";
 import MoreFeatures from "@site/src/components/Directory/MoreFeatures";
 import D2CodeBlock from "@theme/CodeBlock";
-import Example from "@site/static/img/generated/terminal-theme.svg2";
+import Example from "@site/static/img/generated/terminal-theme.svg?inline";
 import ExampleCode from "@site/static/bespoke-d2/terminal-theme.d2";
 
 export default function Home() {
@@ -23,23 +24,14 @@ export default function Home() {
         <img
           className="Directory__Banner--Circles"
           src="/img/directory/circles.svg"
-          alt="Decorative circles"
+          alt=""
         />
-        <img
-          className="Directory__Banner--Icon"
-          src="/img/d2_graphic.svg"
-          alt="D2 logo"
-        />
+        <img className="Directory__Banner--Icon" src="/img/d2_graphic.svg" alt="" />
         <h1>D2: Declarative Diagramming</h1>
         <p>A modern language that turns text to diagrams</p>
-        <button
-          className="Directory__Banner--Button"
-          onClick={() => {
-            window.location.href = "/tour/intro/";
-          }}
-        >
+        <Link className="Directory__Banner--Button" to="/tour/intro/">
           Explore docs
-        </button>
+        </Link>
       </div>
     );
   };
@@ -75,16 +67,16 @@ export default function Home() {
       keywords={siteConfig.customFields.keywords}
       metaImage={useBaseUrl("img/opengraph.png")}
     >
-      <div className="Directory">
+      <main className="Directory">
         {renderDirectoryBanner()}
         {renderExample()}
-        <h1>Feature highlights</h1>
+        <h2>Feature highlights</h2>
         <FeatureHighlights />
-        <h1>More features</h1>
+        <h2>More features</h2>
         <MoreFeatures />
-        <h1>Get involved</h1>
+        <h2>Get involved</h2>
         <GetInvolved />
-      </div>
+      </main>
     </Layout>
   );
 }

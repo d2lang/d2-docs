@@ -1,0 +1,26 @@
+layout: sequence {numbered: tinted}
+Stripe
+Webhook
+Inbox
+
+Stripe -> Webhook: Payment event
+Webhook -> Webhook: Verify signature
+Webhook -> Inbox: Insert if new
+Inbox -> Webhook: Stored {style.stroke-dash: 3}
+Webhook -> Stripe: 200 OK {style.stroke-dash: 3}
+
+Stripe.style: {
+  fill: "#5640CF"
+  stroke: "#5640CF"
+  font-color: white
+}
+Webhook.style: {
+  fill: "#D8F6EC"
+  stroke: "#269772"
+  font-color: "#124E45"
+}
+Inbox.style: {
+  fill: "#D9E7FD"
+  stroke: "#779DE8"
+  font-color: "#273B6A"
+}

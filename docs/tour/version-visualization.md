@@ -1,4 +1,5 @@
 ---
+description: "Compare two versions of a database schema by importing the old and new D2 models into one diagram."
 pagination_next: tour/imported-template
 ---
 import CodeBlock from '@theme/CodeBlock';
@@ -36,7 +37,9 @@ git checkout tags/v0.1 users.d2
 mv users.d2 users-v0.1.d2
 ```
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-vv-history.svg2')}}></div>
+<DiagramZoom name="Schema history">
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-vv-history.svg?inline')}}></div>
+</DiagramZoom>
 
 ## Compare
 

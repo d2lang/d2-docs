@@ -1,19 +1,24 @@
+---
+description: "Draw a UML class diagram in D2. Define fields and methods, show visibility and connect related classes."
+---
+
 import CodeBlock from '@theme/CodeBlock';
+import DiagramExample from '@site/src/components/DiagramExample';
 import Classes1 from '@site/static/d2/classes-1.d2';
 import Classes2 from '@site/static/d2/classes-2.d2';
 import Classes3 from '@site/static/bespoke-d2/classes-3.d2';
 
-# UML Classes
+# UML class diagrams
 
-## Basics
+## Fields and methods {#basics}
 
-D2 fully supports UML Class diagrams. Here's a minimal example:
+Use `shape: class` to draw a UML class diagram.
 
 <CodeBlock className="language-d2">
     {Classes1}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/classes-1.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/classes-1.svg?inline')}}></div>
 
 Each key of a `class` shape defines either a field or a method.
 
@@ -53,12 +58,8 @@ Here's an example with differing visibilities and more complex types:
     {Classes2}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/classes-2.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/classes-2.svg?inline')}}></div>
 
 ## Full example
 
-<CodeBlock className="language-d2" layout="elk">
-    {Classes3}
-</CodeBlock>
-
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/classes-3.svg2')}}></div>
+<DiagramExample src="/img/generated/classes-3.svg" source={Classes3} width={2350} height={1704} wide ratio={1.38} alt="A bank manages debit cards and ATMs. Current and savings accounts inherit from Account. Withdrawals, queries, transfers and PIN validation inherit from ATM Transaction." />

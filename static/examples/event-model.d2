@@ -1,0 +1,140 @@
+# Adapted from sciexp/ironstar (Apache-2.0).
+# Condensed the four contexts into hierarchies and restyled the event flows.
+
+direction: down
+classes: {
+  command: {style: {fill: "#AED8FF"; stroke: "#6596CB"; font-color: "#113660"}}
+  aggregate: {style: {fill: "#FFE496"; stroke: "#C0922A"; font-color: "#5D4004"; bold: true}}
+  event: {style: {fill: "#FFBE9B"; stroke: "#CF7148"; font-color: "#642713"}}
+  readmodel: {style: {fill: "#A8E8C9"; stroke: "#44A277"; font-color: "#0A5036"}}
+  external: {style: {fill: "#D7C2FF"; stroke: "#8967C9"; font-color: "#341B6F"}}
+  sharedkernel: {style: {fill: "#F3E9C7"; stroke: "#D3AD59"; font-color: "#654310"}}
+}
+
+session: Session {
+  layout: hierarchical
+  direction: down
+  session_aggregate: "Session" {class: aggregate}
+  user_identity: "UserIdentity\nShared kernel" {class: sharedkernel}
+  oauth_callback: "OAuth Callback" {class: external}
+  session_created: "SessionCreated" {class: event}
+  session_expired: "SessionExpired" {class: event}
+
+  oauth_callback -> session_aggregate: "authenticates"
+  session_aggregate -> session_created
+  session_aggregate -> session_expired
+  session_aggregate -> user_identity: "contains"
+}
+
+todo: Todo {
+  layout: hierarchical
+  direction: down
+  todo_aggregate: "Todo" {class: aggregate}
+  create_todo: "CreateTodo" {class: command}
+  complete_todo: "CompleteTodo" {class: command}
+  todo_created: "TodoCreated" {class: event}
+  todo_completed: "TodoCompleted" {class: event}
+  todo_list: "TodoList" {class: readmodel}
+
+  create_todo -> todo_aggregate
+  complete_todo -> todo_aggregate
+  todo_aggregate -> todo_created
+  todo_aggregate -> todo_completed
+  todo_created -> todo_list
+  todo_completed -> todo_list
+}
+
+analytics: Analytics {
+  layout: hierarchical
+  direction: down
+  query_session: "QuerySession" {class: aggregate}
+  chart: "Chart\n(Shared Kernel VO)" {class: sharedkernel}
+  catalog: "Catalog" {class: aggregate}
+  start_query: "StartQuery" {class: command}
+  cancel_query: "CancelQuery" {class: command}
+  select_catalog: "SelectCatalog" {class: command}
+  refresh_catalog: "RefreshCatalogMetadata" {class: command}
+  query_started: "QueryStarted" {class: event}
+  query_completed: "QueryCompleted" {class: event}
+  query_failed: "QueryFailed" {class: event}
+  catalog_selected: "CatalogSelected" {class: event}
+  catalog_refreshed: "CatalogMetadataRefreshed" {class: event}
+  query_results: "QueryResults" {class: readmodel}
+  chart_data: "ChartData" {class: readmodel}
+
+  start_query -> query_session
+  cancel_query -> query_session
+  query_session -> query_started
+  query_session -> query_completed
+  query_session -> query_failed
+  query_completed -> query_results
+  query_completed -> chart_data
+  select_catalog -> catalog
+  refresh_catalog -> catalog
+  catalog -> catalog_selected
+  catalog -> catalog_refreshed
+}
+
+workspace: Workspace {
+  layout: hierarchical
+  direction: down
+  dashboard_aggregate: "Dashboard" {class: aggregate}
+  saved_query_aggregate: "SavedQuery" {class: aggregate}
+  user_preferences_aggregate: "UserPreferences" {class: aggregate}
+  create_dashboard: "CreateDashboard" {class: command}
+  add_chart: "AddChart" {class: command}
+  remove_chart: "RemoveChart" {class: command}
+  add_tab: "AddTab" {class: command}
+  move_chart_to_tab: "MoveChartToTab" {class: command}
+  save_query: "SaveQuery" {class: command}
+  update_preferences: "UpdatePreferences" {class: command}
+  dashboard_created: "DashboardCreated" {class: event}
+  chart_added: "ChartAdded" {class: event}
+  chart_removed: "ChartRemoved" {class: event}
+  tab_added: "TabAdded" {class: event}
+  chart_moved_to_tab: "ChartMovedToTab" {class: event}
+  query_saved: "QuerySaved" {class: event}
+  preferences_updated: "PreferencesUpdated" {class: event}
+  dashboard_view: "DashboardView" {class: readmodel}
+
+  create_dashboard -> dashboard_aggregate
+  add_chart -> dashboard_aggregate
+  remove_chart -> dashboard_aggregate
+  add_tab -> dashboard_aggregate
+  move_chart_to_tab -> dashboard_aggregate
+  save_query -> saved_query_aggregate
+  update_preferences -> user_preferences_aggregate
+
+  dashboard_aggregate -> dashboard_created
+  dashboard_aggregate -> chart_added
+  dashboard_aggregate -> chart_removed
+  dashboard_aggregate -> tab_added
+  dashboard_aggregate -> chart_moved_to_tab
+  saved_query_aggregate -> query_saved
+  user_preferences_aggregate -> preferences_updated
+
+  dashboard_created -> dashboard_view
+  chart_added -> dashboard_view
+  chart_removed -> dashboard_view
+  tab_added -> dashboard_view
+  chart_moved_to_tab -> dashboard_view
+}
+
+event_bus: "Zenoh event bus" {shape: queue}
+session -> todo: customer–supplier
+session -> analytics: customer–supplier
+session <-> workspace: shared kernel {style.stroke-dash: 5}
+analytics -> workspace: customer–supplier
+
+session -> event_bus: publish
+todo -> event_bus: publish
+analytics -> event_bus: publish
+workspace -> event_bus: publish
+
+*.style: {fill: "#F2F6FD"; stroke: "#7C9AC8"; font-color: "#142D52"; border-radius: 12}
+*.*.style.border-radius: 6
+analytics.style: {fill: "#FFFAE9"; stroke: "#D4A745"}
+todo.style: {fill: "#F6F7F9"; stroke: "#9EA6B4"; stroke-dash: 4}
+event_bus.style: {fill: "#1A365F"; stroke: "#1A365F"; font-color: white}
+(** -> **)[*].style.stroke: "#485F82"
+(* -> event_bus)[*].style.stroke-dash: 4

@@ -1,0 +1,23 @@
+vars.d2-config: {layout-engine: tala; pad: 18}
+
+direction: right
+Packed -> Shipped: Pickup
+Shipped -> Delivered: Delivery
+Authorized -> Captured -> Paid out
+
+(Packed -> Shipped)[0] -> (Authorized -> Captured)[0]: Charge buyer
+(Shipped -> Delivered)[0] -> (Captured -> Paid out)[0]: Pay seller
+
+# Appearance
+*.style: {fill: "#EAF0FF"; stroke: "#6E8ED6"; font-color: "#183E8B"; font-size: 20; bold: true; border-radius: 9; stroke-width: 2}
+*.width: 136
+classes.money.style: {fill: "#DBF6EE"; stroke: "#44A78C"; font-color: "#06584E"}
+Authorized.class: money
+Captured.class: money
+Paid out.class: money
+(* -> *)[*].style: {stroke: "#284E9E"; stroke-width: 2; font-color: "#183E8B"; font-size: 18}
+(Authorized -> Captured)[0].style.stroke: "#007D66"
+(Captured -> Paid out)[0].style.stroke: "#007D66"
+classes.event.style: {stroke: "#BB2C5A"; font-color: "#A21848"; stroke-width: 3; font-size: 18; bold: true}
+((Packed -> Shipped)[0] -> (Authorized -> Captured)[0])[0].class: event
+((Shipped -> Delivered)[0] -> (Captured -> Paid out)[0])[0].class: event

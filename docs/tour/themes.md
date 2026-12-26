@@ -1,4 +1,5 @@
 ---
+description: "Choose a D2 color theme, switch automatically for dark mode and override individual colors. Try the Terminal theme."
 pagination_next: tour/style
 ---
 import CodeBlock from '@theme/CodeBlock';
@@ -19,15 +20,15 @@ both select theme 200 (`theme-id` and `dark-theme-id` also remain accepted).
 <WebPImage width={400} src={require('@site/static/img/screenshots/themes/theme_2.png').default} webpSrc={require('@site/static/img/screenshots/themes/theme_2.webp').default} alt="mixed berry blue theme"/>
 <WebPImage width={400} src={require('@site/static/img/screenshots/themes/theme_3.png').default} webpSrc={require('@site/static/img/screenshots/themes/theme_3.webp').default} alt="vanilla nitro cola theme"/>
 
-### They apply to special shapes like tables too
+### Themes for tables {#they-apply-to-special-shapes-like-tables-too}
 
-# Rendered with theme "Grape soda"
+The same table with the **Grape soda** theme
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/theme-table.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/theme-table.svg?inline')}}></div>
 
-# Rendered with theme "Vanilla nitro cola"
+With the **Vanilla nitro cola** theme
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/theme-table-2.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/theme-table-2.svg?inline')}}></div>
 
 ## Setting theme on the CLI
 
@@ -49,10 +50,9 @@ To see which themes are available, run
 d2 themes
 ```
 
-## Dark theme
+## Dark mode {#dark-theme}
 
-Dark themes are not set by default, so your diagram will look the same regardless of
-whether the user's system preferences are light or dark.
+By default, a diagram keeps the same colors in light and dark mode.
 
 :::info
 All diagrams in these docs have a dark theme. Try toggling your system preference between
@@ -82,23 +82,20 @@ An example of a dark theme (this one's an image not an SVG, so it won't change a
 to your system preference).
 <WebPImage width={600} src={require('@site/static/img/screenshots/themes/dark.png').default} webpSrc={require('@site/static/img/screenshots/themes/dark.webp').default} alt="dark theme"/>
 
-## Special themes
+## Terminal theme {#special-themes}
 
-Certain, special themes do more than just color.
-
-For example, when you apply the `Terminal` theme, the following attributes are set as
-default:
+The `Terminal` theme sets these defaults:
 - Caps lock on all labels
 - No border radius
 - Monospaced font
 - `fill-pattern` set to `dots` for all containers
 - Most outer container has `double-border` set to `true`
 
-<div style={{width: "100%", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/terminal-theme.svg2')}}></div>
+<DiagramZoom name="Terminal theme">
+<div style={{width: "100%", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/terminal-theme.svg?inline')}}></div>
+</DiagramZoom>
 
-Source code for the above diagram (rendered with ELK) is as follows. Notice that many of
-the properties apparent in the diagram do not appear in the source, such as the casing of
-the labels, because the special theme uses different defaults.
+You can write the labels in lowercase. `Terminal` capitalizes them for you.
 
 <CodeBlock className="language-d2">
     {TerminalTheme}
@@ -138,7 +135,9 @@ vars: {
 }
 ```
 
-<div style={{width: "100%", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/theme-override.svg2')}}></div>
+<DiagramZoom name="Custom theme colors">
+<div style={{width: "100%", margin: "0 auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/theme-override.svg?inline')}}></div>
+</DiagramZoom>
 
 ### Color codes
 

@@ -1,0 +1,78 @@
+# Adapted from NeuZhou/awesome-ai-anatomy (MIT).
+
+direction: down
+entry: VS Code extension {
+  ext: extension.ts
+  common: common.ts
+  ext -> common: activate
+}
+controller: Controller {
+  tasks: Task lifecycle
+  state: StateManager
+  mcp: McpHub
+  tasks -> state
+  tasks -> mcp
+}
+core: Task {
+  loop: Request loop
+  stream: StreamChunkCoordinator
+  context: ContextManager
+  hooks: Lifecycle hooks
+  focus: Focus chain
+  ask: "ask() / say()"
+  loop -> stream -> context
+  loop -> hooks
+  loop -> focus
+  loop -> ask
+}
+tools: Tools {
+  layout: hierarchical
+  direction: right
+  executor: ToolExecutor
+  handlers: Handler registry
+  file: Files
+  command: Terminal
+  browser: Browser
+  agent: Subagents
+  executor -> handlers
+  handlers -> file
+  handlers -> command
+  handlers -> browser
+  handlers -> agent
+}
+providers: Model providers {
+  layout: hierarchical
+  direction: right
+  factory: buildApiHandler()
+  factory -> Anthropic
+  factory -> OpenRouter
+  factory -> Gemini
+  factory -> OpenAI
+  factory -> Bedrock
+  factory -> Ollama
+}
+prompts: System prompt {
+  layout: hierarchical
+  direction: right
+  registry: PromptRegistry
+  registry -> Variants
+  registry -> Rules
+  registry -> Skills
+}
+
+entry.common -> controller.tasks
+controller.tasks -> core.loop: new Task()
+core.loop -> tools.executor
+core.stream -> providers.factory: createMessage()
+core.loop -> prompts.registry
+core.ask -> entry.ext: webview {style.stroke-dash: 4}
+tools.handlers -> controller.mcp: use_mcp_tool {style.stroke-dash: 4}
+
+*.style: {fill: "#F2F5FC"; stroke: "#8BA0C9"; font-color: "#1E3B70"; border-radius: 12}
+*.*.style: {fill: white; stroke: "#8BA0C9"; font-color: "#193668"; border-radius: 6}
+core.style: {fill: "#E8E4FF"; stroke: "#9077CD"; font-color: "#483181"}
+core.loop.style: {fill: "#6343AD"; stroke: "#6343AD"; font-color: white}
+tools.style: {fill: "#DDF7EF"; stroke: "#63B59F"; font-color: "#0A5946"}
+providers.style: {fill: "#E0EDFF"; stroke: "#7CA2E0"}
+prompts.style: {fill: "#FFF0D9"; stroke: "#D8A459"; font-color: "#713C10"}
+(** -> **)[*].style.stroke: "#4A618B"

@@ -1,0 +1,11 @@
+customers: {
+  shape: sql-table
+  id: int {constraint: primary-key}
+  name: text
+}
+orders: {
+  shape: sql-table
+  id: int {constraint: primary-key}
+  customer_id: int {constraint: foreign-key}
+}
+orders.customer_id -> customers.id

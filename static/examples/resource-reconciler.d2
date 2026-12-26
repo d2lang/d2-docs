@@ -1,0 +1,82 @@
+# Adapted from GuanceCloud/iacker (MIT).
+
+Reconciler: Resource reconciler {
+  Sequence: Reconciliation loop {
+    layout: sequence
+
+    Resource Graph: Graph {style.fill: "#E9E2FF"}
+    Sinker: Sinker {style.fill: "#D7E3FF"}
+    Reconciler: Reconciler {style.fill: "#BFE9E3"}
+    Resource Driver: Driver {style.fill: "#FFDDB7"}
+    Cloud Resource: Cloud {style.fill: "#E7EDF9"}
+
+    Resource Graph -> Sinker: Watch changes
+    Sinker -> Reconciler: Call
+    Reconciler -> Resource Driver: Validate desired state
+    Resource Driver -> Reconciler: Validate diagnostics
+    Reconciler -> Resource Driver: Read actual state
+    Resource Driver <-> Cloud Resource: API call
+    Resource Driver -> Reconciler: Actual state
+    Reconciler -> Reconciler: Compare states
+    Reconciler -> Resource Driver: Create, update or delete
+    Resource Driver <-> Cloud Resource: API call
+    Resource Driver -> Reconciler: Diagnostics
+    Reconciler -> Resource Driver: Read actual state
+    Resource Driver <-> Cloud Resource: API call
+    Resource Driver -> Reconciler: Actual state
+    Reconciler -> Reconciler: Confirm actual state
+    Reconciler -> Resource Graph: Transmit state
+  }
+
+  State Transmit: State updates {
+    Resource Graph -> Reconciler: Watch changes
+    Reconciler -> Resource Graph: Transmit state
+  }
+}
+
+Reconciler -> DAL
+
+DAL: Data access layer {
+  Resource Graph: {
+    Resource: {
+      shape: sql-table
+
+      id: int {constraint: primary-key}
+      attributes: json
+      parent: int
+      created_at: timestamptz
+      updated_at: timestamptz
+    }
+
+    Request: {
+      shape: sql-table
+
+      id: int {constraint: primary-key}
+      desired_state: json
+      state: string
+      created_at: timestamptz
+      updated_at: timestamptz
+    }
+  }
+
+  Resource Driver: {
+    Implementation: Driver {
+      shape: class
+
+      Schema: cue.Value
+      Timeout: map
+
+      + Validate(Request): Response
+      + Create(Request): Response
+      + Delete(Request): Response
+      + Update(Request): Response
+      + List(Request): Response
+      + Read(Request): Response
+    }
+  }
+}
+
+Reconciler.style: {fill: "#F4F7FF"; stroke: "#849FD0"; border-radius: 14}
+Reconciler.*.style: {fill: white; stroke: "#B5C4E1"; border-radius: 10}
+DAL.style: {fill: "#EBF8F7"; stroke: "#54A99F"; border-radius: 14}
+DAL.*.style: {fill: white; stroke: "#8BCBC2"; border-radius: 10}

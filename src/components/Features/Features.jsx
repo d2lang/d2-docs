@@ -1,26 +1,28 @@
+import Link from "@docusaurus/Link";
 import React from "react";
 
 import "./Features.scss";
 
 export const Features = (props) => {
   const renderFeatureImage = (feature) => {
-    if (!feature.img) {
+    if (!feature.svg && !feature.src) {
       return null;
     }
     return (
-      <div className="Features__Item--Top">
+      <div className="Features__Item--Top" aria-hidden="true">
         <div className="Features__Item--ImageContainer">
-          {!feature.img.endsWith("png") && (
+          {feature.svg && (
             <div
               className="Features__Item--Image"
-              dangerouslySetInnerHTML={{ __html: feature.img }}
+              dangerouslySetInnerHTML={{ __html: feature.svg }}
             ></div>
           )}
-          {feature.img.endsWith("png") && (
+          {feature.src && (
             <img
               className="Features__Item--Image"
-              src={feature.img}
-              alt={feature.title}
+              src={feature.src}
+              loading="lazy"
+              alt=""
             />
           )}
         </div>
@@ -32,29 +34,26 @@ export const Features = (props) => {
     <div className="Features">
       {props.features.map((feature) => {
         return (
-          <div
+          <Link
             key={feature.title}
             className="Features__Item"
-            onClick={() => {
-              if (!feature.href) {
-                return;
-              }
-              window.location.href = feature.href;
-            }}
+            to={feature.href}
+            target="_self"
           >
             {renderFeatureImage(feature)}
-            <div key={feature.title} className="Features__Item--Bottom">
+            <div className="Features__Item--Bottom">
               {feature.icon && (
                 <img
                   className="Features__Item--Icon"
                   src={require("@site/static/features/icons/" + feature.icon).default}
-                  alt={feature.title + " icon"}
+                  alt=""
+                  loading="lazy"
                 />
               )}
               <span className="Features__Item--Title">{feature.title}</span>
               <span className="Features__Item--Description">{feature.description}</span>
             </div>
-          </div>
+          </Link>
         );
       })}
     </div>

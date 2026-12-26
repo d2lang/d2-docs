@@ -1,4 +1,5 @@
 ---
+description: "Add icons to D2 diagrams. Place an image inside a shape, use a standalone icon and position its label."
 sidebar_label: Icons & Images
 ---
 import CodeBlock from '@theme/CodeBlock';
@@ -21,7 +22,7 @@ You can use any URL as value.
     {Icons1}
 </CodeBlock>
 
-<div style={{width: "200px", margin: "0 auto 20px auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/icons-1.svg2')}}></div>
+<div style={{width: "200px", margin: "0 auto 20px auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/icons-1.svg?inline')}}></div>
 
 :::info
 Using the D2 CLI locally? You can specify local images like `icon: ./my_cat.png`.
@@ -36,7 +37,7 @@ top-left and non-container icons in the center.
     {IconPlacement}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/icon-placement.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/icon-placement.svg?inline')}}></div>
 
 :::info
 Icons can be positioned with the `near` keyword [introduced later](/tour/positions/#label-and-icon-positioning).
@@ -51,7 +52,7 @@ by default. Set `icon` on the connection to send your own image.
     {IconsImage}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/icons-image.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/icons-image.svg?inline')}}></div>
 
 You can also configure `shape: image` with `shape` options (`src`,
 `fit: contain|cover|fill|none|scale-down`, and `position: center` or anchors such as

@@ -1,0 +1,46 @@
+# Adapted from shashankch/payflow-api (MIT).
+
+direction: down
+
+gateway: "Ingress controller\nHTTPS"
+cluster: Kubernetes {
+  service: "payflow-service\nClusterIP  ·  8080"
+  controls: Scaling and availability {
+    hpa: "HorizontalPodAutoscaler\n2–10 replicas"
+    pdb: "PodDisruptionBudget\nminAvailable = 1"
+    config: "ConfigMap + Secrets"
+  }
+  api: Payflow API {
+    pod1: "Pod 1\n:10001"
+    pod2: "Pod 2\n:10001"
+    podN: "Pod N\n:10001"
+  }
+
+  service -> api.pod1
+  service -> api.pod2
+  service -> api.podN
+  controls.hpa -> api: scales
+  controls.pdb -> api: limits evictions
+  controls.config -> api: envFrom
+}
+
+managed: Managed services {
+  postgres: PostgreSQL {shape: cylinder}
+  redis: Redis {shape: cylinder}
+  kafka: Kafka {shape: queue}
+}
+
+gateway -> cluster.service
+cluster.api -> managed.postgres: HikariCP
+cluster.api -> managed.redis: cache and locks
+cluster.api -> managed.kafka: payflow.transfers
+
+**.style: {fill: "#F3F7FF"; stroke: "#779CDD"; font-color: "#234878"; border-radius: 10}
+cluster.controls.style.stroke-dash: 4
+cluster.controls.*.style.fill: white
+cluster.api.style.fill: "#DAEBFF"
+cluster.api.*.style: {fill: "#245AAB"; stroke: "#245AAB"; font-color: white}
+cluster.service.style: {fill: "#D5E6FF"; stroke: "#396FB9"}
+managed.style: {fill: "#F1FAF8"; stroke: "#68B5A8"}
+managed.*.style: {fill: "#C3EFE5"; stroke: "#319384"; font-color: "#10584D"}
+(** -> **)[*].style.stroke: "#385984"

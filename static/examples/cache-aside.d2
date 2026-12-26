@@ -1,0 +1,31 @@
+Read -> Hit
+Hit: Cache hit? {shape: diamond}
+Hit -> Return: Yes
+Hit -> DB: No
+DB -> cache -> Return
+DB: Database {shape: cylinder}
+cache: Fill cache
+Return: Respond
+
+*.style: {
+  fill: "#F0EEFF"
+  stroke: "#8873CE"
+  font-color: "#443872"
+  border-radius: 8
+  bold: true
+}
+Hit.style: {
+  fill: "#FFEBB9"
+  stroke: "#DDA746"
+  font-color: "#754A0A"
+}
+Return.style: {
+  fill: "#CCF7E6"
+  stroke: "#189574"
+  font-color: "#08503D"
+}
+(* -> *)[*].style.stroke: "#705AB0"
+(Hit -> Return)[0].style: {
+  stroke: "#0A9168"
+  font-color: "#08644C"
+}

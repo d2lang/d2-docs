@@ -1,12 +1,12 @@
 cloud: {
   disks: {
-    shape: sql_table
-    id: int {constraint: primary_key}
+    shape: sql-table
+    id: int {constraint: primary-key}
   }
   blocks: {
-    shape: sql_table
-    id: int {constraint: primary_key}
-    disk: int {constraint: foreign_key}
+    shape: sql-table
+    id: int {constraint: primary-key}
+    disk: int {constraint: foreign-key}
     blob: blob
   }
   blocks.disk -> disks.id

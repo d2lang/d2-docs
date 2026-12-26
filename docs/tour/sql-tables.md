@@ -1,19 +1,28 @@
+---
+sidebar_label: SQL Tables
+description: Draw an entity-relationship diagram (ERD) in D2. Define SQL tables, mark primary and foreign keys, and connect columns.
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import Tables1 from '@site/static/d2/tables-1.d2';
 import Tables2 from '@site/static/d2/tables-2.d2';
 import Tables3 from '@site/static/d2/tables-3.d2';
 
-# SQL Tables
+# SQL tables and ER diagrams
+
+To draw an ER diagram (ERD), connect a foreign key to the primary key it
+references. In [Customers and orders](/examples/orders-erd/),
+`orders.customer_id -> customers.id` links each order to its customer.
 
 ## Basics
 
-You can easily diagram entity-relationship diagrams (ERDs) in D2 by using the `sql-table` shape (underscore spelling `sql_table` is also accepted). Here's a minimal example:
+Use `shape: sql-table` to draw a database table.
 
 <CodeBlock className="language-d2">
     {Tables1}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tables-1.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tables-1.svg?inline')}}></div>
 
 Each key of a SQL Table shape defines a row. The primary value (the thing after the colon)
 of each row defines its type.
@@ -58,18 +67,15 @@ my_table: {
 
 ## Foreign Keys
 
-Here's an example of how you'd define a foreign key connection between two tables:
+Connect the two columns by their keys, e.g. `objects.disk -> disks.id`.
 
 <CodeBlock className="language-d2">
     {Tables2}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tables-2.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tables-2.svg?inline')}}></div>
 
-:::info
-[TALA](./tala.md) routes connections to the row you name. See the
-[Audit table example](./cycle-diagrams.md#combine-a-ring-and-spokes).
-:::
+You can also connect to a column from [another connection](/tour/cycle-diagrams/?distribution=connection-cycle-row#combine-a-ring-and-spokes).
 
 ## Example
 
@@ -80,4 +86,4 @@ to them from other shapes. Here's an example:
     {Tables3}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tables-3.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tables-3.svg?inline')}}></div>

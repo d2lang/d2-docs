@@ -1,7 +1,10 @@
 layout: grid {columns: 2; gap: 72}
-App -> API: Read
-API -> Cache: Lookup
-API -> DB: On miss
+App -> API: Submit
+API -> DB: Save job
+API -> Worker: Start
+Worker -> DB: Save result
+
+vars.d2-config.layout-engine: tala
 
 # Appearance
 *.style: {fill: "#EBF0FF"; stroke: "#637EC9"; font-color: "#20366F"; border-radius: 9}

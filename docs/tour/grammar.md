@@ -8,11 +8,7 @@ import FullGrammar from '@site/src/components/Grammar/FullGrammar';
 
 # Grammar
 
-:::note
-
-This grammar is subject to change before D2 1.0.
-
-:::
+Pick a rule to see its syntax and an example. Click a rule inside the diagram to follow it.
 
 <span id="railroad-diagrams" />
 

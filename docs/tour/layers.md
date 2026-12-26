@@ -1,4 +1,5 @@
 ---
+description: "Divide a D2 diagram into layers to show a system at different levels of detail."
 pagination_next: tour/scenarios
 ---
 import CodeBlock from '@theme/CodeBlock';

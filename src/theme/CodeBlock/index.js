@@ -2,7 +2,8 @@ import * as React from "react";
 import clsx from "clsx";
 
 import * as docusaurusThemeCommon from "@docusaurus/theme-common";
-import ExecutionEnvironment from "@docusaurus/ExecutionEnvironment";
+import { useLocation } from "@docusaurus/router";
+import useIsBrowser from "@docusaurus/useIsBrowser";
 import PrismCodeBlock from "@theme-original/CodeBlock";
 
 import * as vscOniguruma from "vscode-oniguruma";
@@ -11,8 +12,8 @@ import onigWasm from "vscode-oniguruma/release/onig.wasm";
 
 import d2Grammar from "@site/src/d2-vscode/syntaxes/d2.tmLanguage.json";
 import markdownGrammar from "@site/src/d2-vscode/syntaxes/markdown.tmLanguage.json";
-import lightTheme from "@site/src/d2-vscode/themes/light-color-theme.json";
-import darkTheme from "@site/src/d2-vscode/themes/dark-color-theme.json";
+import themes from "./themes.cjs";
+import findColors from "./find-colors.cjs";
 import Clipboard from "@site/static/icons/clipboard.svg";
 import CheckCircle from "@site/static/icons/checkcircle.svg";
 import ExternalLink from "@site/static/icons/externallink.svg";
@@ -22,15 +23,22 @@ import metadataConsts from "./metadata-consts";
 import goGrammar from "shiki/languages/go.tmLanguage.json";
 import jsGrammar from "shiki/languages/javascript.tmLanguage.json";
 import shGrammar from "shiki/languages/shellscript.tmLanguage.json";
+import jsonGrammar from "shiki/languages/json.tmLanguage.json";
+import yamlGrammar from "shiki/languages/yaml.tmLanguage.json";
 
 import playgroundURL from "@site/src/playground.cjs";
 
 import "./CodeBlock.scss";
 
-if (!ExecutionEnvironment.canUseDOM) {
-  // TODO: real static rendering
-  global.window = {};
-}
+const grammarScopes = new Map([
+  ["language-d2", "source.d2"],
+  ["language-d2-incomplete", "source.d2"],
+  ["language-go", "source.go"],
+  ["language-sh", "source.shell"],
+  ["language-shell", "source.shell"],
+  ["language-json", "source.json"],
+  ["language-yaml", "source.yaml"],
+]);
 
 const prismClassNames = new Set([
   "language-bash",
@@ -43,85 +51,132 @@ export default function CodeBlock(props) {
   if (prismClassNames.has(props.className)) {
     return <PrismCodeBlock showLineNumbers {...props} />;
   }
-  return <D2CodeBlock {...props} />;
+  return <D2CodeBlock key={props.className} {...props} />;
+}
+
+// A route can contain many code examples. Share one request across all
+// visible blocks. The exact source check also covers stale caches and edits.
+let lastPage;
+async function preparedColors(pathname, scope, code) {
+  if (process.env.NODE_ENV !== "production") return;
+  const url = pathname.replace(/\/?$/, "/code-colors.json");
+  if (lastPage?.url !== url) {
+    lastPage = {
+      url,
+      data: fetch(url)
+        .then((r) => r.json())
+        .catch(() => null),
+    };
+  }
+  return findColors(await lastPage.data, scope, code);
 }
 
 function D2CodeBlock(props) {
-  if (!ExecutionEnvironment.canUseDOM) {
-    // React requires this to rerender correctly on hydration.
-    // See https://github.com/facebook/react/issues/8017#issuecomment-256351955
-    // To test, comment out this line and go to a docs page. Switch to dark mode and then
-    // reload. The rest of the page will be rendered in dark mode but the code block will
-    // still be in light mode because hydration didn't merge the preStyle object...
-    return null;
-  }
-
+  const { pathname } = useLocation();
+  const isBrowser = useIsBrowser();
   const isAscii = props.className === "language-ascii";
-  let lang = props.className;
-  if (props.className?.endsWith("-incomplete")) {
-    lang = "d2";
-  }
-  let scope = "plaintext";
-  if (props.className) {
-    scope = `source.${lang.replace(/^language-/, "")}`;
-  }
+  const scope = grammarScopes.get(props.className);
 
   const [isExpanded, setIsExpanded] = React.useState(!props.expandeable);
   const toggleExpand = () => {
     setIsExpanded((prev) => !prev);
   };
-  let [tmGrammar, setTMGrammar] = React.useState(getTextMateGrammar(scope));
-  const [clipboardTooltipText, setClipboardTooltipText] =
-    React.useState("Copy to clipboard");
+  const container = React.useRef(null);
+  const [loaded, setLoaded] = React.useState(null);
+  const result =
+    loaded && loaded.scope === scope && loaded.code === props.children ? loaded : null;
+  const tmGrammar = result?.grammar;
+  const [message, setMessage] = React.useState("");
+  const code = props.children;
+  const showPlayground = props.className === "language-d2" && !props.hidePlaygroundLink;
+  const hasActions = !props.hideCopyButton || showPlayground;
+  const playground = React.useMemo(
+    () => showPlayground && playgroundURL(code, props.layout, { ascii: props.ascii }),
+    [showPlayground, code, props.layout, props.ascii]
+  );
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(code);
+      setMessage("Copied");
+    } catch {
+      setMessage("Select and copy manually");
+    }
+  }
 
   React.useEffect(() => {
-    if (isAscii || tmGrammar) {
-      return;
-    }
-    (async () => {
+    if (!message) return;
+    const timer = setTimeout(() => setMessage(""), 2400);
+    return () => clearTimeout(timer);
+  }, [message]);
+
+  React.useEffect(() => {
+    if (!scope) return;
+
+    // Keep the source readable and searchable, but avoid fetching WASM or
+    // tokenizing code in closed disclosures or far below the viewport.
+    let active = true;
+    const load = async () => {
       try {
-        const g = await initTextMateGrammar(scope);
-        setTMGrammar && setTMGrammar(g);
+        const colors = await preparedColors(pathname, scope, code);
+        if (!active) return;
+        // Development, a missing file or a new example can still use
+        // the existing grammar loader in the browser.
+        const grammar = colors ? null : await initTextMateGrammar(scope);
+        if (active) setLoaded({ scope, code, colors, grammar });
       } catch (e) {
         console.error(e);
       }
-    })();
-    return () => (setTMGrammar = undefined);
-  }, []);
+    };
+    let observer;
+    if (window.IntersectionObserver) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            observer.disconnect();
+            load();
+          }
+        },
+        { rootMargin: "400px 0px" }
+      );
+      observer.observe(container.current);
+    } else {
+      load();
+    }
+    return () => {
+      active = false;
+      observer?.disconnect();
+    };
+  }, [pathname, scope, code]);
 
-  let theme;
   let preStyle = {
     position: "relative",
-    lineHeight: isAscii ? 1.1 : "25px",
+    lineHeight: isAscii ? 1.1 : "var(--code-line-height, 25px)",
     // Just a large enough value to fit all
     maxHeight: isExpanded ? "6000px" : "200px",
-    overflow: props.expandeable ? "hidden" : "auto",
+    overflowX: "auto",
+    overflowY: isExpanded ? "auto" : "hidden",
     transition: "max-height 1s ease",
   };
   const { colorMode } = docusaurusThemeCommon.useColorMode();
-  switch (colorMode) {
-    case "light":
-      theme = lightTheme;
-      preStyle.border = "solid #dee1eb 1px";
-      break;
-    case "dark":
-      theme = darkTheme;
-      preStyle.border = "solid #606770 1px";
-      break;
-  }
-  preStyle.backgroundColor = theme.colors["editor.background"];
+  const theme = themes[colorMode];
+  const prepared = result?.colors?.[colorMode];
+  const frame = {
+    border: colorMode === "light" ? "solid #dee1eb 1px" : "solid #606770 1px",
+    backgroundColor: theme.colors["editor.background"],
+  };
+  if (!hasActions) Object.assign(preStyle, frame);
 
   const children = [];
   if (tmGrammar) {
-    // vscode-textmate expects "tokenColors" as "settings".
-    theme.settings = theme.tokenColors;
-    window.tmRegistry.setTheme(theme);
-    window.tmRegistry.ruleStack = vscTextMate.INITIAL;
+    tmRegistry.setTheme(theme);
+    tmRegistry.ruleStack = vscTextMate.INITIAL;
   }
 
-  const code = props.children;
   // Keep text diagrams on a single character grid without a line number gutter.
-  const lines = isAscii ? [] : code.split("\n");
+  // Send the source as plain text and add line numbers only after hydration.
+  const plain = !isBrowser || isAscii;
+  const lines = plain ? [] : code.split("\n");
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (i == lines.length - 1 && line === "") {
@@ -136,8 +191,9 @@ function D2CodeBlock(props) {
           userSelect: "none",
           textAlign: "right",
           width: lines.length > 9 ? "20px" : undefined,
-          display: "inline-block",
         }}
+        className="CodeBlock--LineNumber"
+        aria-hidden="true"
         key={`ln-${i}`}
       >
         {i + 1}
@@ -145,7 +201,13 @@ function D2CodeBlock(props) {
     );
 
     children.push(
-      <span key={`line-${i}`}>{tmGrammar ? highlightLine(tmGrammar, line) : line}</span>
+      <span key={`line-${i}`}>
+        {prepared
+          ? renderTokens(line, prepared.lines[i], prepared.colors)
+          : tmGrammar
+          ? highlightLine(tmGrammar, line)
+          : line}
+      </span>
     );
 
     if (i < lines.length - 1) {
@@ -155,40 +217,75 @@ function D2CodeBlock(props) {
 
   return (
     <section
+      ref={container}
+      style={hasActions ? frame : undefined}
       className={clsx("CodeBlock", props.containerClassName, {
         ascii: isAscii,
+        "single-line": !isAscii && !code.trimEnd().includes("\n"),
+        "with-actions": hasActions,
         expanded: isExpanded,
         expandeable: props.expandeable,
       })}
     >
-      <button
-        className="Copy"
-        onMouseLeave={() => setClipboardTooltipText("Copy to clipboard")}
-        onClick={() => {
-          navigator.clipboard.writeText(code);
-          setClipboardTooltipText("Copied");
-        }}
-      >
-        <div className="Copy--Tooltip">{clipboardTooltipText}</div>
-        <div className="Copy--Arrow"></div>
-        {clipboardTooltipText === "Copied" ? <CheckCircle /> : <Clipboard />}
-      </button>
-      {props.className === "language-d2" && !props.hidePlaygroundLink && (
-        <button
-          className="PlaygroundLink"
-          onClick={() => {
-            window.open(playgroundURL(code, props.layout, props.ascii), "_blank");
-          }}
-        >
-          <div className="PlaygroundLink--Tooltip">{"Open in Playground"}</div>
-          <div className="Copy--Arrow"></div>
-          <ExternalLink />
-        </button>
+      {hasActions && (
+        <div className="CodeBlock--Actions">
+          {playground && (
+            <a
+              className="PlaygroundLink"
+              href={playground}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open in Playground"
+            >
+              <span className="CodeBlock--Hint" aria-hidden="true">
+                Open in Playground
+              </span>
+              <ExternalLink aria-hidden="true" />
+            </a>
+          )}
+          {!props.hideCopyButton && (
+            <button
+              className="Copy"
+              type="button"
+              disabled={!isBrowser}
+              onClick={copy}
+              aria-label="Copy to clipboard"
+            >
+              <span
+                className="CodeBlock--Hint"
+                aria-hidden="true"
+                data-active={!!message}
+              >
+                {message || "Copy to clipboard"}
+              </span>
+              {message === "Copied" ? (
+                <CheckCircle aria-hidden="true" />
+              ) : (
+                <Clipboard aria-hidden="true" />
+              )}
+            </button>
+          )}
+          <span className="CodeBlock--Status" role="status">
+            {message}
+          </span>
+        </div>
       )}
-      <pre style={preStyle}>{isAscii ? code : children}</pre>
+      <pre
+        data-d2-scope={scope}
+        style={preStyle}
+        tabIndex={props.tabIndex}
+        aria-label={props["aria-label"]}
+      >
+        {plain ? code : children}
+      </pre>
       {props.expandeable && (
         <div className="ExpandToggleWrapper">
-          <button className="ExpandToggle" onMouseDown={toggleExpand}>
+          <button
+            className="ExpandToggle"
+            type="button"
+            aria-expanded={isExpanded}
+            onClick={toggleExpand}
+          >
             {isExpanded ? "See less" : "See more"}
           </button>
         </div>
@@ -197,31 +294,24 @@ function D2CodeBlock(props) {
   );
 }
 
-window.tmGrammars = new Map();
-
-function getTextMateGrammar(scope) {
-  const g = window.tmGrammars.get(scope);
-  if (g && !(g instanceof Promise)) {
-    return g;
-  }
-  return undefined;
-}
+const tmGrammars = new Map();
+let tmRegistry;
 
 async function initTextMateGrammar(scope) {
-  let g = window.tmGrammars.get(scope);
+  let g = tmGrammars.get(scope);
   if (g) {
     return await g;
   }
 
-  if (!window.tmRegistry) {
-    window.tmRegistry = newTextMateRegistry();
+  if (!tmRegistry) {
+    tmRegistry = newTextMateRegistry();
   }
-  window.tmRegistry = await window.tmRegistry;
+  tmRegistry = await tmRegistry;
 
-  g = window.tmRegistry.loadGrammar(scope);
-  window.tmGrammars.set(scope, g);
+  g = tmRegistry.loadGrammar(scope);
+  tmGrammars.set(scope, g);
   g = await g;
-  window.tmGrammars.set(scope, g);
+  tmGrammars.set(scope, g);
   return g;
 }
 
@@ -233,6 +323,10 @@ async function newTextMateRegistry() {
     onigLib: vscOniguruma,
     loadGrammar: async (scope) => {
       switch (scope) {
+        case "source.json":
+          return parseRawGrammar(jsonGrammar);
+        case "source.yaml":
+          return parseRawGrammar(yamlGrammar);
         case "source.js":
           return parseRawGrammar(jsGrammar);
         case "source.go":
@@ -251,8 +345,8 @@ async function newTextMateRegistry() {
 }
 
 async function parseRawGrammar(path) {
-  const json = await (await fetch(path)).text();
-  return vscTextMate.parseRawGrammar(json, path);
+  // Small grammars can be inlined as data URLs without a .json extension.
+  return (await fetch(path)).json();
 }
 
 async function fetch(path) {
@@ -272,19 +366,23 @@ const fontStyles = {
 };
 
 function highlightLine(tmGrammar, line) {
-  const children = [];
-  const colorMap = window.tmRegistry.getColorMap();
-  const res = tmGrammar.tokenizeLine2(line, window.tmRegistry.ruleStack);
+  const colorMap = tmRegistry.getColorMap();
+  const res = tmGrammar.tokenizeLine2(line, tmRegistry.ruleStack);
+  tmRegistry.ruleStack = res.ruleStack;
+  return renderTokens(line, res.tokens, colorMap);
+}
 
-  for (let j = 0; j < res.tokens.length; j += 2) {
+function renderTokens(line, tokens, colorMap) {
+  const children = [];
+  for (let j = 0; j < tokens.length; j += 2) {
     let style = {};
-    const tokenStart = res.tokens[j];
-    const tokenMeta = res.tokens[j + 1];
+    const tokenStart = tokens[j];
+    const tokenMeta = tokens[j + 1];
 
     let tokenEnd = line.length;
-    if (j + 2 < res.tokens.length) {
+    if (j + 2 < tokens.length) {
       // The token ends at the beginning of the next token.
-      tokenEnd = res.tokens[j + 2];
+      tokenEnd = tokens[j + 2];
     }
 
     const token = line.substring(tokenStart, tokenEnd);
@@ -316,6 +414,5 @@ function highlightLine(tmGrammar, line) {
       </span>
     );
   }
-  window.tmRegistry.ruleStack = res.ruleStack;
   return children;
 }

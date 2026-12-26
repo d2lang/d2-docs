@@ -1,3 +1,7 @@
+---
+description: "Add tooltips and clickable links to shapes in D2. Try an interactive SVG and learn when those interactions are available."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import WebPImage from '@site/src/components/WebPImage';
 import Tooltip from '@site/static/d2/tooltip.d2';
@@ -23,7 +27,7 @@ Try it out, hover over `x` and `y`. Notice that they have an icon indicating tha
 have a tooltip.
 
 <div
-className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tooltip.svg2')}}></div>
+className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tooltip.svg?inline')}}></div>
 
 Tooltips also work on connections in SVG exports:
 
@@ -63,4 +67,4 @@ treated as a comment if unquoted and unescaped.
 Try clicking on each.
 
 <div
-className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/links.svg2')}}></div>
+className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/links.svg?inline')}}></div>

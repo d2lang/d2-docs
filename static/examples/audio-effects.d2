@@ -1,0 +1,101 @@
+# Adapted from shakfu/cysox (MIT).
+
+direction: down
+
+effects: Python effects {
+  layout: hierarchical
+  direction: up
+  Effect: {
+    shape: class
+    name: str
+    to_args(): list[str]
+  }
+  CompositeEffect: {
+    shape: class
+    effects: list[Effect]
+  }
+  PythonEffect: {
+    shape: class
+    process(samples, sample_rate, channels): ndarray
+  }
+  CEffect: {
+    shape: class
+    register()
+  }
+  standard: "Built-in effects\nGain · Echo · Trim · Pitch"
+  presets: "Presets\nTelephone · Cathedral · LoFiHipHop"
+  CompositeEffect -> Effect
+  PythonEffect -> Effect
+  CEffect -> Effect
+  standard -> Effect
+  presets -> CompositeEffect
+  (* -> *)[*].target-arrowhead: {shape: triangle; style.filled: false}
+}
+
+bindings: Cython bindings {
+  layout: hierarchical
+  direction: down
+  Format: {
+    shape: class
+    ptr: sox_format_t*
+    read(length): list[int]
+    write(samples): int
+    close(): int
+  }
+  EffectsChain: {
+    shape: class
+    ptr: sox_effects_chain_t*
+    add_effect(effect, in_signal, out_signal): int
+    flow_effects(): int
+  }
+  Effect: {
+    shape: class
+    ptr: sox_effect_t*
+    set_options(options): int
+  }
+  EffectHandler: {
+    shape: class
+    ptr: sox_effect_handler_t*
+    name: str
+    flags: int
+  }
+  SignalInfo: {
+    shape: class
+    rate: float
+    channels: int
+    precision: int
+  }
+  EncodingInfo: {
+    shape: class
+    encoding: int
+    bits_per_sample: int
+  }
+  SoxRuntime: {
+    shape: class
+    ensure_init()
+    force_quit()
+  }
+  EffectsChain -> Effect: contains
+  Effect -> EffectHandler
+  Format -> SignalInfo
+  Format -> EncodingInfo
+}
+
+onset: "Onset detection\nCython + KissFFT"
+api: "audio.py\nConvert · Play · Stream · Trim"
+api -> effects.Effect: accepts
+api -> bindings.Format: opens
+api -> bindings.EffectsChain: builds
+api -> bindings.SoxRuntime: initializes
+api -> onset: detect
+onset -> bindings.Format: read
+
+effects.style: {fill: "#F4F0FB"; stroke: "#9978C8"; font-color: "#452677"; border-radius: 14}
+effects.*.style.fill: "#58338F"
+effects.standard.style: {fill: "#E4D6F6"; stroke: "#9978C8"; font-color: "#452677"; border-radius: 6}
+effects.presets.style: {fill: "#E4D6F6"; stroke: "#9978C8"; font-color: "#452677"; border-radius: 6}
+bindings.style: {fill: "#F1F8FB"; stroke: "#6099B4"; font-color: "#103F58"; border-radius: 14}
+bindings.*.style.fill: "#185775"
+onset.style: {fill: "#C0E7F2"; stroke: "#6099B4"; font-color: "#103F58"; border-radius: 6}
+api.style: {fill: "#142B50"; stroke: "#142B50"; font-color: white; border-radius: 8}
+(** -> **)[*].style.stroke: "#4A6291"

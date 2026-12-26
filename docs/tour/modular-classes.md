@@ -1,3 +1,7 @@
+---
+description: "Keep styles in a separate D2 file and import the same classes into multiple diagrams."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import Classes from '@site/static/d2/classes.d2';
 import ImportsClassesMain from '@site/static/d2/imports-classes-main.d2';
@@ -16,4 +20,4 @@ This pattern mirrors web development, separating HTML and CSS.
     {ImportsClassesMain}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-classes-main.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-classes-main.svg?inline')}}></div>

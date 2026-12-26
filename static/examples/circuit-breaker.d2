@@ -1,0 +1,38 @@
+layout: cycle
+Closed -> Open: Too many failures
+Open -> Probe: Timeout elapsed
+Probe -> Closed: Success
+Probe -> Open: Failure
+Probe: Half-open
+
+*.style: {
+  bold: true
+  stroke-width: 2
+  border-radius: 28
+  font-size: 19
+}
+Closed.style: {
+  fill: "#BCF5E0"
+  stroke: "#139C75"
+  font-color: "#075740"
+}
+Open.style: {
+  fill: "#FFDBDF"
+  stroke: "#DE586A"
+  font-color: "#8C203B"
+}
+Probe.style: {
+  fill: "#FFF0BF"
+  stroke: "#D49923"
+  font-color: "#6C4700"
+}
+(* -> *)[*].style: {
+  stroke: "#605B98"
+  font-color: "#393666"
+  stroke-width: 2
+}
+(Probe -> Open)[0].style: {
+  stroke: "#D63757"
+  font-color: "#9F203F"
+  stroke-dash: 4
+}

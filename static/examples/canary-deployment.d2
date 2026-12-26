@@ -1,0 +1,34 @@
+direction: right
+edge: Gateway
+route: Splitter
+s1: Stable A
+s2: Stable B
+c1: Canary
+edge -> route
+route -> s1: 45%
+route -> s2: 45%
+route -> c1: 10%
+
+*.style: {
+  fill: "#4C51D4"
+  stroke: "#313A8A"
+  font-color: white
+  3d: true
+  bold: true
+}
+edge.style: {fill: "#263054"; stroke: "#10172C"}
+c1.style: {
+  fill: "#FFCD51"
+  stroke: "#CB7C1D"
+  font-color: "#4D3102"
+}
+(* -> *)[*].style: {
+  stroke: "#42479C"
+  stroke-width: 2.5
+  font-color: "#333878"
+}
+(route -> c1)[0].style: {
+  stroke: "#E1791E"
+  font-color: "#964711"
+  animated: true
+}

@@ -1,4 +1,5 @@
 import React from "react";
+import DiagramZoom from "../DiagramZoom";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import CodeBlock from "@theme/CodeBlock";
 
@@ -15,14 +16,16 @@ export default function AnimationExample({
 
   return (
     <>
-      <img
-        src={image}
-        alt={alt}
-        width={width}
-        height={height}
-        style={{ height: "auto", backgroundColor }}
-        loading="lazy"
-      />
+      <DiagramZoom name={alt}>
+        <img
+          src={image}
+          alt={alt}
+          width={width}
+          height={height}
+          style={{ height: "auto", backgroundColor }}
+          loading="lazy"
+        />
+      </DiagramZoom>
       <details open={open}>
         <summary>View D2 source</summary>
         <CodeBlock className="language-d2" hidePlaygroundLink>

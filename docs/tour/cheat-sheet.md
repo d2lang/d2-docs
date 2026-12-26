@@ -1,3 +1,7 @@
+---
+description: "Download the D2 syntax cheat sheet as a PDF and use the grammar reference to look up individual rules."
+---
+
 # Cheat Sheet
 
 import WebPImage from '@site/src/components/WebPImage';

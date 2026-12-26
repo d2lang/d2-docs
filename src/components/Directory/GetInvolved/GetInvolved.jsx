@@ -7,19 +7,15 @@ const InvolvedItem = (props) => {
     <div key={props.title} className="GetInvolved__Item">
       <span className="GetInvolved__Item--Title">{props.title}</span>
       <span className="GetInvolved__Item--Description">{props.description}</span>
-      <span
-        className="GetInvolved__Item--CTA"
-        onClick={() => {
-          window.location.href = props.href;
-        }}
-      >
+      <a className="GetInvolved__Item--CTA" href={props.href}>
         {props.cta}
-      </span>
+      </a>
       <div className="GetInvolved__Item--Right">
         <img
           className="GetInvolved__Item--Image"
           src={require("@site/static/features/icons/" + props.img).default}
-          alt={props.title + " icon"}
+          alt=""
+          loading="lazy"
         />
       </div>
     </div>
@@ -41,7 +37,7 @@ export const GetInvolved = () => {
         description="Technical blog posts from the authors of D2 on a variety of topics from feature deep dives to how things were built."
         cta="Go to blog"
         img="blog.svg"
-        href="/blog"
+        href="/blog/"
       />
     </div>
   );

@@ -1,0 +1,27 @@
+direction: right
+
+github: GitHub {
+  icon: https://icons.d2lang.com/dev%2Fgithub.svg
+}
+bot: Release bot {
+  icon: https://icons.d2lang.com/dev%2Fgo.svg
+}
+history: Postgres {
+  icon: https://icons.d2lang.com/dev%2Fpostgresql.svg
+}
+alerts: Slack {
+  icon: https://icons.d2lang.com/dev%2Fslack.svg
+}
+github -> bot: New tag
+bot -> history: Save release
+bot -> alerts: Notify
+
+*.shape: image
+*.width: 74
+*.height: 74
+*.style: {bold: true; font-color: "#23294E"}
+(* -> *)[*].style: {
+  stroke: "#516AB9"
+  font-color: "#394D89"
+  stroke-width: 2.5
+}

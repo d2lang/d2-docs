@@ -1,0 +1,40 @@
+layout: grid {
+  map: |
+    feature   dev  stage  prod
+    search    on1  on2    pct
+    checkout  on3  on4    off1
+    reports   on5  off2   off3
+  |
+  gap: 9
+  widths: fit 1 1 1
+}
+feature: Feature
+dev: Dev
+stage: Staging
+prod: Prod
+search: Search v2
+checkout: Checkout
+reports: Reports
+on*.label: On
+off*.label: Off
+pct: 10%
+
+*.style: {
+  fill: "#242651"
+  stroke-width: 0
+  font-color: white
+  border-radius: 8
+  bold: true
+}
+on*.style: {
+  fill: "#9BEAD4"
+  font-color: "#034E47"
+}
+off*.style: {
+  fill: "#E7EBF5"
+  font-color: "#414F6C"
+}
+pct.style: {
+  fill: "#FFD77F"
+  font-color: "#674000"
+}

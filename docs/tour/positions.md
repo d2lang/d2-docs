@@ -1,3 +1,7 @@
+---
+description: "Position D2 shapes, labels and icons with near. Pin a shape to a specific location with top and left."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import WebPImage from '@site/src/components/WebPImage';
 import NearConstant from '@site/static/d2/near-constant.d2';
@@ -9,12 +13,8 @@ import TooltipNear from '@site/static/d2/tooltip-near.d2';
 
 # Positions
 
-In general, positioning is controlled entirely by the layout engine. It's one of the
-primary benefits of text-to-diagram that you don't have to manually define all the
-positions of objects.
-
-However, there are occasions where you want to have some control over positions.
-Currently, there are two ways to do that.
+D2 positions shapes for you. Use `near` to suggest a location, or
+[`top` and `left`](#top-and-left) to pin a shape in place.
 
 ## Near
 
@@ -36,7 +36,7 @@ Let's explore some use cases:
     {NearConstant}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-constant.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-constant.svg?inline')}}></div>
 
 ### Creating a legend
 
@@ -44,7 +44,7 @@ Let's explore some use cases:
     {NearContainer}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-container.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-container.svg?inline')}}></div>
 
 ### Longform description or explanation
 
@@ -52,7 +52,7 @@ Let's explore some use cases:
     {NearExplanation}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-explanation.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-explanation.svg?inline')}}></div>
 
 ## Label and icon positioning
 
@@ -62,7 +62,7 @@ The `near` can be nested to `label` and `icon` to specify their positions.
     {NearLabelIcon}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-label-icon.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/near-label-icon.svg?inline')}}></div>
 
 ### Outside and border
 
@@ -85,7 +85,7 @@ You can also add `border-x` prefix to specify the label being on the border.
     {BorderLabel}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/border-label.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/border-label.svg?inline')}}></div>
 
 ## Tooltip near
 
@@ -96,16 +96,12 @@ permanently show.
     {TooltipNear}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tooltip-near.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tooltip-near.svg?inline')}}></div>
 
 ## Near objects
 
-:::info
-Positioning relative to another shape requires [TALA](./tala.md).
-:::
-
-You can also set `near` to the absolute ID of another shape to hint to the layout engine
-that they should be in the vicinity of one another.
+To keep two shapes close together, set `near` to the other shape's
+absolute ID. This is a hint to [TALA](./tala.md).
 
 ```d2
 vars: {
@@ -132,16 +128,12 @@ explanation: |md
 }
 ```
 
-Notice how the text is positioned near the `aws` node and not the `gcloud` node.
-
 <WebPImage src={require('@site/static/img/screenshots/text-2.png').default} webpSrc={require('@site/static/img/screenshots/text-2.webp').default} alt="text near example" width={800}/>
 
 ## Top and left
 
-On the TALA engine, you can also directly set the `top` and `left` values for objects, and
-the layout engine will only move other objects around it. Both values must be set together.
-
-For example, this locks `x` in place while TALA positions `y` around it:
+Set `top` and `left` together to pin a shape in place. TALA will
+position the other shapes around it.
 
 ```d2
 x: {
@@ -151,7 +143,7 @@ x: {
 x -> y
 ```
 
-Run with TALA:
+You can run the example with [TALA](./tala.md).
 
 ```shell
 d2 --layout=tala input.d2 output.svg

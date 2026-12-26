@@ -1,3 +1,7 @@
+---
+description: "Group shapes inside containers, nest services in a network and connect objects across container boundaries in D2."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import Containers1 from '@site/static/d2/containers-1.d2';
 import Containers2 from '@site/static/d2/containers-2.d2';
@@ -6,11 +10,13 @@ import ContainersUnderscore from '@site/static/d2/containers-underscore.d2';
 
 # Containers
 
+Use a dot to put one shape inside another, e.g. `server.process`.
+
 <CodeBlock className="language-d2">
     {Containers1}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-1.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-1.svg?inline')}}></div>
 
 ## Nested syntax
 
@@ -20,11 +26,13 @@ You can avoid repeating containers by creating nested maps.
     {Containers2}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-2.svg2')}}></div>
+<DiagramZoom name="Cloud providers">
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-2.svg?inline')}}></div>
+</DiagramZoom>
 
 ## Container labels
 
-There are two ways define container labels.
+There are two ways to label a container.
 
 ### 1. Shorthand container labels
 
@@ -49,18 +57,19 @@ gcloud: {
     {Containers3}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-3.svg2')}}></div>
+<DiagramZoom name="Cloud deployment">
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-3.svg?inline')}}></div>
+</DiagramZoom>
 
-A container can expose [ports](./ports.md) so that other shapes can connect
-to its inputs and outputs even when you hide the details inside.
+You can give a container its own [layout](./layouts.md#mix-and-match).
+To connect to an input or output on its border, use a [port](./ports.md).
 
 ## Reference parent
 
-Sometimes you want to reference something outside of the container from within. The
-underscore (`_`) refers to parent.
+To connect to something outside the container, use `_` to refer to its parent.
 
 <CodeBlock className="language-d2">
     {ContainersUnderscore}
 </CodeBlock>
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-underscore.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/containers-underscore.svg?inline')}}></div>

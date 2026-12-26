@@ -4,10 +4,10 @@ unlisted: true
 
 # Dagre
 
-**[🔗 Gallery](/examples/dagre)**
+See the [diagram examples](/examples/overview/).
 
-For versions of D2 that include Dagre, this page describes its engine options.
-See [Layouts](./layouts.md) for the layouts you can use inside a diagram.
+To use Dagre, run `d2 --layout=dagre input.d2`.
+See [Layouts](./layouts.md) to arrange shapes within a container.
 
 ## Reference
 
@@ -15,7 +15,7 @@ See [Layouts](./layouts.md) for the layouts you can use inside a diagram.
 
 ## Spacing
 
-You can set Dagre spacing in `vars.d2-config.data` (available in D2 v0.10.0 and later).
+You can set Dagre spacing in `vars.d2-config.data`.
 
 ```d2
 vars: {

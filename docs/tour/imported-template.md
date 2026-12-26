@@ -1,3 +1,7 @@
+---
+description: "Wrap a D2 diagram in a reusable template so diagrams for different clients can share a consistent design."
+---
+
 import CodeBlock from '@theme/CodeBlock';
 import ImportsTemplate from '@site/static/d2/imports-template.d2';
 import ImportsWrapperTemplate from '@site/static/d2/imports-wrapper-template.d2';
@@ -24,4 +28,4 @@ This use case will be made much more powerful when D2 finishes glob (`*`) suppor
 
 ## Render of `diagram.d2`
 
-<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-template.svg2')}}></div>
+<div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/imports-template.svg?inline')}}></div>

@@ -43,6 +43,11 @@ export const ruleNotes = {
     description: "An ampersand adds a condition to a glob. Use !& to negate it.",
     example: "api1: preview\napi2: stable\napi*: { &label: pre*; style.fill: blue }",
   },
+  ShapeArray: {
+    description:
+      "Declare each shape in the array with its own copy of the value. A path after the array sets a property of each one.",
+    example: "[Apple; Pear]: Fruit\n[Apple; Pear].style.fill: honeydew",
+  },
   EntryKey: {
     description:
       "The subject of an entry is a key path, a chain of connections, or a grouped connection.",
@@ -74,7 +79,7 @@ export const ruleNotes = {
   },
   EdgeGroup: {
     description:
-      "A group without an index declares connections. To edit a property, delete, suspend or restore a connection, add an index such as [0] or [*].",
+      "Put a connection in parentheses and add an index to edit it. Use [0] for the first match or [*] for all of them.",
     example: "(api -> db)[0].style.stroke: blue",
   },
   EdgeTargets: {
@@ -84,12 +89,27 @@ export const ruleNotes = {
   },
   Endpoint: {
     description:
+      "Either side of an arrow can name a single endpoint or an array of endpoints.",
+    example: "Fruit -> [Apple; Pear]",
+  },
+  EndpointArray: {
+    description:
+      "Connect each source to each destination in order. A semicolon or line break distinguishes an array from a bracketed name.",
+    example: "[A; B] -> [X; Y]",
+  },
+  EndpointList: {
+    description:
+      "Separate endpoint keys with semicolons or line breaks. A repeated key creates another connection.",
+    example: "Fruit -> [\n  Apple\n  Pear\n]",
+  },
+  SingleEndpoint: {
+    description:
       "A connection can start or end at a shape, a port or another connection.",
     example: "api -> db\n(api -> db)[0] -> audit",
   },
   EdgeReference: {
     description:
-      "Use the endpoints, arrow and numeric index to select one connection. A container can qualify the reference.",
+      "To reference a connection inside a container, put the container’s key before the parentheses.",
     example: "service: { api -> db }\naudit -> service.(api -> db)[0]",
   },
   EdgeIndex: {
@@ -98,8 +118,7 @@ export const ruleNotes = {
     example: "(api -> db)[*].style.stroke: blue",
   },
   NumericIndex: {
-    description:
-      "Matching connections are numbered from zero. Here, [1] selects the second connection.",
+    description: "Count matching connections in declaration order, starting at zero.",
     example: "api -> db: reads\napi -> db: writes\n(api -> db)[1] -> audit",
   },
   FirstArrow: {

@@ -33,7 +33,14 @@ html[data-theme="dark"] {
   color-scheme: var(--color-scheme);
   background: var(--feature-background);
 
+  &,
   &:hover {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  &:hover,
+  &:focus-visible {
     filter: var(--feature-hover);
   }
 

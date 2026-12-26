@@ -1,8 +1,9 @@
 ---
+description: "Find D2 plugins for editors, note-taking tools and documentation systems, plus integrations for CI and AI assistants."
 pagination_next: tour/vscode
 ---
 
-# Overview
+# D2 extensions
 
 ## Official
 

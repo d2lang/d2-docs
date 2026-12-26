@@ -1,0 +1,26 @@
+vars.d2-config: {layout-engine: tala; pad: 18}
+
+direction: right
+Orders: {
+  place: Place order {shape: port}
+  cancel: Cancel order {shape: port}
+  placed: order.placed {shape: port {icon: tab}}
+  canceled: order.canceled {shape: port {icon: tab}}
+}
+
+Store -> Orders.place
+Support -> Orders.cancel
+Orders.placed -> Shipping
+Orders.canceled -> Refunds
+
+# Appearance
+*.style: {fill: "#EAF0FF"; stroke: "#88A1E5"; font-color: "#183E8B"; font-size: 20; bold: true; border-radius: 9; stroke-width: 2}
+Orders.style: {fill: "#F3F6FF"; stroke: "#4167B5"; font-color: "#163B85"; font-size: 22; bold: true}
+Orders.*.style: {font-size: 18; bold: true; font-color: "#153F94"; stroke: "#254694"; fill: "#254694"; border-radius: 5}
+Orders.placed.style: {stroke: "#007D66"; fill: "#007D66"; font-color: white; border-radius: 4}
+Orders.canceled.style: {stroke: "#A42C50"; fill: "#A42C50"; font-color: white; border-radius: 4}
+Shipping.style: {fill: "#DBF6EE"; stroke: "#44A78C"; font-color: "#06584E"}
+(** -> **)[*].style: {stroke: "#254694"; stroke-width: 2}
+(Orders.placed -> Shipping)[0].style.stroke: "#007D66"
+(Orders.canceled -> Refunds)[0].style.stroke: "#A42C50"
+Refunds.style: {fill: "#FFEDF1"; stroke: "#D68C9C"; font-color: "#9C2041"}
