@@ -20,7 +20,7 @@ classes: {
     }
   }
   grid: {
-    layout: grid {columns: 1}
+    layout: grid {columns: 1; padding: 60}
     label: ""
     style: {
       fill: white
@@ -28,7 +28,7 @@ classes: {
     }
   }
   row: {
-    layout: grid {rows: 1}
+    layout: grid {rows: 1; padding: 60}
     label: ""
     style: {
       fill: transparent
@@ -80,6 +80,7 @@ layout: grid {rows: 2}
 
 top-row: {
   class: row
+  layout.widths: fit fit 1
   empty.class: empty
   empty.width: 1100
 
@@ -105,7 +106,7 @@ bottom-row: {
 
   dot-container: {
     class: empty
-    layout: grid {columns: 1}
+    layout: grid {columns: 1; heights: fit fit 1; padding: 60}
     empty1.class: empty
     dot: Dot product {
       class: text
@@ -122,7 +123,7 @@ bottom-row: {
 
   matrix-container: {
     class: empty
-    layout: grid {columns: 1}
+    layout: grid {columns: 1; heights: fit 1; padding: 60}
     matrix: Target dimension matrix {
       label.near: outside-top-center
       layout: grid {rows: 4; gap: 0}

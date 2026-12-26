@@ -5,8 +5,8 @@ description: "Update sequence diagrams, grids, hierarchy, SQL tables and themes 
 
 # Migrating to D2 1.0
 
-You can make these changes with D2 v0.12.1. Save a rendering of your diagram
-first. Run `d2 validate diagram.d2` to find deprecated spellings, then check
+Before upgrading, save a rendering of your diagram. With D2 v0.12.1,
+run `d2 validate diagram.d2` to find deprecated spellings, then check
 the new rendering alongside the original. The warning for flat grid keys
 was added after v0.12.1, so check grids even if validation is quiet.
 
@@ -100,7 +100,16 @@ layout: grid {
 }
 ```
 
+Check the space around nested grids. In a named grid with no explicit
+spacing, the old inset was 60 pixels. The new inset follows the gap, which
+defaults to 40 pixels. Use `layout.padding: 60` to restore the old inset.
+A fitted track such as `layout.widths: fit` keeps its natural width.
 See [Grid diagrams](./grid-diagrams.md) for sizing and nested grids.
+
+In a sequence diagram, a legend with a fixed position such as
+`near: bottom-center` can use `layout: grid` in D2 1.0. D2 v0.12.1 rejects
+this combination. Upgrade the renderer before converting that legend.
+Actors on the timeline cannot use a grid.
 
 ## Hierarchy, shapes and themes
 
@@ -124,3 +133,11 @@ Look in imported files, classes and [glob filters](./globs.md). A selector
 such as `&shape: hierarchy` becomes `&layout: hierarchical`. Check which
 objects it selects, especially where a class sets a layout. The source
 changes leave JavaScript options such as `themeID` and `darkThemeID` alone.
+
+## Mixed case
+
+Check filters and style values if you used capital letters. For example,
+`&LEAF: true` now matches the same objects as `&leaf: true`, and
+`style.text-transform: UPPERCASE` now changes the displayed label.
+Write `label.near: top-center` for a named anchor. Keep the original case
+of an ID used as a `near` target.
