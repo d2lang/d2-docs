@@ -43,6 +43,7 @@ This example is an animated SVG you can embed in a GitHub README.
 
 To point at things and caption each step, see [annotations](./annotations.md).
 
+For a looping image, export an [animated PNG](./exports.md#apng) or a [GIF](./exports.md#gif).
 To share an animation as a video, see [WebM export](./exports.md#webm) or [MP4 export](./exports.md#mp4).
 
 ## Configuration
@@ -69,7 +70,7 @@ d2 --animate-duration=300 input.d2 output.gif
 ### Playback progress
 
 Setting a positive `animate-interval` in the source or on
-the CLI shows a faint progress track along the bottom of an animated SVG, GIF, MP4,
+the CLI shows a faint progress track along the bottom of an animated SVG, GIF, APNG, MP4,
 or WebM. The full track is visible from the first frame. It fills from left to
 right over the whole animation, including the time each board is held. Narrow
 gaps mark board changes where there’s room to draw them.
@@ -91,7 +92,7 @@ The unplayed track keeps its faint background-derived color. Set
 `vars.d2-config.animate-progress: false` to hide the track and fill. The equivalent
 CLI flags are `--animate-progress-color="#E35B42"` and `--animate-progress=false`.
 
-If a GIF, MP4, or WebM uses its built-in one-second interval, pass `--animate-progress`
+If a GIF, APNG, MP4, or WebM uses its built-in one-second interval, pass `--animate-progress`
 to show the line.
 
 ## Animate styles

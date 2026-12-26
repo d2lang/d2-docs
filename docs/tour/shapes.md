@@ -71,11 +71,6 @@ The label has to fit.
 
 ## Shape arrays
 
-:::warning[AI DRAFT]
-These examples require a D2 build with [shape arrays](https://github.com/d2lang/d2/pull/3535).
-In D2 0.12, write each shape and connection on its own line.
-:::
-
 To give several shapes the same properties, put their keys in square brackets.
 Separate them with semicolons or line breaks.
 

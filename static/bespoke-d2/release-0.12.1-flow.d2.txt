@@ -1,0 +1,18 @@
+direction: right
+
+Store -> [Billing; Shipping]
+[Billing; Shipping] -> Receipt
+
+steps: {
+  charged: {
+    Billing.style.fill: "#A7E8CE"
+    (Store -> Billing)[0].style.stroke: "#008E68"
+  }
+  shipped: {
+    Shipping.style.fill: "#A7E8CE"
+    (Store -> Shipping)[0].style.stroke: "#008E68"
+  }
+  done: {
+    Receipt.style.fill: "#A7E8CE"
+  }
+}

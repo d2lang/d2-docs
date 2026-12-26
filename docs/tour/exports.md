@@ -1,5 +1,5 @@
 ---
-description: "Export D2 diagrams as SVG, PNG, PDF, PowerPoint, video, GIF or ASCII. Learn how to embed an interactive SVG in HTML."
+description: "Export D2 diagrams as SVG, PNG, PDF, PowerPoint, video, GIF, APNG, ASCII or JSON. Learn how to embed an interactive SVG in HTML."
 ---
 
 # Exports
@@ -13,8 +13,10 @@ On the CLI, you may export `.d2` into
 * [PPTX](#pptx)
 * [WebM](#webm)
 * [GIF](#gif)
+* [APNG](#apng)
 * [MP4](#mp4)
 * [ASCII](#ascii)
+* [JSON](#json)
 * [Stdout](#stdout)
 * [HTTP server](#http-server)
 
@@ -53,7 +55,7 @@ d2 --no-xml-tag --salt=detail orders.d2 detail.svg
 
 Consider using `<img>` in either of these cases.
 
-- In D2 0.12, some styles, gradients and shadows can still conflict with
+- In D2 0.12.0, some styles, gradients and shadows can still conflict with
   the page even with different salts.
 - If the page's Content Security Policy blocks `<style>` elements or `style`
   attributes, labels can move or change appearance.
@@ -69,7 +71,7 @@ Generated paint IDs and element order may change between renders.
 ### Reading the D2 version
 
 Check the outer SVG for `data-d2-version`. Board animations exported by
-D2 0.12 use `d2Version` in SVG files, which HTML parsers lowercase to `d2version`.
+D2 0.12.0 use `d2Version` in SVG files, which HTML parsers lowercase to `d2version`.
 To read both formats, use
 
 ```js
@@ -100,8 +102,8 @@ both static and animated diagrams. The title names the image (`aria-labelledby`)
 and the description supplies the details (`aria-describedby`). If you supply
 only a description, it becomes the image name.
 
-D2 0.12 includes both fields in the name when you set both. Re-exporting with
-a newer build separates them.
+D2 0.12.0 included both fields in the name. Re-export with D2 0.12.1 or
+later to separate them.
 
 For some sequence diagrams with a title, D2 can generate a description from
 the messages. A description you write takes precedence.
@@ -124,6 +126,20 @@ d2 in.d2 out.png
 
 PNG exports have no external dependencies. D2 renders them directly, unlike Mermaid,
 which uses a headless browser like Chromium to render diagrams and take screenshots.
+
+### Transparent backgrounds
+
+Use a transparent canvas to let the page or slide behind your diagram show
+through. This works for both SVG and PNG.
+
+```shell
+d2 --background transparent in.d2 out.svg
+d2 --background transparent in.d2 out.png
+```
+
+Set `vars.d2-config.background: transparent` in the diagram or
+`D2_BACKGROUND=transparent` in your environment to use the same setting
+across exports. An explicit `style.fill` on the root takes precedence.
 
 ## PDF
 
@@ -189,6 +205,19 @@ This export format is useful for giving presentations when used with short compo
 For example, show two Scenarios, show a couple of steps. Something that the audience can
 digest in a loop that lasts a couple of seconds without needing to flip through it
 manually.
+
+## APNG
+
+Use an animated PNG for a looping [animation](./animation.md) with lossless
+color. D2 encodes it at 60 frames per second without FFmpeg.
+
+```shell
+d2 in.d2 out.apng
+d2 --video-duration=6s --video-size=1280x720 in.d2 out.apng
+```
+
+Each frame stores only the pixels that changed. For a diagram with a lot of
+stationary content, an APNG can be smaller than a GIF.
 
 ## MP4
 
@@ -260,6 +289,23 @@ d2 --ascii-mode standard in.d2 out.txt
 - Many styles are moot in ASCII, such as shadow or multiple or animated. It's best to keep
   it as simple box and arrow type diagrams.
 
+## JSON
+
+Export the laid-out diagram to use its geometry in another program. Each entry
+in `shapes` includes the shape's `id`, position (`pos`), `width` and `height`.
+Each entry in `connections` includes the points along its `route`.
+
+```shell
+d2 in.d2 out.json
+d2 in.d2 --stdout-format=json - | jq '.shapes[] | {id, pos, width, height}'
+```
+
+The output contains all boards in one document. Use `--target` to select a
+board or subtree. For example, `d2 --target layers.detail in.d2 detail.json`
+exports the layer named `detail`.
+
+For validation diagnostics, run `d2 validate --json in.d2`.
+
 ## Stdout
 
 D2 accepts `-` in place of the input and/or output arguments. SVG is the default format
@@ -277,7 +323,7 @@ For image, document, or text output, select the format the same way. For example
 echo "x -> y" | d2 --stdout-format=png - - > example.png
 ```
 
-Supported formats are `svg`, `png`, `pdf`, `pptx`, `gif`, `mp4`, `webm`, and `ascii` (`txt` also works).
+Supported formats are `svg`, `png`, `pdf`, `pptx`, `gif`, `apng`, `mp4`, `webm`, `json`, and `ascii` (`txt` also works).
 
 ## HTTP server
 
@@ -288,7 +334,7 @@ d2 serve --host localhost --port 8080
 curl -X POST --data-binary @in.d2 "http://localhost:8080/render/svg?layout=tala&theme=0" -o out.svg
 ```
 
-Endpoints include `/healthz` and `/render/*` (`svg`, `png`, `txt`, `ascii`, `gif`, `pdf`,
+Endpoints include `/healthz` and `/render/*` (`svg`, `png`, `txt`, `ascii`, `gif`, `apng`, `pdf`,
 and `pptx`). Send raw D2 source in a `POST` body or compressed source via `GET ?script=...`,
 and override render options with query parameters (`layout`, `theme`, `dark-theme`, `sketch`,
 `pad`, `center`, `scale`, `target`, `bundle`, `force-appendix`, `animate-interval`,

@@ -97,11 +97,6 @@ You can chain multiple connections on one line.
 
 ## Array connections
 
-:::warning[AI DRAFT]
-These examples require a D2 build with [array connections](https://github.com/d2lang/d2/pull/3518).
-In D2 0.12, write `Fruit -> Apple` and `Fruit -> Pear` on separate lines.
-:::
-
 To connect one shape to several others, put the keys in square brackets.
 Separate them with semicolons or line breaks.
 

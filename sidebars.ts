@@ -178,6 +178,7 @@ const sidebars: SidebarsConfig = {
       link: { type: "doc", id: "releases/intro" },
       items: [
         "releases/intro",
+        "releases/0.12.1",
         "releases/0.12.0",
         "releases/0.11.0",
         "releases/0.10.1",

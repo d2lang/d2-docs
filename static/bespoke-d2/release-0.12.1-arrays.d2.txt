@@ -1,0 +1,7 @@
+direction: right
+
+[Web; Mobile] -> API -> [Orders; Inventory]
+[Orders; Inventory]: {
+  shape: cylinder
+  style.fill: honeydew
+}

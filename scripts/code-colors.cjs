@@ -5,14 +5,11 @@ const onig = require("vscode-oniguruma");
 const textmate = require("vscode-textmate");
 const themes = require("../src/theme/CodeBlock/themes.cjs");
 
+const loadGrammar = require("../src/theme/CodeBlock/load-grammar.cjs");
+
 const grammars = {
   "source.d2": "../src/d2-vscode/syntaxes/d2.tmLanguage.json",
   "text.html.markdown.d2": "../src/d2-vscode/syntaxes/markdown.tmLanguage.json",
-  "source.json": "shiki/languages/json.tmLanguage.json",
-  "source.js": "shiki/languages/javascript.tmLanguage.json",
-  "source.go": "shiki/languages/go.tmLanguage.json",
-  "source.shell": "shiki/languages/shellscript.tmLanguage.json",
-  "source.yaml": "shiki/languages/yaml.tmLanguage.json",
 };
 
 let ready;
@@ -23,7 +20,7 @@ async function registry() {
   await ready;
   return new textmate.Registry({
     onigLib: onig,
-    loadGrammar: async (scope) => (grammars[scope] ? require(grammars[scope]) : null),
+    loadGrammar: async (scope) => (grammars[scope] ? require(grammars[scope]) : loadGrammar(scope)),
   });
 }
 
