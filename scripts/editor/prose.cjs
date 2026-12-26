@@ -15,9 +15,17 @@ function hashLink(node) {
   return node.tagName === "A" && node.classList.contains("hash-link");
 }
 
+function isCaret(node) {
+  return (
+    node.tagName === "SPAN" &&
+    node.hasAttribute("data-de-caret") &&
+    !node.childNodes.length
+  );
+}
+
 function supports(element) {
   return [...element.children].every((child) => {
-    if (hashLink(child)) return true;
+    if (hashLink(child) || isCaret(child)) return true;
     if (child.hidden || child.getAttribute("aria-hidden") === "true") return false;
     if (child.tagName === "CODE") return !child.children.length;
     if (child.tagName === "A") {
@@ -65,6 +73,19 @@ function prepare(element, original) {
   return true;
 }
 
+// Match only the new input. Leave literal backticks in existing text alone.
+function codeSpans(text, from = 0) {
+  const spans = [];
+  for (const match of text.matchAll(/(?<![\\`])`([^`\r\n]+)`(?!`)/g)) {
+    const end = match.index + match[0].length;
+    if (end <= from || !match[1].trim()) continue;
+    // Markdown trims one space if both ends of a code span are padded.
+    const value = match[1].replace(/^ (.*) $/, "$1");
+    spans.push({ start: match.index, end, value });
+  }
+  return spans;
+}
+
 function inlineCode(text) {
   if (!text) return "";
   const ticks = "`".repeat(
@@ -95,7 +116,7 @@ function safeDestination(href) {
 
 function serialize(element, links) {
   let result = "";
-  const nodes = [...element.childNodes];
+  const nodes = [...element.childNodes].filter((node) => !isCaret(node));
   let afterParagraph = false;
   for (let i = 0; i < nodes.length; i++) {
     const node = nodes[i];
@@ -180,4 +201,4 @@ function toMarkdown(element, original) {
   return current;
 }
 
-module.exports = { supports, prepare, toMarkdown, safeDestination };
+module.exports = { supports, prepare, toMarkdown, safeDestination, codeSpans };

@@ -57,9 +57,10 @@ Use the sidebar to switch pages, or pass another page name or path, such as
 or append `--no-open` to start without launching a browser.
 
 - Click a heading, paragraph, simple list item or table cell and type in place.
-  Select text to apply bold, italics, inline code or a link. Press **Enter** to
-  split a paragraph. In a new paragraph, type `## `, `### ` or `> ` to start a
-  heading, subheading or quote.
+  Type or paste `` `layout: grid` `` to format it as inline code. You can also
+  select text and use the toolbar for bold, italics, code or a link.
+  Press **Enter** to split a paragraph. In a new paragraph, type `## `, `### `
+  or `> ` to start a heading, subheading or quote.
 - Hover over a block and click **+** to insert below it, or type `/` at the start
   of a paragraph and search. Try `/tip`, `/table` or `/d2`. The insert menu also
   includes lists, images, code blocks, dividers and custom Markdown.

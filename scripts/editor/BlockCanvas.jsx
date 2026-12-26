@@ -59,15 +59,6 @@ function Inline({ block, edit, onChange }) {
           ? "Type something or press / for blocks"
           : names[block.kind]
       }
-      onPaste={(e) => {
-        e.preventDefault();
-        document.execCommand(
-          "insertText",
-          false,
-          e.clipboardData.getData("text/plain").replace(/\r?\n/g, " ")
-        );
-      }}
-      onDrop={(e) => e.preventDefault()}
       onInput={(e) => {
         const body = toMarkdown(e.currentTarget, initial.current);
         onChange({
