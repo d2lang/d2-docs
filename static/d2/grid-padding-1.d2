@@ -15,7 +15,7 @@ classes: {
     }
   }
   node: {
-    grid-gap: 0
+    layout.gap: 0
     style: {
       fill: "#ebf3e6"
       border-radius: 8
@@ -29,7 +29,7 @@ classes: {
     }
   }
   deploy: {
-    grid-gap: 0
+    layout.gap: 0
     style: {
       fill: "#ffe6d5"
       stroke: "#aeb5bd"
@@ -57,24 +57,24 @@ classes: {
 classes
 
 Kubernetes: {
-  grid-columns: 2
+  layout: grid {columns: 2; flow: column}
   system: {
-    grid-columns: 1
+    layout: grid {columns: 1}
     Backend Node: {
-      grid-columns: 2
+      layout: grid {columns: 2; flow: column}
       ClusterIP\nService 1
       Deployment 1: {
-        grid-rows: 3
+        layout: grid {rows: 3}
         NEXT POD 1
         NEXT POD 2
         NEXT POD 3
       }
     }
     Frontend Node: {
-      grid-columns: 2
+      layout: grid {columns: 2; flow: column}
       ClusterIP\nService 2
       Deployment 2: {
-        grid-rows: 3
+        layout: grid {rows: 3}
         FLASK POD 1
         FLASK POD 2
         FLASK POD 3

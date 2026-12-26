@@ -1,0 +1,126 @@
+---
+title: Migrating to D2 1.0
+description: "Update sequence diagrams, grids, hierarchy, SQL tables and themes before moving from D2 0.x to 1.0."
+---
+
+# Migrating to D2 1.0
+
+You can make these changes with D2 v0.12.1. Save a rendering of your diagram
+first. Run `d2 validate diagram.d2` to find deprecated spellings, then check
+the new rendering alongside the original. The warning for flat grid keys
+was added after v0.12.1, so check grids even if validation is quiet.
+
+## Sequence diagrams
+
+The two old spellings had different behavior.
+
+| D2 0.x | D2 1.0 |
+| --- | --- |
+| `shape: sequence-diagram` | `layout: sequence` |
+| `shape.numbered` on the diagram | `layout.numbered` |
+| `shape.mirrored` on the diagram | `layout.mirrored` |
+| `shape: sequence_diagram` | `layout: sequence` and explicit roles for groups and notes |
+
+The underscore spelling inferred roles from the surrounding messages. For
+example, in this older diagram `conversation` grouped two messages.
+
+```text
+shape: sequence_diagram
+alice
+bob
+conversation: {
+  alice -> bob: Hello
+  bob -> alice: Welcome
+}
+```
+
+Changing the first line alone makes `conversation` a third actor. Mark
+it as an edge group to keep the original two actors. Use `numbered: false`
+to leave the messages unnumbered.
+
+```d2
+layout: sequence {numbered: false}
+alice
+bob
+conversation: {
+  shape: edge-group
+  alice -> bob: Hello
+  bob -> alice: Welcome
+}
+```
+
+Use `shape: page` for a note and `shape: actor-group` for a group of
+participants. A child of an actor without a shape is a span. Compare actor
+order, message endpoints, span labels and activation boundaries. Keep the
+options of an individual edge group on its `shape`. See
+[Sequence diagrams](./sequence-diagrams.md).
+
+## Grids
+
+Put grid settings on the same object under `layout: grid`.
+
+| Flat key | Inside `layout: grid` |
+| --- | --- |
+| `grid-rows` | `rows` |
+| `grid-columns` | `columns` |
+| `grid-gap` | `gap` |
+| `horizontal-gap` | `horizontal-gap` |
+| `vertical-gap` | `vertical-gap` |
+| `grid-map` | `map` |
+
+The new default fills each row from left to right. If `grid-columns` came
+first or was the only dimension, add `flow: column` for top-to-bottom
+placement. Leave sequence and message spacing alone.
+
+```d2
+layout: grid {
+  columns: 2
+  rows: 2
+  flow: column
+  gap: 12
+}
+A
+B
+C
+D
+```
+
+The old layout could balance a row unevenly. If three boxes sat above one
+wide box, `rows: 2` alone would give you two boxes per row. Repeat the
+wide box's name to span the bottom row. A `map` defines its own dimensions
+and order. Omit `rows`, `columns` and `flow` when using one.
+
+```d2
+layout: grid {
+  widths: equal
+  map: |
+    Build  Test  Deploy
+    Logs   Logs  Logs
+  |
+}
+```
+
+See [Grid diagrams](./grid-diagrams.md) for sizing and nested grids.
+
+## Hierarchy, shapes and themes
+
+| D2 0.x | D2 1.0 |
+| --- | --- |
+| `shape: hierarchy` | `layout: hierarchical` |
+| `shape.orthogonal` on that diagram | `layout.orthogonal` |
+| `shape: sql_table` | `shape: sql-table` |
+| `shape: stored_data` | `shape: stored-data` |
+| `constraint: primary_key` | `constraint: primary-key` |
+| `constraint: foreign_key` | `constraint: foreign-key` |
+| `vars.d2-config.theme-id` | `vars.d2-config.theme` |
+| `vars.d2-config.dark-theme-id` | `vars.d2-config.dark-theme` |
+
+Keep existing theme numbers or names. Update SQL constraints in lists, too.
+Use lowercase, hyphenated spellings for built-in names. Keep your own
+identifiers, labels, URLs and custom constraints as written. For instance,
+`stored_data.shape: stored-data` keeps the identifier `stored_data`.
+
+Look in imported files, classes and [glob filters](./globs.md). A selector
+such as `&shape: hierarchy` becomes `&layout: hierarchical`. Check which
+objects it selects, especially where a class sets a layout. The source
+changes leave JavaScript options such as `themeID` and `darkThemeID` alone.

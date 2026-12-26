@@ -161,6 +161,7 @@ const sidebars: SidebarsConfig = {
     "tour/exports",
     "tour/cheat-sheet",
     "tour/grammar",
+    "tour/migrating-to-1-0",
     "tour/faq",
     "tour/troubleshoot",
     "tour/help",
