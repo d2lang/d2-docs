@@ -11,21 +11,16 @@ function recipe(file) {
   const [, directory, name, txt] = parts;
   const base = `static/img/generated/${name}`;
   const svg = (...args) => ({ output: base + ".svg", args: ["--omit-version", ...args] });
-  const inline = (pad, ...args) => ({
-    output: base + ".svg2",
-    args: ["--omit-version", ...args, "-c", "--pad", String(pad)],
-  });
+  const centered = (pad, ...args) => svg(...args, "-c", "--pad", String(pad));
 
   if (directory === "d2") {
     // These imports only declare classes or styles and have no standalone SVG.
     if (txt || name === "classes" || name === "imports-wrapper-template") return null;
-    // Sequence examples are embedded without an XML declaration.
-    const flags = name.startsWith("sequence-diagrams-") ? ["--no-xml-tag"] : [];
-    return inline(0, "--dark-theme=200", ...flags);
+    return centered(0, "--dark-theme=200");
   }
   if (txt) {
     if (name === "animate-grid-map") return svg("--pad", "8");
-    if (/^(connection|grid-tour|layouts|hierarchy)-/.test(name)) {
+    if (/^(connection|shapes|grid-tour|layouts|hierarchy)-/.test(name)) {
       return svg("-l", "tala", "--pad", "16");
     }
     return null;
@@ -45,25 +40,25 @@ function recipe(file) {
       return { ...svg(), still: base + "-still.svg" };
     case "terminal-theme":
     case "theme-override":
-      return inline(0, "--theme=300", "--dark-theme=200", "-l", "elk");
+      return centered(0, "--dark-theme=200");
     case "classes-3":
-      return inline(0, "--dark-theme=200", "-l", "elk");
+      return svg("--dark-theme=200", "--pad", "16");
     case "animated":
-      return inline(0, "--animate-interval=1400", "-l", "elk");
+      return centered(0, "--animate-interval=1400", "-l", "elk");
     case "chicken":
-      return inline(0, "--animate-interval=1400");
+      return centered(0, "--animate-interval=1400");
     case "pizza":
     case "johnwick":
-      return inline(0, "--animate-interval=1600", "-l", "elk");
+      return centered(0, "--animate-interval=1600", "-l", "elk");
     case "tax":
-      return inline(50, "--animate-interval=1600", "-l", "elk");
+      return centered(50, "--animate-interval=1600", "-l", "elk");
     case "grid-column-dominant":
     case "grid-row-dominant":
-      return inline(0, "--animate-interval=400");
+      return centered(0, "--animate-interval=400");
     case "grid-nested-connections":
-      return { output: base + ".svg2", args: ["--omit-version", "--sketch"] };
+      return svg("--sketch");
     case "styles-animated":
-      return inline(50);
+      return centered(50);
     default:
       return null;
   }

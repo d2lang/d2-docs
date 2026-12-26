@@ -16,9 +16,23 @@ test("map docs sources to the matching renderer and asset type", () => {
     output: "static/img/generated/grid-tour-mapped.svg",
     args: ["--omit-version", "-l", "tala", "--pad", "16"],
   });
+  for (const name of ["terminal-theme", "theme-override"]) {
+    assert.deepEqual(recipe(`static/bespoke-d2/${name}.d2`), {
+      output: `static/img/generated/${name}.svg`,
+      args: ["--omit-version", "--dark-theme=200", "-c", "--pad", "0"],
+    });
+  }
   assert.deepEqual(recipe("static/d2/hello-world.d2"), {
-    output: "static/img/generated/hello-world.svg2",
+    output: "static/img/generated/hello-world.svg",
     args: ["--omit-version", "--dark-theme=200", "-c", "--pad", "0"],
+  });
+  assert.deepEqual(recipe("static/bespoke-d2/shapes-array.d2.txt"), {
+    output: "static/img/generated/shapes-array.svg",
+    args: ["--omit-version", "-l", "tala", "--pad", "16"],
+  });
+  assert.deepEqual(recipe("static/bespoke-d2/classes-3.d2"), {
+    output: "static/img/generated/classes-3.svg",
+    args: ["--omit-version", "--dark-theme=200", "--pad", "16"],
   });
   assert.equal(
     recipe("static/bespoke-d2/night-signal.d2").still,

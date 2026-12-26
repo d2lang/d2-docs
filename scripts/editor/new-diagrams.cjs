@@ -87,7 +87,7 @@ async function addDiagrams(options, page, source, drafts, additions) {
     const block = [
       `<CodeBlock className="language-d2">{${alias}}</CodeBlock>`,
       "",
-      `<div className="embedSVG overflow" role="img" aria-label="${label}" style={{maxWidth: ${width}}} dangerouslySetInnerHTML={{__html: require('@site/${output}')}}></div>`,
+      `<div className="embedSVG overflow" role="img" aria-label="${label}" style={{maxWidth: ${width}}} dangerouslySetInnerHTML={{__html: require('@site/${output}?inline')}}></div>`,
     ].join(eol);
     const start = pos(marker.start),
       end = pos(marker.end);

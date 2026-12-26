@@ -44,6 +44,15 @@ function fixture(t) {
   return { root, read, write, snapshot: () => [page, file, output].map(read) };
 }
 
+test("the editor can load each checked-in page and its generated diagrams", () => {
+  const root = fs.realpathSync(path.join(__dirname, ".."));
+  const files = fs.readdirSync(path.join(root, "docs"), { recursive: true });
+  for (const name of files.filter((name) => /\.mdx?$/.test(name))) {
+    const page = "docs/" + name.split(path.sep).join("/");
+    assert.doesNotThrow(() => load(root, page), page);
+  }
+});
+
 test("only documents and their own diagram files can be edited", async (t) => {
   const { root, snapshot } = fixture(t);
   const before = snapshot();
@@ -207,7 +216,7 @@ test("new D2 blocks save as native examples and are editable again", cli, async 
   const old = "---\r\ntitle: Ports\r\n---\r\n" + source.replaceAll("\n", "\r\n");
   write(page, old);
   write("static/d2/ports-1.d2", "old");
-  fs.symlinkSync("missing.svg2", path.join(root, "static/img/generated/ports-2.svg2"));
+  fs.symlinkSync("missing.svg", path.join(root, "static/img/generated/ports-2.svg"));
   const body =
     old + "\r\n" + marker(second) + "\r\n\r\n## Between\r\n\r\n" + marker(draft) + "\r\n";
   await save(options, {
@@ -235,12 +244,14 @@ test("new D2 blocks save as native examples and are editable again", cli, async 
   assert.equal(groups.length, 2);
   assert.equal(read("static/d2/ports-1.d2"), "old");
   assert.equal(
-    fs.readlinkSync(path.join(root, "static/img/generated/ports-2.svg2")),
-    "missing.svg2",
+    fs.readlinkSync(path.join(root, "static/img/generated/ports-2.svg")),
+    "missing.svg",
   );
   assert.equal(read("static/d2/ports-3.d2"), draft.source + "\r\n");
   assert.equal(read("static/d2/ports-4.d2"), "A -> C\r\nC -> D\r\n");
   const changed = doc.diagrams.find((d) => d.file === "static/d2/ports-3.d2");
+  assert.equal(changed.output, "static/img/generated/ports-3.svg");
+  assert.ok(doc.source.includes(`require('@site/${changed.output}?inline')`));
   const svg = read(changed.output);
   const width = svg.match(/viewBox="0 0 (\d+)/)[1];
   assert.ok(doc.source.includes("maxWidth: " + width + "}"));
@@ -261,7 +272,7 @@ test("a stale filename collision rolls back every new asset", cli, async (t) => 
   write("static/d2/other.d2", "keep");
   const link = fs.linkSync;
   t.mock.method(fs, "linkSync", (temp, dest) => {
-    if (dest.endsWith(".svg2"))
+    if (dest.endsWith(".svg"))
       fs.writeFileSync(dest, "concurrent change", { flag: "wx" });
     return link(temp, dest);
   });
@@ -275,7 +286,7 @@ test("a stale filename collision rolls back every new asset", cli, async (t) => 
   assert.deepEqual(snapshot(), before);
   assert.deepEqual(fs.readdirSync(path.join(root, "static/d2")), ["other.d2"]);
   assert.equal(
-    fs.readFileSync(path.join(root, "static/img/generated/ports-1.svg2"), "utf8"),
+    fs.readFileSync(path.join(root, "static/img/generated/ports-1.svg"), "utf8"),
     "concurrent change",
   );
 });

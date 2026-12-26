@@ -301,7 +301,7 @@ export default class Editor extends React.Component {
       <aside
         className="de-dock"
         aria-label={md ? "Markdown editor" : "Diagram editor"}
-        inert={saving ? "" : undefined}
+        inert={saving}
       >
         <header>
           <strong title={key || this.doc.page}>{filename(key || this.doc.page)}</strong>

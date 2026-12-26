@@ -179,7 +179,7 @@ function diagramForTag(node, imports, still = false) {
   const asset =
     name === "div"
       ? attribute(node, "dangerouslySetInnerHTML")?.value?.match(
-          /__html:\s*require\(['"]@site\/static(\/img\/[\w./-]+\.svg2?)['"]\)/,
+          /__html:\s*require\(['"]@site\/static(\/img\/[\w./-]+\.svg)\?inline['"]\)/,
         )?.[1]
       : attribute(node, name === "source" ? "srcSet" : "src");
   if (typeof asset !== "string") return;

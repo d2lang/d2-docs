@@ -134,11 +134,13 @@ test("the source preview includes semantic Markdown and known examples, never ex
 test("an embedded SVG's measured width stays in sync", () => {
   const source =
     "import Flow from '@site/static/d2/example.d2';\n\n" +
-    '<div className="embedSVG" style={{maxWidth: 230}} dangerouslySetInnerHTML={{__html: require("@site/static/img/generated/example.svg2")}}></div>';
+    '<div className="embedSVG" style={{maxWidth: 230}} dangerouslySetInnerHTML={{__html: require("@site/static/img/generated/example.svg?inline")}}></div>';
   assert.equal(
     resize(source, "static/d2/example.d2", { width: 401, height: 109 }),
     source.replace("230", "401"),
   );
+  assert.deepEqual(markers(source, "data-d2-file"), [["div", "static/d2/example.d2"]]);
+  assert.deepEqual(markers(source.replace("?inline", "?other"), "data-d2-file"), []);
 });
 
 function mapped(source) {
