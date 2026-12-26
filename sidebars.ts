@@ -177,7 +177,7 @@ const sidebars: SidebarsConfig = {
       label: "Releases",
       link: { type: "doc", id: "releases/intro" },
       items: [
-        "releases/intro",
+        { type: "ref", id: "releases/intro" },
         "releases/0.12.1",
         "releases/0.12.0",
         "releases/0.11.0",
