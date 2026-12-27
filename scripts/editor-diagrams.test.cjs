@@ -44,6 +44,25 @@ test("map docs sources to the matching renderer and asset type", () => {
   );
 });
 
+test("preview the same TALA animations as the docs build", () => {
+  for (const [name, interval, pad] of [
+    ["animated", 1400, 0],
+    ["johnwick", 1600, 0],
+    ["pizza", 1600, 0],
+    ["tax", 1600, 50],
+  ]) {
+    assert.deepEqual(recipe(`static/bespoke-d2/${name}.d2`).args, [
+      "--omit-version",
+      `--animate-interval=${interval}`,
+      "-l",
+      "tala",
+      "-c",
+      "--pad",
+      String(pad),
+    ]);
+  }
+});
+
 test("reject paths outside supported standalone diagrams", async () => {
   for (const file of [
     "../static/d2/x.d2",

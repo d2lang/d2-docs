@@ -9,6 +9,7 @@ export default function PositioningExample({
   source,
   width,
   height,
+  automatic = false,
   bundle = false,
   pinnedCount,
   automaticCount,
@@ -16,13 +17,16 @@ export default function PositioningExample({
   automaticExplanation,
   pinnedSource,
 }) {
-  const assetRoot = useBaseUrl(`/blog/tala-layouts/positioning/${diagram}/`);
+  const folder = automatic ? diagram : `positioning/${diagram}`;
+  const assetRoot = useBaseUrl(`/blog/tala-layouts/${folder}/`);
 
   return (
     <figure className={styles.example}>
       <div className={styles.toolbar}>
         <span>
-          {pinnedCount != null
+          {automatic
+            ? "TALA · automatic layout"
+            : pinnedCount != null
             ? `TALA · ${pinnedCount} pinned nodes / ${automaticCount} automatic nodes`
             : "TALA · positioned with top / left"}
         </span>

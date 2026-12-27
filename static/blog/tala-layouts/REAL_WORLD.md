@@ -1,10 +1,14 @@
 # Real-world diagrams
 
-These fixtures document real projects. `TestE2E/real_world` runs each through the existing graph serialization, layout, SVG and board-golden checks for both Dagre and ELK. The corpus preserves the authors’ structure, labels and styling. It does not assert that a documented target design is deployed.
+These examples use public project diagrams. Their structure, labels and
+styles come from the projects credited below. D2 uses TALA to lay them out.
 
 Third-party icons in the Jupyter and Queue fixtures have been replaced with built-in labeled D2 shapes. The fixtures have no external image dependencies. ROSS diagram links use URLs pinned to the collected upstream revision so they resolve outside the original repository.
 
-For publication, `d2 fmt` normalized formatting in the Jupyter AWS EKS, ROSS, Mocha, and Leios fixture copies: whitespace, optional map colons in Mocha, and explicit default `md` tags on ROSS tooltip blocks. Diagram content and all rendered SVG bytes are unchanged. The render manifest retains each changed fixture's pre-normalization hash as `original_source_sha256`; the source hashes below continue to identify the collected upstream originals.
+Jupyter uses `layout: grid` for the account, global services and cluster.
+Mocha uses
+`theme: 7`. The source hashes below identify the upstream fixtures.
+The render manifest records the files used on this site.
 
 Source revisions and repository license files are recorded below. Fixture headers describe adaptations. The diagram sources use MIT or Apache-2.0; the original third-party icon artwork is not included.
 

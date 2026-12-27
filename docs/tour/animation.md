@@ -28,8 +28,8 @@ This example is an animated SVG you can embed in a GitHub README.
 <img
   src="/img/generated/cache-stampede.svg"
   alt="Pulses travel along connections as grid cells appear and disappear."
-  width="1018"
-  height="472"
+  width="994"
+  height="492"
   style={{height: 'auto'}}
 />
 </DiagramZoom>

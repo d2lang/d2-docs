@@ -47,8 +47,8 @@ appreciate you taking the time to file any issues you run into:
 [https://github.com/d2lang/d2/issues](https://github.com/d2lang/d2/issues).
 :::
 
-The ASCII renderer is a downscale of the layout determined by the ELK layout engine with
-some post-processing to further compact it.
+The ASCII renderer scales the layout down to a character grid and compacts
+the result.
 
 - No styles are supported
     - Some will never be, e.g. `animated` and `font` don't make sense in ASCII.

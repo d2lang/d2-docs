@@ -4,12 +4,6 @@
 
 # EKS OIDC Template — Infrastructure
 
-vars: {
-  d2-config: {
-    layout-engine: dagre
-  }
-}
-
 classes: {
   box: {
     shape: rectangle
@@ -25,7 +19,7 @@ direction: down
 
 # AWS Account
 aws: "AWS Account" {
-  grid-columns: 1
+  layout: grid {columns: 1; padding: 60}
   style: {
     fill: "#fff3e0"
     stroke: "#e65100"
@@ -35,7 +29,7 @@ aws: "AWS Account" {
   }
 
   global: "" {
-    grid-columns: 3
+    layout: grid {columns: 3; flow: column; padding: 60}
     style: {
       fill: transparent
       stroke: "#e65100"
@@ -128,7 +122,7 @@ aws: "AWS Account" {
       }
 
       eks: "EKS Cluster" {
-        grid-columns: 2
+        layout: grid {columns: 2; flow: column; padding: 60}
         style: {
           fill: "#e3f2fd"
           stroke: "#1565c0"

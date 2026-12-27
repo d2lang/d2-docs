@@ -280,8 +280,8 @@ d2 --ascii-mode standard in.d2 out.txt
 
 ### Notes
 
-- Renders only with ELK and TALA, due to curved lines not rendering well in ASCII. If
-  Dagre (or unspecified) is chosen, it will render in ELK.
+- In D2 1.0, ASCII output uses [TALA](./tala.md). If your script still
+  selects an older engine, see [Migrating to D2 1.0](./migrating-to-1-0.md#layout-engines).
 - Some shapes are supported, like Person, but some shapes are hard to represent cleanly in
   ASCII. It's best to avoid using these shapes when the output is ASCII, but if it can't
   be avoided, in these cases, an icon on the top-left corner represents what the shape is

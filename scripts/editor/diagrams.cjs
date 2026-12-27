@@ -44,14 +44,14 @@ function recipe(file) {
     case "classes-3":
       return svg("--dark-theme=200", "--pad", "16");
     case "animated":
-      return centered(0, "--animate-interval=1400", "-l", "elk");
+      return centered(0, "--animate-interval=1400", "-l", "tala");
     case "chicken":
       return centered(0, "--animate-interval=1400");
     case "pizza":
     case "johnwick":
-      return centered(0, "--animate-interval=1600", "-l", "elk");
+      return centered(0, "--animate-interval=1600", "-l", "tala");
     case "tax":
-      return centered(50, "--animate-interval=1600", "-l", "elk");
+      return centered(50, "--animate-interval=1600", "-l", "tala");
     case "grid-column-dominant":
     case "grid-row-dominant":
       return centered(0, "--animate-interval=400");
