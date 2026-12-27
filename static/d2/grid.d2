@@ -1,4 +1,14 @@
-grid-rows: 5
+layout: grid {
+  # The first two rows split 800px into five and four cells with 40px gaps.
+  widths: 128 2 86 44 44 86 2 128
+  map: |
+    flow1                            flow2                            flow2                            flow3                            flow3                            flow4                            flow4                            flow5
+    flow6                            flow6                            flow7                            flow7                            flow8                            flow8                            flow9                            flow9
+    "dagger engine"                  "dagger engine"                  "dagger engine"                  "dagger engine"                  "dagger engine"                  "dagger engine"                  "dagger engine"                  "dagger engine"
+    "any docker compatible runtime"  "any docker compatible runtime"  "any docker compatible runtime"  "any docker compatible runtime"  "any docker compatible runtime"  "any docker compatible runtime"  "any docker compatible runtime"  "any docker compatible runtime"
+    "any ci"                         windows                          windows                          linux                            linux                            macos                            macos                            kubernetes
+  |
+}
 style.fill: black
 
 classes: {

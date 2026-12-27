@@ -14,7 +14,8 @@ into blogs and wikis.
 Starting in v0.10.0, diagrams and CLI flags accept theme names as well as numeric IDs.
 For example, `theme: Terminal` selects theme 300. Names are case-insensitive and
 hyphens can replace spaces, so `dark-theme: dark mauve` and `--dark-theme Dark-Mauve`
-both select theme 200 (`theme-id` and `dark-theme-id` also remain accepted).
+both select theme 200. If your diagram uses `theme-id` or `dark-theme-id`,
+[update the keys for D2 1.0](./migrating-to-1-0.md#hierarchy-shapes-and-themes).
 
 <WebPImage width={700} src={require('@site/static/img/screenshots/themes/theme_overview.png').default} webpSrc={require('@site/static/img/screenshots/themes/theme_overview.webp').default} alt="D2 theme choices"/>
 <WebPImage width={400} src={require('@site/static/img/screenshots/themes/theme_2.png').default} webpSrc={require('@site/static/img/screenshots/themes/theme_2.webp').default} alt="mixed berry blue theme"/>

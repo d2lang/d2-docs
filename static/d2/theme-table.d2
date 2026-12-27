@@ -1,22 +1,22 @@
 vars: {
   d2-config: {
-    theme-id: 6
+    theme: 6
   }
 }
 
 direction: right
 
 costumes: {
-  shape: sql_table
-  id: int {constraint: primary_key}
+  shape: sql-table
+  id: int {constraint: primary-key}
   silliness: int
   monster: int
   last_updated: timestamp
 }
 
 monsters: {
-  shape: sql_table
-  id: int {constraint: primary_key}
+  shape: sql-table
+  id: int {constraint: primary-key}
   movie: string
   weight: int
   last_updated: timestamp
