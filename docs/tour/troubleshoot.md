@@ -5,6 +5,7 @@ description: "Fix D2 errors with labels and reserved words, improve crowded conn
 # Troubleshooting
 
 * [It won't compile a specific label or value](#it-wont-compile-a-specific-label-or-value)
+* [My diagram exceeds an expansion limit](#my-diagram-exceeds-an-expansion-limit)
 * [The text is rendered too wide/long](#the-text-is-rendered-too-widelong)
 * [Connections look cluttered](#connections-look-cluttered)
 * [Reserved keywords as regular keys](#reserved-keywords-as-regular-keys)
@@ -20,6 +21,39 @@ It probably has some reserved characters, wrap it around `'` or `"`.
 "x(int y)": "[]int"
 '$dollarbills$'
 ```
+
+## My diagram exceeds an expansion limit
+
+D2 limits how much work a diagram can generate during compilation. A small
+source file can still produce a large diagram when it repeats a variable or
+inherits shapes across many boards. Increasing `--timeout` won't change these
+limits.
+
+If you only need to share styles, try a [class](./classes.md). Anyone with the
+source can reuse it without changing their CLI settings.
+
+```d2
+classes.card.style: {
+  fill: lightblue
+  stroke: blue
+}
+api.class: card
+worker.class: card
+```
+
+For a trusted local diagram that still hits a variable, traversal or board
+expansion limit, D2 1.0 supports a larger allowance. Pass the flag to each
+command that needs it.
+
+```sh
+d2 validate --large-diagram input.d2
+d2 --large-diagram input.d2
+```
+
+`--large-diagram` raises those limits by a factor of four and can increase
+memory use. Other limits, including wildcard and connection expansion, stay
+in place. A diagram cannot enable this flag, and it is unavailable in
+`d2 serve`, MCP and LSP.
 
 ## The text is rendered too wide/long
 

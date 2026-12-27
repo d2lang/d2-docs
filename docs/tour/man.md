@@ -15,16 +15,17 @@ NAME
 
 SYNOPSIS
      d2 [--watch false] [--theme theme] [--salt string]
-	[--sequence-width pixels] file.d2
-	[file.svg | file.png | file.pdf |
-	file.pptx | file.gif | file.apng |
+	[--sequence-width pixels] [--large-diagram] file.d2
+	[file.svg |
+	file.png | file.pdf | file.pptx | file.gif | file.apng |
 	file.mp4 | file.webm | file.txt | file.json]
      d2 layout [name]
      d2 fmt [--check] [--diff] file.d2 | file.md | - ...
      d2 play file.d2
-     d2 validate [--warn rule] [--max-warnings count] [--json] file.d2 | -
-     d2 storyboard file.d2 [board.png]
-     d2 lint --motion file.d2
+     d2 validate [--large-diagram] [--warn rule] [--max-warnings count]
+	[--json] file.d2 | -
+     d2 storyboard [--large-diagram] file.d2 [board.png]
+     d2 lint --motion [--large-diagram] file.d2
      d2 lsp [--stdio]
      d2 mcp [--root dir] [--no-ui] [--timeout seconds]
      d2 serve [-h, --host localhost] [-p, --port 0]
@@ -326,6 +327,17 @@ OPTIONS
      --img-cache true
 		 In watch mode, images used in icons are cached for subsequent
 		 compilations. This should be disabled if images might change.
+
+     --large-diagram
+		 For trusted local inputs, allow four times the usual
+		 expansion of variables and board copies and four times the
+		 repeated visits to shared definitions.  This can increase
+		 memory use.  For example, run d2 validate --large-diagram
+		 input.d2 and then d2 --large-diagram input.d2.  The flag also
+		 works with watch, storyboard and motion lint.	It is
+		 unavailable to serve, MCP and LSP.  Import, class, wildcard,
+		 connection, layout and rendering limits still apply.
+		 Increasing the timeout alone does not raise expansion limits.
 
      --timeout 120
 		 Set the maximum render time in seconds.  Video exports have
