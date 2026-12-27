@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -24,7 +24,8 @@
           <figure class="pair">
             <pre>
 hello: hi
-hello -> world: bye</pre>
+hello -> world: bye</pre
+            >
           </figure>
           <p>A colon sets the label. The shape’s key is still <code>hello</code>.</p>
         </section>
@@ -33,7 +34,8 @@ hello -> world: bye</pre>
           <figure class="chain">
             <pre>
 direction: right
-a -> b -> c</pre>
+a -> b -> c</pre
+            >
           </figure>
           <p>
             Use <code>--</code> for a line, <code>-></code> or <code>&lt;-</code> for one
@@ -58,7 +60,8 @@ a -> b -> c</pre>
           <figure class="outer">
             <pre>
 aws.server
-server</pre>
+server</pre
+            >
           </figure>
         </section>
         <section>
@@ -74,7 +77,8 @@ queue.shape: queue
 package.shape: package
 cylinder.shape: cylinder
 page.shape: page
-cloud.shape: cloud</pre>
+cloud.shape: cloud</pre
+            >
           </figure>
         </section>
         <section>
@@ -102,7 +106,8 @@ User: {
   -id: int
   \#save(): bool
   +login()
-}</pre>
+}</pre
+            >
           </figure>
           <p>
             Use <code>+</code> for public, <code>-</code> for private and
@@ -122,7 +127,8 @@ diagram: {
   shape: sql-table
   id: int {constraint: primary-key}
 }
-board.diagram -> diagram.id</pre>
+board.diagram -> diagram.id</pre
+            >
           </figure>
           <p>
             <code>PK</code> marks the primary key. <code>FK</code> marks a foreign key.
@@ -141,7 +147,8 @@ a: |md
   **Release**
   - Test
   - Ship
-|</pre>
+|</pre
+            >
           </figure>
           <h4>## code</h4>
           <figure class="source">
@@ -150,7 +157,8 @@ a: |`go
   func run() {
     build()
   }
-`|</pre>
+`|</pre
+            >
           </figure>
           <p>
             To include a literal pipe, open with <code>|`</code> and close with
