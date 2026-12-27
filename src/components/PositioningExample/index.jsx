@@ -27,8 +27,8 @@ export default function PositioningExample({
           {automatic
             ? "TALA · automatic layout"
             : pinnedCount != null
-              ? `TALA · ${pinnedCount} pinned nodes / ${automaticCount} automatic nodes`
-              : "TALA · positioned with top / left"}
+            ? `TALA · ${pinnedCount} pinned nodes / ${automaticCount} automatic nodes`
+            : "TALA · positioned with top / left"}
         </span>
         <div className={styles.links}>
           <a
