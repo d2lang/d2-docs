@@ -9,16 +9,8 @@ import Strings2 from '@site/static/d2/strings-2.d2';
 
 ## Unquoted strings
 
-You may have noticed by now that the examples thus far have not used any quotes. It's our
-goal for D2 to be easy to use and quotes tend to get in the way of that.
-
-Quotes add friction in several ways. First, you have to close opened quotes. Second, you
-have to remember whether to use single or double quotes. Lastly, they add syntactical
-noise.
-
-That means for the most part, don't worry about quotes!
-
-Leading and trailing whitespace is trimmed.
+Most keys and labels can be written without quotes. D2 trims leading and
+trailing whitespace and keeps spaces inside a name.
 
 ```d2
    Office Bulb   :     Philips
@@ -27,12 +19,21 @@ Leading and trailing whitespace is trimmed.
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/strings-1.svg?inline')}}></div>
 
-Unquoted strings may not contain certain characters that are used elsewhere in the
-language. The syntax highlighting will make it clear if you're using a forbidden symbol.
+A character can mean different things in a key and a value. For example,
+`api.east` names a shape inside `api`. Both `"api.east"` and `api\.east`
+name one shape with a literal dot. After the colon in `name: api.east`,
+the dot is already literal.
+
+Quote a key that contains an arrow or a comparison. In a label, those
+characters are ordinary text.
+
+```d2
+"request -> response": latency < 100ms
+```
 
 ## Quoted strings
 
-If you need to use such symbols, you can use single or double quoted strings:
+Single and double quotes both protect punctuation and preserve spaces.
 
 <CodeBlock className="language-d2">
     {Strings2}
@@ -40,9 +41,16 @@ If you need to use such symbols, you can use single or double quoted strings:
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/strings-2.svg?inline')}}></div>
 
-:::info
-You would use double quotes if your text contains single quotes, and vice-versa. If it includes both, use double quotes and simply `\` escape as you would in other languages.
-:::
+Double quotes allow escapes such as `\n` and `\"`, and
+[variable substitutions](./vars.md). Single quotes keep dollar signs
+and backslashes literal, except for a backslash followed by a line break.
+Double an apostrophe inside single quotes.
+
+```d2
+vars: {name: Ada}
+greeting: "Hello, ${name}"
+example: 'Ada''s variable is ${name}'
+```
 
 ## Autoformat
 
@@ -102,7 +110,7 @@ parent: {
 }
 ```
 
-Autoformat will check if there are any non empty lines with insufficient indent. If so, all
+Autoformat will check if there are any nonempty lines with insufficient indent. If so, all
 lines will be prepended with the correct amount of indent (while respecting existing
 common indent). This way you don't have to fuss with your editor to get the indent right.
 Just paste any code on the first column after starting a block string and autoformat will

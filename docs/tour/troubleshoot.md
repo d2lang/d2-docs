@@ -15,7 +15,9 @@ description: "Fix D2 errors with labels and reserved words, improve crowded conn
 
 ## It won't compile a specific label or value
 
-It probably has some reserved characters, wrap it around `'` or `"`.
+Try enclosing the key or value in single or double quotes. In a key,
+a dot separates path segments, a star starts a pattern and a less-than
+sign can start an arrow. Quotes keep these characters literal.
 
 ```d2
 "x(int y)": "[]int"
@@ -66,7 +68,7 @@ x: When you go out to buy,\ndon't show your silver.
 ## Connections look cluttered
 
 If you have a highly connected diagram with many connections on shapes with short labels,
-you will get better results by manually settings widths and heights on them. By default,
+you will get better results by manually setting widths and heights on them. By default,
 D2 adds a minimal amount of padding to shapes past the label dimensions. When a shape has
 many connections, increasing dimensions will give it more surface area for the connections
 to route aesthetically to.
@@ -83,11 +85,12 @@ x: {
 
 ## My diagram is breaking with HTML in Markdown
 
-Your HTML must be semantic to be parsed in SVG XML correctly, e.g. use `<br/>` instead of `<br>`.
+SVG uses XML syntax. If you include raw HTML, close each element.
+For example, write `<br/>` for a line break.
 
 ## My SVG isn't interactive when I embed into HTML
 
-There's a few different ways to embed SVG into HTML, each with tradeoffs. If you use plain
+There are a few different ways to embed SVG into HTML, each with tradeoffs. If you use plain
 `<img>` tags, interactivity is blocked. Here are two good resources to learn more:
 
 1. tldr:
@@ -97,10 +100,12 @@ There's a few different ways to embed SVG into HTML, each with tradeoffs. If you
 
 ## Non-ASCII text breaks stuff
 
-D2 works with any language, but sometimes non-ASCII characters look like reserved characters when they're not.
+D2 accepts Unicode names and labels. Some punctuation looks like D2
+syntax but is part of the name. In `hello世界：مرحبا بالعالم`, the
+fullwidth colon `：` stays in the key.
+
+Use the ASCII colon `:` to separate the key from its label.
 
 ```d2
-hello世界：مرحبا بالعال
+hello世界: مرحبا بالعالم
 ```
-
-The character `：` is not the same as the ASCII `:`, and so it won't register as a label. For foreign language diagrams, please take care to use the ASCII versions of special characters like `:`, `;`, `.`, among others.

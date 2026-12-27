@@ -9,12 +9,16 @@ import Example from '@site/static/bespoke-d2/terminal-theme.d2';
 
 # D2 Tour
 
-**D2** is a diagram scripting language that turns text to diagrams. It stands for
-**Declarative Diagramming**. Declarative, as in, you describe what you want diagrammed, it
-generates the image.
+**D2** stands for **Declarative Diagramming**. Describe the objects and
+connections in text and D2 draws the diagram.
 
-For example, download the CLI, create a file named `input.d2`, copy paste the following,
-run this command, and you get the image below.
+This tour covers D2 1.0. Check your CLI with `d2 --version`.
+If your installer still gives you D2 0.x, you can
+[build from source](./install.md#install-from-source) to try the new syntax.
+See [Migrating to D2 1.0](./migrating-to-1-0.md) for changes to existing diagrams.
+
+[Install the CLI](./install.md), copy the example below into `input.d2`
+and run this command to generate `input.svg`.
 
 ```sh
 d2 --dark-theme=200 --pad 0 input.d2
@@ -39,16 +43,12 @@ d2 --dark-theme=200 --pad 0 input.d2
   height={802}
 />
 
-You can finish this tour in about 5-10 minutes, and at the end, there's a cheat sheet you
-can download and refer to. If you want just the bare essentials, [Getting Started](./hello-world.md) takes
-~2 mins.
+Start with [Hello World](./hello-world.md) for the basics. Keep the
+[cheat sheet](./cheat-sheet.md) handy as you explore.
 
 :::info
-The source code for D2 is hosted here:
-[https://github.com/d2lang/d2](https://github.com/d2lang/d2).
-
-The source code for these docs are here:
-[https://github.com/d2lang/d2-docs](https://github.com/d2lang/d2-docs).
+The source for [D2](https://github.com/d2lang/d2) and
+[these docs](https://github.com/d2lang/d2-docs) is on GitHub.
 :::
 
 :::info

@@ -10,16 +10,17 @@ export const ruleNotes = {
   },
   MapBody: {
     description:
-      "A map contains zero or more entries separated by newlines, semicolons, or line comments.",
+      "Separate entries with a newline or semicolon. A line comment also ends an entry and consumes the rest of that line.",
     example: "api; db; api -> db",
   },
   Array: {
     description:
       "Square brackets hold values in order. A semicolon or newline separates adjacent items.",
-    example: "colors: [red; green; blue]",
+    example: "classes: {badge: {shape: oval}; hot: {style.fill: gold}}\napi.class: [badge; hot]",
   },
   Padding: {
-    description: "Whitespace, comments, and extra semicolons can appear before an entry.",
+    description:
+      "Whitespace, comments and extra semicolons can appear before an entry. A block comment can sit directly before a key.",
     example: null,
   },
   Boundary: {
@@ -32,12 +33,13 @@ export const ruleNotes = {
   },
   MapEntry: {
     description:
-      "A map entry declares a key, describes a connection, or spreads an import or substitution.",
+      "A map entry can declare shapes, set a property, describe a connection or spread an import or substitution.",
     example: "api -> db: reads",
   },
   ArrayEntry: {
-    description: "An array item holds a value or spreads an import or substitution.",
-    example: "colors: [red; ...${more}]",
+    description:
+      "An array item holds a value. Spread an array with three dots to insert its items here.",
+    example: "vars: {keys: [foreign-key; NOT NULL]}\norders: {\n  shape: sql-table\n  invoice_id: int {constraint: [...${keys}; unique]}\n}",
   },
   Filter: {
     description: "An ampersand adds a condition to a glob. Use !& to negate it.",
@@ -45,13 +47,13 @@ export const ruleNotes = {
   },
   ShapeArray: {
     description:
-      "Declare each shape in the array with its own copy of the value. A path after the array sets a property of each one.",
+      "Give each shape its own copy of a declaration. An array of shape keys comes first. A path after the array sets a property on each shape.",
     example: "[Apple; Pear]: Fruit\n[Apple; Pear].style.fill: honeydew",
   },
   EntryKey: {
     description:
-      "The subject of an entry is a key path, a chain of connections, or a grouped connection.",
-    example: "(api -> db)[0].style.stroke: blue",
+      "An entry can use a key path, a chain of connections or a grouped connection.",
+    example: "api.style.fill: lightblue\nclient -> api -> db\n(api -> db)[0].style.stroke: blue",
   },
   keyPath: {
     description:
@@ -65,7 +67,7 @@ export const ruleNotes = {
   },
   Value: {
     description: "A value can be a scalar, a map, an array, or an import.",
-    example: "theme: @palette.colors",
+    example: "api: Public API",
   },
   Scalar: {
     description:
@@ -79,8 +81,8 @@ export const ruleNotes = {
   },
   EdgeGroup: {
     description:
-      "Put a connection in parentheses and add an index to edit it. Use [0] for the first match or [*] for all of them.",
-    example: "(api -> db)[0].style.stroke: blue",
+      "Parentheses group a connection. Add an index to edit a match. Without an index, the group declares new connections.",
+    example: "api -> db\n(api -> db)[0].style.stroke: blue",
   },
   EdgeTargets: {
     description:
@@ -109,13 +111,13 @@ export const ruleNotes = {
   },
   EdgeReference: {
     description:
-      "To reference a connection inside a container, put the container’s key before the parentheses.",
+      "Use a numeric index to name one connection between shapes or ports. To reach it from outside its container, put the container’s key before the parentheses.",
     example: "service: { api -> db }\naudit -> service.(api -> db)[0]",
   },
   EdgeIndex: {
     description:
-      "An index counts matching connections from zero. An asterisk selects all matches.",
-    example: "(api -> db)[*].style.stroke: blue",
+      "Count matching connections from zero. An asterisk selects all matches for an edit.",
+    example: "api -> db: reads\napi -> db: writes\n(api -> db)[*].style.stroke: blue",
   },
   NumericIndex: {
     description: "Count matching connections in declaration order, starting at zero.",
@@ -132,23 +134,25 @@ export const ruleNotes = {
     example: "eastdb; westdb; app --*db",
   },
   EdgeContinuation: {
-    description: "A backslash continues the shaft of an arrow onto the next line.",
+    description:
+      "Use a backslash to continue an arrow on the next line. For a right arrow after a bare key, write at least two hyphens before the break.",
     example: "api --\\\n  > db",
   },
   Spread: {
     description:
-      "Three dots directly before an import or substitution expand its contents into the surrounding map or array.",
-    example: "...@theme",
+      "Three dots before an import or substitution insert entries into a map or items into an array.",
+    example: "vars: {accent: {style.fill: gold}}\nbadge: {...${accent}}",
   },
   Import: {
     description:
-      "An at sign introduces a file path. Further key segments select a value from that file.",
-    example: "colors: @../theme.d2.colors",
+      "An at sign introduces a file path. Further key segments select a value in that file. Save these two files in the same directory.",
+    companion: { name: "palette.d2", source: "accent: teal" },
+    example: "api.style.fill: @palette.accent",
   },
   substitution: {
     description:
       "A dollar sign and braces insert a variable by key path into an unquoted or double-quoted value.",
-    example: 'label: "Hello ${user.name}"',
+    example: "vars: {user.name: Ada}\napi: \"Hello ${user.name}\"",
   },
   sourceChar: {
     description: "One Unicode scalar value from the decoded source file.",
@@ -170,11 +174,11 @@ export const ruleNotes = {
   },
   decimalDigit: {
     description: "One ASCII digit from 0 to 9.",
-    example: "(api -> db)[2]",
+    example: "api -> db: read\napi -> db: write\napi -> db: retry\n(api -> db)[2].style.stroke: red",
   },
   linkURL: {
     description:
-      "In a link, a hash attached to an HTTP or HTTPS URL starts the page fragment. Add a space before a comment.",
+      "In an unquoted link, a hash attached to a literal HTTP or HTTPS URL starts the page fragment. Add a space before a comment.",
     example: "api.link: https://example.org/guide#setup",
   },
   httpScheme: {
@@ -187,7 +191,8 @@ export const ruleNotes = {
     example: "api.style.fill: #84caff",
   },
   lineComment: {
-    description: "A hash begins a comment that runs to the end of the line.",
+    description:
+      "A hash at the start of an entry or after a value starts a comment that runs to the end of the line.",
     example: "api -> db # reads",
   },
   blockComment: {
@@ -211,7 +216,7 @@ export const ruleNotes = {
   },
   unquotedKey: {
     description:
-      "Spaces inside a bare key stay in the name. An unescaped dot separates segments, and an unescaped star marks a wildcard.",
+      "Spaces inside a bare key stay in the name. A dot separates segments and a star marks a wildcard. Escape either character to keep it literal. Quote comparisons such as \"latency < 100ms\".",
     example: "edge service.v1",
   },
   keyStart: {
@@ -230,8 +235,8 @@ export const ruleNotes = {
   },
   unquotedValue: {
     description:
-      "Dots, colons, and arrows are literal in a bare value. A dollar sign starts a substitution, and a star can match labels in a filter.",
-    example: "caption: pre*\napi*: { &label: pre*; style.fill: blue }",
+      "Dots, colons and arrows are literal in a bare value. A dollar sign opens a substitution only when followed by a left brace, with optional spaces in between.",
+    example: "price: $5\nlatency: < 100ms",
   },
   valueStart: {
     description:
@@ -282,7 +287,7 @@ export const ruleNotes = {
   },
   doubleQuotedValue: {
     description: "Double quotes preserve spaces and allow escapes and substitutions.",
-    example: 'api: "Hello ${name}"',
+    example: "vars: {name: Ada}\napi: \"Hello ${name}\"",
   },
   doubleChar: {
     description:
@@ -291,7 +296,7 @@ export const ruleNotes = {
   },
   blockString: {
     description:
-      "A pipe opens a block of literal text. An optional fence sets its closing delimiter, and a tag identifies the content.",
+      "A pipe opens a block of text. An optional fence sets its closing delimiter. Repeat the same fence before the closing pipe. A tag identifies the content.",
     example: "code: |||ts\n  const value = a || b\n|||",
   },
   fenceChar: {

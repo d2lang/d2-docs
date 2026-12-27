@@ -99,7 +99,7 @@ OPTIONS
 		 default render size for other exports.  Use 1 for an SVG with
 		 explicit dimensions.  Set the scale in the diagram with vars:
 		 {d2-config: {scale: 0.5}}.  An explicit flag or SCALE
-		 environment variable overrides the diagram..
+		 environment variable overrides the diagram.
 
      --font-regular
 		 Path to .ttf file to use for the regular font. If none
@@ -162,8 +162,7 @@ OPTIONS
 		 controls playback for the combined export.  Zero selects
 		 ordinary SVG export.  Video exports and multiboard GIFs
 		 default to 1000ms per board. GIFs allow time for icon
-		 departures and derive a single-board loop from the
-		 animation..
+		 departures and derive a single-board loop from the animation.
 
      --animate-duration 0
 		 Set the transition duration for changes to numeric
@@ -206,7 +205,7 @@ OPTIONS
 		 defaults to zero, which disables interpolation, and accepts
 		 values up to ten minutes.  The flag takes precedence over
 		 D2_ANIMATE_DURATION, which takes precedence over the file.
-		 Static exports show the authored values..
+		 Static exports show the authored values.
 
      --animate-progress
 		 Show elapsed playback time as a thin line at the bottom of an
@@ -313,10 +312,14 @@ OPTIONS
 		 include an appendix by default.  Set this preference in the
 		 diagram with vars: {d2-config: {force-appendix: true}}.  An
 		 explicit flag or D2_FORCE_APPENDIX environment variable
-		 overrides the diagram..
+		 overrides the diagram.
 
      --target	 Target board to render. Pass '' for the root board alone or
-		 '*' for all boards.  A plain target such as 'steps.s1'
+		 '*' for all boards.  Board names are case-insensitive. Both
+		 'build' and 'layers.build' select the layer 'Build'.  A
+		 repeated name selects a child of that name when one exists.
+		 Quote a name that contains a literal dot, as in
+		 'layers."Deploy.US"'.	A plain target such as 'steps.s1'
 		 renders only that board, skipping its incoming transition.
 		 Use 'steps.s1.*' to include its children and play its
 		 incoming transition in an animated export.
@@ -341,7 +344,7 @@ OPTIONS
 
      --timeout 120
 		 Set the maximum render time in seconds.  Video exports have
-		 no default timeout..
+		 no default timeout.
 
      --check false
 		 With fmt, exit with status 1 if an input needs formatting.

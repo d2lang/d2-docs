@@ -9,8 +9,9 @@ import ImportsMVSSHView from '@site/static/d2/imports-mv-ssh-view.d2';
 
 # Model-view
 
-A popular pattern defines your models once, and then reuses it across a number of
-different views.
+Define a model once and import it into different views.
+Save the three files in the same directory, then render `access-view.d2`
+and `ssh-view.d2` separately.
 
 ## `models.d2`
 <CodeBlock className="language-d2-incomplete">

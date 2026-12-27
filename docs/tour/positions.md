@@ -56,7 +56,8 @@ Let's explore some use cases:
 
 ## Label and icon positioning
 
-The `near` can be nested to `label` and `icon` to specify their positions.
+Set `label.near` or `icon.near` to position a label or icon inside a shape.
+Use one of the [eight positions above](#near) or `center-center`.
 
 <CodeBlock className="language-d2">
     {NearLabelIcon}
@@ -66,20 +67,17 @@ The `near` can be nested to `label` and `icon` to specify their positions.
 
 ### Outside and border
 
-When positioning labels and icons, in addition to the values that `near` can take
-elsewhere, an `outside-` prefix can be added to specify positioning outside the bounding
-box of the shape.
+To place a label or icon outside a shape, start with `outside-`.
+To place it on the border, use `border-`. Then specify the side first
+and the alignment along that side second.
 
-`outside-top-left`, `outside-top-center`, `outside-top-right`,
+| Side | Alignment | Example |
+| --- | --- | --- |
+| `top` or `bottom` | `left`, `center`, `right` | `outside-top-right` |
+| `left` or `right` | `top`, `center`, `bottom` | `border-left-center` |
 
-`outside-left-center`, `outside-right-center`,
-
-`outside-bottom-left`, `outside-bottom-center`, `outside-bottom-right`
-
-
-Note that `outside-left-center` is a different order than `center-left`.
-
-You can also add `border-x` prefix to specify the label being on the border.
+For example, `outside-top-left` puts the label above the shape, aligned
+to its left edge. `outside-left-top` puts it to the left, aligned to the top.
 
 <CodeBlock className="language-d2">
     {BorderLabel}
@@ -89,8 +87,8 @@ You can also add `border-x` prefix to specify the label being on the border.
 
 ## Tooltip near
 
-Usually, `tooltip` is a on-hover effect. However, if you specify a `near` field, it will
-permanently show.
+By default a tooltip appears on hover. Set `tooltip.near` to one of the
+[eight positions above](#near) to keep the tooltip visible.
 
 <CodeBlock className="language-d2">
     {TooltipNear}

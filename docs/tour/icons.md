@@ -14,9 +14,8 @@ We host a collection of icons commonly found in software architecture diagrams f
 help you get started: [https://icons.d2lang.com](https://icons.d2lang.com).
 :::
 
-Icons and images are an essential part of production-ready diagrams.
-
-You can use any URL as value.
+Set `icon` to the URL of an image. Use a public HTTPS URL so others can
+render the diagram in the Playground.
 
 <CodeBlock className="language-d2">
     {Icons1}
@@ -25,13 +24,13 @@ You can use any URL as value.
 <div style={{width: "200px", margin: "0 auto 20px auto"}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/icons-1.svg?inline')}}></div>
 
 :::info
-Using the D2 CLI locally? You can specify local images like `icon: ./my_cat.png`.
+With the CLI, you can also use a local file. For `icon: ./my_cat.png`,
+save the image beside the diagram. The file must be available wherever
+you run D2.
 :::
 
-Icon placement is automatic. Considerations vary depending on layout engine, but things
-like coexistence with a label and whether it's a container generally affect where the icon
-is placed to not obstruct. Notice how the following diagram has container icons in the
-top-left and non-container icons in the center.
+D2 places icons automatically. In this diagram, containers have icons in
+the top left, and the EC2 instance has a centered icon.
 
 <CodeBlock className="language-d2">
     {IconPlacement}
@@ -40,7 +39,7 @@ top-left and non-container icons in the center.
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/icon-placement.svg?inline')}}></div>
 
 :::info
-Icons can be positioned with the `near` keyword [introduced later](/tour/positions/#label-and-icon-positioning).
+Use [`icon.near`](./positions.md#label-and-icon-positioning) to choose an icon’s position.
 :::
 
 An [animated connection](./animation.md#animate-connection-icons) uses a circle
@@ -54,16 +53,18 @@ by default. Set `icon` on the connection to send your own image.
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/icons-image.svg?inline')}}></div>
 
-You can also configure `shape: image` with `shape` options (`src`,
-`fit: contain|cover|fill|none|scale-down`, and `position: center` or anchors such as
-`top-center` / `center-right`) and round the image with `icon.style.border-radius`:
+Set `width` and `height` on the shape. Inside `shape: image`, set the image
+URL with `src` and control how the image fits in that space.
+Use `fit` to choose `contain`, `cover`, `fill`, `none` or `scale-down`.
+Set `position` to `center` or an anchor such as `top-center` or `center-right`.
+For rounded corners, set `icon.style.border-radius` on the shape.
 
 ```d2
 preview: {
   shape: image {
-    src: ./preview.png
-    fit: cover
-    position: top-center
+    src: https://icons.d2lang.com/tech/022-server.svg
+    fit: contain
+    position: center-right
   }
   width: 240
   height: 160

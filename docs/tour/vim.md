@@ -1,21 +1,24 @@
 ---
-description: "Install the D2 plugin for Vim to get syntax highlighting and automatic indentation for diagram source."
+description: "Format D2 files on save, validate a diagram and open an ASCII preview in Vim or Neovim."
 ---
 
 # Vim plugin
 
-D2 has an official, creator-maintained plugin for Vim. You can use any plugin manager to
-include `d2lang/d2-vim`. For example:
+Install the [D2 CLI](./install.md) and the official
+[D2 plugin for Vim and Neovim](https://github.com/d2lang/d2-vim).
+If you use vim-plug, add this line to your plugin list.
 
-```
+```vim
 Plug 'd2lang/d2-vim'
 ```
 
-Automatic indentation and syntax highlighting are fully supported and make working with
-the D2 language far more pleasant. Autoformat on each save is planned.
+The plugin provides syntax highlighting and indentation. It runs `d2 fmt`
+when you save a D2 file. To turn off automatic formatting, set
+`let g:d2_fmt_autosave = 0` in your Vim configuration.
 
-The syntax highlighting will even catch basic errors for you if your color theme
-highlights illegal syntax.
-
-**Github:**
-[https://github.com/d2lang/d2-vim](https://github.com/d2lang/d2-vim)
+| Command | Action |
+| --- | --- |
+| `:D2Fmt` | Format the current buffer. |
+| `:D2FmtToggle` | Toggle formatting on save. |
+| `:D2Validate` | Show errors and warnings for the current diagram. |
+| `:D2Preview` | Open an [ASCII preview](./exports.md#ascii) in a split window. |

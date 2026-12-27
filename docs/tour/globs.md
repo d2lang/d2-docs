@@ -260,6 +260,20 @@ the path is case-insensitive. Quotes let you include a dot in a name.
 - `&src: "api.east"` or `&src: api\.east` matches one shape named `API.East`.
 - `&dst: api."east.us"` matches the shape named `East.US` inside `API`.
 
+For nested endpoints, use a recursive selector. Here, only the
+connection to `archive` turns blue. Remove the quotes from the filter
+value to color the connection to `log` instead.
+
+```d2
+API.East -> log
+"API.East" -> archive
+
+(** -> **)[*]: {
+  &src: "api.east"
+  style.stroke: blue
+}
+```
+
 Label and URL filters are case-sensitive. For example, `&label: API`
 matches the uppercase label `API`.
 

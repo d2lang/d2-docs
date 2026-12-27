@@ -48,9 +48,13 @@ You can also use UML-style prefixes to indicate field/method visibility.
 | none              | public    |
 | +                 | public    |
 | -                 | private   |
-| #                 | protected |
+| `\#`              | protected |
 
-See https://www.uml-diagrams.org/visibility.html
+Escape the hash in `\#cache: string` so the line declares a protected
+field. A bare `#` starts a [comment](./comments.md). Quote a method name
+that contains angle brackets, as in `"fetch<T>()": T`.
+
+See [UML visibility](https://www.uml-diagrams.org/visibility.html).
 
 Here's an example with differing visibilities and more complex types:
 

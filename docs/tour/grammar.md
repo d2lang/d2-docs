@@ -8,7 +8,9 @@ import FullGrammar from '@site/src/components/Grammar/FullGrammar';
 
 # Grammar
 
-Pick a rule to see its syntax and an example. Click a rule inside the diagram to follow it.
+Pick a rule to see its syntax. Click a rule inside a diagram to follow it.
+The [full grammar](#full-grammar) includes the matching rules for characters
+that have more than one meaning.
 
 <span id="railroad-diagrams" />
 
@@ -16,6 +18,19 @@ Pick a rule to see its syntax and an example. Click a rule inside the diagram to
 
 ## Full grammar
 
-In Extended Backus–Naur Form (EBNF), read `|` as *or*, `[ ]` as *optional*, and `{ }` as *zero or more*.
+In Extended Backus–Naur Form (EBNF), `|` means *or*, `[ ]` means *optional*
+and `{ }` means *zero or more*. Start at `File`.
+
+Read the comments with the rules. They explain how D2 chooses between
+overlapping forms. For example, `[canary]` names one shape, while `[canary;]`
+is an array. In `a -> b`, the arrow ends the first key. In `a: x -> y`, the
+arrow is part of the label.
+
+The productions alone can match text that D2 rejects. For example,
+`a ->` can match a bare key in the EBNF. D2 reads `->` as an arrow and
+reports a missing destination. D2 also checks that a block string closes
+with the same fence it opened with.
+
+Use `d2 validate diagram.d2` to check a file, including references and values.
 
 <FullGrammar />

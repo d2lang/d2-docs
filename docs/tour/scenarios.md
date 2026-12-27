@@ -7,13 +7,13 @@ import Animated from '@site/static/bespoke-d2/animated.d2';
 
 # Scenarios
 
-A "Scenario" represents a different view of the base Layer.
+A scenario inherits the shapes and connections of its parent board.
+Define just the changes for each alternative. One scenario’s edits do
+not affect its siblings.
 
-Each Scenario inherits from its base Layer. Any new objects are added onto all objects in
-the base Layer, and you can reference any objects from the base Layer to update them.
-
-Notice that in the below Scenario, we simply turn some objects opacity lower, and define a
-new connection to show an alternate view of the deployment diagram.
+In this example the root board shows a regular deployment. The `hotfix`
+scenario dims the usual route and reveals a connection from `local.code`
+to `aws.ec2` by changing its opacity from `0` to `1`.
 
 <DiagramZoom name="Deployment changes">
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/animated.svg?inline')}}></div>

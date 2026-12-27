@@ -17,8 +17,8 @@ Officially developed and maintained by the creators of D2.
 
 ## Community
 
-Community developed plugins and extensions. Have one you'd like to share? Please open an
-issue and we're happy to include your's!
+Community members maintain these plugins and extensions. To suggest
+another one, [open an issue](https://github.com/d2lang/d2-docs/issues).
 
 - Tree-sitter grammar: [https://git.pleshevski.ru/pleshevskiy/tree-sitter-d2](https://git.pleshevski.ru/pleshevskiy/tree-sitter-d2)
 - Tree-sitter grammar 2: [https://github.com/ravsii/tree-sitter-d2](https://github.com/ravsii/tree-sitter-d2)
@@ -37,13 +37,12 @@ issue and we're happy to include your's!
 - Symfony bundle for D2 diagram rendering in PHP applications: [https://github.com/aymericcucherousset/d2-symfony](https://github.com/aymericcucherousset/d2-symfony)
 - CIL (C#, Visual Basic, F#, C++ CLR) to D2: [https://github.com/HugoVG/AppDiagram](https://github.com/HugoVG/AppDiagram)
 - D2 Snippets (for text editors): [https://github.com/Paracelsus-Rose/D2-Language-Code-Snippets](https://github.com/Paracelsus-Rose/D2-Language-Code-Snippets)
-- MongoDB to D2: [https://github.com/novuhq/mongo-to-D2](https://github.com/novuhq/mongo-to-D2)
 - Pandoc filter: [https://github.com/ram02z/d2-filter](https://github.com/ram02z/d2-filter)
 - MySQL to D2: [https://github.com/JDOsborne1/db_to_d2](https://github.com/JDOsborne1/db_to_d2)
 - Remark D2 code blocks into images: [https://github.com/mech-a/remark-d2](https://github.com/mech-a/remark-d2)
-- D2 image service: [https://github.com/Watt3r/d2-live](https://github.com/Watt3r/d2-live)
+- [D2 image service](https://github.com/oberwager/d2-live)
 - MkDocs plugin: [https://github.com/landmaj/mkdocs-d2-plugin](https://github.com/landmaj/mkdocs-d2-plugin)
 - C# & dotnet SDK: [https://github.com/Stephanvs/d2lang-cs](https://github.com/Stephanvs/d2lang-cs)
-- Zed extension: [https://github.com/gabeidx/zed-d2](https://github.com/gabeidx/zed-d2)
+- [Zed extension](https://github.com/gabeins/zed-d2)
 - Hexo blog extension: [https://github.com/leverimmy/hexo-d2](https://github.com/leverimmy/hexo-d2)
 - JetBrains Marketplace plugin: [https://github.com/TroodoNmike/d2](https://github.com/TroodoNmike/d2)

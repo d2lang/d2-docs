@@ -22,7 +22,7 @@ To update the page for a D2 syntax change, run
 Run `node scripts/sync-grammar.mjs --check ../d2` to verify the grammar files
 against the pinned commit.
 
-## Contributing
+## Maintaining the site
 
 ### Development
 
@@ -129,13 +129,24 @@ Rollback by promoting a previous production deployment in Vercel. The former AWS
 deployment job and script are retired; retained infrastructure and DNS rollback
 are managed separately in `d2lang/infra`.
 
-### Note
+### Diagrams and the cheat sheet
 
 The [Examples gallery](ci/examples/README.md) uses `ci/examples/examples.sh`
 to render standalone SVGs with TALA.
 
 Run `ci/render.sh` to regenerate the tour diagrams. For examples that use unreleased
 features, put a development build of D2 from `master` on your `PATH` first.
+
+To regenerate the [cheat sheet](scripts/cheat-sheet/sheet.html), edit the
+examples in `scripts/cheat-sheet/sheet.html` and run
+
+```sh
+D2_BIN=/path/to/d2 CHROME_BIN=/path/to/chromium node scripts/cheat-sheet/render.mjs
+```
+
+The script uses the site dependencies, Chrome or Chromium, Poppler and
+`cwebp`. It renders the printed examples with D2 and generates the PDF,
+PNG and WebP together. Check the PDF at print size before committing.
 
 Save D2 diagrams as `.svg`. Link to the file directly for downloads and images.
 For inline diagrams, import the markup with `?inline`, for example
