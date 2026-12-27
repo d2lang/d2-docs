@@ -1,14 +1,20 @@
 ---
 date: 2026-09-07
 title: TALA is open-source
-description: Seven real-world layout comparisons and eleven original diagrams, including two with selective TALA positioning.
+description: Seven real-world TALA layouts and eleven original diagrams, including two with selective TALA positioning.
 slug: tala-is-open-source
 hide_table_of_contents: false
 hide_reading_time: true
 ---
 
-import LayoutComparison from "@site/src/components/LayoutComparison";
 import PositioningExample from "@site/src/components/PositioningExample";
+import AutoFulcroRad from "@site/static/blog/tala-layouts/fulcro_rad/source.d2";
+import AutoMochaSoc from "@site/static/blog/tala-layouts/mocha_soc/source.d2";
+import AutoJupyterAwsEks from "@site/static/blog/tala-layouts/jupyter_aws_eks/source.d2";
+import AutoLionReaderFrontend from "@site/static/blog/tala-layouts/lion_reader_frontend/source.d2";
+import AutoRossOverview from "@site/static/blog/tala-layouts/ross_overview/source.d2";
+import AutoQueueWorkers from "@site/static/blog/tala-layouts/queue_workers/source.d2";
+import AutoLeiosSimulator from "@site/static/blog/tala-layouts/leios_simulator/source.d2";
 import PositionV3Source1 from "@site/static/blog/tala-layouts/positioning/printing-room/source.d2";
 import PositionV3Pins1 from "@site/static/blog/tala-layouts/positioning/printing-room/positions.d2";
 import PositionV3Source3 from "@site/static/blog/tala-layouts/positioning/robot-chassis/source.d2";
@@ -31,58 +37,98 @@ TALA is a novel autolayout algorithm designed with software architecture diagram
 
 I'll keep the text short and lead with examples.
 
-- The first batch compares diagrams rendered with TALA with the other two layout algorithms D2 comes with -- Dagre and ELK. These are not hand-selected, I just found public d2 files from around GitHub. So for some, you may very well prefer the not-TALA layout.
+- The first batch shows how TALA lays out seven diagrams from public projects on GitHub.
 - The second batch demonstrates a unique property of TALA, which is that node positions and sizes can be customized, e.g. locking in the coordinates. This lends itself especially well to agentic use cases, where models can draw in 2D space well, but TALA still takes care of routing, which models still struggle with. I had AI generate these.
 - The third batch demonstrates TALA's capability to support a hybrid of some nodes specifying coordinates and some left to the layout engine. You might have a specific shape of a collection of nodes in mind, which you can specify with coordinates, and TALA can take care of the rest. Again, AI generated.
 
 Please also note that TALA is not without tradeoffs.
 
-- It has randomness in the algorithm. It finds the best layout by using a default of 3 seeds and choosing the one scored the best. Given the same seeds and same input, it'll produce the same diagram. But let's say you just add one more node. The diagram could look completely different. In Dagre and ELK, it looks mostly the same as prior, with the extra node accommodated for. This is sometimes desirable.
-- It doesn't do DAGs as well. I often find myself preferring Dagre or ELK when I want a long flowing graph.
+- It has randomness in the algorithm. It finds the best layout by using a default of 3 seeds and choosing the one scored the best. Given the same seeds and same input, it'll produce the same diagram. But let's say you just add one more node. The diagram could look completely different.
+- For a long, branching graph, try `layout: hierarchical`.
 - It can take longer to run for larger diagrams -- scaling nonlinearly. For a benchmark of TALA's runtime performance compared to others, see [https://github.com/d2lang/d2-benchmarks](https://github.com/d2lang/d2-benchmarks).
 
 TALA comes bundled into D2 v0.9.0, so just install and specify with `--layout=tala` to try it out! Or head on over to [https://play.d2lang.com](https://play.d2lang.com/?layout=tala&script=7Jjfb-JGEMff_VeMLs8YWJOGbqVK6fWqVsq1dyRVXipFY--AVzG7vt11I3rif6_8C2xwCknjpJV4ifES5vPd-eUdn8G1zkxEHGLnUsuHw4V0cRb6kV4OFzpBtRh8ySijYfk3THQ4ZHjxbThFjIJvCCO8OJ_O55P5-WTM5lE4mZ6HI3YhxPl0KJe4IDucJ_phMAp8wbwzuJIRKUscPv5y8x1YIph9uLy6u_1tdvWjvxS-dwaXAlOHTmrF4SaWRgxSNG4FMtLKgqE0wYgEPEgXQ5jJxA2kggRDSkiAjTEl63uekIai0oiRi9h5XmbJjMYcfi-u8NWD8r85pGSsVvm9WyXEi68AllniZJrfO5NRsRTqRDRu51q5gZV_EQc29QDW3rrCsArD-sUEFSboFzOpMJPeMJFWDqUic5caLbKIzF0eqmsyf8qIqmjthXSHfRDkATi096Nx_YvWzzvF71lt2Q1YsbZuWWd9WS9qkMPn_AJXMjRoVt2of7LKpvWaTBIOsVa0EvRQoYpLHQMOn6pPG8s7oA5U1xa2uE-Y4gpvY5m2vhik6BwZxWFhUKqGdSPIDAwKmVkO0xaDw1IrXS2tOyIxhsH3pdf87ZY-qGIFbtDed3sPlVyiI3F0oNi0A87eAv5IKbFtKbFTKZ1K6VRKR5WSQIchWuIwk2rxh_ohm8_JNB-C0SqRSpA5vn6qMLYjlUhF1tsLRiFCu5jMnXXaEId37-DrLkunGEm34jCqnWZISMthll9q1-zpfVKmB6yx1kqWLd2_aIfOYBhKt_zCYYZhqN3Hz20tRfheSsiGqtBZDr9e3lz3SHt0263-m59Xs2V1lLnV5n5z7jy131dqv3UIOLyvPv3v2m_Z9-qN5J2wjvzPqETSa_d9hM2OYD_vyLItGbYpmdOJZWM96NX6pNdyH41PBX98wY_YyVtP8Nb4LRvkaPy8FvlCdLZPD96UPumdvva8szx5VflIqN_t5Qo63yT5dUa8N4SuoaulqkPT8S_8DrBZj-zgMTbrf9-TA-ye9t3t6faImCvbTnDX-QDVvwjWIaIxwfnboei_IqicFbsGyx1kY-QJ_g2xnNCeCawD2k67xqTlt8-sHH4iF8Uv6-dDIpi_-1zoRUZXXh2SxF5RUp5ZT9FzRErsQruTZDfb3kLE3wMA&), which runs 100% client-side. I especially look forward to the improvements that being open-source brings, and can't wait to see what improvements and ideas are submitted by the community.
 
 Special thanks to Gavin Nishizawa for substantial broad contributions across TALA, and Júlio César Batista for his work on hierarchy algorithms and more. It was so fun getting to work on such interesting stuff with you guys.
 
-## Batch 1: Comparisons
+## Batch 1: Automatic layout
 
 ### Fulcro RAD architecture
 
-<LayoutComparison diagram="fulcro_rad" title="Fulcro RAD architecture" />
+<PositioningExample
+  automatic
+  diagram="fulcro_rad"
+  title="Fulcro RAD architecture"
+  source={AutoFulcroRad}
+  width={957}
+  height={2211}
+/>
 
 ### Mocha secure-enclave SoC
 
-<LayoutComparison diagram="mocha_soc" title="Mocha secure-enclave SoC" />
+<PositioningExample
+  automatic
+  diagram="mocha_soc"
+  title="Mocha secure-enclave SoC"
+  source={AutoMochaSoc}
+  width={2409}
+  height={2723}
+/>
 
 ### Jupyter on AWS EKS
 
-<LayoutComparison diagram="jupyter_aws_eks" title="Jupyter on AWS EKS" />
+<PositioningExample
+  automatic
+  diagram="jupyter_aws_eks"
+  title="Jupyter on AWS EKS"
+  source={AutoJupyterAwsEks}
+  width={1174}
+  height={1837}
+/>
 
 ### Lion Reader frontend data flow
 
-<LayoutComparison
+<PositioningExample
+  automatic
   diagram="lion_reader_frontend"
   title="Lion Reader frontend data flow"
+  source={AutoLionReaderFrontend}
+  width={2681}
+  height={1807}
 />
 
 ### ROSS rotor-dynamics workflow
 
-<LayoutComparison
+<PositioningExample
+  automatic
   diagram="ross_overview"
   title="ROSS rotor-dynamics workflow"
+  source={AutoRossOverview}
+  width={1755}
+  height={1277}
 />
 
 ### Go Queue worker architecture
 
-<LayoutComparison
+<PositioningExample
+  automatic
   diagram="queue_workers"
   title="Go Queue worker architecture"
+  source={AutoQueueWorkers}
+  width={2689}
+  height={1148}
 />
 
 ### Ouroboros Leios simulator
 
-<LayoutComparison diagram="leios_simulator" title="Ouroboros Leios simulator" />
+<PositioningExample
+  automatic
+  diagram="leios_simulator"
+  title="Ouroboros Leios simulator"
+  source={AutoLeiosSimulator}
+  width={2452}
+  height={1586}
+/>
 
 ## Batch 2: Custom positioning {#positioning-with-top-and-left}
 
@@ -226,14 +272,10 @@ Special thanks to Gavin Nishizawa for substantial broad contributions across TAL
 <details>
 <summary>Sources and rendering details</summary>
 
-The seven layout comparisons use public project diagrams from D2's
+The seven automatic layouts use public project diagrams from D2's
 [real-world fixtures](https://github.com/d2lang/d2/pull/2871).
-Each comparison uses the same D2 source and the same compiler build, changing
-only the layout engine. Source styles, themes, and explicit grid constraints
-are preserved. Some fixture icons were already replaced with built-in shapes.
-
-SVGs are scaled independently to fit each panel. Use **Open SVG** to inspect
-labels and connections at a larger size.
+Download the source to try a diagram locally. Use **Open SVG** to inspect
+labels and connections at full size.
 
 <a href="/blog/tala-layouts/REAL_WORLD.md">Source provenance and licenses</a> ·
 <a href="/blog/tala-layouts/render-manifest.json">
@@ -241,9 +283,9 @@ labels and connections at a larger size.
 </a>
 
 The eleven positioning examples are original, fictional compositions rendered with
-TALA using the same public D2 build. Icon downloads include the full source and local
+TALA. Icon downloads include the full source and local
 vector assets. The two partial-positioning examples apply top/left only to their
-listed pinned nodes; all other nodes and every container are automatically placed.
+listed pinned nodes. TALA places all other nodes and containers.
 
 <a href="/blog/tala-layouts/positioning/render-manifest.json">
   Positioning render settings

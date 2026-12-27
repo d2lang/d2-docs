@@ -85,16 +85,6 @@ main() {
   for ex in ./static/d2/*.d2; do
     ex=${ex#./static/d2/}
     ex=${ex%.d2}
-    # Keep the 0.x ELK reference and its downloads at their existing URLs.
-    # Re-rendering with TALA would invalidate the option comparisons.
-    case "$ex" in
-      elk-*)
-        if [ $# -eq 0 ]; then
-          cp "./static/img/generated/$ex.svg" "$output_dir/$ex.svg"
-        fi
-        continue
-        ;;
-    esac
     export JOBNAME=$ex
     if ! _runjob_filter; then
       continue

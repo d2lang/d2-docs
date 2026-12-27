@@ -72,3 +72,22 @@ for (const [slug, kind] of [
     assert.doesNotMatch(markdown, /Open in Playground/);
   });
 }
+
+test("published Playground links open with the current decoder and layout", () => {
+  const root = path.resolve(__dirname, "..");
+  let count = 0;
+  for (const dir of ["blog", "docs/releases"]) {
+    for (const file of fs.readdirSync(path.join(root, dir))) {
+      if (!/\.mdx?$/.test(file)) continue;
+      const contents = fs.readFileSync(path.join(root, dir, file), "utf8");
+      for (const [link] of contents.matchAll(/https:\/\/play\.d2lang\.com\/\?[^\s)>"']+/g)) {
+        const params = new URL(link).searchParams;
+        if (!params.has("script")) continue;
+        assert.ok(!params.has("layout") || params.get("layout") === "tala", file);
+        assert.ok(decode(link).trim(), file);
+        count++;
+      }
+    }
+  }
+  assert.ok(count > 0);
+});

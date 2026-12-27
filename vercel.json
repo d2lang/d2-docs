@@ -16,6 +16,16 @@
       "permanent": true
     },
     {
+      "source": "/examples/:engine(dagre|elk|dagre[.]html?|elk[.]html?)",
+      "destination": "/examples/overview/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(ko|zh-cn)/examples/:engine(dagre|elk)",
+      "destination": "/examples/overview/",
+      "permanent": true
+    },
+    {
       "source": "/examples/:engine(tala|dagre|elk).md",
       "destination": "/examples/overview.md",
       "permanent": true

@@ -5,7 +5,7 @@ const os = require("node:os");
 const path = require("node:path");
 const { test } = require("node:test");
 
-test("a docs rebuild renders current sources and preserves archived assets", (t) => {
+test("a docs rebuild drops stale output only after all renders succeed", (t) => {
   const root = path.resolve(__dirname, "..");
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "d2-docs-render-"));
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
@@ -22,7 +22,7 @@ test("a docs rebuild renders current sources and preserves archived assets", (t)
     `#!/bin/sh
 for arg do
   case "$arg" in
-    elk|dagre|*/elk-*.d2) exit 2 ;;
+    elk|dagre) exit 2 ;;
     */current.svg)
       if [ -n "$FAIL_RENDER" ]; then exit 1; fi
       printf rendered >"$arg"
@@ -33,10 +33,9 @@ done
     { mode: 0o755 },
   );
   const generated = path.join(tmp, "static/img/generated");
-  for (const name of ["current", "elk-comparison"]) {
-    fs.writeFileSync(path.join(tmp, "static/d2", name + ".d2"), "a -> b");
-    fs.writeFileSync(path.join(generated, name + ".svg"), "original");
-  }
+  fs.writeFileSync(path.join(tmp, "static/d2/current.d2"), "a -> b");
+  fs.writeFileSync(path.join(generated, "current.svg"), "original");
+  fs.writeFileSync(path.join(generated, "stale.svg"), "old");
   fs.writeFileSync(path.join(generated, "mcp-job-queue.png"), "saved");
   const read = (name) => fs.readFileSync(path.join(generated, name), "utf8");
   function render(fail) {
@@ -55,9 +54,10 @@ done
   const failed = render(true);
   assert.notEqual(failed.status, 0);
   assert.equal(read("current.svg"), "original");
+  assert.equal(read("stale.svg"), "old");
   const result = render(false);
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.equal(read("current.svg"), "rendered");
-  assert.equal(read("elk-comparison.svg"), "original");
+  assert.equal(fs.existsSync(path.join(generated, "stale.svg")), false);
   assert.equal(read("mcp-job-queue.png"), "saved");
 });

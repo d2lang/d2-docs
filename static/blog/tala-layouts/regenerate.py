@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate the blog's comparison SVGs with one public D2 binary.
+"""Regenerate the seven automatic layouts in the TALA article.
 
 Run from any directory:
     python3 regenerate.py --d2 /path/to/d2 --verify
@@ -15,7 +15,7 @@ import shutil
 import subprocess
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--d2', default='d2', help='D2 binary with bundled TALA, Dagre and ELK')
+parser.add_argument('--d2', default='d2', help='D2 binary with TALA')
 parser.add_argument('--verify', action='store_true', help='Check generated SVGs against the recorded hashes')
 args = parser.parse_args()
 root = Path(__file__).resolve().parent
@@ -31,14 +31,11 @@ for item in manifest['renders']:
     source_hash = hashlib.sha256(source.read_bytes()).hexdigest()
     if source_hash != item['source_sha256']:
         raise SystemExit(f'Source hash mismatch: {source}')
-    theme = '7' if item['fixture'] == 'mocha_soc' else '0'
-    command = [binary, '--layout', item['engine'], '--theme', theme,
-               '--pad', '50', '--scale', '1', '--timeout', '300']
-    if item['engine'] == 'tala':
-        command += ['--tala-seeds', '1,2,3']
-    output = root / item['fixture'] / f"{item['engine']}.svg"
+    command = [binary, '--layout', 'tala', '--omit-version', '--pad', '50',
+               '--scale', '1', '--timeout', '300', '--tala-seeds', '1,2,3']
+    output = source.with_name('tala.svg')
     subprocess.run(command + [str(source), str(output)], cwd=root,
                    env=env, check=True, timeout=330)
     if args.verify and hashlib.sha256(output.read_bytes()).hexdigest() != item['sha256']:
         raise SystemExit(f'Render hash mismatch: {output}; verify the binary revision and build settings.')
-print(f"Rendered {len(manifest['renders'])} comparisons.")
+print(f"Rendered {len(manifest['renders'])} diagrams.")

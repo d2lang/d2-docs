@@ -247,16 +247,11 @@ const config: Config = {
             // forwards old #example-... fragments to the gallery.
             from: [
               "/examples",
-              ...["tala", "dagre", "elk"].flatMap((engine) => {
-                const page = `/examples/${engine}`;
-                return [
-                  page,
-                  `${page}.html`,
-                  `${page}.htm`,
-                  `/ko${page}`,
-                  `/zh-cn${page}`,
-                ];
-              }),
+              "/examples/tala",
+              "/examples/tala.html",
+              "/examples/tala.htm",
+              "/ko/examples/tala",
+              "/zh-cn/examples/tala",
             ],
           },
           {

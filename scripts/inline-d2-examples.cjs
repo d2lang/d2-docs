@@ -39,30 +39,6 @@ function proseRanges(markdown) {
   return ranges;
 }
 
-function expandElk(block, read) {
-  const variants = [
-    ...block.matchAll(
-      /\bfile:\s*"([\w-]+)",\s*label:\s*("(?:\\.|[^"\\])*"),\s*alt:\s*("(?:\\.|[^"\\])*")/g,
-    ),
-  ];
-  if (
-    !variants.length ||
-    variants.length !== (block.match(/\bfile:\s*/g) || []).length
-  ) {
-    throw new Error("Unrecognized ElkOptionExample variants");
-  }
-  return variants
-    .map(
-      ([, file, label, alt]) =>
-        JSON.parse(label) +
-        " — " +
-        JSON.parse(alt) +
-        "\n\n" +
-        codeFence(read("d2/elk-" + file + ".d2")),
-    )
-    .join("\n\n");
-}
-
 // The site serves static/ from its root. Only the bundler needs ?inline.
 function mediaMarkdown(block, siteUrl) {
   const requiredPath =
@@ -127,7 +103,7 @@ module.exports = function transform(
   }
 
   const components =
-    /^<CodeBlock\b[^>]*>\s*\{([\w$]+)\}\s*<\/CodeBlock>|^<(AnimationExample|AnnotationExample|CycleExample|GridExample|DiagramExample|DiagramPreview|ElkOptionExample|Gallery|Example|DonorList)\b[\s\S]*?\/>[ \t]*(?=\r?$)/gm;
+    /^<CodeBlock\b[^>]*>\s*\{([\w$]+)\}\s*<\/CodeBlock>|^<(AnimationExample|AnnotationExample|CycleExample|GridExample|DiagramExample|DiagramPreview|Gallery|Example|DonorList)\b[\s\S]*?\/>[ \t]*(?=\r?$)/gm;
   // Consume each anchor as a unit so an image inside it keeps its link.
   // Skip inline code showing literal HTML. Block code is excluded by proseRanges.
   const mediaAndLinks =
@@ -183,8 +159,6 @@ module.exports = function transform(
           alt +
           "\n\n" +
           codeFence(read("bespoke-d2/annotation-" + name + ".d2"));
-      } else if (component === "ElkOptionExample") {
-        value = expandElk(block, read);
       } else if (component === "DonorList") {
         value = `[View the current donor list](${siteUrl}/donors/)`;
       } else if (component === "Gallery") {

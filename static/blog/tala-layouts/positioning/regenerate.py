@@ -15,7 +15,7 @@ import shutil
 import subprocess
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--d2', default='d2', help='D2 binary with bundled TALA, Dagre and ELK')
+parser.add_argument('--d2', default='d2', help='D2 binary with TALA')
 parser.add_argument('--verify', action='store_true', help='Check generated SVGs against the recorded hashes')
 args = parser.parse_args()
 root = Path(__file__).resolve().parent
