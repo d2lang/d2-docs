@@ -27,7 +27,8 @@ import Defaults from '@site/static/d2/defaults.d2';
 A [glob](https://en.wikipedia.org/wiki/Glob_(programming)) lets you match
 multiple shapes or connections with one rule.
 `*` matches any number of characters in a key. For example, `*mini` matches
-all keys ending in `mini`.
+all keys ending in `mini`. A hyphen can be part of the pattern.
+`svc-*.style.fill: red` colors both `svc-1` and `svc-2` red.
 
 <CodeBlock className="language-d2">
     {GlobsIntro}
@@ -90,6 +91,10 @@ qa.db
 
 `*.api -> metrics` connects each matching `api` to `metrics`.
 D2 creates `metrics` if it doesn't exist.
+
+The `*` is part of the pattern even when it touches the arrow.
+If you have `eastdb` and `westdb`, both `app -- *db` and `app --*db`
+connect `app` to those two shapes.
 
 You can use a glob on both ends. `* -> *` connects every shape to every
 other shape, skipping self-connections.
@@ -190,7 +195,7 @@ cache: {class: store; shape: rectangle}
 ```
 
 To include `cache` even though it overrides the shape, use `&class: store`.
-This matches only members of the class.
+Class names are case-insensitive, so `&class: Store` matches the same members.
 
 ### Property filters
 
@@ -248,8 +253,15 @@ Use `&src` and `&dst` to filter by either endpoint's attributes.
 
 <div style={{maxWidth: 180, margin: "0 auto"}} className="embedSVG" role="img" aria-label="Arrows from a are dashed, arrows to c are cyan, and the arrow from b to c is thicker." dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/globs-filter-endpoints.svg?inline')}}></div>
 
-You can also filter by ID. Use the full path, e.g. `&src: a.c`,
-even inside `a`.
+To filter by ID, use the full path, even inside a container. Each part of
+the path is case-insensitive. Quotes let you include a dot in a name.
+
+- `&src: api.east` matches `East` inside the container `API`.
+- `&src: "api.east"` or `&src: api\.east` matches one shape named `API.East`.
+- `&dst: api."east.us"` matches the shape named `East.US` inside `API`.
+
+Label and URL filters are case-sensitive. For example, `&label: API`
+matches the uppercase label `API`.
 
 ## Inverse filters
 

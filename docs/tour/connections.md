@@ -33,15 +33,11 @@ Read Replica 1 -- Read Replica 2
 D2 creates the shapes for you, as in [Hello World](./hello-world.md).
 You can also connect to existing shapes with a [glob](./globs.md#glob-connections).
 
-:::info
-There are 4 valid ways to define a connection:
+Every connection has at least one hyphen. Extra hyphens have the same
+meaning, so `a ---> b` connects the same shapes as `a -> b`.
 
-- `--`
-- `->`
-- `<-`
-- `<->`
-
-:::
+For a comparison in a shape name, quote the whole key, as in
+`"latency < 100ms"`. In a label, `latency: < 100ms` works without quotes.
 
 ### Connection labels
 
