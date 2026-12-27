@@ -39,22 +39,31 @@ meaning, so `a ---> b` connects the same shapes as `a -> b`.
 For a comparison in a shape name, quote the whole key, as in
 `"latency < 100ms"`. In a label, `latency: < 100ms` works without quotes.
 
+To continue a right arrow onto a second line after an unquoted name,
+write both hyphens before the backslash. A single hyphen followed by
+a line continuation stays in the name.
+
+```d2
+client --\
+  > server
+```
+
 ### Connection labels
 
 ```d2
 Read Replica 1 -- Read Replica 2: Kept in sync
 ```
 
-### Connections must reference a shape's key, not its label.
+### Connect by key {#connections-must-reference-a-shapes-key-not-its-label}
 
 ```d2
 be: Backend
 fe: Frontend
 
-# This would create new shapes
+# The labels used as keys create two more shapes.
 Backend -> Frontend
 
-# This would define a connection over existing labels
+# The original keys connect the two existing shapes.
 be -> fe
 ```
 
@@ -172,9 +181,10 @@ between steps.
 :::
 
 :::caution
-If the connection does not have an endpoint, arrowheads won't do anything.
-
-For example, the following will do nothing, because there is no source arrowhead.
+An arrowhead shape only changes an existing arrowhead. D2 warns about
+the example below because `->` has no arrowhead at the source. Use
+`target-arrowhead.shape` to change the arrowhead at `y`, or `<->` to
+draw one at each end.
 
 ```d2
 x -> y: {

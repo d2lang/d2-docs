@@ -11,30 +11,31 @@ import UsersV01 from '@site/static/d2/users-v0.1.d2';
 
 ## History
 
-You want to understand how the schema of a system has evolved over time. As long as the
-diagram is modularized with imports, such a visualization is easy to whip up.
+To compare two versions of a schema, import each one into its own
+container. Save these three files in one directory and run `d2 history.d2`.
 
 - `history.d2`
 <CodeBlock className="language-d2-incomplete">
     {ImportsVVHistory}
 </CodeBlock>
 
-- `users.d2` (latest version, 0.2)
+- `users-current.d2`
 <CodeBlock className="language-d2-incomplete">
     {UsersCurrent}
 </CodeBlock>
 
-- `users.d2` (0.1)
+- `users-v0.1.d2`
 <CodeBlock className="language-d2-incomplete">
     {UsersV01}
 </CodeBlock>
 
-Since you want how `users.d2` looked like at `v0.1`, you use `git` to get that version:
+If you already track `users.d2` in Git at the root of your repository,
+use the following commands to make both copies. Substitute the tag you
+want to compare for `v0.1`. Your working copy of `users.d2` stays in place.
 
 ```sh
 cp users.d2 users-current.d2
-git checkout tags/v0.1 users.d2
-mv users.d2 users-v0.1.d2
+git show v0.1:users.d2 > users-v0.1.d2
 ```
 
 <DiagramZoom name="Schema history">
@@ -43,52 +44,28 @@ mv users.d2 users-v0.1.d2
 
 ## Compare
 
-You're a manager at Apple who has two teams secretly working on the same product for
-multiple years. After years of iterating in their silos, you form a committee to compare
-the two results. The evaluation starts by comparing their design decisions in an
-overarching diagram projected in a dark room behind a closed door.
+You can also compare proposals from two teams. Put each team’s schema
+and API in separate files. The overview imports all four files.
 
 - `compare.d2`
 ```d2-incomplete
 Team Alpha: {
-  Quick facts: |md
-    - 3 L6 engineers
-  |
-  Schema: {
-    ...@alpha-schema
-  }
-  API: {
-    ...@alpha-api
-  }
-  # etc etc
+  Schema: {...@alpha-schema}
+  API: {...@alpha-api}
 }
 
 Team Charlie: {
-  Quick facts: |md
-    - 2 L5
-    - 5 L4
-    - 15 L3
-  |
-  Schema: {
-    ...@charlie-schema
-  }
-  API: {
-    ...@charlie-api
-  }
-  # etc etc
+  Schema: {...@charlie-schema}
+  API: {...@charlie-api}
 }
 ```
 
-And then you checkout the corresponding diagrams from the different repositories.
+To try the comparison, run these commands alongside `compare.d2`.
+
 ```sh
-gh repo clone apple/team-alpha
-gh repo clone apple/team-charlie
-
-cp apple/team-alpha/schema.d2 alpha-schema.d2
-cp apple/team-charlie/schema.d2 charlie-schema.d2
-
-cp apple/team-alpha/api.d2 alpha-api.d2
-cp apple/team-charlie/api.d2 charlie-api.d2
+printf '%s\n' 'orders -> customers' > alpha-schema.d2
+printf '%s\n' 'checkout -> billing' > alpha-api.d2
+printf '%s\n' 'orders -> invoices' > charlie-schema.d2
+printf '%s\n' 'checkout -> payments' > charlie-api.d2
+d2 compare.d2
 ```
-
-The rendered diagram is left as an exercise to the reader.

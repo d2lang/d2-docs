@@ -183,3 +183,44 @@ test("combine a topic with search across examples in multiple topics", () => {
   assert.ok(!matches(schema, "SQL", "Hierarchy"));
   assert.ok(!matches(plan, "SQL", "Large"));
 });
+
+test("Markdown marks imported files that need a companion as incomplete", () => {
+  const template = inlineExamples(read("docs/tour/imported-template.md"), root);
+  for (const file of ["imports-template", "imports-wrapper-template"]) {
+    const code = read("static/d2/" + file + ".d2").trim();
+    assert.ok(template.includes("```d2-incomplete\n" + code + "\n```"), file);
+  }
+});
+
+test(
+  "import examples compile using the filenames printed above each block",
+  { skip: !process.env.D2_BIN && "Set D2_BIN to test the local compiler" },
+  (t) => {
+    const { execFileSync } = require("node:child_process");
+    const { mkdtempSync, rmSync, writeFileSync } = require("node:fs");
+    const { tmpdir } = require("node:os");
+    for (const [page, entries] of Object.entries({
+      "imported-template": ["diagram.d2"],
+      "model-view": ["access-view.d2", "ssh-view.d2"],
+      "modular-classes": ["main.d2"],
+      "nested-composition": ["overview.d2"],
+      "sequence-diagrams": ["main.d2"],
+      "version-visualization": ["history.d2"],
+    })) {
+      const dir = mkdtempSync(join(tmpdir(), "d2-" + page + "-"));
+      t.after(() => rmSync(dir, { recursive: true, force: true }));
+      const markdown = inlineExamples(read("docs/tour/" + page + ".md"), root);
+      const blocks = markdown.matchAll(
+        /^[-# ]*`([\w.-]+\.d2)`\s*\n```d2-incomplete\n([\s\S]*?)\n```$/gm,
+      );
+      for (const [, filename, source] of blocks) {
+        writeFileSync(join(dir, filename), source);
+      }
+      for (const entry of entries) {
+        execFileSync(process.env.D2_BIN, ["validate", join(dir, entry)], {
+          stdio: "pipe",
+        });
+      }
+    }
+  },
+);

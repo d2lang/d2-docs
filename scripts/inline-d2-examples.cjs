@@ -126,7 +126,10 @@ module.exports = function transform(
       let value;
       if (alias) {
         if (!imports.has(alias)) continue;
-        value = codeFence(read(imports.get(alias)));
+        const language = /\blanguage-d2-incomplete\b/.test(block)
+          ? "d2-incomplete"
+          : "d2";
+        value = codeFence(read(imports.get(alias)), language);
       } else if (
         component === "DiagramPreview" ||
         component === "DiagramExample" ||

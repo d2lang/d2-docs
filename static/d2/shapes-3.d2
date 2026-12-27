@@ -2,6 +2,7 @@
 
 classes: {
   hidden: {
+    layout: grid {rows: 1; gap: 40}
     label: ""
     style.fill: transparent
     style.stroke-width: 0
@@ -27,7 +28,6 @@ one: {
   parallelogram.shape: parallelogram
 
   # Color fixups to ensure all shapes have white fill
-  # TODO change this to use globs when implemented
   rectangle.class: example
   square.class: example
   page.class: example
@@ -51,12 +51,12 @@ three: {
   class: hidden
   step.shape: step
   callout.shape: callout
-  stored_data.shape: stored-data
+  stored-data.shape: stored-data
   person.shape: person
 
   step.class: example
   callout.class: example
-  stored_data.class: example
+  stored-data.class: example
   person.class: example
 }
 

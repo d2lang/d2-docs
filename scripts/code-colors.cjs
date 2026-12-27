@@ -88,3 +88,6 @@ module.exports = function codeColors() {
     },
   };
 };
+
+// The printable cheat sheet uses the same grammar as the tour.
+module.exports.registry = registry;

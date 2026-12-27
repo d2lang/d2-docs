@@ -8,23 +8,22 @@ import ImportsWrapperTemplate from '@site/static/d2/imports-wrapper-template.d2'
 
 # Template
 
-You make diagrams for external consulting clients. In order to appear professional, all
-diagrams must be contained within a template that your designer has created that is
-on-brand.
+Save both files in the same directory and run `d2 diagram.d2`.
+The spread import adds the shared border and background to the
+`template` container. The diagram supplies its own contents.
 
 - `diagram.d2`
 <CodeBlock className="language-d2-incomplete">
     {ImportsTemplate}
 </CodeBlock>
 
-- `wrapper-template.d2`
+- `imports-wrapper-template.d2`
 <CodeBlock className="language-d2-incomplete">
     {ImportsWrapperTemplate}
 </CodeBlock>
 
-:::info
-This use case will be made much more powerful when D2 finishes glob (`*`) support.
-:::
+To share a style across the shapes inside the template, add a
+[glob](./globs.md) to the template file, such as `*.style.fill: white`.
 
 ## Render of `diagram.d2`
 

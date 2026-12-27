@@ -8,7 +8,7 @@ import LegendHidden from '@site/static/d2/legend-hidden.d2';
 
 # Legend
 
-Use a special variable, `d2-legend`, to declare a legend.
+Define a legend in `vars.d2-legend`.
 
 <CodeBlock className="language-d2">
     {Legend}
@@ -18,9 +18,9 @@ Use a special variable, `d2-legend`, to declare a legend.
 
 ## Hiding shapes
 
-Since `a -> b` declares 3 things (1 connection and 2 shapes), 3 things will show up on the
-legend. If you only intended to show the connection in the legend, you can set the opacity
-of shapes to exclude them from the legend.
+A connection such as `a -> b` adds three entries to the legend, one for
+each shape and one for the connection. To show just the connection, set
+`style.opacity: 0` on both shapes inside the legend.
 
 <CodeBlock className="language-d2">
     {LegendHidden}
@@ -30,14 +30,16 @@ of shapes to exclude them from the legend.
 
 ## Rename "legend"
 
-You may rename "legend" by simply giving it a label. This is particularly useful for
-non-English diagrams.
+Set the label of `d2-legend` to change the title. This example uses
+the Japanese title `凡例`.
 
 ```d2
 vars: {
   d2-legend: "凡例" {
-    # Legend items...
+    storage: Database {shape: cylinder}
   }
 }
-# Rest of diagram...
+
+API -> DB
+DB.shape: cylinder
 ```

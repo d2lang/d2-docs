@@ -36,18 +36,18 @@ There are two ways to label a container.
 
 ### 1. Shorthand container labels
 
-```d2-incomplete
+```d2
 gcloud: Google Cloud {
-  ...
+  server
 }
 ```
 
 ### 2. Reserved keyword `label`
 
-```d2-incomplete
+```d2
 gcloud: {
   label: Google Cloud
-  ...
+  server
 }
 ```
 

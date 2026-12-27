@@ -102,8 +102,10 @@ Some shapes maintain a 1:1 aspect ratio, meaning their width and height are alwa
 - `circle`
 - `square`
 
-For these shapes, if you have a long label that make the shape wider, D2 will also make
-the shape taller to maintain the 1:1 ratio.
+For a long label, D2 increases both dimensions together. To set a size,
+specify just `width` or just `height`. If you set both, they must be equal.
 
-If you manually set `width` and `height` on a 1:1 ratio shape, both dimensions will be set
-to the larger of the two values to maintain the aspect ratio.
+```d2
+disk: {shape: circle; width: 100}
+tile: {shape: square; height: 80}
+```

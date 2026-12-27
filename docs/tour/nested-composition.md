@@ -9,13 +9,9 @@ import Data from '@site/static/bespoke-d2/data.d2';
 
 # Nested composition
 
-Imports make large compositions much more manageable.
-
-Large diagrams like the ones that take you from high-level overview to low-level details
-becomes possible to cleanly construct.
-
-Rendering `overview.d2` gives us a nested diagram while each file is kept flat and
-readable.
+Save the three files below in one directory. Render `overview.d2` to
+include the details from `serviceB.d2` and, in turn, `data.d2`.
+Each file describes a single level of the composition.
 
 ### `overview.d2`
 <CodeBlock className="language-d2-incomplete">

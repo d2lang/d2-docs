@@ -12,8 +12,9 @@ import VarsConfig from '@site/static/d2/vars-config.d2';
 
 # Variables & Substitutions
 
-`vars` is a special keyword that lets you define variables. These variables can be
-referenced with the substitution syntax: `${}`.
+Define variables in `vars`. Use `${server-name}` to insert the value of
+`server-name` in an unquoted or double-quoted value. A dollar sign on
+its own is literal, as in `price: $5`.
 
 <CodeBlock className="language-d2">
     {VarsIntro}
@@ -33,9 +34,8 @@ Use `.` to refer to nested variables.
 
 ## Variables are scoped
 
-They work just like variable scopes in programming. Substitutions can refer to variables
-defined in a more outer scope, but not a more inner scope. If a variable appears in two
-scopes, the one closer to the substitution is used.
+D2 looks for a variable in the current scope, then in its parents. If
+two scopes define the same name, the closer definition wins.
 
 <CodeBlock className="language-d2">
     {VarsScoped}

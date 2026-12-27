@@ -6,10 +6,10 @@ description: "Download the D2 syntax cheat sheet as a PDF and use the grammar re
 
 import WebPImage from '@site/src/components/WebPImage';
 
-Click the preview to download the PDF.
+[Download the one-page D2 1.0 cheat sheet](/documents/d2_cheat_sheet.pdf) for examples of shapes, connections, containers, classes, SQL tables and text blocks. Each example shows the D2 source alongside its output.
 
 <a href="/documents/d2_cheat_sheet.pdf">
-<WebPImage src={require('@site/static/img/screenshots/cheatsheet.png').default} webpSrc={require('@site/static/img/screenshots/cheatsheet.webp').default} alt="d2 cheat sheet" style={{width:'600px'}}/>
+<WebPImage src={require('@site/static/img/screenshots/cheatsheet.png').default} webpSrc={require('@site/static/img/screenshots/cheatsheet.webp').default} alt="Download the D2 1.0 cheat sheet with source and rendered diagrams (PDF)" style={{width: "100%"}}/>
 </a>
 
 For the exact syntax behind these examples, explore the [D2 grammar](./grammar.md).

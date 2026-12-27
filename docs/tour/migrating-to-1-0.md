@@ -1,6 +1,6 @@
 ---
 title: Migrating to D2 1.0
-description: "Migrate layout engines, sequence diagrams, grids, SQL tables and themes before moving from D2 0.x to 1.0."
+description: "Update layouts, arrows, board names, filters, SQL tables and themes for D2 1.0."
 ---
 
 # Migrating to D2 1.0
@@ -8,7 +8,8 @@ description: "Migrate layout engines, sequence diagrams, grids, SQL tables and t
 Before upgrading, save a rendering of your diagram. With D2 v0.12.1,
 run `d2 validate diagram.d2` to find deprecated spellings, then check
 the new rendering alongside the original. The warning for flat grid keys
-was added after v0.12.1, so check grids even if validation is quiet.
+was added after v0.12.1. Check grids, arrows and filters even if
+validation is quiet. Some diagrams still compile with different results.
 
 ## Layout engines
 
@@ -33,6 +34,49 @@ Compare the new output with your saved rendering. For a tree, try
 use `layout: grid` on their container. These [layouts](./layouts.md) can
 coexist in one diagram. They have different spacing and routing rules from
 the old engines.
+
+## Arrows and wildcards
+
+Use `--`, `->`, `<-` or `<->`. Longer arrows such as `--->` still work.
+
+| If you wrote | To keep the same connection |
+| --- | --- |
+| `a < b` | `a <- b` |
+| `a <> b` | `a <-> b` |
+| `a -* b` | `a -- b` |
+
+Quote a whole key that contains a comparison or a generic type, such as
+`"latency < 100ms"` or `"Repo<Order>"`. In a label, `latency: < 100ms`
+works without quotes.
+
+Check for an asterisk touching an arrow. In 0.12.1, `app --*db` connected
+`app` to a shape named `db`. In 1.0, the star belongs to the destination
+pattern. Write `app -- db` for the one shape or `app -- *db` to match every
+name ending in `db`. The space makes the pattern work in both versions.
+
+```d2
+eastdb
+westdb
+app -- *db
+```
+
+A hyphen inside a name stays part of the [glob](./globs.md).
+For example, `svc-*.style.fill: red` styles `svc-1` and `svc-2`.
+
+## Board names and filters
+
+- [Board links](./linking.md) and `--target` match names regardless of case.
+  D2 uses the declared spelling for output filenames. If a layer named
+  `Build` and a step named `build` share a parent, rename one of them.
+- [Endpoint filters](./globs.md#connection-endpoint-filters) match IDs
+  case-insensitively, one segment at a time. Use `&src: api.east` for `East`
+  inside `API`. For one shape named `API.East`, write `&src: "api.east"` or
+  `&src: api\.east`. The same rules apply to `&dst` and negated filters.
+- `&class: Store` also finds members of `store`. Label and URL filters
+  remain case-sensitive.
+
+Check the set of matches before applying a rule that deletes objects
+or connections with `null`.
 
 ## Sequence diagrams
 

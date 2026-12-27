@@ -2,7 +2,7 @@ import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 import type { Experiments as RspackExperiments } from "@rspack/core";
 import { themes } from "prism-react-renderer";
-import { ruleNotes } from "./src/components/Grammar/ruleNotes";
+import { ruleNotes } from "./src/components/Grammar/ruleNotes.mjs";
 
 const editing =
   process.env.NODE_ENV === "development" && process.env.D2_DOCS_EDITOR === "1";

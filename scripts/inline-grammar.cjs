@@ -6,8 +6,16 @@ module.exports = function transformGrammar(markdown, siteDir, ruleNotes) {
   const withRules = markdown.replace(/^<RuleAtlas\s*\/>$/m, () => {
     const rules = Object.entries(ruleNotes).map(([name, rule]) => {
       const entries = ["### " + name, rule.description];
-      if (rule.example != null)
+      if (rule.companion) {
+        entries.push(
+          "`" + rule.companion.name + "`",
+          "```d2-incomplete\n" + rule.companion.source + "\n```",
+          "`main.d2`",
+          "```d2-incomplete\n" + rule.example + "\n```",
+        );
+      } else if (rule.example != null) {
         entries.push("```d2\n" + rule.example + "\n```");
+      }
       return entries.join("\n\n");
     });
     return ["## Rule Atlas", ...rules].join("\n\n");

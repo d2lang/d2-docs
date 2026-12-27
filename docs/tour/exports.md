@@ -97,6 +97,9 @@ vars.d2-config: {
 Checkout -> Ledger -> Outbox
 ```
 
+At the top level, `title: Payment pipeline` draws a shape named `title`.
+Put `title` inside `vars.d2-config` to name the SVG itself.
+
 If either field has text, D2 adds `role="img"` to the outer SVG. This works for
 both static and animated diagrams. The title names the image (`aria-labelledby`)
 and the description supplies the details (`aria-describedby`). If you supply
@@ -147,14 +150,9 @@ across exports. An explicit `style.fill` on the root takes precedence.
 d2 in.d2 out.pdf
 ```
 
-PDF exports are the result of taking PNG exports and placing them on PDF pages, along with
-headers and fonts.
-
-PDF is _more_ interactive than PNG, but _less_ interactive than SVG.
-
-For example, `animate` keyword won't show up in PDF exports like they would in SVG.
-
-But `link`s can still be clickable in PDFs.
+D2 places a PNG of each rendered board on its own PDF page.
+Links can open a URL or jump to another board in the PDF.
+Animations appear as still images.
 
 <WebPImage src={require('@site/static/img/screenshots/linked_pdf.png').default} webpSrc={require('@site/static/img/screenshots/linked_pdf.webp').default} alt="linked PDF example in D2" width={500}/>
 
@@ -164,8 +162,9 @@ But `link`s can still be clickable in PDFs.
 d2 in.d2 out.pptx
 ```
 
-Similar to PDF exports. This export format is useful for giving presentations when used
-with composition (e.g. diagram with multiple Layers, Scenarios, Steps).
+D2 puts each rendered board on a separate slide. Use
+[composition](./composition.md) to turn layers, scenarios or steps into a
+presentation. Links between boards take you to the corresponding slides.
 
 ## WebM
 
@@ -238,8 +237,8 @@ to show elapsed time in the video.
 ## ASCII
 
 :::warning Beta
-ASCII outputs are new as of 0.7.1. They are to be considered in beta, and many diagrams
-may not render correctly.
+ASCII output can simplify shapes and omit styling. Check the result in a
+monospaced font, especially for complex diagrams.
 :::
 
 ASCII exports render diagrams as text-based art, perfect for documentation, terminals, and environments where graphical formats aren't suitable. D2 automatically detects the `.txt` file extension and renders in ASCII format.

@@ -164,15 +164,13 @@ unplanned usage.
 
 1. Continue improving editor integrations. The VS Code extension already supports
    diagram previews, formatting, and refactoring with the D2 language server.
-1. Build out imports/exports. D2 exports to [SVG, PNG, PDF, PPTX, GIF, and ASCII](/tour/exports).
-   It should have a transpiler to import other popular text-to-diagram languages. It
-   should take in CSVs of schemas to make ERDs.
-1. Build a configurable linter.
+1. Expand support for imports and [exports](./exports.md). For example, import
+   diagrams written in other languages or turn CSV schema files into ER diagrams.
+1. Make linting configurable. Today, `d2 lint --motion` checks animations.
 
 ## Your feedback
 
-If you have any suggestions or feedback, we'd love to hear from you! Please open an issue
-on [Github](https://github.com/d2lang/d2).
+Share suggestions and feedback in [GitHub Issues](https://github.com/d2lang/d2/issues).
 
 ## Notes
 

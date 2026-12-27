@@ -1,0 +1,195 @@
+@page {
+  size: letter;
+  margin: 0;
+}
+@font-face {
+  font-family: D2;
+  src: url("../../static/fonts/SourceSansPro/SourceSansPro-Regular.woff2");
+}
+@font-face {
+  font-family: D2;
+  src: url("../../static/fonts/SourceSansPro/SourceSansPro-Bold.woff2");
+  font-weight: 700;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  width: 612pt;
+  padding: 0 22pt;
+  color: #39445f;
+  background: white;
+  font: 8.5pt/1.25 D2, sans-serif;
+  -webkit-print-color-adjust: exact;
+}
+body::before {
+  content: "";
+  display: block;
+  height: 4pt;
+  margin: 0 -22pt;
+  background: linear-gradient(105deg, #ffd0aa, #92bdff 46%, #3544ef);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+header,
+footer {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 48pt;
+  border-bottom: 1pt solid #becaf4;
+}
+header img {
+  width: 54pt;
+}
+header a {
+  font-size: 10pt;
+  font-weight: 700;
+  color: #254ebd;
+  background: #edf2ff;
+  padding: 3pt 9pt;
+  border-radius: 3pt;
+  margin-left: auto;
+}
+h1,
+h2,
+h3,
+p,
+pre,
+figure {
+  margin: 0;
+}
+h1,
+h3 {
+  color: #111b3a;
+}
+h1 {
+  font-size: 21pt;
+  line-height: 1.3;
+  letter-spacing: -0.5pt;
+  margin-left: 15pt;
+  padding-left: 15pt;
+  border-left: 1pt solid #d2ddf5;
+}
+h2 {
+  font-size: 15pt;
+  color: #2951bd;
+  line-height: 18pt;
+}
+h3 {
+  font-size: 11.5pt;
+  line-height: 14pt;
+}
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 26pt;
+  margin: 10pt 0;
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 8pt;
+  min-width: 0;
+}
+.column + .column {
+  position: relative;
+}
+.column + .column::before {
+  content: "";
+  position: absolute;
+  left: -13pt;
+  top: 0;
+  bottom: 0;
+  border-left: 0.7pt solid #d9e0f1;
+}
+section + section {
+  margin-top: auto;
+  border-top: 0.7pt solid #d9e0f1;
+  padding-top: 8pt;
+}
+section > * + * {
+  margin-top: 4pt;
+}
+code,
+pre {
+  font: 7.8pt/1.36 Menlo, Consolas, "Liberation Mono", monospace;
+  font-variant-ligatures: none;
+}
+code {
+  color: #183c96;
+  font-size: 0.93em;
+}
+pre {
+  color: #1f377a;
+  background: #f2f5fc;
+  border-radius: 3.5pt;
+  padding: 5pt;
+}
+pre + pre {
+  margin-top: 4pt;
+}
+figure {
+  display: grid;
+  grid-template-columns: 136pt 1fr;
+  align-items: center;
+  gap: 9pt;
+}
+figure img {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: var(--height);
+}
+.pair {
+  --height: 31pt;
+}
+.chain {
+  --height: 27pt;
+}
+.nested {
+  --height: 63pt;
+}
+.outer {
+  --height: 79pt;
+}
+.circle {
+  --height: 44pt;
+}
+.catalog {
+  --height: 92pt;
+}
+.comment {
+  --height: 29pt;
+}
+.uml {
+  --height: 108pt;
+}
+.sql {
+  grid-template-columns: 1fr;
+  --height: 69pt;
+  gap: 8pt;
+}
+.markdown {
+  --height: 68pt;
+}
+.source {
+  --height: 63pt;
+}
+footer {
+  justify-content: space-between;
+  border-top: 1pt solid #becaf4;
+  padding: 8pt 0;
+  color: #506283;
+}
+footer code {
+  margin-left: 5pt;
+}
+footer a {
+  color: #254ebd;
+  font-weight: bold;
+}

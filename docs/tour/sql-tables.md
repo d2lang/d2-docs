@@ -24,11 +24,9 @@ Use `shape: sql-table` to draw a database table.
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/tables-1.svg?inline')}}></div>
 
-Each key of a SQL Table shape defines a row. The primary value (the thing after the colon)
-of each row defines its type.
-
-The constraint value of each row defines its SQL constraint. D2 will recognize and
-shorten:
+Each column appears as a row in the diagram. Write the column name before
+the colon and its type after it. Use `constraint` to add a SQL constraint.
+D2 abbreviates three common constraints.
 
 | constraint  | short |
 | ----------- | ----- |
@@ -36,7 +34,7 @@ shorten:
 | foreign-key | FK    |
 | unique      | UNQ   |
 
-But you can set any constraint you'd like. It just won't be shortened if unrecognized.
+D2 displays other constraints as written.
 
 :::info
 You can specify multiple constraints with an array (`x: int { constraint: [primary-key; unique] }`),

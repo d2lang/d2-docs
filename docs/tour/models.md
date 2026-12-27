@@ -10,12 +10,10 @@ import Suspend4 from '@site/static/d2/suspend-4.d2';
 
 # Models
 
-Let's say you want to define all models and relationships between models once, then
-display them in different ways.
+Define the shapes and connections once. You can then show different
+parts of the same diagram. Here’s a model of diners and restaurants.
 
-First, let's define the models and relationships.
-
-<CodeBlock className="language-d2-incomplete">
+<CodeBlock className="language-d2">
     {Suspend}
 </CodeBlock>
 
@@ -23,39 +21,36 @@ First, let's define the models and relationships.
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/suspend.svg?inline')}}></div>
 </DiagramZoom>
 
-We will use this as the example for multiple views of the same model. How do we treat
-these as models and not just ordinary shapes and connections? We use the following
-keywords:
-
-1. `suspend`: This marks the shape or connection for deletion
-2. `unsuspend`: This restores the shape or connection
-
-Since models are meant to be invisible until used, we define models at the top of our
-diagram and `suspend` all of them with the following globs.
+Use `suspend` to hide a shape or connection and `unsuspend` to bring
+it back. This example uses [globs](./globs.md) to hide everything,
+then restores only connections to `db`. Restoring the connection also
+brings back its endpoints, `api` and `db`.
 
 ```d2
+api -> db: reads
+worker -> cache: writes
+
 **: suspend
 (** -> **)[*]: suspend
+
+(** -> **)[*]: unsuspend {
+  &dst: db
+}
 ```
 
-We then use globs to selectively `unsuspend` the models we want to show. Let's take a look
-at some use cases.
+The examples below apply the same technique to diners and restaurants.
 
-:::info
-If you haven't yet, please familiarize yourself with [globs](globs.md).
-:::
+## Show only top-level shapes {#show-only-top-level}
 
-## Show only top-level
-
-<CodeBlock className="language-d2-incomplete">
+<CodeBlock className="language-d2">
     {Suspend2}
 </CodeBlock>
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/suspend-2.svg?inline')}}></div>
 
-## Show only connection to X
+## Show only connections to one restaurant {#show-only-connection-to-x}
 
-<CodeBlock className="language-d2-incomplete">
+<CodeBlock className="language-d2">
     {Suspend3}
 </CodeBlock>
 
@@ -63,14 +58,14 @@ If you haven't yet, please familiarize yourself with [globs](globs.md).
 
 ## Show only likes
 
-<CodeBlock className="language-d2-incomplete">
+<CodeBlock className="language-d2">
     {Suspend4}
 </CodeBlock>
 
 <div className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/suspend-4.svg?inline')}}></div>
 
-## Utilizing imports
+## Reuse a model with imports {#utilizing-imports}
 
-As you may have noticed, each of these examples repeated the initial models. You can
-further apply the "one model" principle by defining models once in their own file and
-importing them. See the [import model-view pattern](/tour/model-view/) for more.
+The examples repeat the full model so you can try each one on its own.
+To keep one copy, save the definitions in a file and
+[import them into separate views](./model-view.md).

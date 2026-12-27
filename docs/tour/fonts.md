@@ -4,15 +4,13 @@ description: "Use custom fonts in the D2 CLI. Supply TrueType files and choose f
 
 # Fonts
 
-D2 uses 4 font families:
+D2 bundles three font families.
 
-- [Source Sans Pro](https://fonts.google.com/specimen/Source+Sans+Pro) for the majority of
+- [Source Sans Pro](https://github.com/adobe-fonts/source-sans) for the majority of
   text, including labels, Markdown, etc.
 - [Source Code Pro](https://fonts.google.com/specimen/Source+Code+Pro) for code blocks and
   text in Class shape.
-- A blend of [Architect's Daughter](https://fonts.google.com/specimen/Architects+Daughter)
-  and [Fuzzy Bubbles](https://fonts.google.com/specimen/Fuzzy+Bubbles) for `sketch` mode
-  text.
+- [Fuzzy Bubbles](https://fonts.google.com/specimen/Fuzzy+Bubbles) for text in sketch mode.
 
 Currently on the CLI, you can customize fonts by replacing Source Sans Pro with your own
 TTF files through the following flags:

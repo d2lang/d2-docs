@@ -76,7 +76,7 @@ connection in D2 needs an endpoint).
 
 <div style={{width: 200}} className="embedSVG" dangerouslySetInnerHTML={{__html: require('@site/static/img/generated/null-implicit-connection.svg?inline')}}></div>
 
-If you null a shape with descendents, those descendants are also nulled.
+If you null a shape with descendants, those descendants are also nulled.
 
 <CodeBlock className="language-d2">
     {NullImplicitDescendant}

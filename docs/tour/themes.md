@@ -8,14 +8,11 @@ import TerminalTheme from '@site/static/bespoke-d2/terminal-theme.d2';
 
 # Themes
 
-D2 comes with many themes that make your diagram look professional and ready to insert
-into blogs and wikis.
-
-Starting in v0.10.0, diagrams and CLI flags accept theme names as well as numeric IDs.
+You can choose a theme by name or numeric ID in a diagram or on the CLI.
 For example, `theme: Terminal` selects theme 300. Names are case-insensitive and
 hyphens can replace spaces, so `dark-theme: dark mauve` and `--dark-theme Dark-Mauve`
-both select theme 200. If your diagram uses `theme-id` or `dark-theme-id`,
-[update the keys for D2 1.0](./migrating-to-1-0.md#hierarchy-shapes-and-themes).
+both select theme 200. To update an existing diagram, see the
+[1.0 migration guide](./migrating-to-1-0.md#hierarchy-shapes-and-themes).
 
 <WebPImage width={700} src={require('@site/static/img/screenshots/themes/theme_overview.png').default} webpSrc={require('@site/static/img/screenshots/themes/theme_overview.webp').default} alt="D2 theme choices"/>
 <WebPImage width={400} src={require('@site/static/img/screenshots/themes/theme_2.png').default} webpSrc={require('@site/static/img/screenshots/themes/theme_2.webp').default} alt="mixed berry blue theme"/>
@@ -145,6 +142,5 @@ vars: {
 <WebPImage width={700} src={require('@site/static/img/color-code.png').default} webpSrc={require('@site/static/img/color-code.webp').default} alt="D2 color codes"/>
 
 :::info
-Not all color codes are currently used right now, but that may change in the future for
-new things that come to D2.
+A diagram may use only some of the colors in the palette.
 :::

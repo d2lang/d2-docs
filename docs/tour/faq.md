@@ -9,10 +9,10 @@ description: "Compare D2 with other diagramming tools and find answers about bro
   + [Is this designed for small diagrams or complex ones?](#is-this-designed-for-small-diagrams-or-complex-ones)
   + [Does the D2 CLI collect telemetry?](#does-the-d2-cli-collect-telemetry)
   + [Does D2 need a browser to run?](#does-d2-need-a-browser-to-run)
-  + [Can D2 run on a browser?](#can-d2-run-on-a-browser)
+  + [Can D2 run in a browser?](#can-d2-run-on-a-browser)
   + [Can I use D2 online?](#can-i-use-d2-online)
 * [Layouts](#layouts)
-  + [Can an object be part of more than 1 container?](#can-an-object-be-part-of-more-than-1-container)
+  + [Can an object be part of more than one container?](#can-an-object-be-part-of-more-than-1-container)
   + [Can I specify ports?](#can-i-specify-ports)
   + [Can I connect to another connection?](#can-i-connect-to-another-connection)
 * [Exports](#exports)
@@ -22,29 +22,30 @@ description: "Compare D2 with other diagramming tools and find answers about bro
 
 ### How does this compare to Mermaid, Graphviz, PlantUML?
 
-We've created a website with detailed comparisons:
-[https://text-to-diagram.com](https://text-to-diagram.com). It is a community effort where
-anyone can add examples or request changes or compare features. The maintainers of Mermaid
-have contributed to it.
+[Text to Diagram](https://text-to-diagram.com) compares the syntax and
+rendered output of several diagramming tools side by side.
 
 ### Is this designed for small diagrams or complex ones?
 
-Both. The syntax is kept minimal and unstructured to make small diagrams with as little
-lines as possible. At the same time, the language includes IDE features like an
-autoformatter, error messages, and comments to maintain large diagrams.
+Both. You can draw a small diagram in a few lines. For a larger project,
+use [imports](./imports.md) to split the source into files and
+[layers](./layers.md) to show different levels of detail.
 
-However, it is not designed for "big data". We do not test D2 on thousands of nodes.
+D2 limits how much work a diagram can generate. See
+[expansion limits](./troubleshoot.md#my-diagram-exceeds-an-expansion-limit)
+if a large diagram fails to compile.
 
 ### Does the D2 CLI collect telemetry?
 
-No, D2 does not use an internet connection after installation, except to check for version
-updates from GitHub periodically.
+No. The CLI can render a diagram offline using local assets. By default,
+it fetches remote images referenced by your diagram to include them in
+the output. For SVG, use `--bundle=false` to keep those images as links.
 
 ### Does D2 need a browser to run?
 
 No, D2 can run entirely server-side.
 
-### Can D2 run on a browser?
+### Can D2 run in a browser? {#can-d2-run-on-a-browser}
 
 Yes. The [D2 Playground](https://play.d2lang.com/) runs D2 in the browser using
 WebAssembly. To render diagrams in your own app, see [D2.js](/tour/d2js/).
@@ -55,12 +56,11 @@ WebAssembly. To render diagrams in your own app, see [D2.js](/tour/d2js/).
 
 ## Layouts
 
-### Can an object be part of more than 1 container?
+### Can an object be part of more than one container? {#can-an-object-be-part-of-more-than-1-container}
 
-...e.g., an item in the middle of a venn diagram.
-
-Not currently and not in the near future. See
-[discussion](https://github.com/d2lang/d2/discussions/328) for more.
+No. Each shape has one parent. For example, `east.api` and `west.api`
+are separate shapes even though both have the label `api`. See the
+[discussion about overlapping containers](https://github.com/d2lang/d2/discussions/328).
 
 ### Can I specify ports?
 
@@ -87,7 +87,7 @@ SVG exports can have some interactive elements when using links and tooltips. Ho
 interactivity in SVG can be disabled depending on environment. There are several ways to
 include SVGs on a web page.
 
-tldr; when it's treated as an image, the interactivity is lost.
+When the browser treats an SVG as an image, links and tooltips are inactive.
 
 <table>
   <thead>

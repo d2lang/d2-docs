@@ -51,16 +51,35 @@ a: {
 a -> b
 ```
 
-This tells D2 to take the contents of the file `x` and insert it into the map.
+The spread inserts the entries from `x.d2` into the map. A spread must be
+an entry in a map or an array. To use the file as a value after a colon,
+write `a: @x`.
 
-:::info
-Spread imports only work within maps. Something like `a: ...@x.d2` is an invalid usage.
-:::
+### Spread an array
+
+To reuse individual items, put the spread inside square brackets.
+Save these files in the same directory.
+
+`constraints.d2`
+
+```d2-incomplete
+keys: [foreign-key; NOT NULL]
+```
+
+`table.d2`
+
+```d2-incomplete
+orders: {
+  shape: sql-table
+  invoice_id: int {constraint: [...@constraints.keys; unique]}
+}
+```
+
+The `invoice_id` column now has all three constraints.
 
 ## Omit the extension
 
-Above, we wrote the full file name for clarity, but the correct usage is to just specify
-the file name without the suffix. If you run D2's autoformatter, it'll change
+Both `@x.d2` and `@x` import `x.d2`. The formatter shortens
 
 ```d2-incomplete
 x: @x.d2
@@ -73,8 +92,8 @@ x: @x
 ```
 
 :::info
-D2 will not open files that don't have `.d2` extension, which means an import like
-`@x.txt` won't work.
+D2 imports `.d2` files. The expression `@x.txt` looks for the key `txt`
+inside `x.d2`. It does not open a text file.
 :::
 
 ## Partial imports
@@ -108,16 +127,14 @@ use string quotes.
 
 ## Relative imports
 
-Relative imports are relative to the file, not the executing path.
+D2 resolves relative imports from the directory of the importing file.
+For example, suppose `/Users/you/dev/d2-stuff/x.d2` contains this line.
 
-Consider that your working directory is `/Users/You/dev`. Your D2 files:
-
-- `/Users/you/dev/d2-stuff/x.d2`
 ```d2-incomplete
 y: @../y.d2
 ```
 
-The above import will search directory `/Users/you/dev/` for `y.d2`, not `/Users/You`.
+D2 looks for `/Users/you/dev/y.d2` regardless of where you run the command.
 
 :::info
 Unnecessary relative imports are removed by autoformat.
@@ -127,12 +144,14 @@ Unnecessary relative imports are removed by autoformat.
 
 ## Absolute imports
 
-You can also use absolute paths for imports.
+The CLI also accepts absolute paths. On Windows, quote the path to keep
+the drive colon inside the name. Use forward slashes or escape each
+backslash inside double quotes.
 
 ```d2-incomplete
 # Unix/Linux/Mac
 x: @/absolute/path/to/file
 
-# Windows - must use quotes due to backslashes and colons
-x: @"C:\absolute\path\to\file"
+# Windows
+y: @"C:/absolute/path/to/file"
 ```

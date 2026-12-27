@@ -2,7 +2,7 @@ import React, { memo, useEffect, useLayoutEffect, useRef, useState } from "react
 import useBrokenLinks from "@docusaurus/useBrokenLinks";
 import { grammarFiles } from "./grammar";
 import ProductionDiagram from "./ProductionDiagram";
-import { ruleNotes } from "./ruleNotes";
+import { ruleNotes } from "./ruleNotes.mjs";
 import styles from "./RuleAtlas.module.css";
 
 const groups = grammarFiles.map(({ name, rules }) => ({
@@ -25,7 +25,7 @@ const Drawing = memo(ProductionDiagram);
 const usePageLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 function RulePanel({ rule, group, current, ready, previous, goBack }) {
-  const { description, example } = ruleNotes[rule.name] || {};
+  const { description, example, companion } = ruleNotes[rule.name] || {};
   const id = "diagram-" + rule.name;
   if (ready && !current) return <section id={id} className={styles.panel} />;
   return (
@@ -78,7 +78,15 @@ function RulePanel({ rule, group, current, ready, previous, goBack }) {
       </details>
       {example != null && (
         <div className={styles.example}>
-          <strong>D2 example</strong>
+          {companion && (
+            <>
+              <strong>{companion.name}</strong>
+              <pre>
+                <code>{companion.source}</code>
+              </pre>
+            </>
+          )}
+          <strong>{companion ? "main.d2" : "D2 example"}</strong>
           <pre>
             <code>{example}</code>
           </pre>
