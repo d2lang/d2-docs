@@ -121,20 +121,15 @@ export const ruleNotes = {
     description: "Count matching connections in declaration order, starting at zero.",
     example: "api -> db: reads\napi -> db: writes\n(api -> db)[1] -> audit",
   },
-  FirstArrow: {
-    description:
-      "The first arrow in an ungrouped chain starts with a hyphen or a less-than sign.",
-    example: "client <- api",
-  },
   Arrow: {
     description:
-      "An arrow inside a group or after the first link in a chain. Common forms are --, ->, <-, and <->.",
+      "Use -- for a line, -> or <- for a one-way arrow, and <-> for a two-way arrow.",
     example: "client -> api <-> db",
   },
   ArrowTail: {
     description:
-      "Hyphens extend an arrow’s shaft. A greater-than sign or asterisk can mark its end.",
-    example: "api ---> db",
+      "Extra hyphens extend the shaft. An asterisk immediately after an arrow starts a pattern for the destination.",
+    example: "eastdb; westdb; app --*db",
   },
   EdgeContinuation: {
     description: "A backslash continues the shaft of an arrow onto the next line.",
@@ -177,6 +172,20 @@ export const ruleNotes = {
     description: "One ASCII digit from 0 to 9.",
     example: "(api -> db)[2]",
   },
+  linkURL: {
+    description:
+      "In a link, a hash attached to an HTTP or HTTPS URL starts the page fragment. Add a space before a comment.",
+    example: "api.link: https://example.org/guide#setup",
+  },
+  httpScheme: {
+    description: "The HTTP or HTTPS prefix of a web link is case-insensitive.",
+    example: null,
+  },
+  hashValue: {
+    description:
+      "After a colon, a hash attached to text can start a value such as a hex color.",
+    example: "api.style.fill: #84caff",
+  },
   lineComment: {
     description: "A hash begins a comment that runs to the end of the line.",
     example: "api -> db # reads",
@@ -213,6 +222,11 @@ export const ruleNotes = {
     description:
       "A character, escape, or line continuation inside a bare key. An interior quote can be literal.",
     example: null,
+  },
+  bareKeyPunctuation: {
+    description:
+      "A hyphen can be part of a name. In this pattern the star matches the rest of each name.",
+    example: "svc-1; svc-2; svc-*.style.fill: red",
   },
   unquotedValue: {
     description:

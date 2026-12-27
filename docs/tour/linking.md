@@ -11,7 +11,12 @@ import LOTR from '@site/static/bespoke-d2/lotr.d2';
 We've introduced `link` before as a way to jump to external resources. They can also be
 used to create interactivity to jump to other boards. We'll call these "internal links".
 
-Example of internal link:
+Board names are case-insensitive. If you declare `layers.Build`, both
+`a.link: layers.build` and `--target=build` select that board. D2 keeps
+the spelling `Build` in exported filenames.
+
+Within a parent board, give layers, scenarios and steps distinct names.
+For example, a layer named `Build` and a step named `build` would conflict.
 
 <CodeBlock className="language-d2-incomplete">
     {Cat}
