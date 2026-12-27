@@ -1,6 +1,6 @@
 # Source: https://github.com/petrobras/ross/blob/631a249adbae414d5f5f986479b58f1a4c47935e/docs/_static/diagrams/ross-overview.d2
 # License: Apache-2.0; see REAL_WORLD.md.
-# Adaptation: Relative links to other ROSS diagrams replaced with revision-pinned upstream URLs.
+# Adaptation: Links use revision-pinned upstream URLs. Hover tooltips use plain text.
 
 direction: down
 
@@ -52,10 +52,7 @@ elementos: Element Definition {
   }
 
   bearing: BearingElement {
-    tooltip: |md
-      Bearings: isotropic, anisotropic
-      Ball, Roller, Magnetic, PlainJournal, TiltingPad
-    |
+    tooltip: "Bearings: isotropic, anisotropic\nBall, Roller, Magnetic, PlainJournal, TiltingPad"
     link: https://raw.githubusercontent.com/petrobras/ross/631a249adbae414d5f5f986479b58f1a4c47935e/docs/_static/diagrams/bearing-element.svg
     style: {
       fill: "#fff2cc"
@@ -64,9 +61,7 @@ elementos: Element Definition {
   }
 
   seal: SealElement {
-    tooltip: |md
-      Seals: Labyrinth, HolePattern, Hybrid
-    |
+    tooltip: "Seals: Labyrinth, HolePattern, Hybrid"
     link: https://raw.githubusercontent.com/petrobras/ross/631a249adbae414d5f5f986479b58f1a4c47935e/docs/_static/diagrams/seal-element.svg
     style: {
       fill: "#fff2cc"
@@ -157,10 +152,7 @@ analises: Analyses {
   }
 
   estatica: run_static() {
-    tooltip: |md
-      Static analysis
-      Deformation, reactions, internal forces
-    |
+    tooltip: "Static analysis\nDeformation, reactions, internal forces"
     style: {
       fill: "#f3e5f5"
       stroke: "#9673a6"
@@ -168,11 +160,7 @@ analises: Analyses {
   }
 
   modal: run_modal() {
-    tooltip: |md
-      Modal analysis
-      Natural frequencies, mode shapes
-      Damping, logarithmic decrement
-    |
+    tooltip: "Modal analysis\nNatural frequencies, mode shapes\nDamping, logarithmic decrement"
     style: {
       fill: "#f3e5f5"
       stroke: "#9673a6"
@@ -180,11 +168,7 @@ analises: Analyses {
   }
 
   campbell: run_campbell() {
-    tooltip: |md
-      Campbell diagram
-      Natural frequencies vs. speed
-      Critical speed identification
-    |
+    tooltip: "Campbell diagram\nNatural frequencies vs. speed\nCritical speed identification"
     style: {
       fill: "#f3e5f5"
       stroke: "#9673a6"
@@ -192,10 +176,7 @@ analises: Analyses {
   }
 
   critica: run_critical_speed() {
-    tooltip: |md
-      Critical speeds
-      Synchronous resonance speeds
-    |
+    tooltip: "Critical speeds\nSynchronous resonance speeds"
     style: {
       fill: "#f3e5f5"
       stroke: "#9673a6"
@@ -203,10 +184,7 @@ analises: Analyses {
   }
 
   ucs: run_ucs() {
-    tooltip: |md
-      Undamped critical speed map
-      Critical speeds vs. bearing stiffness
-    |
+    tooltip: "Undamped critical speed map\nCritical speeds vs. bearing stiffness"
     style: {
       fill: "#f3e5f5"
       stroke: "#9673a6"
@@ -214,9 +192,7 @@ analises: Analyses {
   }
 
   level1: run_level1() {
-    tooltip: |md
-      API 617 Level 1 stability analysis
-    |
+    tooltip: "API 617 Level 1 stability analysis"
     style: {
       fill: "#f3e5f5"
       stroke: "#9673a6"
@@ -224,9 +200,7 @@ analises: Analyses {
   }
 
   freq: run_freq_response() {
-    tooltip: |md
-      Frequency response function (FRF)
-    |
+    tooltip: "Frequency response function (FRF)"
     style: {
       fill: "#f3e5f5"
       stroke: "#9673a6"
@@ -234,10 +208,7 @@ analises: Analyses {
   }
 
   unbalance: run_unbalance_response() {
-    tooltip: |md
-      Unbalance response
-      Bode, deflected shape, orbits
-    |
+    tooltip: "Unbalance response\nBode, deflected shape, orbits"
     style: {
       fill: "#f3e5f5"
       stroke: "#9673a6"
@@ -245,11 +216,7 @@ analises: Analyses {
   }
 
   tempo: run_time_response() {
-    tooltip: |md
-      Time response
-      Transient, run-up, coast-down
-      State-space or Newmark
-    |
+    tooltip: "Time response\nTransient, run-up, coast-down\nState-space or Newmark"
     style: {
       fill: "#f3e5f5"
       stroke: "#9673a6"
@@ -257,10 +224,7 @@ analises: Analyses {
   }
 
   hbm: run_harmonic_balance() {
-    tooltip: |md
-      Harmonic balance method
-      Periodic steady-state response
-    |
+    tooltip: "Harmonic balance method\nPeriodic steady-state response"
     style: {
       fill: "#f3e5f5"
       stroke: "#9673a6"
@@ -268,11 +232,7 @@ analises: Analyses {
   }
 
   falhas: Fault Analysis {
-    tooltip: |md
-      run_rubbing() - Rotor-stator contact
-      run_crack() - Transverse crack
-      run_misalignment() - Misalignment
-    |
+    tooltip: "run_rubbing() - Rotor-stator contact\nrun_crack() - Transverse crack\nrun_misalignment() - Misalignment"
     style: {
       fill: "#f3e5f5"
       stroke: "#9673a6"
@@ -295,11 +255,7 @@ resultados: Results and Visualization {
   }
 
   graficos: Interactive Plots (Plotly) {
-    tooltip: |md
-      Bode diagrams, Campbell, UCS
-      2D/3D mode shapes, orbits
-      Deflected shape, FFT
-    |
+    tooltip: "Bode diagrams, Campbell, UCS\n2D/3D mode shapes, orbits\nDeflected shape, FFT"
     style: {
       fill: "#e8f8f5"
       stroke: "#27ae60"
@@ -307,11 +263,7 @@ resultados: Results and Visualization {
   }
 
   dados: Numerical Data {
-    tooltip: |md
-      Natural frequencies, damping ratios
-      Displacements, forces, moments
-      NumPy arrays for post-processing
-    |
+    tooltip: "Natural frequencies, damping ratios\nDisplacements, forces, moments\nNumPy arrays for post-processing"
     style: {
       fill: "#e8f8f5"
       stroke: "#27ae60"
