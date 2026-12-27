@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -7,34 +7,33 @@
   </head>
   <body>
     <header>
-      <img src="../../static/img/logo.png" alt="D2 Docs" />
-      <h1>Syntax cheat sheet</h1>
-      <a href="https://d2lang.com/tour/">D2 1.0</a>
+      <a href="https://d2lang.com/tour/"><img src="logo.svg" alt="D2" /></a>
+      <h1>Declarative diagramming (D2) cheat sheet</h1>
     </header>
     <main>
       <div class="column">
         <h2>Getting started</h2>
         <section>
-          <h3>
-            <a href="https://d2lang.com/tour/connections/">Shapes and connections</a>
-          </h3>
-          <p>Connect two shapes by their keys. D2 creates both shapes.</p>
+          <h3><a href="https://d2lang.com/tour/connections/"># introduction</a></h3>
           <figure class="pair">
             <pre>hello -> world</pre>
           </figure>
-          <p>Use a colon to label a shape or a connection.</p>
+        </section>
+        <section>
+          <h3># labels on shapes and connections</h3>
           <figure class="pair">
             <pre>
 hello: hi
-hello -> world: bye</pre
-            >
+hello -> world: bye</pre>
           </figure>
-          <p>Chain connections and set the direction of the layout.</p>
+          <p>A colon sets the label. The shape’s key is still <code>hello</code>.</p>
+        </section>
+        <section>
+          <h3># chained connections</h3>
           <figure class="chain">
             <pre>
 direction: right
-a -> b -> c</pre
-            >
+a -> b -> c</pre>
           </figure>
           <p>
             Use <code>--</code> for a line, <code>-></code> or <code>&lt;-</code> for one
@@ -42,7 +41,7 @@ a -> b -> c</pre
           </p>
         </section>
         <section>
-          <h3><a href="https://d2lang.com/tour/containers/">Containers</a></h3>
+          <h3><a href="https://d2lang.com/tour/containers/"># containers</a></h3>
           <p>
             Use a dot or a nested map to put <code>server</code> inside <code>aws</code>.
           </p>
@@ -59,16 +58,15 @@ a -> b -> c</pre
           <figure class="outer">
             <pre>
 aws.server
-server</pre
-            >
+server</pre>
           </figure>
         </section>
         <section>
-          <h3><a href="https://d2lang.com/tour/shapes/">Shape types</a></h3>
+          <h3><a href="https://d2lang.com/tour/shapes/"># shape types</a></h3>
           <figure class="circle">
             <pre>api: {shape: circle}</pre>
           </figure>
-          <p>Set a shape’s type with <code>.shape</code>. The key stays the same.</p>
+          <p>Change a shape’s type with <code>.shape</code>. Its key stays the same.</p>
           <figure class="catalog">
             <pre>
 hexagon.shape: hexagon
@@ -76,28 +74,26 @@ queue.shape: queue
 package.shape: package
 cylinder.shape: cylinder
 page.shape: page
-cloud.shape: cloud</pre
-            >
+cloud.shape: cloud</pre>
           </figure>
         </section>
         <section>
           <h3>
-            <a href="https://d2lang.com/tour/comments/">Comments and quoted keys</a>
+            <a href="https://d2lang.com/tour/comments/"># comments and quoted keys</a>
           </h3>
-          <p>
-            Quote a reserved key to use it as a name. A trailing <code>#</code> starts a
-            comment.
-          </p>
           <figure class="comment">
             <pre>"shape"  # A box</pre>
           </figure>
+          <p>
+            Quote a reserved key to use it as a name. <code>#</code> starts a comment.
+          </p>
         </section>
       </div>
       <div class="column">
         <h2>Advanced</h2>
         <section>
-          <h3><a href="https://d2lang.com/tour/uml-classes/">Classes</a></h3>
-          <p>Write fields and methods inside a <code>class</code> shape.</p>
+          <h3># special shapes</h3>
+          <h4><a href="https://d2lang.com/tour/uml-classes/">## classes</a></h4>
           <figure class="uml">
             <pre>
 User: {
@@ -106,17 +102,14 @@ User: {
   -id: int
   \#save(): bool
   +login()
-}</pre
-            >
+}</pre>
           </figure>
           <p>
             Use <code>+</code> for public, <code>-</code> for private and
             <code>\#</code> for protected. The backslash keeps <code>#</code> from
             starting a comment.
           </p>
-        </section>
-        <section>
-          <h3><a href="https://d2lang.com/tour/sql-tables/">SQL tables</a></h3>
+          <h4><a href="https://d2lang.com/tour/sql-tables/">## tables</a></h4>
           <p>Give each column a type. Join columns with their full paths.</p>
           <figure class="sql">
             <pre>
@@ -129,48 +122,51 @@ diagram: {
   shape: sql-table
   id: int {constraint: primary-key}
 }
-board.diagram -> diagram.id</pre
-            >
+board.diagram -> diagram.id</pre>
           </figure>
           <p>
             <code>PK</code> marks the primary key. <code>FK</code> marks a foreign key.
           </p>
         </section>
         <section>
-          <h3><a href="https://d2lang.com/tour/text/">Markdown and code</a></h3>
+          <h3><a href="https://d2lang.com/tour/text/"># markdown and code</a></h3>
           <p>
-            Put a language tag after the opening pipe. Use <code>md</code> for Markdown.
+            Put a language tag like <code>md</code> or <code>go</code> after the opening
+            pipe.
           </p>
+          <h4>## markdown</h4>
           <figure class="markdown">
             <pre>
 a: |md
   **Release**
   - Test
   - Ship
-|</pre
-            >
+|</pre>
           </figure>
-          <p>Use a language such as <code>go</code> for syntax highlighting.</p>
+          <h4>## code</h4>
           <figure class="source">
             <pre>
 a: |`go
   func run() {
     build()
   }
-`|</pre
-            >
+`|</pre>
           </figure>
           <p>
             To include a literal pipe, open with <code>|`</code> and close with
             <code>`|</code>.
           </p>
         </section>
+        <section class="reference">
+          <h3># full language reference</h3>
+          <a href="https://d2lang.com/tour/grammar/">https://d2lang.com/tour/grammar/</a>
+        </section>
       </div>
     </main>
     <footer>
       <small>© 2022 Terrastruct, Inc.</small>
-      <span>Render an SVG <code>d2 input.d2 output.svg</code></span>
-      <a href="https://d2lang.com/tour/grammar/">d2lang.com/tour/grammar/</a>
+      <a href="https://d2lang.com/tour/sketch/">d2 --sketch input.d2 output.svg</a>
+      <span>Updated for D2 1.0</span>
     </footer>
   </body>
 </html>

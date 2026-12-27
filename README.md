@@ -145,7 +145,7 @@ D2_BIN=/path/to/d2 CHROME_BIN=/path/to/chromium node scripts/cheat-sheet/render.
 ```
 
 The script uses the site dependencies, Chrome or Chromium, Poppler and
-`cwebp`. It renders the printed examples with D2 and generates the PDF,
+`cwebp`. It renders each example with D2’s `--sketch` flag and generates the PDF,
 PNG and WebP together. Check the PDF at print size before committing.
 
 Save D2 diagrams as `.svg`. Link to the file directly for downloads and images.

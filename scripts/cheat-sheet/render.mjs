@@ -21,12 +21,20 @@ const $ = load(readFileSync(new URL("sheet.html", base), "utf8"));
 // Each figure shows the actual CLI output of its printed source. Both
 // spellings of the nested container should give the same diagram.
 function renderFigures() {
+  const flags = [
+    "--sketch",
+    "--background",
+    "transparent",
+    "--omit-version",
+    "--pad",
+    "3",
+  ];
   $("figure").each((_, figure) => {
     const diagrams = $(figure)
       .find("pre")
       .toArray()
       .map((pre) =>
-        execFileSync(d2, ["--omit-version", "--pad", "2", "-", "-"], {
+        execFileSync(d2, [...flags, "-", "-"], {
           input: $(pre).text(),
         }).toString("base64"),
       );
@@ -50,17 +58,18 @@ async function highlight() {
     const palette = registry.getColorMap();
     $("pre").each((_, pre) => {
       const source = $(pre).text();
-      $(pre).empty();
+      const code = $("<code>");
+      $(pre).empty().append(code);
       let state = null;
       source.split("\n").forEach((line, row) => {
-        if (row) $(pre).append("\n");
+        if (row) code.append("\n");
         const { tokens, ruleStack } = grammar.tokenizeLine2(line, state);
         state = ruleStack;
         for (let i = 0; i < tokens.length; i += 2) {
           // Foreground field from the TextMate token metadata.
           const color = palette[(tokens[i + 1] >>> 15) & 511];
           const text = line.slice(tokens[i], tokens[i + 2]);
-          $(pre).append($("<span>").text(text).css("color", color));
+          code.append($("<span>").text(text).css("color", color));
         }
       });
       if ($(pre).text() !== source) throw new Error("Source changed while highlighting");
