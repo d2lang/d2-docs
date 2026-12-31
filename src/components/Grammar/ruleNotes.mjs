@@ -130,8 +130,8 @@ export const ruleNotes = {
   },
   ArrowTail: {
     description:
-      "Extra hyphens extend the shaft. An asterisk immediately after an arrow starts a pattern for the destination.",
-    example: "eastdb; westdb; app --*db",
+      "Extra hyphens extend the shaft. In 1.0 an asterisk touching the arrow starts a destination pattern. Leave a space before the star to match the same names in 0.12.2.",
+    example: "eastdb; westdb; app -- *db",
   },
   EdgeContinuation: {
     description:
@@ -231,7 +231,7 @@ export const ruleNotes = {
   bareKeyPunctuation: {
     description:
       "A hyphen can be part of a name. In this pattern the star matches the rest of each name.",
-    example: "svc-1; svc-2; svc-*.style.fill: red",
+    example: "svc-1; svc-2; svc*.style.fill: red",
   },
   unquotedValue: {
     description:

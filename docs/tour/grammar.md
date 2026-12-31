@@ -8,6 +8,9 @@ import FullGrammar from '@site/src/components/Grammar/FullGrammar';
 
 # Grammar
 
+This grammar describes D2 1.0. If you use v0.12.2, check the
+[differences in arrows and wildcards](./migrating-to-1-0.md#arrows-and-wildcards).
+
 Pick a rule to see its syntax. Click a rule inside a diagram to follow it.
 The [full grammar](#full-grammar) includes the matching rules for characters
 that have more than one meaning.
