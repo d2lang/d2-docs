@@ -94,7 +94,7 @@ see the [setup-d2 repository](https://github.com/d2lang/setup-d2).
 
 ## Install from source
 
-Use Go 1.27.4 or newer. To install the latest tagged release, run
+Use Go 1.27.5 or newer. To install the latest tagged release, run
 
 ```shell
 go install github.com/d2lang/d2@latest

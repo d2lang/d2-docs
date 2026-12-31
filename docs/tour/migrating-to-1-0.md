@@ -5,11 +5,11 @@ description: "Update layouts, arrows, board names, filters, SQL tables and theme
 
 # Migrating to D2 1.0
 
-Before upgrading, save a rendering of your diagram. With D2 v0.12.1,
-run `d2 validate diagram.d2` to find deprecated spellings, then check
-the new rendering alongside the original. The warning for flat grid keys
-was added after v0.12.1. Check grids, arrows and filters even if
-validation is quiet. Some diagrams still compile with different results.
+Before upgrading, save a rendering of your diagram. With [D2 v0.12.2](../releases/0.12.2.md),
+run `d2 validate diagram.d2` to find flat grid keys, Dagre and ELK settings
+in the source, and deprecated spellings in unused classes and filters.
+Compare the old and new renderings. Check grids, arrows and filters even
+if validation is quiet. Some diagrams still compile with different results.
 
 ## Layout engines
 
@@ -49,7 +49,7 @@ Quote a whole key that contains a comparison or a generic type, such as
 `"latency < 100ms"` or `"Repo<Order>"`. In a label, `latency: < 100ms`
 works without quotes.
 
-Check for an asterisk touching an arrow. In 0.12.1, `app --*db` connected
+Check for an asterisk touching an arrow. In 0.12.2, `app --*db` connected
 `app` to a shape named `db`. In 1.0, the star belongs to the destination
 pattern. Write `app -- db` for the one shape or `app -- *db` to match every
 name ending in `db`. The space makes the pattern work in both versions.
@@ -175,8 +175,8 @@ A fitted track such as `layout.widths: fit` keeps its natural width.
 See [Grid diagrams](./grid-diagrams.md) for sizing and nested grids.
 
 In a sequence diagram, a legend with a fixed position such as
-`near: bottom-center` can use `layout: grid` in D2 1.0. D2 v0.12.1 rejects
-this combination. Upgrade the renderer before converting that legend.
+`near: bottom-center` can use `layout: grid` in D2 v0.12.2 and later.
+Upgrade older renderers before converting that legend.
 Actors on the timeline cannot use a grid.
 
 ## Hierarchy, shapes and themes

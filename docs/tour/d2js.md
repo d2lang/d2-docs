@@ -18,7 +18,9 @@ npm install @d2lang/d2
 
 For the nightly build, use `npm install @d2lang/d2@nightly`. A new nightly is
 published on days when D2.js or its WebAssembly engine changes.
-For changes in each version, see the [D2 release notes](/releases/intro/).
+[D2.js 0.5.2](../releases/0.12.2.md#d2js) bundles D2 v0.12.2 and defaults
+to Dagre. To use TALA in both 0.5.2 and the 1.0 development builds, pass
+`{ layout: "tala" }` to `renderSVG()` as the second argument.
 
 ## Render a diagram
 
