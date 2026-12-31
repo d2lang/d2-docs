@@ -2,9 +2,9 @@
 
 :::info Latest
 
-Version: [0.12.1](/releases/0.12.1) (released December 26, 2026)
+Version: [0.12.2](/releases/0.12.2) (released December 31, 2026)
 
-Downloads: [Assets](https://github.com/d2lang/d2/releases/tag/v0.12.1)
+Downloads: [Assets](https://github.com/d2lang/d2/releases/tag/v0.12.2)
 
 :::
 
