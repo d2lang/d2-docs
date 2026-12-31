@@ -44,7 +44,7 @@ worker.class: card
 ```
 
 For a trusted local diagram that still hits a variable, traversal or board
-expansion limit, D2 1.0 supports a larger allowance. Pass the flag to each
+expansion limit, D2 v0.12.2 and later support a larger allowance. Pass the flag to each
 command that needs it.
 
 ```sh

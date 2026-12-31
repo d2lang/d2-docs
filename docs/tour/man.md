@@ -5,7 +5,8 @@ pagination_next: tour/exports
 
 # CLI manual
 
-This manual covers D2 1.0. Run `man d2` to see the manual for your installed version.
+This manual covers D2 1.0. For D2 v0.12.2, see the [0.12.2 CLI manual](/documents/d2-v0.12.2.txt).
+Run `man d2` to see the manual for your installed version.
 
 To connect an AI client, see [MCP server & AI tools](/tour/mcp/).
 
@@ -20,7 +21,7 @@ SYNOPSIS
 	file.png | file.pdf | file.pptx | file.gif | file.apng |
 	file.mp4 | file.webm | file.txt | file.json]
      d2 layout [name]
-     d2 fmt [--check] [--diff] file.d2 | file.md | - ...
+     d2 fmt [--check] [--diff] file.d2 | file.md | dir | - ...
      d2 play file.d2
      d2 validate [--large-diagram] [--warn rule] [--max-warnings count]
 	[--json] file.d2 | -
@@ -420,11 +421,15 @@ SUBCOMMANDS
 
      themes	 Lists available themes.
 
-     fmt file.d2 | file.md | - ...
-		 Format D2 source files in place.  For .md and .markdown
-		 files, format only fenced code blocks marked d2.  Pass - to
-		 read D2 from stdin and always print the formatted source on
-		 success.
+     fmt file.d2 | file.md | dir | - ...
+		 Format D2 source files in place.  For a directory,
+		 recursively format regular .d2 files in name order.  Skip
+		 hidden entries and symbolic links found during traversal.
+		 Explicitly named links and hidden paths are followed.	Use .
+		 for the current directory.  An empty path is an error.  For
+		 .md and .markdown files, format only fenced code blocks
+		 marked d2.  Pass - to read D2 from stdin and always print the
+		 formatted source on success.
 
      play file.d2
 		 Opens the file in playground, an online web viewer
