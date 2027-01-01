@@ -27,6 +27,7 @@ another one, [open an issue](https://github.com/d2lang/d2-docs/issues).
 - Telegram bot: [https://github.com/meinside/telegram-d2-bot](https://github.com/meinside/telegram-d2-bot)
 - Postgres importer: [https://github.com/zekenie/d2-erd-from-postgres](https://github.com/zekenie/d2-erd-from-postgres)
 - Structurizr to D2 exporter: [https://github.com/goto1134/structurizr-d2-exporter](https://github.com/goto1134/structurizr-d2-exporter)
+- Cloudwright YAML to D2 exporter: [https://github.com/xmpuspus/cloudwright](https://github.com/xmpuspus/cloudwright)
 - MdBook preprocessor: [https://github.com/danieleades/mdbook-d2](https://github.com/danieleades/mdbook-d2)
 - Org-mode support: [https://github.com/xcapaldi/ob-d2](https://github.com/xcapaldi/ob-d2)
 - ROS2 D2 Exporter: [https://github.com/Greenroom-Robotics/ros-d2](https://github.com/Greenroom-Robotics/ros-d2)
